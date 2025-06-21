@@ -22,6 +22,7 @@ import { AuthProvider } from './AuthContext';
 import styles from './App.module.css';
 import AnalyticsDashboard from './pages/AnalyticsDashboard/AnalyticsDashboard';
 import PrivacyPage from './pages/PrivacyPage/PrivacyPage';
+import TermsPage from './pages/TermsPage/TermsPage';
 
 function App() {
   return (
@@ -44,6 +45,7 @@ function App() {
                     <Route path="/about" element={<AboutPage />} />
                     <Route path="/contact" element={<ContactPage />} />
                     <Route path="/privacy" element={<PrivacyPage />} />
+                    <Route path="/terms" element={<TermsPage />} />
                     <Route path="/help" element={<HelpPage />} />
                     
                     {/* Protected Routes - Require Authentication */}

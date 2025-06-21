@@ -82,9 +82,28 @@
     border-top: 1px solid rgba(255, 255, 255, 0.1);
     margin-top: 2rem;
     padding-top: 1rem;
-    text-align: center;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     opacity: 0.6;
     font-size: 0.9rem;
+}
+
+.footerLinks {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.footerLinks a {
+    color: var(--color-white);
+    text-decoration: none;
+    transition: var(--transition);
+    opacity: 0.8;
+}
+
+.footerLinks a:hover {
+    color: var(--color-yellow);
+    opacity: 1;
 }
 
 /* Responsive design */
