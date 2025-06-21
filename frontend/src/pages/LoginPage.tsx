@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../AuthContext';
+import OAuthLogin from '../components/OAuthLogin/OAuthLogin';
 
 const LoginPage: React.FC = () => {
     const [email, setEmail] = useState('');
@@ -8,7 +9,7 @@ const LoginPage: React.FC = () => {
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
-    const { login, user } = useAuth();
+    const { login, user, setUser } = useAuth();
 
     // Redirect if already logged in
     React.useEffect(() => {
@@ -32,23 +33,34 @@ const LoginPage: React.FC = () => {
         }
     };
 
-    return (
+    const handleOAuthSuccess = (userData: any) => {
+        setUser(userData);
+        navigate('/');
+    };
+
+    const handleOAuthError = (errorMessage: string) => {
+        setError(errorMessage);
+    };    return (
         <div style={{ 
-            padding: '2rem', 
-            maxWidth: '400px', 
-            margin: '2rem auto',
+            padding: 'clamp(1rem, 2vw, 2rem)', 
+            maxWidth: 'min(400px, 90vw)', 
+            margin: 'clamp(1rem, 3vw, 2rem) auto',
             backgroundColor: 'white',
             borderRadius: '8px',
-            boxShadow: '0 2px 10px rgba(0,0,0,0.1)'
+            boxShadow: '0 2px 10px rgba(0,0,0,0.1)',
+            width: '100%'
         }}>
-            <h2 style={{ textAlign: 'center', marginBottom: '1.5rem' }}>Login to YourSkopje</h2>
+            <h2 style={{ 
+                textAlign: 'center', 
+                marginBottom: '1.5rem',
+                fontSize: 'clamp(1.25rem, 2.5vw, 1.5rem)'
+            }}>Login to YourSkopje</h2>
             
             <form onSubmit={handleSubmit}>
                 <div style={{ marginBottom: '1rem' }}>
                     <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 'bold' }}>
                         Email
-                    </label>
-                    <input 
+                    </label>                    <input 
                         type="email" 
                         value={email} 
                         onChange={(e) => setEmail(e.target.value)} 
@@ -56,10 +68,11 @@ const LoginPage: React.FC = () => {
                         disabled={loading}
                         style={{
                             width: '100%',
-                            padding: '0.75rem',
+                            padding: 'clamp(0.625rem, 1.5vw, 0.75rem)',
                             border: '1px solid #ddd',
                             borderRadius: '4px',
-                            fontSize: '1rem'
+                            fontSize: 'clamp(0.875rem, 2vw, 1rem)',
+                            minHeight: '44px'
                         }}
                     />
                 </div>
@@ -67,8 +80,7 @@ const LoginPage: React.FC = () => {
                 <div style={{ marginBottom: '1rem' }}>
                     <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 'bold' }}>
                         Password
-                    </label>
-                    <input 
+                    </label>                    <input 
                         type="password" 
                         value={password} 
                         onChange={(e) => setPassword(e.target.value)} 
@@ -76,10 +88,11 @@ const LoginPage: React.FC = () => {
                         disabled={loading}
                         style={{
                             width: '100%',
-                            padding: '0.75rem',
+                            padding: 'clamp(0.625rem, 1.5vw, 0.75rem)',
                             border: '1px solid #ddd',
                             borderRadius: '4px',
-                            fontSize: '1rem'
+                            fontSize: 'clamp(0.875rem, 2vw, 1rem)',
+                            minHeight: '44px'
                         }}
                     />
                 </div>
@@ -95,29 +108,33 @@ const LoginPage: React.FC = () => {
                     }}>
                         {error}
                     </div>
-                )}
-
-                <button 
+                )}                <button 
                     type="submit" 
                     disabled={loading}
                     style={{
                         width: '100%',
-                        padding: '0.75rem',
+                        padding: 'clamp(0.625rem, 1.5vw, 0.75rem)',
                         backgroundColor: loading ? '#ccc' : '#FECD1A',
                         color: '#222831',
                         border: 'none',
                         borderRadius: '4px',
-                        fontSize: '1rem',
+                        fontSize: 'clamp(0.875rem, 2vw, 1rem)',
                         fontWeight: 'bold',
-                        cursor: loading ? 'not-allowed' : 'pointer'
+                        cursor: loading ? 'not-allowed' : 'pointer',
+                        minHeight: '44px'
                     }}
                 >
                     {loading ? 'Logging in...' : 'Login'}
                 </button>
             </form>
 
-            <div style={{ textAlign: 'center', marginTop: '1rem' }}>
-                <p>Don't have an account? <Link to="/register">Register here</Link></p>
+            <OAuthLogin 
+                onSuccess={handleOAuthSuccess}
+                onError={handleOAuthError}
+            />            <div style={{ textAlign: 'center', marginTop: '1rem' }}>
+                <p style={{ color: '#666', fontSize: '0.9rem' }}>
+                    Registration is currently disabled. Please contact support if you need an account.
+                </p>
             </div>
         </div>
     );

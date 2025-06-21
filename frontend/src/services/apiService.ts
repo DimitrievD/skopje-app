@@ -94,4 +94,9 @@ export const healthAPI = {
         api.get('/health'),
 };
 
+export const homepageAPI = {
+    getData: () => 
+        api.get('/homepage'),
+};
+
 export default api;

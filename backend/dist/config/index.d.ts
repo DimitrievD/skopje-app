@@ -5,6 +5,11 @@ export declare const config: {
     disableAuth: boolean;
     databaseUrl: string | undefined;
     corsOrigin: string;
+    googleClientId: string | undefined;
+    googleClientSecret: string | undefined;
+    googleRedirectUri: string;
+    facebookAppId: string | undefined;
+    facebookAppSecret: string | undefined;
     cookieConfig: {
         httpOnly: boolean;
         secure: boolean;

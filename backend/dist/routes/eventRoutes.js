@@ -6,7 +6,7 @@ const middleware_1 = require("../middleware");
 const validators_1 = require("../validators");
 const router = (0, express_1.Router)();
 // Event routes
-router.post('/', middleware_1.protect, (0, middleware_1.authorize)('creator'), validators_1.createEventValidator, eventController_1.EventController.createEvent);
+router.post('/', middleware_1.protect, middleware_1.authorizeAdmin, validators_1.createEventValidator, eventController_1.EventController.createEvent);
 router.get('/', eventController_1.EventController.getAllEvents);
 router.get('/my', middleware_1.protect, eventController_1.EventController.getMyEvents);
 router.get('/:id', eventController_1.EventController.getEventById);

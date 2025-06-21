@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.authorize = exports.protect = void 0;
+exports.authorizeAdmin = exports.authorize = exports.protect = void 0;
 const config_1 = require("./config");
 const jwtService_1 = require("./services/jwtService");
 // Middleware to protect routes
@@ -36,4 +36,20 @@ const authorize = (...roles) => {
     };
 };
 exports.authorize = authorize;
+// Middleware for admin access - allows everyone in dev mode, only admins in production
+const authorizeAdmin = (req, res, next) => {
+    // If auth is disabled or in development mode, allow access
+    if (config_1.config.disableAuth || config_1.config.nodeEnv === 'development') {
+        return next();
+    }
+    // In production, require authentication and admin role
+    if (!req.user) {
+        return res.status(401).json({ message: 'Authentication required' });
+    }
+    if (req.user.role !== 'admin' && req.user.role !== 'creator') {
+        return res.status(403).json({ message: 'Admin access required' });
+    }
+    next();
+};
+exports.authorizeAdmin = authorizeAdmin;
 //# sourceMappingURL=middleware.js.map

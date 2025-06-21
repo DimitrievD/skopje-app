@@ -8,20 +8,28 @@ const sqlite3_1 = require("sqlite3");
 const path_1 = __importDefault(require("path"));
 const fs_1 = __importDefault(require("fs"));
 const dbPath = path_1.default.join(__dirname, '../../data/app.db');
-// Ensure data directory exists
-const dataDir = path_1.default.dirname(dbPath);
-if (!fs_1.default.existsSync(dataDir)) {
-    fs_1.default.mkdirSync(dataDir, { recursive: true });
+let db = null;
+// Initialize SQLite database only when needed
+function initializeDatabase() {
+    if (db) {
+        return db;
+    }
+    // Ensure data directory exists
+    const dataDir = path_1.default.dirname(dbPath);
+    if (!fs_1.default.existsSync(dataDir)) {
+        fs_1.default.mkdirSync(dataDir, { recursive: true });
+    }
+    db = new sqlite3_1.Database(dbPath, (err) => {
+        if (err) {
+            console.error('Error opening SQLite database:', err);
+        }
+        else {
+            console.log('Connected to SQLite database');
+            // initializeTables(); // Commented out to preserve existing data
+        }
+    });
+    return db;
 }
-const db = new sqlite3_1.Database(dbPath, (err) => {
-    if (err) {
-        console.error('Error opening SQLite database:', err);
-    }
-    else {
-        console.log('Connected to SQLite database');
-        initializeTables();
-    }
-});
 // Initialize database tables
 function initializeTables() {
     const initSql = `
@@ -64,7 +72,8 @@ function initializeTables() {
     INSERT INTO users (email, role, password) VALUES 
     ('creator@example.com', 'creator', '$2a$10$w4kF/HS97p5cW7dJ3JzL3u3uF.ZtA.Z4o2oE.4kL1f7nB6r5s3G7G');
   `;
-    db.exec(initSql, (err) => {
+    const database = initializeDatabase();
+    database.exec(initSql, (err) => {
         if (err) {
             console.error('Error initializing database:', err);
         }
@@ -85,13 +94,14 @@ const query = (sql, params = []) => {
                 // For INSERT with RETURNING
                 const tableName = insertMatch[1];
                 const insertSql = sql.replace(/\s+RETURNING.*$/i, '');
-                db.run(insertSql, params, function (err) {
+                const database = initializeDatabase();
+                database.run(insertSql, params, function (err) {
                     if (err) {
                         reject(err);
                     }
                     else {
                         // Get the inserted row
-                        db.get(`SELECT * FROM ${tableName} WHERE id = ?`, [this.lastID], (err, row) => {
+                        database.get(`SELECT * FROM ${tableName} WHERE id = ?`, [this.lastID], (err, row) => {
                             if (err) {
                                 reject(err);
                             }
@@ -106,14 +116,15 @@ const query = (sql, params = []) => {
                 // For UPDATE with RETURNING
                 const tableName = updateMatch[1];
                 const updateSql = sql.replace(/\s+RETURNING.*$/i, '');
-                db.run(updateSql, params, function (err) {
+                const database = initializeDatabase();
+                database.run(updateSql, params, function (err) {
                     if (err) {
                         reject(err);
                     }
                     else {
                         // Get the updated row - assume the last param is the ID
                         const id = params[params.length - 1];
-                        db.get(`SELECT * FROM ${tableName} WHERE id = ?`, [id], (err, row) => {
+                        database.get(`SELECT * FROM ${tableName} WHERE id = ?`, [id], (err, row) => {
                             if (err) {
                                 reject(err);
                             }
@@ -125,9 +136,9 @@ const query = (sql, params = []) => {
                 });
             }
         }
-        else {
-            // Regular SELECT query
-            db.all(sql, params, (err, rows) => {
+        else { // Regular SELECT query
+            const database = initializeDatabase();
+            database.all(sql, params, (err, rows) => {
                 if (err) {
                     reject(err);
                 }
@@ -142,7 +153,8 @@ exports.query = query;
 // Insert function that returns the inserted ID
 const insert = (sql, params = []) => {
     return new Promise((resolve, reject) => {
-        db.run(sql, params, function (err) {
+        const database = initializeDatabase();
+        database.run(sql, params, function (err) {
             if (err) {
                 reject(err);
             }
@@ -156,7 +168,8 @@ exports.insert = insert;
 // Update/Delete function
 const run = (sql, params = []) => {
     return new Promise((resolve, reject) => {
-        db.run(sql, params, function (err) {
+        const database = initializeDatabase();
+        database.run(sql, params, function (err) {
             if (err) {
                 reject(err);
             }
@@ -167,5 +180,5 @@ const run = (sql, params = []) => {
     });
 };
 exports.run = run;
-exports.default = db;
+exports.default = initializeDatabase;
 //# sourceMappingURL=sqlite.js.map

@@ -21,10 +21,9 @@ function initializeDatabase(): Database {
 
   db = new Database(dbPath, (err) => {
     if (err) {
-      console.error('Error opening SQLite database:', err);
-    } else {
+      console.error('Error opening SQLite database:', err);    } else {
       console.log('Connected to SQLite database');
-      initializeTables();
+      // initializeTables(); // Commented out to preserve existing data
     }
   });
 

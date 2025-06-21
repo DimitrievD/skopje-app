@@ -13,9 +13,9 @@ class EventController {
             if (!errors.isEmpty()) {
                 return res.status(400).json({ errors: errors.array() });
             }
-            const { name, description, date } = req.body;
+            const { name, description, start_date, end_date, start_time, end_time } = req.body;
             const creatorId = req.user.id;
-            const event = await eventService_1.EventService.createEvent(name, description, date, creatorId);
+            const event = await eventService_1.EventService.createEvent(name, description, start_date, end_date, creatorId, start_time, end_time);
             return res.status(201).json(event);
         }
         catch (error) {
@@ -78,8 +78,8 @@ class EventController {
                 return res.status(400).json({ errors: errors.array() });
             }
             const { id } = req.params;
-            const { name, description, date } = req.body;
-            const event = await eventService_1.EventService.updateEvent(parseInt(id), name, description, date);
+            const { name, description, start_date, end_date, start_time, end_time } = req.body;
+            const event = await eventService_1.EventService.updateEvent(parseInt(id), name, description, start_date, end_date, start_time, end_time);
             if (!event) {
                 return res.status(404).json({ message: 'Event not found' });
             }

@@ -11,18 +11,15 @@ const CreateEventPage: React.FC = () => {
     const [endDate, setEndDate] = useState('');
     const [startTime, setStartTime] = useState('');
     const [endTime, setEndTime] = useState('');
-    const [success, setSuccess] = useState(false);
-    
+    const [success, setSuccess] = useState(false);    
     const navigate = useNavigate();
-    const { user } = useAuth();
-    const { createEvent, loading, error, clearError } = useEventMutations();
-
-    // Redirect if not authorized
+    const { user, canCreateEvents } = useAuth();
+    const { createEvent, loading, error, clearError } = useEventMutations();// Redirect if not authorized
     React.useEffect(() => {
-        if (!user || user.role !== 'creator') {
+        if (!user || !canCreateEvents()) {
             navigate('/');
         }
-    }, [user, navigate]);
+    }, [user, navigate, canCreateEvents]);
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -119,8 +116,7 @@ const CreateEventPage: React.FC = () => {
                         />
                     </div>
 
-                    <div className={styles.timeGroup}>
-                        <div className={styles.formGroup}>
+                    <div className={styles.timeGroup}>                        <div className={styles.formGroup}>
                             <label htmlFor="startTime">Start Time</label>
                             <input
                                 type="time"
@@ -128,6 +124,8 @@ const CreateEventPage: React.FC = () => {
                                 value={startTime}
                                 onChange={(e) => setStartTime(e.target.value)}
                                 disabled={loading}
+                                step="300"
+                                title="Select start time (HH:mm format)"
                             />
                         </div>
                         
@@ -139,6 +137,8 @@ const CreateEventPage: React.FC = () => {
                                 value={endTime}
                                 onChange={(e) => setEndTime(e.target.value)}
                                 disabled={loading}
+                                step="300"
+                                title="Select end time (HH:mm format)"
                             />
                         </div>
                     </div>

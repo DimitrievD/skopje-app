@@ -1,12 +1,12 @@
 import { Router } from 'express';
 import { EventController } from '../controllers/eventController';
-import { protect, authorize } from '../middleware';
+import { protect, authorize, authorizeAdmin } from '../middleware';
 import { createEventValidator } from '../validators';
 
 const router = Router();
 
 // Event routes
-router.post('/', protect, authorize('creator'), createEventValidator, EventController.createEvent);
+router.post('/', protect, authorizeAdmin, createEventValidator, EventController.createEvent);
 router.get('/', EventController.getAllEvents);
 router.get('/my', protect, EventController.getMyEvents);
 router.get('/:id', EventController.getEventById);

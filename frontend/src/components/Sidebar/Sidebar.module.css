@@ -10,6 +10,19 @@
 
 .sidebarItem {
     text-align: left;
+    text-decoration: none;
+    display: block;
+    transition: var(--transition);
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    background: linear-gradient(135deg, #ffffff, #f8f9fa);
+    box-shadow: var(--shadow-soft);
+}
+
+.sidebarItem:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-medium);
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
 }
 
 .sidebarItem img {
@@ -23,6 +36,11 @@
     color: var(--color-red);
     font-size: 1.2rem;
     margin-bottom: 0.25rem;
+    transition: var(--transition);
+}
+
+.sidebarItem:hover h4 {
+    color: var(--color-dark);
 }
 
 .sidebarItem p {

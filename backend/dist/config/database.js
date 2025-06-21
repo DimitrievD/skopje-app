@@ -36,7 +36,6 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.run = exports.insert = exports.query = void 0;
 const pg_1 = require("pg");
 const index_1 = require("./index");
-const sqlite = __importStar(require("./sqlite"));
 // Use SQLite for development if DATABASE_URL is not PostgreSQL
 const isPostgres = index_1.config.databaseUrl?.startsWith('postgres');
 let pool = null;
@@ -57,9 +56,10 @@ const query = async (text, params) => {
         return result;
     }
     else {
-        // Use SQLite
-        const rows = await sqlite.query(text, params || []);
-        return { rows };
+        // Import SQLite only when needed
+        const sqliteModule = await Promise.resolve().then(() => __importStar(require('./sqlite')));
+        const result = await sqliteModule.query(text, params || []);
+        return result; // Return SQLite result directly (already has { rows, rowCount })
     }
 };
 exports.query = query;
@@ -69,8 +69,9 @@ const insert = async (text, params) => {
         return result.rows[0].id;
     }
     else {
-        // Use SQLite
-        return await sqlite.insert(text, params || []);
+        // Import SQLite only when needed
+        const sqliteModule = await Promise.resolve().then(() => __importStar(require('./sqlite')));
+        return await sqliteModule.insert(text, params || []);
     }
 };
 exports.insert = insert;
@@ -80,8 +81,9 @@ const run = async (text, params) => {
         return { changes: result.rowCount || 0 };
     }
     else {
-        // Use SQLite
-        return await sqlite.run(text, params || []);
+        // Import SQLite only when needed
+        const sqliteModule = await Promise.resolve().then(() => __importStar(require('./sqlite')));
+        return await sqliteModule.run(text, params || []);
     }
 };
 exports.run = run;

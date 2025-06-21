@@ -1,16 +1,39 @@
 import { Request, Response } from 'express';
 export declare class AuthController {
+    /**
+     * Register a new user
+     */
     static register(req: Request, res: Response): Promise<Response<any, Record<string, any>>>;
     /**
      * Login user
      */
-    static login(req: Request, res: Response): Promise<Response<any, Record<string, any>>>;
-    /**
+    static login(req: Request, res: Response): Promise<Response<any, Record<string, any>>>; /**
      * Logout user
      */
-    static logout(req: Request, res: Response): Promise<Response<any, Record<string, any>>>; /**
+    static logout(req: Request, res: Response): Promise<Response<any, Record<string, any>>>;
+    /**
      * Get current user profile
      */
     static getProfile(req: Request, res: Response): Promise<Response<any, Record<string, any>>>;
+    /**
+     * Google OAuth login
+     */
+    static googleAuth(req: Request, res: Response): Promise<Response<any, Record<string, any>>>;
+    /**
+     * Get Google OAuth URL
+     */
+    static getGoogleAuthUrl(req: Request, res: Response): Promise<Response<any, Record<string, any>>>;
+    /**
+     * Get user's OAuth accounts
+     */
+    static getOAuthAccounts(req: Request, res: Response): Promise<Response<any, Record<string, any>>>;
+    /**
+     * Remove OAuth account
+     */
+    static removeOAuthAccount(req: Request, res: Response): Promise<Response<any, Record<string, any>>>;
+    /**
+     * Exchange Google OAuth code for access token
+     */
+    static exchangeGoogleCode(req: Request, res: Response): Promise<Response<any, Record<string, any>>>;
 }
 //# sourceMappingURL=authController.d.ts.map

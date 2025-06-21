@@ -1,13 +1,22 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Header from './components/Header/Header';
+import Footer from './components/Footer/Footer';
 import HomePage from './pages/HomePage';
 import LoginPage from './pages/LoginPage';
-import RegisterPage from './pages/RegisterPage';
+// import RegisterPage from './pages/RegisterPage'; // Registration disabled
 import CreateEventPage from './pages/CreateEventPage/CreateEventPage';
 import MyEventsPage from './pages/MyEventsPage/MyEventsPage';
 import CalendarPage from './pages/CalendarPage/CalendarPage';
+import TourismPage from './pages/TourismPage/TourismPage';
+import CulturePage from './pages/CulturePage/CulturePage';
+import FoodPage from './pages/FoodPage/FoodPage';
+import AboutPage from './pages/AboutPage/AboutPage';
+import ContactPage from './pages/ContactPage/ContactPage';
+import HelpPage from './pages/HelpPage/HelpPage';
+import EventDetailsPage from './pages/EventDetailsPage/EventDetailsPage';
 import ProtectedRoute from './components/ProtectedRoute';
+import ConditionalEventRoute from './components/ConditionalEventRoute';
 import { AuthProvider } from './AuthContext';
 import styles from './App.module.css';
 
@@ -21,18 +30,29 @@ function App() {
                     {/* Public Routes */}
                     <Route path="/" element={<HomePage />} />
                     <Route path="/login" element={<LoginPage />} />
-                    <Route path="/register" element={<RegisterPage />} />
+                    {/* <Route path="/register" element={<RegisterPage />} />  Registration disabled */}
                     <Route path="/calendar" element={<CalendarPage />} />
+                    <Route path="/event/:id" element={<EventDetailsPage />} />
+                    
+                    {/* Info Pages */}
+                    <Route path="/tourism" element={<TourismPage />} />
+                    <Route path="/culture" element={<CulturePage />} />
+                    <Route path="/food" element={<FoodPage />} />
+                    <Route path="/about" element={<AboutPage />} />
+                    <Route path="/contact" element={<ContactPage />} />
+                    <Route path="/help" element={<HelpPage />} />
                     
                     {/* Protected Routes - Require Authentication */}
                     <Route element={<ProtectedRoute allowedRoles={['user', 'creator']} />}>
                         <Route path="/my-events" element={<MyEventsPage />} />
                     </Route>
                     
-                    {/* Creator-Only Routes */}
-                    <Route element={<ProtectedRoute allowedRoles={['creator']} />}>
-                        <Route path="/create-event" element={<CreateEventPage />} />
-                    </Route>
+                    {/* Event Creation Route - Environment-aware access control */}
+                    <Route path="/create-event" element={
+                        <ConditionalEventRoute>
+                            <CreateEventPage />
+                        </ConditionalEventRoute>
+                    } />
 
                     {/* 404 Route */}
                     <Route path="*" element={
@@ -48,6 +68,7 @@ function App() {
                         </div>
                     } />
                 </Routes>
+                <Footer />
             </div>
         </Router>
     </AuthProvider>

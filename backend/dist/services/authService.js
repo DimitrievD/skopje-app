@@ -10,24 +10,28 @@ const jwtService_1 = require("./jwtService");
 class AuthService {
     /**
      * Register a new user
-     */ static async register(email, password) {
+     */
+    static async register(email, password) {
         // Check if user already exists
-        const existingUser = await (0, database_1.query)('SELECT * FROM users WHERE email = ?', [email]);
+        const existingUser = await (0, database_1.query)('SELECT * FROM users WHERE email = $1', [email]);
         if (existingUser.rows.length > 0) {
             throw new Error('User already exists');
-        }
-        // Hash password
+        } // Hash password
         const salt = await bcryptjs_1.default.genSalt(10);
         const hashedPassword = await bcryptjs_1.default.hash(password, salt);
+        console.log('Password hashed successfully');
         // Create user
-        const newUserResult = await (0, database_1.query)('INSERT INTO users (email, password) VALUES (?, ?) RETURNING id, email, role, created_at', [email, hashedPassword]);
+        console.log('Attempting to insert user with email:', email);
+        const newUserResult = await (0, database_1.query)('INSERT INTO users (email, password) VALUES ($1, $2) RETURNING id, email, role, created_at', [email, hashedPassword]);
+        console.log('Insert result:', newUserResult);
         return newUserResult.rows[0];
     }
     /**
      * Login user and return token
-     */ static async login(email, password) {
+     */
+    static async login(email, password) {
         // Find user
-        const userResult = await (0, database_1.query)('SELECT * FROM users WHERE email = ?', [email]);
+        const userResult = await (0, database_1.query)('SELECT * FROM users WHERE email = $1', [email]);
         if (userResult.rows.length === 0) {
             throw new Error('Invalid credentials');
         }
@@ -39,15 +43,15 @@ class AuthService {
         }
         // Generate token
         const payload = { id: user.id, role: user.role };
-        const token = jwtService_1.JWTService.generateToken(payload);
-        // Return user without password
+        const token = jwtService_1.JWTService.generateToken(payload); // Return user without password
         const { password: _, ...userWithoutPassword } = user;
         return { user: userWithoutPassword, token };
     }
     /**
      * Get user by ID
-     */ static async getUserById(id) {
-        const userResult = await (0, database_1.query)('SELECT id, email, role, created_at FROM users WHERE id = ?', [id]);
+     */
+    static async getUserById(id) {
+        const userResult = await (0, database_1.query)('SELECT id, email, role, created_at FROM users WHERE id = $1', [id]);
         if (userResult.rows.length === 0) {
             return null;
         }

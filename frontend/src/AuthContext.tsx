@@ -1,5 +1,6 @@
 import React, { createContext, useState, useEffect, useContext, ReactNode } from 'react';
 import { authAPI } from './services/apiService';
+import { canCreateEvents } from './utils/environment';
 
 interface User {
     id: number;
@@ -15,6 +16,8 @@ interface AuthContextType {
     register: (email: string, password: string) => Promise<User>;
     logout: () => Promise<void>;
     refreshUser: () => Promise<void>;
+    setUser: (user: User | null) => void;
+    canCreateEvents: () => boolean;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -84,6 +87,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         }
     };
 
+    const canCreateEventsHelper = () => canCreateEvents(user?.role);
+
     return (
         <AuthContext.Provider value={{ 
             user, 
@@ -91,7 +96,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
             login, 
             register, 
             logout, 
-            refreshUser 
+            refreshUser,
+            setUser,
+            canCreateEvents: canCreateEventsHelper
         }}>
             {children}
         </AuthContext.Provider>

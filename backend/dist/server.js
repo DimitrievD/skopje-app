@@ -8,6 +8,7 @@ const cors_1 = __importDefault(require("cors"));
 const cookie_parser_1 = __importDefault(require("cookie-parser"));
 const config_1 = require("./config");
 const routes_1 = __importDefault(require("./routes"));
+const portManager_1 = require("./utils/portManager");
 const app = (0, express_1.default)();
 // --- MIDDLEWARE SETUP ---
 app.use((0, cors_1.default)({
@@ -23,9 +24,10 @@ app.use((err, req, res, next) => {
     console.error('Error:', err);
     res.status(500).json({ message: 'Internal server error' });
 });
-// --- SERVER START ---
-app.listen(config_1.config.port, () => {
-    console.log(`Backend server is running on http://localhost:${config_1.config.port}`);
+// --- SERVER START WITH AUTO PORT CLEANUP ---
+const portNumber = typeof config_1.config.port === 'string' ? parseInt(config_1.config.port, 10) : config_1.config.port;
+(0, portManager_1.startServerWithPortCleanup)(app, portNumber, () => {
+    console.log(`Backend server is running on http://localhost:${portNumber}`);
     if (config_1.config.disableAuth) {
         console.warn('**************************************');
         console.warn('**  Authentication is DISABLED!     **');

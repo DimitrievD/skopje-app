@@ -4,7 +4,7 @@ import { useAuth } from '../../AuthContext';
 import styles from './Header.module.css';
 
 const Header: React.FC = () => {
-    const { user, logout, loading } = useAuth();
+    const { user, logout, loading, canCreateEvents } = useAuth();
     const navigate = useNavigate();
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -30,10 +30,9 @@ const Header: React.FC = () => {
                 {!loading && (
                     <>
                         <Link to="/" className={styles.navLink}>Home</Link>
-                        <Link to="/calendar" className={styles.navLink}>Calendar</Link>
-                        {user ? (
+                        <Link to="/calendar" className={styles.navLink}>Calendar</Link>                        {user ? (
                             <>
-                                {user.role === 'creator' && (
+                                {canCreateEvents() && (
                                     <>
                                         <Link to="/create-event" className={styles.navLink}>Create Event</Link>
                                         <Link to="/my-events" className={styles.navLink}>My Events</Link>
@@ -42,10 +41,8 @@ const Header: React.FC = () => {
                                 <span className={styles.userGreeting}>Hi, {user.email}</span>
                                 <button onClick={handleLogout} className={styles.navButton}>Logout</button>
                             </>
-                        ) : (
-                            <>
+                        ) : (<>
                                 <Link to="/login" className={styles.navLink}>Login</Link>
-                                <Link to="/register" className={styles.navLink}>Register</Link>
                             </>
                         )}
                     </>

@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import { validationResult } from 'express-validator';
 import { AuthService } from '../services/authService';
+import { OAuthService } from '../services/oauthService';
 import { config } from '../config';
 
 export class AuthController {
@@ -84,6 +85,106 @@ export class AuthController {
         } catch (error) {
             console.error('Get profile error:', error);
             return res.status(500).json({ message: 'Server error' });
+        }
+    }
+
+    /**
+     * Google OAuth login
+     */
+    static async googleAuth(req: Request, res: Response) {
+        try {
+            const { token } = req.body;
+            
+            if (!token) {
+                return res.status(400).json({ message: 'Google token is required' });
+            }
+
+            const { user, token: jwtToken } = await OAuthService.handleGoogleAuth(token);
+            
+            // Set token as HTTP-only cookie
+            res.cookie('token', jwtToken, config.cookieConfig);
+            
+            return res.json(user);
+        } catch (error: any) {
+            console.error('Google OAuth error:', error.message);
+            return res.status(400).json({ message: error.message });
+        }
+    }
+
+    /**
+     * Get Google OAuth URL
+     */
+    static async getGoogleAuthUrl(req: Request, res: Response) {
+        try {
+            const authUrl = OAuthService.getGoogleAuthUrl();
+            return res.json({ authUrl });
+        } catch (error: any) {
+            console.error('Error generating Google auth URL:', error.message);
+            return res.status(500).json({ message: 'Server error' });
+        }
+    }
+
+    /**
+     * Get user's OAuth accounts
+     */
+    static async getOAuthAccounts(req: Request, res: Response) {
+        try {
+            if (!req.user) {
+                return res.status(401).json({ message: 'Not authenticated' });
+            }
+
+            const accounts = await OAuthService.getUserOAuthAccounts(req.user.id);
+            return res.json(accounts);
+        } catch (error: any) {
+            console.error('Error fetching OAuth accounts:', error.message);
+            return res.status(500).json({ message: 'Server error' });
+        }
+    }
+
+    /**
+     * Remove OAuth account
+     */
+    static async removeOAuthAccount(req: Request, res: Response) {
+        try {
+            if (!req.user) {
+                return res.status(401).json({ message: 'Not authenticated' });
+            }
+
+            const { provider } = req.params;
+            
+            await OAuthService.removeOAuthAccount(req.user.id, provider);
+            return res.json({ message: 'OAuth account removed successfully' });
+        } catch (error: any) {
+            console.error('Error removing OAuth account:', error.message);
+            return res.status(500).json({ message: 'Server error' });
+        }
+    }
+
+    /**
+     * Exchange Google OAuth code for access token
+     */
+    static async exchangeGoogleCode(req: Request, res: Response) {
+        try {
+            const { code, state } = req.body;
+
+            if (!code) {
+                return res.status(400).json({ message: 'Authorization code is required' });
+            }
+
+            // Exchange code for tokens using Google OAuth client
+            const { tokens } = await OAuthService.exchangeCodeForTokens(code);
+            
+            if (!tokens.id_token) {
+                return res.status(400).json({ message: 'No ID token received' });
+            }
+
+            // Use the existing Google auth flow with the ID token
+            const result = await OAuthService.handleGoogleAuth(tokens.id_token);
+            
+            return res.json(result);
+        } catch (error: any) {
+            console.error('Error exchanging Google code:', error.message);
+            return res.status(500).json({ message: 'OAuth code exchange failed' });
         }
     }
 }

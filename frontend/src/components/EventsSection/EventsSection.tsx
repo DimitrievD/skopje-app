@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useEvents } from '../../hooks/useEvents';
 import styles from './EventsSection.module.css';
 
 const EventsSection: React.FC = () => {
     const { events, loading, error, refetch } = useEvents();
     const [currentEventIndex, setCurrentEventIndex] = useState(0);
+    const navigate = useNavigate();
 
     if (loading) {
         return (
@@ -157,10 +159,18 @@ const EventsSection: React.FC = () => {
                         {currentEvent.description || 'No description available.'}
                     </p>                    <p className={styles.eventDate}>
                         <span>Date:</span> {formatDate(currentEvent.start_date, currentEvent.end_date)}
-                    </p>
-                    <p className={styles.eventTime}>
+                    </p>                    <p className={styles.eventTime}>
                         <span>Time:</span> {formatTime(currentEvent)}
-                    </p>{safeEvents.length > 1 && (
+                    </p>
+                    <div className={styles.eventActions}>
+                        <button 
+                            className={styles.moreInfoBtn}
+                            onClick={() => navigate(`/event/${currentEvent.id}`)}
+                        >
+                            More Info
+                        </button>
+                    </div>
+                    {safeEvents.length > 1 && (
                         <p style={{ 
                             fontSize: '0.9rem', 
                             color: '#666',

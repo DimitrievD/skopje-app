@@ -37,3 +37,22 @@ export const authorize = (...roles: string[]) => {
         next();
     };
 };
+
+// Middleware for admin access - allows everyone in dev mode, only admins in production
+export const authorizeAdmin = (req: Request, res: Response, next: NextFunction) => {
+    // If auth is disabled or in development mode, allow access
+    if (config.disableAuth || config.nodeEnv === 'development') {
+        return next();
+    }
+    
+    // In production, require authentication and admin role
+    if (!req.user) {
+        return res.status(401).json({ message: 'Authentication required' });
+    }
+    
+    if (req.user.role !== 'admin' && req.user.role !== 'creator') {
+        return res.status(403).json({ message: 'Admin access required' });
+    }
+    
+    next();
+};

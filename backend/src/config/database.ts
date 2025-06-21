@@ -23,12 +23,11 @@ if (isPostgres) {
 export const query = async (text: string, params?: any[]): Promise<any> => {
   if (isPostgres && pool) {
     const result = await pool.query(text, params);
-    return result;
-  } else {
+    return result;  } else {
     // Import SQLite only when needed
     const sqliteModule = await import('./sqlite');
-    const rows = await sqliteModule.query(text, params || []);
-    return { rows };
+    const result = await sqliteModule.query(text, params || []);
+    return result; // Return SQLite result directly (already has { rows, rowCount })
   }
 };
 

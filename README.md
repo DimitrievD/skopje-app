@@ -22,46 +22,67 @@ Welcome to the YourSkopje full-stack web application. This project is a complete
 
 ## Features
 
-*   **React Frontend:** Modern, responsive UI built with Create React App and TypeScript.
-*   **Node.js/Express Backend:** Performant API server using TypeScript.
-*   **PostgreSQL Database:** Professional-grade relational database.
-*   **Dockerized Environment:** Fully containerized with Docker Compose for a consistent, "one-command" setup.
-*   **JWT Authentication:** Secure user registration and login using JSON Web Tokens stored in `httpOnly` cookies.
-*   **Role-Based Access Control (RBAC):** Users can have different roles (`viewer`, `creator`) with different permissions.
-*   **Protected Routes & UI:** Frontend routes and UI elements are dynamically rendered based on user's authentication status and role.
-*   **Two Running Profiles:** Can be run in a secure production-like mode or an insecure testing mode where authentication is disabled.
-*   **User Tracking:** Anonymized user activity tracking for analytics.
+### 🏠 **Dynamic Homepage**
+*   **Multi-level Navigation:** Database-driven menu system with hierarchical structure
+*   **Hero Cards:** Interactive action cards for key user journeys
+*   **Featured Events:** Showcase of highlighted events with rich metadata
+*   **Weekend Events:** Special section for upcoming weekend activities
+*   **Responsive Design:** Mobile-first approach with smooth animations
+
+### 🔐 **Authentication & Security**
+*   **JWT Authentication:** Secure user registration and login using JSON Web Tokens
+*   **OAuth Integration:** Google OAuth support for one-click sign-in
+*   **Password Security:** bcrypt hashing for user passwords
+*   **Account Linking:** Link OAuth accounts with existing accounts
+
+### 🎯 **Event Management**
+*   **Rich Event Data:** Comprehensive event information with categories, pricing, dates
+*   **Event Categories:** Organized by type (Culture, Sports, Work & Study, etc.)
+*   **Featured Events:** Promotional system for highlighted events
+*   **Event Search:** Filter and discover events by various criteria
+
+### 🏗️ **Technical Stack**
+*   **React Frontend:** Modern, responsive UI built with Create React App and TypeScript
+*   **Node.js/Express Backend:** Performant API server using TypeScript
+*   **PostgreSQL Database:** Professional-grade relational database with rich schema
+*   **Dockerized Environment:** Fully containerized with Docker Compose
+*   **User Tracking:** Anonymized user activity tracking for analytics
 
 ## Technology Stack
 
 | Component | Technology |
 | :--- | :--- |
-| **Frontend** | React, TypeScript, React Router, Axios |
-| **Backend** | Node.js, Express.js, TypeScript |
-| **Database** | PostgreSQL |
-| **Containerization**| Docker, Docker Compose |
-| **Authentication**| JWT, bcryptjs |
-| **Validation** | express-validator |
+| **Frontend** | React, TypeScript, React Router, CSS Modules |
+| **Backend** | Node.js, Express.js, TypeScript, JWT, bcrypt |
+| **Database** | PostgreSQL with rich relational schema |
+| **Authentication** | JWT + OAuth (Google) |
+| **Containerization** | Docker, Docker Compose |
+| **API Design** | RESTful APIs with proper HTTP semantics |
 
 
 ## Project Structure
-yourskopje-fullstack/
-|-- backend/ # Node.js API server
-| |-- src/
-| |-- Dockerfile
-| |-- package.json
-|-- frontend/ # React application
-| |-- src/
-| |-- Dockerfile
-| |-- package.json
-|-- initdb/ # PostgreSQL initialization script
-| |-- init.sql
-|-- .env.example # Example environment variables
-|-- docker-compose.yml # Main Docker orchestrator file
-|-- README.md # This file
-|-- start.sh # Main script to run the application
-|-- stop.sh # Script to stop the application
-|-- copy-env.sh # Script to set up environment files
+```
+yourskopje-app/
+├── backend/              # Node.js API server
+│   ├── src/             # TypeScript source code
+│   ├── Dockerfile       # Backend container config
+│   └── package.json     # Backend dependencies
+├── frontend/            # React application
+│   ├── src/             # React TypeScript source
+│   ├── public/          # Static assets
+│   ├── Dockerfile       # Frontend container config
+│   └── package.json     # Frontend dependencies
+├── initdb/              # PostgreSQL initialization
+│   └── init.sql         # Database schema and seed data
+├── .env.example         # Example environment variables
+├── docker-compose.yml   # Docker orchestration
+├── README.md           # This file
+├── start.sh            # Start script (Linux/Mac)
+├── stop.sh             # Stop script (Linux/Mac)
+├── cleanup.sh          # Cleanup script (Linux/Mac)
+├── cleanup.ps1         # Cleanup script (Windows PowerShell)
+└── cleanup.bat         # Cleanup script (Windows CMD)
+```
 
 
 ## Prerequisites
@@ -75,72 +96,338 @@ yourskopje-fullstack/
 1.  **Clone the Repository**
     ```bash
     git clone <your-repo-url>
-    cd yourskopje-fullstack
+    cd yourskopje-app
     ```
 
-2.  **Set Up Environment Variables**
-    This project uses a `.env` file to manage secret keys. An example is provided. Run the `copy-env.sh` script to create your local `.env` file.
+2.  **Clean Up Previous Runs (if any)**
+    
+    **Option 1: Manual cleanup**
+    ```bash
+    # Stop any running containers
+    docker-compose down
+    
+    # Remove old containers and images (optional but recommended for fresh start)
+    docker-compose down --rmi all --volumes --remove-orphans
+    
+    # Clean up Docker system (removes unused images, containers, networks)
+    docker system prune -a --volumes
+    ```
+      **Option 2: Use cleanup scripts**
+    ```bash
+    # Linux/Mac (make executable first: chmod +x cleanup.sh)
+    ./cleanup.sh
+    
+    # Windows PowerShell
+    .\cleanup.ps1
+    
+    # Windows Command Prompt
+    cleanup.bat
+    ```
+    
+    > **Note**: The cleanup scripts will remove ALL project data including the database. Use this for a completely fresh start.
+
+3.  **Start the Application**
+    The application uses Docker Compose for one-command setup:
 
     ```bash
-    chmod +x copy-env.sh
-    ./copy-env.sh
+    # Build and start all services
+    docker-compose up -d --build
+    
+    # Check that all services are running
+    docker-compose ps
+    
+    # View logs if needed
+    docker-compose logs -f
     ```
-    This will create a `.env` file in the root directory. You should review the variables and change `JWT_SECRET` to a new, random string for better security.
 
-3.  **Make Scripts Executable**
-    Ensure the start and stop scripts are executable:
+4.  **Access the Application**
+    - **Frontend**: http://localhost:3000
+    - **Backend API**: http://localhost:5000/api
+    - **Backend Health Check**: http://localhost:5000/api/health
+    - **Database**: localhost:5432 (PostgreSQL)
+
+4.  **Optional: Configure Google OAuth**
+    
+    To enable Google OAuth login:
+    
+    a. Go to [Google Cloud Console](https://console.cloud.google.com/)
+    
+    b. Create a new project or select existing one
+    
+    c. Enable Google+ API or Google Identity services
+    
+    d. Create OAuth 2.0 credentials
+    
+    e. Add authorized redirect URI: `http://localhost:5000/api/auth/google/callback`
+    
+    f. Update `backend/.env` with your credentials:
     ```bash
-    chmod +x start.sh
-    chmod +x stop.sh
+    GOOGLE_CLIENT_ID=your-google-client-id.googleusercontent.com
+    GOOGLE_CLIENT_SECRET=your-google-client-secret
+    GOOGLE_REDIRECT_URI=http://localhost:5000/api/auth/google/callback
     ```
+    
+    g. Restart the backend: `docker-compose restart backend`
 
 ## Running the Application
 
-The application can be run in two modes.
-
-### Secure Mode (Default)
-
-This is the standard, production-like mode where all authentication and security features are **ENABLED**.
-
-To build and start all services:
+### 🚀 Quick Start
 ```bash
-./start.sh
+# Start all services (builds images if needed)
+docker-compose up -d --build
+
+# Check status of all containers
+docker-compose ps
+
+# View logs from all services
+docker-compose logs -f
+
+# View logs from specific service
+docker-compose logs -f backend
+docker-compose logs -f frontend
+docker-compose logs -f db
+
+# Stop all services
+docker-compose down
 ```
-To stop all services:
+
+### 🔄 Quick Commands Reference
+
+| Command | Description |
+|---------|-------------|
+| `docker-compose up -d --build` | Start all services with build |
+| `docker-compose down` | Stop all services |
+| `docker-compose ps` | Check container status |
+| `docker-compose logs -f [service]` | View logs |
+| `docker-compose restart [service]` | Restart specific service |
+| `./cleanup.sh` (Linux/Mac) | Complete cleanup |
+| `.\cleanup.ps1` (Windows PS) | Complete cleanup |
+| `cleanup.bat` (Windows CMD) | Complete cleanup |
+
+### 🧹 Clean Start (Remove Cache/Old Data)
+
+**Complete cleanup and fresh start:**
 ```bash
-./stop.sh
+# Manual cleanup
+docker-compose down --rmi all --volumes --remove-orphans
+docker system prune -a --volumes
+docker-compose up -d --build
 ```
-Insecure Testing Mode
-This mode DISABLES all authentication checks on the backend. It's useful for quickly testing frontend components that rely on protected API endpoints without needing to log in. The backend will automatically treat you as a user with the 'creator' role.
 
-To run in insecure mode:
-
+**Using cleanup scripts:**
 ```bash
-DISABLE_AUTH=true ./start.sh
+# Linux/Mac
+./cleanup.sh && docker-compose up -d --build
+
+# Windows PowerShell  
+.\cleanup.ps1; docker-compose up -d --build
+
+# Windows Command Prompt
+cleanup.bat && docker-compose up -d --build
 ```
-Bash
-The backend logs will show a warning when running in this mode.
 
-Once running, the services will be available at:
+> ⚠️ **Warning**: This removes ALL project data including the database. The database will be re-initialized with sample data.
 
-Frontend: http://localhost:3000
+### 🔄 Restart Services
+```bash
+# Restart all services
+docker-compose restart
 
-Backend: http://localhost:5000
+# Restart specific service
+docker-compose restart backend
+docker-compose restart frontend
+docker-compose restart db
+```
 
-Database: localhost:5432
+### 🛠️ Development Mode
 
-Test Users
-When you first run the application, the database is seeded with one user:
+For development with live code reloading:
+```bash
+# Start with volume mounting (code changes auto-reload)
+docker-compose up -d --build
 
-Email: creator@example.com
+# The frontend and backend will automatically reload on code changes
+# Frontend: Uses React's hot reloading
+# Backend: Uses nodemon for automatic restarts
+```
 
-Password: password123
+### 🧪 Testing Mode
 
-Role: creator
+To disable authentication for testing:
+```bash
+# Create or edit backend/.env file
+echo "DISABLE_AUTH=true" >> backend/.env
 
-You can also register new users, who will have the viewer role by default.
+# Restart backend service
+docker-compose restart backend
+```
 
-Environment Variables
+### 📊 Monitoring & Debugging
+```bash
+# Check container health status
+docker-compose ps
+
+# View resource usage
+docker stats
+
+# Execute commands inside containers
+docker-compose exec backend bash
+docker-compose exec frontend bash
+docker-compose exec db psql -U yourskopje_user -d yourskopje_db
+
+# View container details
+docker inspect yourskopje-app-backend-1
+```
+
+### 🗄️ Database Management
+```bash
+# Connect to PostgreSQL database
+docker-compose exec db psql -U yourskopje_user -d yourskopje_db
+
+# Backup database
+docker-compose exec db pg_dump -U yourskopje_user yourskopje_db > backup.sql
+
+# Reset database (removes all data!)
+docker-compose down
+docker volume rm yourskopje-app_pgdata
+docker-compose up -d --build
+```
+
+## Sample Data
+
+The application comes pre-seeded with sample data:
+
+### Sample Users
+- **Email**: creator@example.com
+- **Password**: password123
+- **Role**: creator
+
+### Sample Events
+- **Skopje Summer Festival** (Featured)
+- **Tech Conference Macedonia** (Featured)
+- **Food Fair Skopje** (Featured)
+
+### Navigation Menu
+- **See & do**: Events, Plan your trip, Shopping, Hotels
+- **Work & study**: Study in Skopje, Kickstart your career
+- **City Life**: About Skopje, Moving to Skopje
+- **Shop**: T-shirts, Hoodies, Caps
+
+### Hero Cards
+- Plan your trip
+- Study in Skopje
+- Make Skopje my home
+- Recreation & Fun
+
+## API Endpoints
+
+### Homepage APIs
+- `GET /api/homepage` - Complete homepage data
+- `GET /api/homepage/menu` - Dynamic navigation menu
+- `GET /api/homepage/hero-cards` - Hero action cards
+- `GET /api/homepage/featured-events` - Featured events
+- `GET /api/homepage/weekend-events` - Weekend events
+
+### Authentication APIs
+- `POST /api/auth/register` - User registration
+- `POST /api/auth/login` - User login
+- `GET /api/auth/google` - Google OAuth URL
+- `POST /api/auth/google/callback` - Google OAuth callback
+
+### Event APIs
+- `GET /api/events` - List all events
+- `POST /api/events` - Create new event (authenticated)
+- `GET /api/events/:id` - Get event details
+- `PUT /api/events/:id` - Update event (authenticated)
+- `DELETE /api/events/:id` - Delete event (authenticated)
+
+### System APIs
+- `GET /api/health` - Health check endpoint
+
+## 🔧 Troubleshooting
+
+### Common Issues
+
+#### Port Already in Use
+```bash
+# Find what's using the port
+netstat -ano | findstr :3000
+netstat -ano | findstr :5000
+netstat -ano | findstr :5432
+
+# Kill the process (replace PID with actual process ID)
+taskkill /PID <PID> /F
+
+# Or change ports in docker-compose.yml
+```
+
+#### Container Won't Start
+```bash
+# Check container logs
+docker-compose logs backend
+docker-compose logs frontend
+docker-compose logs db
+
+# Check container status
+docker-compose ps
+
+# Rebuild containers
+docker-compose down
+docker-compose up -d --build --force-recreate
+```
+
+#### Database Connection Issues
+```bash
+# Check if database is ready
+docker-compose exec db pg_isready -U yourskopje_user
+
+# Check database logs
+docker-compose logs db
+
+# Reset database
+docker-compose down
+docker volume rm yourskopje-app_pgdata
+docker-compose up -d
+```
+
+#### Frontend Not Loading
+```bash
+# Check if build completed successfully
+docker-compose logs frontend
+
+# Rebuild frontend
+docker-compose up -d --build frontend
+
+# Check if running on correct port
+curl http://localhost:3000
+```
+
+#### API Not Responding
+```bash
+# Test API health
+curl http://localhost:5000/api/health
+
+# Check backend logs
+docker-compose logs backend
+
+# Test database connection
+docker-compose exec backend node -e "console.log('Testing...')"
+```
+
+### Performance Issues
+```bash
+# Check resource usage
+docker stats
+
+# Clean up unused resources
+docker system prune -a
+
+# Restart with fresh containers
+docker-compose down
+docker-compose up -d --build
+```
+
+## Environment Variables
 The following variables are configured in the .env file:
 
 JWT_SECRET: A long, random string used to sign JSON Web Tokens.
