@@ -1,0 +1,38 @@
+/* src/components/Sidebar/Sidebar.module.css */
+.sidebar {
+    flex: 1;
+    background-color: var(--color-white);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.sidebarItem {
+    text-align: left;
+}
+
+.sidebarItem img {
+    width: 100%;
+    height: auto;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.sidebarItem h4 {
+    color: var(--color-red);
+    font-size: 1.2rem;
+    margin-bottom: 0.25rem;
+}
+
+.sidebarItem p {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        border-top: 5px solid var(--color-yellow);
+        padding: 1.5rem;
+    }
+}
