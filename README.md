@@ -105,5 +105,44 @@ This is the standard, production-like mode where all authentication and security
 To build and start all services:
 ```bash
 ./start.sh
-
+```
+To stop all services:
+```bash
 ./stop.sh
+```
+Insecure Testing Mode
+This mode DISABLES all authentication checks on the backend. It's useful for quickly testing frontend components that rely on protected API endpoints without needing to log in. The backend will automatically treat you as a user with the 'creator' role.
+
+To run in insecure mode:
+
+```bash
+DISABLE_AUTH=true ./start.sh
+```
+Bash
+The backend logs will show a warning when running in this mode.
+
+Once running, the services will be available at:
+
+Frontend: http://localhost:3000
+
+Backend: http://localhost:5000
+
+Database: localhost:5432
+
+Test Users
+When you first run the application, the database is seeded with one user:
+
+Email: creator@example.com
+
+Password: password123
+
+Role: creator
+
+You can also register new users, who will have the viewer role by default.
+
+Environment Variables
+The following variables are configured in the .env file:
+
+JWT_SECRET: A long, random string used to sign JSON Web Tokens.
+
+DISABLE_AUTH: Set to true to enable insecure testing mode. Default is false.
