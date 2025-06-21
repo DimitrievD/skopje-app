@@ -2,51 +2,81 @@
 .eventsSection {
     flex: 3;
     padding: 2rem;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-medium);
+    backdrop-filter: blur(10px);
 }
 
 .sectionTitle {
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: var(--color-red);
-    margin-bottom: 1.5rem;
+    font-size: 2rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--color-red), #ff6b6b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 2rem;
     text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
 .eventCard {
     display: flex;
     gap: 2rem;
     align-items: flex-start;
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition);
+}
+
+.eventCard:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-medium);
 }
 
 .eventImageContainer {
     flex: 1;
     position: relative;
-    min-width: 200px;
+    min-width: 250px;
+    border-radius: var(--border-radius);
+    overflow: hidden;
 }
 
 .eventImage {
     width: 100%;
     display: block;
-    border: 5px solid var(--color-dark);
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+}
+
+.eventImage:hover {
+    transform: scale(1.05);
 }
 
 .eventNavArrows {
     position: absolute;
-    right: -25px;
+    right: -15px;
     top: 50%;
     transform: translateY(-50%);
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 0.5rem;
+    border-radius: 25px;
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-soft);
 }
 
 .arrow {
     width: 0;
     height: 0;
-    border-left: 20px solid transparent;
-    border-right: 20px solid transparent;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
     cursor: pointer;
-    transition: transform 0.2s ease;
+    transition: var(--transition);
 }
 
 .arrow:hover { transform: scale(1.1); }
@@ -63,22 +93,36 @@
 .eventTitle {
     font-size: 2.5rem;
     font-weight: 900;
-    color: var(--color-red);
+    background: linear-gradient(135deg, var(--color-dark), #495057);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
 }
 
 .eventDescription {
-    font-size: 0.95rem;
-    line-height: 1.6;
-    color: var(--color-dark);
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #6c757d;
+    margin-bottom: 1rem;
 }
 
-.eventDate {
-    font-size: 1.2rem;
+.eventDate,
+.eventTime {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-dark);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0;
+}
+
+.eventDate span,
+.eventTime span { 
+    color: var(--color-red); 
     font-weight: 700;
-    color: var(--color-dark);
 }
-
-.eventDate span { color: var(--color-red); }
 
 @media (max-width: 1024px) {
     .eventCard { flex-direction: column; }

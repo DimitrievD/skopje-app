@@ -1,50 +1,82 @@
 #!/bin/bash
 
-# This script consolidates all relevant source code into a single text file.
-# Run it from the root of the project directory in a WSL/Linux environment.
+# ==============================================================================
+# Project Code Compiler Script
+# ==============================================================================
+# This script finds all relevant source files in the project and concatenates
+# them into a single text file for easy copying and sharing.
 
-# Define the output file
-OUTPUT_FILE="project_snapshot.txt"
+# The name of the final output file.
+OUTPUT_FILE="full_project_code.txt"
 
-# Clear the output file if it already exists
-> "$OUTPUT_FILE"
+# A list of all files to be included in the output.
+# Add or remove files here as the project evolves.
+FILES_TO_COPY=(
+    "README.md"
+    "docker-compose.yml"
+    ".env"
+    "start.sh"
+    "stop.sh"
+    "initdb/init.sql"
+    "backend/package.json"
+    "backend/tsconfig.json"
+    "backend/Dockerfile"
+    "backend/src/db.ts"
+    "backend/src/middleware.ts"
+    "backend/src/validators.ts"
+    "backend/src/server.ts"
+    "frontend/package.json"
+    "frontend/tsconfig.json"
+    "frontend/Dockerfile"
+    "frontend/public/index.html"
+    "frontend/src/index.css"
+    "frontend/src/index.tsx"
+    "frontend/src/App.tsx"
+    "frontend/src/App.module.css"
+    "frontend/src/AuthContext.tsx"
+    "frontend/src/services/apiService.ts"
+    "frontend/src/pages/HomePage.tsx"
+    "frontend/src/pages/LoginPage.tsx"
+    "frontend/src/components/ProtectedRoute.tsx"
+    "frontend/src/components/Header/Header.tsx"
+    "frontend/src/components/Header/Header.module.css"
+    "frontend/src/components/EventsSection/EventsSection.tsx"
+    "frontend/src/components/EventsSection/EventsSection.module.css"
+    "frontend/src/components/Sidebar/Sidebar.tsx"
+    "frontend/src/components/Sidebar/Sidebar.module.css"
+)
 
-# Function to append a file's content with a header
-append_file() {
-  echo "==================================================" >> "$OUTPUT_FILE"
-  echo "FILE: $1" >> "$OUTPUT_FILE"
-  echo "==================================================" >> "$OUTPUT_FILE"
-  cat "$1" >> "$OUTPUT_FILE"
-  echo -e "\n\n" >> "$OUTPUT_FILE"
-}
+# Start with a clean slate by overwriting the output file if it exists.
+# Add a header to the file.
+echo "==========================================================" > "$OUTPUT_FILE"
+echo "==       YourSkopje Full-Stack Application Code         ==" >> "$OUTPUT_FILE"
+echo "==========================================================" >> "$OUTPUT_FILE"
+echo "" >> "$OUTPUT_FILE"
 
-# --- Root Configuration Files ---
-append_file "docker-compose.yml"
-append_file "start.sh"
-append_file "consolidate_code.sh" # Including this script itself for context
 
-# --- Backend Files ---
-append_file "backend/Dockerfile"
-append_file "backend/package.json"
-append_file "backend/tsconfig.json"
-append_file "backend/src/server.ts"
-append_file "backend/src/db.ts"
+# Loop through the array of files.
+for FILE_PATH in "${FILES_TO_COPY[@]}"; do
+    # Check if the file actually exists before trying to copy it.
+    if [ -f "$FILE_PATH" ]; then
+        echo "Copying content of: $FILE_PATH"
 
-# --- Frontend Files ---
-# Note: Using the corrected frontend/package.json
-append_file "frontend/package.json"
-append_file "frontend/src/global.css"
-append_file "frontend/src/App.tsx"
-append_file "frontend/src/services/trackingService.ts"
-append_file "frontend/src/components/Header/Header.tsx"
-append_file "frontend/src/components/Header/Header.module.css"
-append_file "frontend/src/components/EventsSection/EventsSection.tsx"
-append_file "frontend/src/components/EventsSection/EventsSection.module.css"
-append_file "frontend/src/components/Sidebar/Sidebar.tsx"
-append_file "frontend/src/components/Sidebar/Sidebar.module.css"
-append_file "frontend/src/App.module.css"
+        # Append a separator and the filename header to the output file.
+        echo "==========================================================" >> "$OUTPUT_FILE"
+        echo "--- FILE: $FILE_PATH" >> "$OUTPUT_FILE"
+        echo "==========================================================" >> "$OUTPUT_FILE"
+        echo "" >> "$OUTPUT_FILE"
 
-# --- Database Initialization File ---
-append_file "initdb/init.sql"
+        # Append the content of the current file to the output file.
+        cat "$FILE_PATH" >> "$OUTPUT_FILE"
 
-echo "Project snapshot created at: $OUTPUT_FILE"
+        # Add a couple of newlines for spacing between files.
+        echo "" >> "$OUTPUT_FILE"
+        echo "" >> "$OUTPUT_FILE"
+    else
+        # Print a warning to the console if a file in the list is not found.
+        echo -e "\033[33mWarning: File not found, skipping: $FILE_PATH\033[0m"
+    fi
+done
+
+echo ""
+echo -e "\033[32m✅ Success! All project code has been copied into '$OUTPUT_FILE'.\033[0m"

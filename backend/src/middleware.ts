@@ -1,26 +1,12 @@
 import { Request, Response, NextFunction } from 'express';
-import jwt from 'jsonwebtoken';
-
-interface UserPayload {
-    id: number;
-    role: string;
-}
-
-// Add 'user' property to Express Request type
-declare global {
-    namespace Express {
-        interface Request {
-            user?: UserPayload;
-        }
-    }
-}
-
-const JWT_SECRET = process.env.JWT_SECRET || 'your-super-secret-key-that-should-be-in-env';
+import { config } from './config';
+import { JWTService } from './services/jwtService';
+import { UserPayload } from './types';
 
 // Middleware to protect routes
 export const protect = (req: Request, res: Response, next: NextFunction) => {
     // If auth is disabled for testing, attach a dummy user and proceed
-    if (process.env.DISABLE_AUTH === 'true') {
+    if (config.disableAuth) {
         req.user = { id: 1, role: 'creator' }; // Default to a creator for easy testing
         return next();
     }
@@ -32,7 +18,7 @@ export const protect = (req: Request, res: Response, next: NextFunction) => {
     }
 
     try {
-        const decoded = jwt.verify(token, JWT_SECRET) as UserPayload;
+        const decoded = JWTService.verifyToken(token);
         req.user = decoded;
         next();
     } catch (error) {
@@ -43,7 +29,7 @@ export const protect = (req: Request, res: Response, next: NextFunction) => {
 // Middleware to authorize based on roles
 export const authorize = (...roles: string[]) => {
     return (req: Request, res: Response, next: NextFunction) => {
-        if (process.env.DISABLE_AUTH === 'true') return next(); // Skip role check if auth is disabled
+        if (config.disableAuth) return next(); // Skip role check if auth is disabled
 
         if (!req.user || !roles.includes(req.user.role)) {
             return res.status(403).json({ message: `User role ${req.user?.role} is not authorized to access this route` });

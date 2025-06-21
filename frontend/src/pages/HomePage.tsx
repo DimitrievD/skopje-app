@@ -1,10 +1,11 @@
 import React from 'react';
 import EventsSection from '../components/EventsSection/EventsSection';
 import Sidebar from '../components/Sidebar/Sidebar';
+import styles from './HomePage.module.css';
 
 const HomePage: React.FC = () => {
     return (
-        <main style={{ display: 'flex', backgroundColor: 'var(--color-yellow)', flex: '1' }}>
+        <main className={styles.homePage}>
             <EventsSection />
             <Sidebar />
         </main>

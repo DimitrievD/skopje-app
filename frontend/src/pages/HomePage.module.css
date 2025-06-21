@@ -1,0 +1,17 @@
+/* HomePage Styles */
+.homePage {
+    display: flex;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    flex: 1;
+    min-height: calc(100vh - 80px);
+    padding: 2rem;
+    gap: 2rem;
+}
+
+@media (max-width: 768px) {
+    .homePage {
+        flex-direction: column;
+        padding: 1rem;
+        gap: 1rem;
+    }
+}

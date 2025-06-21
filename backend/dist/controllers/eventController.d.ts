@@ -1,0 +1,27 @@
+import { Request, Response } from 'express';
+export declare class EventController {
+    /**
+     * Create a new event
+     */
+    static createEvent(req: Request, res: Response): Promise<Response<any, Record<string, any>>>; /**
+     * Get all events
+     */
+    static getAllEvents(req: Request, res: Response): Promise<Response<any, Record<string, any>>>;
+    /**
+     * Get event by ID
+     */
+    static getEventById(req: Request, res: Response): Promise<Response<any, Record<string, any>>>;
+    /**
+     * Get events by current user
+     */
+    static getMyEvents(req: Request, res: Response): Promise<Response<any, Record<string, any>>>;
+    /**
+     * Update an event
+     */
+    static updateEvent(req: Request, res: Response): Promise<Response<any, Record<string, any>>>;
+    /**
+     * Delete an event
+     */
+    static deleteEvent(req: Request, res: Response): Promise<Response<any, Record<string, any>>>;
+}
+//# sourceMappingURL=eventController.d.ts.map
