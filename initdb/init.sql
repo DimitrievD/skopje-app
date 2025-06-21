@@ -1,5 +1,6 @@
 -- Destroy existing tables for a clean slate on restart
 DROP TABLE IF EXISTS oauth_accounts;
+DROP TABLE IF EXISTS user_sessions;
 DROP TABLE IF EXISTS tracking_events;
 DROP TABLE IF EXISTS event_categories;
 DROP TABLE IF EXISTS events;
@@ -100,14 +101,33 @@ CREATE TABLE IF NOT EXISTS event_categories (
     PRIMARY KEY (event_id, category_id)
 );
 
--- Tracking events table remains the same
+-- Tracking events table with enhanced fields
 CREATE TABLE IF NOT EXISTS tracking_events (
     id SERIAL PRIMARY KEY,
     user_id TEXT NOT NULL, -- Can be a real user ID or a UUID for guests
+    session_id TEXT,
     event_type VARCHAR(50) NOT NULL,
     event_data JSONB,
     user_agent TEXT,
+    ip_address TEXT,
+    referrer TEXT,
+    page_url TEXT,
+    screen_width INTEGER,
+    screen_height INTEGER,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+-- User sessions table for tracking user activity
+CREATE TABLE IF NOT EXISTS user_sessions (
+    id SERIAL PRIMARY KEY,
+    session_id TEXT NOT NULL UNIQUE,
+    user_id TEXT NOT NULL,
+    started_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    last_activity TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    page_views INTEGER DEFAULT 0,
+    events_count INTEGER DEFAULT 0,
+    user_agent TEXT,
+    ip_address TEXT
 );
 
 -- Insert a sample creator user for testing

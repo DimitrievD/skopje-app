@@ -40,6 +40,14 @@ Welcome to the YourSkopje full-stack web application. This project is a complete
 *   **Event Categories:** Organized by type (Culture, Sports, Work & Study, etc.)
 *   **Featured Events:** Promotional system for highlighted events
 *   **Event Search:** Filter and discover events by various criteria
+*   **Interactive Maps:** Google Maps integration showing event locations with custom markers
+
+### 🗺️ **Location Services**
+*   **Google Maps Integration:** Interactive maps for event locations
+*   **Geocoding:** Automatic conversion of venue names to map coordinates
+*   **Custom Markers:** Branded location markers for better visibility
+*   **Fallback Support:** Graceful degradation when API key is not configured
+*   **Mobile Optimized:** Responsive map design for all device sizes
 
 ### 🏗️ **Technical Stack**
 *   **React Frontend:** Modern, responsive UI built with Create React App and TypeScript
@@ -56,6 +64,7 @@ Welcome to the YourSkopje full-stack web application. This project is a complete
 | **Backend** | Node.js, Express.js, TypeScript, JWT, bcrypt |
 | **Database** | PostgreSQL with rich relational schema |
 | **Authentication** | JWT + OAuth (Google) |
+| **Maps** | Google Maps JavaScript API, Geocoding API |
 | **Containerization** | Docker, Docker Compose |
 | **API Design** | RESTful APIs with proper HTTP semantics |
 

@@ -4,16 +4,39 @@
 /* Container utilities */
 .responsive-container {
     width: 100%;
-    max-width: 1200px;
+    max-width: 100vw;
     margin: 0 auto;
     padding: 0 clamp(1rem, 2.5vw, 2rem);
 }
 
 .responsive-container-sm {
     width: 100%;
-    max-width: 800px;
+    max-width: 100vw;
     margin: 0 auto;
     padding: 0 clamp(0.75rem, 2vw, 1.5rem);
+}
+
+/* Enhanced full-screen webapp utilities */
+.full-screen-app {
+    width: 100vw;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* Ensure all containers can utilize full screen */
+.container {
+    width: 100%;
+    max-width: 100vw;
+    margin: 0 auto;
+    padding: 0 clamp(0.5rem, 2vw, 2rem);
+}
+
+.container-fluid {
+    width: 100%;
+    max-width: 100vw;
+    padding: 0 clamp(0.5rem, 1.5vw, 1.5rem);
 }
 
 /* Responsive text sizes */

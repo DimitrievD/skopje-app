@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { formatTimeToHHMM } from '../utils/timeUtils';
+import { trackInteraction, trackEventAction } from '../services/trackingService';
+import useTracking from '../hooks/useTracking';
 import styles from './HomePage.module.css';
 
 interface MenuItem {
@@ -36,6 +38,9 @@ interface HomePageData {
 }
 
 const HomePage: React.FC = () => {
+    // Initialize tracking
+    const track = useTracking();
+    
     const [data, setData] = useState<HomePageData | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
@@ -70,6 +75,34 @@ const HomePage: React.FC = () => {
         return date.toLocaleDateString('en-GB', { 
             day: 'numeric', 
             month: 'short' 
+        });
+    };
+
+    const handleHeroCardClick = (card: HeroCard) => {
+        // Track hero card interaction
+        trackInteraction('hero_card', 'click', {
+            card_id: card.id,
+            card_title: card.title,
+            destination: card.link
+        });
+        
+        if (card.link) {
+            navigate(card.link);
+        }
+    };
+
+    const handleEventClick = (event: Event) => {
+        // Track event interaction
+        trackEventAction('view_details', event.id, event.name);
+        navigate(`/events/${event.id}`);
+    };
+
+    const handleMenuClick = (menuItem: MenuItem) => {
+        // Track menu interaction
+        trackInteraction('main_menu', 'click', {
+            menu_id: menuItem.id,
+            menu_label: menuItem.label,
+            has_submenu: !!menuItem.submenu?.length
         });
     };
 
@@ -134,6 +167,7 @@ const HomePage: React.FC = () => {
                         to={card.link || '#'} 
                         className={styles.heroCard}
                         style={{ backgroundColor: card.background_color || '#3B82F6' }}
+                        onClick={() => handleHeroCardClick(card)}
                     >
                         <h2>{card.title}</h2>
                         {card.subtitle && <p>{card.subtitle}</p>}
@@ -185,7 +219,7 @@ const HomePage: React.FC = () => {
                                 )}
                                 <button 
                                     className={styles.moreInfoBtn}
-                                    onClick={() => navigate(`/event/${event.id}`)}
+                                    onClick={() => handleEventClick(event)}
                                 >
                                     More Info
                                 </button>

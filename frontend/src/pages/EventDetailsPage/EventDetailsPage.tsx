@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import apiService from '../../services/apiService';
+import EventMap from '../../components/Map/Map';
 import styles from './EventDetailsPage.module.css';
 
 interface Event {
@@ -195,7 +196,15 @@ const EventDetailsPage: React.FC = () => {
                             Contact Organizer
                         </button>
                     )}
+                </div>                {/* Map Section */}
+                <div className={styles.mapSection}>
+                    <EventMap 
+                        location={event.location}
+                        address={event.address}
+                        eventName={event.name}
+                    />
                 </div>
+                
                 <div>
                     <p>{event.description || 'Join us for an amazing event experience in the heart of Skopje.'}</p>
                 </div>

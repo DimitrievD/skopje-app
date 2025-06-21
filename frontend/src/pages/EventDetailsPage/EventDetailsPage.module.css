@@ -124,8 +124,12 @@
 }
 
 .info p, .info a { 
-  margin-bottom: 1rem; 
-  line-height: 1.5; 
+  margin-bottom: 1rem;   line-height: 1.5; 
+}
+
+.mapSection {
+  grid-column: 1 / -1; /* Span across all grid columns */
+  margin-top: 2rem;
 }
 
 .loading {

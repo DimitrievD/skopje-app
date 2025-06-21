@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Header from './components/Header/Header';
 import Footer from './components/Footer/Footer';
+import CookieConsent from './components/CookieConsent/CookieConsent';
 import HomePage from './pages/HomePage';
 import LoginPage from './pages/LoginPage';
 // import RegisterPage from './pages/RegisterPage'; // Registration disabled
@@ -19,6 +20,8 @@ import ProtectedRoute from './components/ProtectedRoute';
 import ConditionalEventRoute from './components/ConditionalEventRoute';
 import { AuthProvider } from './AuthContext';
 import styles from './App.module.css';
+import AnalyticsDashboard from './pages/AnalyticsDashboard/AnalyticsDashboard';
+import PrivacyPage from './pages/PrivacyPage/PrivacyPage';
 
 function App() {
   return (
@@ -40,6 +43,7 @@ function App() {
                     <Route path="/food" element={<FoodPage />} />
                     <Route path="/about" element={<AboutPage />} />
                     <Route path="/contact" element={<ContactPage />} />
+                    <Route path="/privacy" element={<PrivacyPage />} />
                     <Route path="/help" element={<HelpPage />} />
                     
                     {/* Protected Routes - Require Authentication */}
@@ -53,6 +57,11 @@ function App() {
                             <CreateEventPage />
                         </ConditionalEventRoute>
                     } />
+
+                    {/* Admin Analytics Route */}
+                    <Route path="/admin" element={<ProtectedRoute allowedRoles={['creator', 'admin']} />}>
+                        <Route path="analytics" element={<AnalyticsDashboard />} />
+                    </Route>
 
                     {/* 404 Route */}
                     <Route path="*" element={
@@ -69,6 +78,7 @@ function App() {
                     } />
                 </Routes>
                 <Footer />
+                <CookieConsent />
             </div>
         </Router>
     </AuthProvider>
