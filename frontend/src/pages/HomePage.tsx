@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { formatTimeToHHMM } from '../utils/timeUtils';
 import { trackInteraction, trackEventAction } from '../services/trackingService';
 import useTracking from '../hooks/useTracking';
+import { useAnimation, useParallax } from '../hooks/useAnimations';
 import styles from './HomePage.module.css';
 
 interface MenuItem {
@@ -38,13 +39,46 @@ interface HomePageData {
 }
 
 const HomePage: React.FC = () => {
-    // Initialize tracking
+    // Initialize tracking and animations
     const track = useTracking();
+    const heroAnimation = useAnimation({ threshold: 0.3 });
+    const menuAnimation = useAnimation({ threshold: 0.2, delay: 200 });
+    const eventsAnimation = useAnimation({ threshold: 0.1, delay: 400 });
+    const parallaxRef = useParallax(0.3);
     
     const [data, setData] = useState<HomePageData | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const navigate = useNavigate();
+
+    const handleRippleClick = (event: React.MouseEvent<HTMLElement>) => {
+        const element = event.currentTarget;
+        const rect = element.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const x = event.clientX - rect.left - size / 2;
+        const y = event.clientY - rect.top - size / 2;
+
+        const ripple = document.createElement('span');
+        ripple.style.position = 'absolute';
+        ripple.style.width = `${size}px`;
+        ripple.style.height = `${size}px`;
+        ripple.style.left = `${x}px`;
+        ripple.style.top = `${y}px`;
+        ripple.style.background = 'radial-gradient(circle, rgba(215, 35, 35, 0.4) 0%, transparent 70%)';
+        ripple.style.borderRadius = '50%';
+        ripple.style.transform = 'scale(0)';
+        ripple.style.animation = 'rippleEffect 0.6s ease-out';
+        ripple.style.pointerEvents = 'none';
+        ripple.style.zIndex = '1000';
+
+        element.style.position = 'relative';
+        element.style.overflow = 'hidden';
+        element.appendChild(ripple);
+
+        setTimeout(() => {
+            ripple.remove();
+        }, 600);
+    };
 
     useEffect(() => {
         fetchHomePageData();
@@ -102,51 +136,96 @@ const HomePage: React.FC = () => {
             menu_label: menuItem.label,
             has_submenu: !!menuItem.submenu?.length
         });
-    };
-
-    if (loading) {
+    };    if (loading) {
         return (
-            <div className={styles.loading}>
-                <div className={styles.spinner}></div>
-                <p>Loading...</p>
+            <div className={`${styles.loading} fade-in-up`}>
+                <div className="skeleton" style={{ 
+                    height: '60px', 
+                    marginBottom: '2rem',
+                    borderRadius: 'var(--border-radius)' 
+                }}>
+                </div>
+                <div className="skeleton" style={{ 
+                    height: '200px', 
+                    marginBottom: '2rem',
+                    borderRadius: 'var(--border-radius)' 
+                }}>
+                </div>
+                <div className="skeleton" style={{ 
+                    height: '300px',
+                    borderRadius: 'var(--border-radius)' 
+                }}>
+                </div>
+                <p className="loading-dots">Loading homepage</p>
             </div>
         );
     }
 
     if (error) {
         return (
-            <div className={styles.error}>
-                <p>Error: {error}</p>
-                <button onClick={fetchHomePageData}>Try Again</button>
+            <div className={`${styles.error} card-emotional fade-in-up`}>
+                <p style={{ color: '#d32f2f', marginBottom: '1rem' }}>Error: {error}</p>
+                <button 
+                    onClick={(e) => {
+                        handleRippleClick(e);
+                        fetchHomePageData();
+                    }}
+                    className="btn-emotional btn-secondary hover-bounce"
+                >
+                    Try Again
+                </button>
             </div>
         );
     }
 
     if (!data) {
         return <div className={styles.error}>No data available</div>;
-    }
-
-    return (
-        <div className={styles.homePage}>
-            <header className={styles.header}>
-                <h1 className={styles.logo}>This is Skopje</h1>
-                <nav>
-                    <ul className={styles.menu}>
-                        {data.menuItems.map(item => (
-                            <li key={item.id} className={styles.menuItem}>
+    }    return (
+        <div className={`${styles.homePage} fade-in-up`}>
+            <header className={`${styles.header} animate-slide-in-left`} ref={heroAnimation.ref}>
+                <h1 className={`${styles.logo} animate-gradient-shift animate-text-reveal`}>
+                    This is Skopje
+                </h1>                <nav ref={menuAnimation.ref}>
+                    <ul className={`${styles.menu} fade-in-right`}>
+                        {data.menuItems.map((item, index) => (
+                            <li key={item.id} className={`${styles.menuItem} micro-interaction hover-bounce stagger-${Math.min(index + 1, 6)}`}>
                                 {item.url ? (
-                                    <Link to={item.url}>{item.label}</Link>
+                                    <Link 
+                                        to={item.url}
+                                        onClick={(e) => {
+                                            handleRippleClick(e);
+                                            handleMenuClick(item);
+                                        }}
+                                    >
+                                        {item.label}
+                                    </Link>
                                 ) : (
-                                    <span>{item.label}</span>
+                                    <span 
+                                        onClick={(e) => {
+                                            handleRippleClick(e);
+                                            handleMenuClick(item);
+                                        }}
+                                    >
+                                        {item.label}
+                                    </span>
                                 )}
                                 {item.submenu && item.submenu.length > 0 && (
                                     <ul className={styles.submenu}>
                                         {item.submenu.map(subItem => (
                                             <li key={subItem.id}>
                                                 {subItem.url ? (
-                                                    <Link to={subItem.url}>{subItem.label}</Link>
+                                                    <Link 
+                                                        to={subItem.url}
+                                                        onClick={() => handleMenuClick(subItem)}
+                                                    >
+                                                        {subItem.label}
+                                                    </Link>
                                                 ) : (
-                                                    <span>{subItem.label}</span>
+                                                    <span 
+                                                        onClick={() => handleMenuClick(subItem)}
+                                                    >
+                                                        {subItem.label}
+                                                    </span>
                                                 )}
                                             </li>
                                         ))}
@@ -156,28 +235,35 @@ const HomePage: React.FC = () => {
                         ))}
                     </ul>
                 </nav>
-            </header>
-
-            <section className={styles.hero}>
-                {data.heroCards.map(card => (
-                    <Link 
+            </header>            <section className={`${styles.hero} scale-in`} ref={parallaxRef}>
+                {data.heroCards.map((card, index) => (
+                    <div
                         key={card.id} 
-                        to={card.link || '#'} 
-                        className={styles.heroCard}
-                        style={{ backgroundColor: card.background_color || '#3B82F6' }}
-                        onClick={() => handleHeroCardClick(card)}
+                        className={`${styles.heroCard} card-emotional micro-interaction hover-wiggle stagger-${Math.min(index + 1, 6)}`}
+                        style={{ 
+                            backgroundColor: card.background_color || '#3B82F6'
+                        }}
+                        onClick={(e) => {
+                            handleRippleClick(e);
+                            handleHeroCardClick(card);
+                        }}
                     >
-                        <h2>{card.title}</h2>
-                        {card.subtitle && <p>{card.subtitle}</p>}
-                    </Link>
+                        <h2 className="animate-text-reveal">{card.title}</h2>
+                        {card.subtitle && <p className="fade-in-up">{card.subtitle}</p>}
+                    </div>
                 ))}
             </section>
 
             <section className={styles.events}>
                 <h2>Weekend tips: {formatDate(new Date().toISOString())} – {formatDate(new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString())}</h2>
                 <ul className={styles.eventList}>
-                    {data.weekendEvents.map(event => (
-                        <li key={event.id} className={styles.eventItem}>
+                    {data.weekendEvents.map((event, index) => (
+                        <li 
+                            key={event.id} 
+                            className={`${styles.eventItem} interactive hover-pulse`}
+                            style={{ animationDelay: `${index * 0.1}s` }}
+                            onClick={() => handleEventClick(event)}
+                        >
                             <div className={styles.eventDate}>
                                 {formatDate(event.start_date)}
                             </div>
@@ -195,13 +281,15 @@ const HomePage: React.FC = () => {
                         </li>
                     ))}
                 </ul>
-            </section>
-
-            {data.featuredEvents && data.featuredEvents.length > 0 && (
+            </section>            {data.featuredEvents && data.featuredEvents.length > 0 && (
                 <section className={styles.featured}>
                     <h2>Featured Events</h2>
-                    <div className={styles.featuredGrid}>                        {data.featuredEvents.slice(0, 6).map(event => (
-                            <div key={event.id} className={styles.featuredCard}>
+                    <div className={styles.featuredGrid}>
+                        {data.featuredEvents.slice(0, 6).map((event, index) => (                            <div 
+                                key={event.id} 
+                                className={`${styles.featuredCard} interactive`}
+                                style={{ animationDelay: `${index * 0.1}s` }}
+                            >
                                 <h3>{event.name}</h3>
                                 <p className={styles.featuredDate}>
                                     {formatDate(event.start_date)}
@@ -214,13 +302,16 @@ const HomePage: React.FC = () => {
                                     <p className={styles.featuredLocation}>
                                         {event.location}
                                     </p>
-                                )}
-                                <button 
-                                    className={styles.moreInfoBtn}
-                                    onClick={() => handleEventClick(event)}
+                                )}                                <button 
+                                    className={`${styles.moreInfoBtn} hover-heartbeat`}
+                                    onClick={() => {
+                                        track.interaction('featured_event', 'click', { event_id: event.id, event_name: event.name });
+                                        handleEventClick(event);
+                                    }}
                                 >
-                                    More Info
-                                </button>                            </div>
+                                    More Info ✨
+                                </button>
+                            </div>
                         ))}
                     </div>
                 </section>

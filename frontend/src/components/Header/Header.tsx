@@ -21,28 +21,105 @@ const Header: React.FC = () => {
         setMobileMenuOpen(!mobileMenuOpen);
     };
 
+    const handleRippleClick = (event: React.MouseEvent<HTMLElement>) => {
+        const element = event.currentTarget;
+        const rect = element.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const x = event.clientX - rect.left - size / 2;
+        const y = event.clientY - rect.top - size / 2;
+
+        const ripple = document.createElement('span');
+        ripple.style.position = 'absolute';
+        ripple.style.width = `${size}px`;
+        ripple.style.height = `${size}px`;
+        ripple.style.left = `${x}px`;
+        ripple.style.top = `${y}px`;
+        ripple.style.background = 'radial-gradient(circle, rgba(255, 255, 255, 0.4) 0%, transparent 70%)';
+        ripple.style.borderRadius = '50%';
+        ripple.style.transform = 'scale(0)';
+        ripple.style.animation = 'rippleEffect 0.6s ease-out';
+        ripple.style.pointerEvents = 'none';
+        ripple.style.zIndex = '1000';
+
+        element.style.position = 'relative';
+        element.style.overflow = 'hidden';
+        element.appendChild(ripple);
+
+        setTimeout(() => {
+            ripple.remove();
+        }, 600);
+    };
+
     return (
-        <header className={styles.mainHeader}>
-            <Link to="/" className={styles.logo}>YOURSKOPJE</Link>
+        <header className={`${styles.mainHeader} fade-in-up`}>
+            <Link 
+                to="/" 
+                className={`${styles.logo} micro-interaction animate-gradient-shift`}
+                onClick={handleRippleClick}
+            >
+                YOURSKOPJE
+            </Link>
             
             {/* Desktop Navigation */}
             <nav className={`${styles.mainNav} ${mobileMenuOpen ? styles.mobileOpen : ''}`}>
                 {!loading && (
                     <>
-                        <Link to="/" className={styles.navLink}>Home</Link>
-                        <Link to="/calendar" className={styles.navLink}>Calendar</Link>                        {user ? (
+                        <Link 
+                            to="/" 
+                            className={`${styles.navLink} micro-interaction hover-bounce`}
+                            onClick={handleRippleClick}
+                        >
+                            Home
+                        </Link>
+                        <Link 
+                            to="/calendar" 
+                            className={`${styles.navLink} micro-interaction hover-pulse`}
+                            onClick={handleRippleClick}
+                        >
+                            Calendar
+                        </Link>
+                        {user ? (
                             <>
                                 {canCreateEvents() && (
                                     <>
-                                        <Link to="/create-event" className={styles.navLink}>Create Event</Link>
-                                        <Link to="/my-events" className={styles.navLink}>My Events</Link>
+                                        <Link 
+                                            to="/create-event" 
+                                            className={`${styles.navLink} micro-interaction hover-wiggle`}
+                                            onClick={handleRippleClick}
+                                        >
+                                            Create Event
+                                        </Link>
+                                        <Link 
+                                            to="/my-events" 
+                                            className={`${styles.navLink} micro-interaction hover-heartbeat`}
+                                            onClick={handleRippleClick}
+                                        >
+                                            My Events
+                                        </Link>
                                     </>
                                 )}
-                                <span className={styles.userGreeting}>Hi, {user.email}</span>
-                                <button onClick={handleLogout} className={styles.navButton}>Logout</button>
+                                <span className={`${styles.userGreeting} animate-text-reveal`}>
+                                    Hi, {user.email}
+                                </span>
+                                <button 
+                                    onClick={(e) => {
+                                        handleRippleClick(e);
+                                        handleLogout();
+                                    }} 
+                                    className={`${styles.navButton} btn-emotional hover-bounce`}
+                                >
+                                    Logout
+                                </button>
                             </>
-                        ) : (<>
-                                <Link to="/login" className={styles.navLink}>Login</Link>
+                        ) : (
+                            <>
+                                <Link 
+                                    to="/login" 
+                                    className={`${styles.navLink} btn-emotional micro-interaction`}
+                                    onClick={handleRippleClick}
+                                >
+                                    Login
+                                </Link>
                             </>
                         )}
                     </>
@@ -50,7 +127,13 @@ const Header: React.FC = () => {
             </nav>
 
             {/* Mobile hamburger menu */}
-            <div className={styles.hamburgerMenu} onClick={toggleMobileMenu}>
+            <div 
+                className={`${styles.hamburgerMenu} micro-interaction`} 
+                onClick={(e) => {
+                    handleRippleClick(e);
+                    toggleMobileMenu();
+                }}
+            >
                 <div className={`${styles.bar} ${mobileMenuOpen ? styles.active : ''}`}></div>
                 <div className={`${styles.bar} ${mobileMenuOpen ? styles.active : ''}`}></div>
                 <div className={`${styles.bar} ${mobileMenuOpen ? styles.active : ''}`}></div>

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Wrapper } from '@googlemaps/react-wrapper';
+import { useAnimation } from '../../hooks/useAnimations';
 import styles from './Map.module.css';
 
 interface MapComponentProps {
@@ -65,17 +66,15 @@ const MapComponent: React.FC<MapComponentProps> = ({ center, zoom, markers = [],
         };
 
         initMap();
-    }, [ref, map, center, zoom, markers, title]);
-
-    return (
-        <div className={styles.mapWrapper}>
+    }, [ref, map, center, zoom, markers, title]);    return (
+        <div className={`${styles.mapWrapper} fade-in container-emotional`}>
             {!isLoaded && (
-                <div className={styles.mapLoading}>
-                    <div className={styles.spinner}></div>
+                <div className={`${styles.mapLoading} loading-state`}>
+                    <div className={`${styles.spinner} loading-gradient`}></div>
                     <p>Loading map...</p>
                 </div>
             )}
-            <div ref={ref} className={styles.map} />
+            <div ref={ref} className={`${styles.map} micro-interaction`} />
         </div>
     );
 };
@@ -90,6 +89,11 @@ const EventMap: React.FC<MapProps> = ({ location, address, eventName }) => {
     const [coordinates, setCoordinates] = useState<google.maps.LatLngLiteral | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
+    const { ref: mapContainerRef } = useAnimation({ 
+        threshold: 0.1, 
+        triggerOnce: true,
+        delay: 150 
+    });
 
     // Check if Google Maps API key is available
     const hasApiKey = Boolean(process.env.REACT_APP_GOOGLE_MAPS_API_KEY && 
@@ -217,16 +221,17 @@ const EventMap: React.FC<MapProps> = ({ location, address, eventName }) => {
                 </div>
             </div>
         );
-    }
-
-    const defaultCenter = { lat: 41.9973, lng: 21.4280 };
+    }    const defaultCenter = { lat: 41.9973, lng: 21.4280 };
     const center = coordinates || defaultCenter;
     const markers = coordinates ? [coordinates] : [];
 
     return (
-        <div className={styles.mapContainer}>
-            <div className={styles.mapHeader}>
-                <h3>Event Location</h3>
+        <div 
+            ref={mapContainerRef}
+            className={`${styles.mapContainer} fade-in-up container-emotional`}
+        >
+            <div className={`${styles.mapHeader} micro-interaction`}>
+                <h3 className="hover-lift">Event Location</h3>
                 <p>{location}</p>
                 {address && <p className={styles.address}>{address}</p>}
             </div>
@@ -235,8 +240,8 @@ const EventMap: React.FC<MapProps> = ({ location, address, eventName }) => {
                 version="weekly"
                 libraries={["maps", "marker"]}
                 render={(status) => {
-                    if (status === 'LOADING') return <div className={styles.loading}>Loading map...</div>;
-                    if (status === 'FAILURE') return <div className={styles.error}>Map failed to load</div>;
+                    if (status === 'LOADING') return <div className={`${styles.loading} loading-dots`}>Loading map...</div>;
+                    if (status === 'FAILURE') return <div className={`${styles.error} error-state`}>Map failed to load</div>;
                     return <></>;
                 }}
             >

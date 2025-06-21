@@ -28,57 +28,59 @@ function App() {
   return (
     <AuthProvider>
         <Router>
-            <div className={styles.container}>
+            <div className={`${styles.container} gpu-accelerated`}>
                 <Header />
-                <Routes>
-                    {/* Public Routes */}
-                    <Route path="/" element={<HomePage />} />
-                    <Route path="/login" element={<LoginPage />} />
-                    {/* <Route path="/register" element={<RegisterPage />} />  Registration disabled */}
-                    <Route path="/calendar" element={<CalendarPage />} />
-                    <Route path="/event/:id" element={<EventDetailsPage />} />
-                    
-                    {/* Info Pages */}
-                    <Route path="/tourism" element={<TourismPage />} />
-                    <Route path="/culture" element={<CulturePage />} />
-                    <Route path="/food" element={<FoodPage />} />
-                    <Route path="/about" element={<AboutPage />} />
-                    <Route path="/contact" element={<ContactPage />} />
-                    <Route path="/privacy" element={<PrivacyPage />} />
-                    <Route path="/terms" element={<TermsPage />} />
-                    <Route path="/help" element={<HelpPage />} />
-                    
-                    {/* Protected Routes - Require Authentication */}
-                    <Route element={<ProtectedRoute allowedRoles={['user', 'creator']} />}>
-                        <Route path="/my-events" element={<MyEventsPage />} />
-                    </Route>
-                    
-                    {/* Event Creation Route - Environment-aware access control */}
-                    <Route path="/create-event" element={
-                        <ConditionalEventRoute>
-                            <CreateEventPage />
-                        </ConditionalEventRoute>
-                    } />
+                <main className="fade-in-up animate-breathe">
+                    <Routes>
+                        {/* Public Routes */}
+                        <Route path="/" element={<HomePage />} />
+                        <Route path="/login" element={<LoginPage />} />
+                        {/* <Route path="/register" element={<RegisterPage />} />  Registration disabled */}
+                        <Route path="/calendar" element={<CalendarPage />} />
+                        <Route path="/event/:id" element={<EventDetailsPage />} />
+                        
+                        {/* Info Pages */}
+                        <Route path="/tourism" element={<TourismPage />} />
+                        <Route path="/culture" element={<CulturePage />} />
+                        <Route path="/food" element={<FoodPage />} />
+                        <Route path="/about" element={<AboutPage />} />
+                        <Route path="/contact" element={<ContactPage />} />
+                        <Route path="/privacy" element={<PrivacyPage />} />
+                        <Route path="/terms" element={<TermsPage />} />
+                        <Route path="/help" element={<HelpPage />} />
+                        
+                        {/* Protected Routes - Require Authentication */}
+                        <Route element={<ProtectedRoute allowedRoles={['user', 'creator']} />}>
+                            <Route path="/my-events" element={<MyEventsPage />} />
+                        </Route>
+                        
+                        {/* Event Creation Route - Environment-aware access control */}
+                        <Route path="/create-event" element={
+                            <ConditionalEventRoute>
+                                <CreateEventPage />
+                            </ConditionalEventRoute>
+                        } />
 
-                    {/* Admin Analytics Route */}
-                    <Route path="/admin" element={<ProtectedRoute allowedRoles={['creator', 'admin']} />}>
-                        <Route path="analytics" element={<AnalyticsDashboard />} />
-                    </Route>
+                        {/* Admin Analytics Route */}
+                        <Route path="/admin" element={<ProtectedRoute allowedRoles={['creator', 'admin']} />}>
+                            <Route path="analytics" element={<AnalyticsDashboard />} />
+                        </Route>
 
-                    {/* 404 Route */}
-                    <Route path="*" element={
-                        <div style={{ 
-                            padding: '2rem', 
-                            textAlign: 'center',
-                            backgroundColor: 'white',
-                            margin: '2rem',
-                            borderRadius: '8px'
-                        }}>
-                            <h2>Page Not Found</h2>
-                            <p>The page you're looking for doesn't exist.</p>
-                        </div>
-                    } />
-                </Routes>
+                        {/* 404 Route */}
+                        <Route path="*" element={
+                            <div className="card-emotional animate-bounce" style={{ 
+                                padding: '2rem', 
+                                textAlign: 'center',
+                                backgroundColor: 'white',
+                                margin: '2rem',
+                                borderRadius: '8px'
+                            }}>
+                                <h2 className="animate-text-reveal">Page Not Found</h2>
+                                <p className="fade-in-up">The page you're looking for doesn't exist.</p>
+                            </div>
+                        } />
+                    </Routes>
+                </main>
                 <Footer />
                 <CookieConsent />
             </div>

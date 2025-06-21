@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import { useAnimation, useRippleEffect } from '../../hooks/useAnimations';
 import apiService from '../../services/apiService';
 import EventMap from '../../components/Map/Map';
 import styles from './EventDetailsPage.module.css';
@@ -26,6 +27,13 @@ const EventDetailsPage: React.FC = () => {
     const [event, setEvent] = useState<Event | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
+    
+    const { ref: pageRef } = useAnimation({ 
+        threshold: 0.1, 
+        triggerOnce: true,
+        delay: 100 
+    });
+    const { ref: buttonRef, createRipple } = useRippleEffect<HTMLButtonElement>();
 
     useEffect(() => {        const fetchEvent = async () => {
             try {
@@ -113,12 +121,10 @@ const EventDetailsPage: React.FC = () => {
             return `${event.start_time} - ${event.end_time}`;
         }
         return 'All day';
-    };
-
-    if (loading) {
+    };    if (loading) {
         return (
-            <div className={styles.loading}>
-                <div className={styles.loadingSpinner}></div>
+            <div className={`${styles.loading} loading-state fade-in`}>
+                <div className={`${styles.loadingSpinner} loading-gradient`}></div>
                 <p>Loading event details...</p>
             </div>
         );
@@ -126,25 +132,40 @@ const EventDetailsPage: React.FC = () => {
 
     if (error || !event) {
         return (
-            <div className={styles.error}>
+            <div className={`${styles.error} error-state fade-in`}>
                 <h2>Event Not Found</h2>
                 <p>{error || 'The requested event could not be found.'}</p>
-                <button onClick={() => navigate('/')} className={styles.btn}>
+                <button 
+                    ref={buttonRef}
+                    onClick={(e) => {
+                        createRipple(e);
+                        navigate('/');
+                    }} 
+                    className={`${styles.btn} btn-emotional hover-bounce`}
+                >
                     Go Home
                 </button>
             </div>
         );
-    }
-
-    return (
-        <div className={styles.eventDetailsPage}>
-            <header className={styles.header}>
+    }    return (
+        <div 
+            ref={pageRef}
+            className={`${styles.eventDetailsPage} fade-in-up page-container-emotional`}
+        >
+            <header className={`${styles.header} micro-interaction`}>
                 <div className={styles.logo}>
-                    <button onClick={() => navigate('/')} className={styles.logoBtn}>
+                    <button 
+                        onClick={() => navigate('/')} 
+                        className={`${styles.logoBtn} hover-scale-subtle`}
+                    >
                         YourSkopje
                     </button>
-                </div>                <nav className={styles.nav}>
-                    <button onClick={() => navigate('/')} className={styles.navLink}>
+                </div>
+                <nav className={styles.nav}>
+                    <button 
+                        onClick={() => navigate('/')} 
+                        className={`${styles.navLink} hover-glow`}
+                    >
                         Home
                     </button>
                     <button onClick={() => {
@@ -152,23 +173,25 @@ const EventDetailsPage: React.FC = () => {
                         if (element) {
                             window.scrollTo({ top: element.offsetTop, behavior: 'smooth' });
                         }
-                    }} className={styles.navLink} data-vt-link>
+                    }} className={`${styles.navLink} hover-glow`} data-vt-link>
                         About
                     </button>
                 </nav>
             </header>
 
-            <section className={styles.hero}>
-                <div className={styles.heroContent}>
-                    <h1>{event.name}</h1>
-                    <p>{event.location}</p>                    <button 
-                        onClick={() => {
+            <section className={`${styles.hero} hero-emotional`}>
+                <div className={`${styles.heroContent} container-emotional`}>
+                    <h1 className="hero-title-emotional">{event.name}</h1>
+                    <p className="hero-subtitle-emotional">{event.location}</p>
+                    <button 
+                        onClick={(e) => {
+                            createRipple(e);
                             const element = document.querySelector('#info') as HTMLElement;
                             if (element) {
                                 window.scrollTo({ top: element.offsetTop, behavior: 'smooth' });
                             }
                         }}
-                        className={styles.btn}
+                        className={`${styles.btn} btn-emotional hover-bounce`}
                         data-vt-link
                     >
                         Learn More
