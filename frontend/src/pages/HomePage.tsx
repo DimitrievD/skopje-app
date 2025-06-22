@@ -110,9 +110,7 @@ const HomePage: React.FC = () => {
             day: 'numeric', 
             month: 'short' 
         });
-    };
-
-    const handleHeroCardClick = (card: HeroCard) => {
+    };    const handleHeroCardClick = (card: HeroCard) => {
         // Track hero card interaction
         trackInteraction('hero_card', 'click', {
             card_id: card.id,
@@ -121,9 +119,36 @@ const HomePage: React.FC = () => {
         });
         
         if (card.link) {
-            navigate(card.link);
+            // Map hero card links to actual routes
+            const routeMapping: { [key: string]: string } = {
+                '/plan': '/tourism',           // Plan your trip -> Tourism page
+                '/study': '/about',            // Study in Skopje -> About page
+                '/moving': '/about',           // Make Skopje my home -> About page
+                '/recreation': '/calendar',    // Recreation & Fun -> Calendar page
+                '/events?category=technology': '/calendar',
+                '/events?category=culture': '/culture',
+                '/events?category=business': '/calendar',
+                '/events?category=food-drink': '/food'
+            };
+            
+            const targetRoute = routeMapping[card.link] || card.link;
+            
+            // Check if the route exists
+            const existingRoutes = [
+                '/', '/login', '/register', '/verify-email', '/forgot-password', 
+                '/reset-password', '/calendar', '/tourism', '/culture', '/food', 
+                '/about', '/contact', '/privacy', '/terms', '/help', '/my-events', 
+                '/create-event', '/admin/analytics'
+            ];
+            
+            if (existingRoutes.includes(targetRoute) || targetRoute.startsWith('/event/')) {
+                navigate(targetRoute);
+            } else {
+                // Fallback to calendar page for unknown routes
+                navigate('/calendar');
+            }
         }
-    };    const handleEventClick = (event: Event) => {
+    };const handleEventClick = (event: Event) => {
         // Track event interaction
         trackEventAction('view_details', event.id, event.name);
         navigate(`/event/${event.id}`);
@@ -236,10 +261,9 @@ const HomePage: React.FC = () => {
                     </ul>
                 </nav>
             </header>            <section className={`${styles.hero} scale-in`} ref={parallaxRef}>
-                {data.heroCards.map((card, index) => (
-                    <div
+                {data.heroCards.map((card, index) => (                    <div
                         key={card.id} 
-                        className={`${styles.heroCard} card-emotional micro-interaction hover-wiggle stagger-${Math.min(index + 1, 6)}`}
+                        className={`${styles.heroCard} card-emotional micro-interaction hover-lift stagger-${Math.min(index + 1, 6)}`}
                         style={{ 
                             backgroundColor: card.background_color || '#3B82F6'
                         }}

@@ -5,6 +5,26 @@ export declare class AuthService {
      */
     static register(email: string, password: string): Promise<Omit<User, 'password'>>;
     /**
+     * Register a new user with email verification
+     */
+    static registerWithEmailVerification(email: string, password: string, firstName?: string, lastName?: string): Promise<{
+        user: Omit<User, 'password'>;
+        message: string;
+    }>;
+    /**
+     * Verify email with token
+     */
+    static verifyEmail(token: string): Promise<{
+        user: Omit<User, 'password'>;
+        message: string;
+    }>;
+    /**
+     * Resend email verification
+     */
+    static resendEmailVerification(email: string): Promise<{
+        message: string;
+    }>;
+    /**
      * Login user and return token
      */
     static login(email: string, password: string): Promise<{
@@ -12,9 +32,28 @@ export declare class AuthService {
         token: string;
     }>;
     /**
+     * Login user (enhanced to check email verification)
+     */
+    static loginEnhanced(email: string, password: string): Promise<{
+        user: Omit<User, 'password'>;
+        token: string;
+    }>;
+    /**
      * Get user by ID
      */
     static getUserById(id: number): Promise<Omit<User, 'password'> | null>;
+    /**
+     * Request password reset
+     */
+    static requestPasswordReset(email: string): Promise<{
+        message: string;
+    }>;
+    /**
+     * Reset password with token
+     */
+    static resetPassword(token: string, newPassword: string): Promise<{
+        message: string;
+    }>;
     /**
      * Hash password
      */

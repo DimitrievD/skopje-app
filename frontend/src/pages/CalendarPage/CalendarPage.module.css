@@ -324,7 +324,7 @@
 
 .calendarDay {
     background: white;
-    min-height: 120px;
+    min-height: 180px; /* Increased from 120px to 180px */
     padding: 0.5rem;
     position: relative;
     cursor: pointer;
@@ -374,7 +374,7 @@
 
 .emptyDay {
     background: #f8f9fa;
-    min-height: 120px;
+    min-height: 180px; /* Increased from 120px to 180px */
 }
 
 .dayNumber {
@@ -448,7 +448,9 @@
 .eventsContainer {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 3px; /* Increased gap slightly for better separation */
+    flex: 1;
+    overflow: hidden;
 }
 
 .eventItem {
@@ -866,6 +868,156 @@
     opacity: 0.8;
 }
 
+/* Multi-day event styling */
+.eventSingle {
+    /* Single day events use default .eventItem styling */
+    border-radius: 4px;
+}
+
+.eventStart {
+    border-top-right-radius: 2px;
+    border-bottom-right-radius: 2px;
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+    position: relative;
+}
+
+.eventStart::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: -2px;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(135deg, var(--color-red), #ff6b6b);
+    z-index: 2;
+    border-radius: 0 2px 2px 0;
+}
+
+.eventMiddle {
+    border-radius: 2px;
+    position: relative;
+}
+
+.eventMiddle::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -2px;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(135deg, var(--color-red), #ff6b6b);
+    z-index: 2;
+    border-radius: 2px 0 0 2px;
+}
+
+.eventMiddle::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: -2px;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(135deg, var(--color-red), #ff6b6b);
+    z-index: 2;
+    border-radius: 0 2px 2px 0;
+}
+
+.eventEnd {
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+    border-top-left-radius: 2px;
+    border-bottom-left-radius: 2px;
+    position: relative;
+}
+
+.eventEnd::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -2px;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(135deg, var(--color-red), #ff6b6b);
+    z-index: 2;
+    border-radius: 2px 0 0 2px;
+}
+
+/* Enhanced hover effects for multi-day events */
+.eventStart:hover,
+.eventMiddle:hover,
+.eventEnd:hover {
+    transform: scale(1.02) translateY(-1px);
+    box-shadow: 0 6px 20px rgba(255, 107, 107, 0.5);
+    z-index: 10;
+}
+
+/* Make connecting elements more visible on hover */
+.eventStart:hover::after,
+.eventMiddle:hover::before,
+.eventMiddle:hover::after,
+.eventEnd:hover::before {
+    background: linear-gradient(135deg, #ff4757, #ff3838);
+    width: 5px;
+}
+
+/* Animation for multi-day event connections */
+@keyframes eventFlow {
+    0% {
+        opacity: 0.7;
+        transform: scaleX(0.8);
+    }
+    50% {
+        opacity: 1;
+        transform: scaleX(1.1);
+    }
+    100% {
+        opacity: 0.9;
+        transform: scaleX(1);
+    }
+}
+
+.eventStart::after,
+.eventMiddle::before,
+.eventMiddle::after,
+.eventEnd::before {
+    animation: eventFlow 2s ease-in-out infinite;
+}
+
+/* Staggered animation for connecting elements */
+.eventStart::after {
+    animation-delay: 0s;
+}
+
+.eventMiddle::before {
+    animation-delay: 0.2s;
+}
+
+.eventMiddle::after {
+    animation-delay: 0.4s;
+}
+
+.eventEnd::before {
+    animation-delay: 0.6s;
+}
+
+.moreEvents {
+    background: rgba(103, 126, 234, 0.8);
+    color: white;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.6rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 2px;
+}
+
+.moreEvents:hover {
+    background: rgba(103, 126, 234, 1);
+    transform: scale(1.05);
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
     .calendarContainer {
@@ -884,10 +1036,8 @@
 
     .calendar {
         padding: 1rem;
-    }
-
-    .calendarDay {
-        min-height: 80px;
+    }    .calendarDay {
+        min-height: 120px; /* Reduced for mobile but still taller than original */
         padding: 0.25rem;
     }
 
@@ -907,7 +1057,7 @@
 
 @media (max-width: 480px) {
     .calendarDay {
-        min-height: 60px;
+        min-height: 100px; /* Increased from 60px for better event visibility */
     }
 
     .dayNumber {

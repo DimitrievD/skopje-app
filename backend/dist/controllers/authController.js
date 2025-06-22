@@ -7,7 +7,7 @@ const oauthService_1 = require("../services/oauthService");
 const config_1 = require("../config");
 class AuthController {
     /**
-     * Register a new user
+     * Register a new user with email verification
      */
     static async register(req, res) {
         try {
@@ -15,9 +15,9 @@ class AuthController {
             if (!errors.isEmpty()) {
                 return res.status(400).json({ errors: errors.array() });
             }
-            const { email, password } = req.body;
-            const user = await authService_1.AuthService.register(email, password);
-            return res.status(201).json(user);
+            const { email, password, firstName, lastName } = req.body;
+            const { user, message } = await authService_1.AuthService.registerWithEmailVerification(email, password, firstName, lastName);
+            return res.status(201).json({ user, message });
         }
         catch (error) {
             console.error('Registration error:', error.message);
@@ -28,6 +28,76 @@ class AuthController {
         }
     }
     /**
+     * Verify email with token
+     */
+    static async verifyEmail(req, res) {
+        try {
+            const { token } = req.query;
+            if (!token || typeof token !== 'string') {
+                return res.status(400).json({ message: 'Invalid verification token' });
+            }
+            const { user, message } = await authService_1.AuthService.verifyEmail(token);
+            return res.json({ user, message });
+        }
+        catch (error) {
+            console.error('Email verification error:', error.message);
+            return res.status(400).json({ message: error.message });
+        }
+    }
+    /**
+     * Resend email verification
+     */
+    static async resendEmailVerification(req, res) {
+        try {
+            const { email } = req.body;
+            if (!email) {
+                return res.status(400).json({ message: 'Email is required' });
+            }
+            const { message } = await authService_1.AuthService.resendEmailVerification(email);
+            return res.json({ message });
+        }
+        catch (error) {
+            console.error('Resend verification error:', error.message);
+            return res.status(400).json({ message: error.message });
+        }
+    }
+    /**
+     * Request password reset
+     */
+    static async requestPasswordReset(req, res) {
+        try {
+            const { email } = req.body;
+            if (!email) {
+                return res.status(400).json({ message: 'Email is required' });
+            }
+            const { message } = await authService_1.AuthService.requestPasswordReset(email);
+            return res.json({ message });
+        }
+        catch (error) {
+            console.error('Password reset request error:', error.message);
+            return res.status(500).json({ message: 'Server error' });
+        }
+    }
+    /**
+     * Reset password with token
+     */
+    static async resetPassword(req, res) {
+        try {
+            const { token, password } = req.body;
+            if (!token || !password) {
+                return res.status(400).json({ message: 'Token and password are required' });
+            }
+            if (password.length < 6) {
+                return res.status(400).json({ message: 'Password must be at least 6 characters long' });
+            }
+            const { message } = await authService_1.AuthService.resetPassword(token, password);
+            return res.json({ message });
+        }
+        catch (error) {
+            console.error('Password reset error:', error.message);
+            return res.status(400).json({ message: error.message });
+        }
+    } /**
      * Login user
      */
     static async login(req, res) {
@@ -37,14 +107,14 @@ class AuthController {
                 return res.status(400).json({ errors: errors.array() });
             }
             const { email, password } = req.body;
-            const { user, token } = await authService_1.AuthService.login(email, password);
+            const { user, token } = await authService_1.AuthService.loginEnhanced(email, password);
             // Set token as HTTP-only cookie
             res.cookie('token', token, config_1.config.cookieConfig);
             return res.json(user);
         }
         catch (error) {
             console.error('Login error:', error.message);
-            if (error.message === 'Invalid credentials') {
+            if (error.message === 'Invalid credentials' || error.message === 'Please verify your email before logging in') {
                 return res.status(400).json({ message: error.message });
             }
             return res.status(500).json({ message: 'Server error' });

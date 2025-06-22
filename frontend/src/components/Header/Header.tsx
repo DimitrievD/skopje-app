@@ -3,6 +3,15 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../AuthContext';
 import styles from './Header.module.css';
 
+// Try to import the logo image, with fallback handling
+let logoImage: string;
+try {
+    logoImage = require('../../assets/YourSkopjeNewLogo.png').default || require('../../assets/YourSkopjeNewLogo.png');
+} catch (error) {
+    console.warn('Logo image not found, will use fallback');
+    logoImage = '/images/YourSkopjeNewLogo.png'; // Fallback to public path
+}
+
 const Header: React.FC = () => {
     const { user, logout, loading, canCreateEvents } = useAuth();
     const navigate = useNavigate();
@@ -51,13 +60,29 @@ const Header: React.FC = () => {
     };
 
     return (
-        <header className={`${styles.mainHeader} fade-in-up`}>
-            <Link 
+        <header className={`${styles.mainHeader} fade-in-up`}>            <Link 
                 to="/" 
                 className={`${styles.logo} micro-interaction animate-gradient-shift`}
                 onClick={handleRippleClick}
-            >
-                YOURSKOPJE
+            >                <img 
+                    src={logoImage} 
+                    alt="YourSkopje New Logo" 
+                    className={styles.logoImage}
+                    loading="eager"
+                    decoding="async"
+                    onError={(e) => {
+                        console.error('Logo image failed to load:', logoImage);
+                        // Fallback to text if image fails
+                        e.currentTarget.style.display = 'none';
+                        const textElement = document.createElement('span');
+                        textElement.textContent = 'YOURSKOPJE';
+                        textElement.className = styles.logoText || '';
+                        e.currentTarget.parentNode?.appendChild(textElement);
+                    }}
+                    onLoad={() => {
+                        console.log('Logo image loaded successfully');
+                    }}
+                />
             </Link>
             
             {/* Desktop Navigation */}
@@ -110,8 +135,7 @@ const Header: React.FC = () => {
                                 >
                                     Logout
                                 </button>
-                            </>
-                        ) : (
+                            </>                        ) : (
                             <>
                                 <Link 
                                     to="/login" 

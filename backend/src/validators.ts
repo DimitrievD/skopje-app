@@ -3,11 +3,26 @@ import { body } from 'express-validator';
 export const registerValidator = [
     body('email', 'Please include a valid email').isEmail(),
     body('password', 'Password is required and must be at least 6 characters').isLength({ min: 6 }),
+    body('firstName', 'First name should be between 2 and 50 characters').optional().isLength({ min: 2, max: 50 }),
+    body('lastName', 'Last name should be between 2 and 50 characters').optional().isLength({ min: 2, max: 50 }),
 ];
 
 export const loginValidator = [
     body('email', 'Please include a valid email').isEmail(),
     body('password', 'Password is required').exists(),
+];
+
+export const passwordResetRequestValidator = [
+    body('email', 'Please include a valid email').isEmail(),
+];
+
+export const passwordResetValidator = [
+    body('token', 'Reset token is required').not().isEmpty(),
+    body('password', 'Password is required and must be at least 6 characters').isLength({ min: 6 }),
+];
+
+export const resendVerificationValidator = [
+    body('email', 'Please include a valid email').isEmail(),
 ];
 
 export const createEventValidator = [

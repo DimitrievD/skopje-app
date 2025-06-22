@@ -5,7 +5,10 @@ import Footer from './components/Footer/Footer';
 import CookieConsent from './components/CookieConsent/CookieConsent';
 import HomePage from './pages/HomePage';
 import LoginPage from './pages/LoginPage';
-// import RegisterPage from './pages/RegisterPage'; // Registration disabled
+import RegisterPage from './pages/RegisterPage';
+import EmailVerificationPage from './pages/EmailVerificationPage';
+import ForgotPasswordPage from './pages/ForgotPasswordPage';
+import ResetPasswordPage from './pages/ResetPasswordPage';
 import CreateEventPage from './pages/CreateEventPage/CreateEventPage';
 import MyEventsPage from './pages/MyEventsPage/MyEventsPage';
 import CalendarPage from './pages/CalendarPage/CalendarPage';
@@ -35,7 +38,10 @@ function App() {
                         {/* Public Routes */}
                         <Route path="/" element={<HomePage />} />
                         <Route path="/login" element={<LoginPage />} />
-                        {/* <Route path="/register" element={<RegisterPage />} />  Registration disabled */}
+                        <Route path="/register" element={<RegisterPage />} />
+                        <Route path="/verify-email" element={<EmailVerificationPage />} />
+                        <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+                        <Route path="/reset-password" element={<ResetPasswordPage />} />
                         <Route path="/calendar" element={<CalendarPage />} />
                         <Route path="/event/:id" element={<EventDetailsPage />} />
                         

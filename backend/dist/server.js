@@ -9,7 +9,10 @@ const cookie_parser_1 = __importDefault(require("cookie-parser"));
 const config_1 = require("./config");
 const routes_1 = __importDefault(require("./routes"));
 const portManager_1 = require("./utils/portManager");
+const emailService_1 = require("./services/emailService");
 const app = (0, express_1.default)();
+// Initialize email service
+emailService_1.EmailService.initialize();
 // --- MIDDLEWARE SETUP ---
 app.use((0, cors_1.default)({
     origin: config_1.config.corsOrigin,

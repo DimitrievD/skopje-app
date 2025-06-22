@@ -5,6 +5,15 @@ import apiService from '../../services/apiService';
 import EventMap from '../../components/Map/Map';
 import styles from './EventDetailsPage.module.css';
 
+// Try to import the logo image, with fallback handling
+let logoImage: string;
+try {
+    logoImage = require('../../assets/YourSkopjeNewLogo.png').default || require('../../assets/YourSkopjeNewLogo.png');
+} catch (error) {
+    console.warn('Logo image not found, will use fallback');
+    logoImage = '/images/YourSkopjeNewLogo.png'; // Fallback to public path
+}
+
 interface Event {
     id: number;
     name: string;
@@ -152,13 +161,17 @@ const EventDetailsPage: React.FC = () => {
             ref={pageRef}
             className={`${styles.eventDetailsPage} fade-in-up page-container-emotional`}
         >
-            <header className={`${styles.header} micro-interaction`}>
-                <div className={styles.logo}>
+            <header className={`${styles.header} micro-interaction`}>                <div className={styles.logo}>
                     <button 
                         onClick={() => navigate('/')} 
                         className={`${styles.logoBtn} hover-scale-subtle`}
-                    >
-                        YourSkopje
+                    >                        <img 
+                            src={logoImage} 
+                            alt="YourSkopje New Logo" 
+                            className={styles.logoImage}
+                            loading="eager"
+                            decoding="async"
+                        />
                     </button>
                 </div>
                 <nav className={styles.nav}>

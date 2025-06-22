@@ -46,14 +46,26 @@ export const authAPI = {
     login: (email: string, password: string) => 
         api.post('/auth/login', { email, password }),
     
-    register: (email: string, password: string) => 
-        api.post('/auth/register', { email, password }),
+    register: (email: string, password: string, firstName?: string, lastName?: string) => 
+        api.post('/auth/register', { email, password, firstName, lastName }),
     
     logout: () => 
         api.post('/auth/logout'),
     
     getProfile: () => 
         api.get('/auth/me'),
+    
+    verifyEmail: (token: string) =>
+        api.get(`/auth/verify-email?token=${token}`),
+    
+    resendVerification: (email: string) =>
+        api.post('/auth/resend-verification', { email }),
+    
+    forgotPassword: (email: string) =>
+        api.post('/auth/forgot-password', { email }),
+    
+    resetPassword: (token: string, password: string) =>
+        api.post('/auth/reset-password', { token, password }),
 };
 
 export const eventsAPI = {

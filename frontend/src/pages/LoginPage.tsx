@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../AuthContext';
 import OAuthLogin from '../components/OAuthLogin/OAuthLogin';
 
@@ -8,6 +8,7 @@ const LoginPage: React.FC = () => {
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
+    const [showPassword, setShowPassword] = useState(false);
     const navigate = useNavigate();
     const { login, user, setUser } = useAuth();
 
@@ -75,26 +76,46 @@ const LoginPage: React.FC = () => {
                             minHeight: '44px'
                         }}
                     />
-                </div>
-
-                <div style={{ marginBottom: '1rem' }}>
+                </div>                <div style={{ marginBottom: '1rem' }}>
                     <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 'bold' }}>
                         Password
-                    </label>                    <input 
-                        type="password" 
-                        value={password} 
-                        onChange={(e) => setPassword(e.target.value)} 
-                        required 
-                        disabled={loading}
-                        style={{
-                            width: '100%',
-                            padding: 'clamp(0.625rem, 1.5vw, 0.75rem)',
-                            border: '1px solid #ddd',
-                            borderRadius: '4px',
-                            fontSize: 'clamp(0.875rem, 2vw, 1rem)',
-                            minHeight: '44px'
-                        }}
-                    />
+                    </label>
+                    <div style={{ position: 'relative' }}>
+                        <input 
+                            type={showPassword ? "text" : "password"} 
+                            value={password} 
+                            onChange={(e) => setPassword(e.target.value)} 
+                            required 
+                            disabled={loading}
+                            style={{
+                                width: '100%',
+                                padding: 'clamp(0.625rem, 1.5vw, 0.75rem)',
+                                paddingRight: '2.5rem',
+                                border: '1px solid #ddd',
+                                borderRadius: '4px',
+                                fontSize: 'clamp(0.875rem, 2vw, 1rem)',
+                                minHeight: '44px'
+                            }}
+                        />
+                        <button
+                            type="button"
+                            onClick={() => setShowPassword(!showPassword)}
+                            style={{
+                                position: 'absolute',
+                                right: '0.5rem',
+                                top: '50%',
+                                transform: 'translateY(-50%)',
+                                background: 'none',
+                                border: 'none',
+                                cursor: 'pointer',
+                                fontSize: '0.9rem',
+                                color: '#666',
+                                padding: '0.25rem'
+                            }}
+                        >
+                            {showPassword ? '👁️' : '👁️‍🗨️'}
+                        </button>
+                    </div>
                 </div>
 
                 {error && (
@@ -126,15 +147,39 @@ const LoginPage: React.FC = () => {
                 >
                     {loading ? 'Logging in...' : 'Login'}
                 </button>
-            </form>
 
-            <OAuthLogin 
+                <div style={{ textAlign: 'center', marginTop: '1rem' }}>
+                    <Link 
+                        to="/forgot-password" 
+                        style={{ 
+                            color: '#D72323', 
+                            textDecoration: 'none',
+                            fontSize: 'clamp(0.8rem, 1.8vw, 0.9rem)'
+                        }}
+                    >
+                        Forgot your password?
+                    </Link>
+                </div>
+            </form>            <OAuthLogin 
                 onSuccess={handleOAuthSuccess}
                 onError={handleOAuthError}
-            />            <div style={{ textAlign: 'center', marginTop: '1rem' }}>
-                <p style={{ color: '#666', fontSize: '0.9rem' }}>
-                    Registration is currently disabled. Please contact support if you need an account.
+            />
+            
+            <div style={{ textAlign: 'center', marginTop: '1.5rem' }}>
+                <p style={{ color: '#666', fontSize: '0.9rem', margin: '0 0 0.5rem 0' }}>
+                    Don't have an account?
                 </p>
+                <Link 
+                    to="/register" 
+                    style={{ 
+                        color: '#D72323', 
+                        textDecoration: 'none',
+                        fontSize: '1rem',
+                        fontWeight: 'bold'
+                    }}
+                >
+                    Create Account
+                </Link>
             </div>
         </div>
     );

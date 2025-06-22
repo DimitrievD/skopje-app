@@ -38,15 +38,40 @@ const CalendarPage: React.FC = () => {
         }
         
         return days;
-    }, [firstDayWeekDay, daysInMonth]);
-
-    const getEventsForDay = (day: number) => {
+    }, [firstDayWeekDay, daysInMonth]);    const getEventsForDay = (day: number) => {
         const dayDate = new Date(currentYear, currentMonth, day);
         return events.filter(event => {
             const startDate = new Date(event.start_date);
             const endDate = new Date(event.end_date);
             return dayDate >= startDate && dayDate <= endDate;
         });
+    };    const getEventSpanInfo = (event: Event, day: number) => {
+        const dayDate = new Date(currentYear, currentMonth, day);
+        const startDate = new Date(event.start_date);
+        const endDate = new Date(event.end_date);
+        
+        // Normalize dates to remove time component for comparison
+        dayDate.setHours(0, 0, 0, 0);
+        startDate.setHours(0, 0, 0, 0);
+        endDate.setHours(0, 0, 0, 0);
+        
+        const isMultiDay = startDate.getTime() !== endDate.getTime();
+        
+        // Check if this is the start day of the event in this month
+        const isStartDay = startDate.getTime() === dayDate.getTime();
+        
+        // Check if this is the end day of the event in this month  
+        const isEndDay = endDate.getTime() === dayDate.getTime();
+        
+        // Check if this is a middle day (continues from previous and to next)
+        const isMiddleDay = dayDate.getTime() > startDate.getTime() && dayDate.getTime() < endDate.getTime();
+        
+        return {
+            isStartDay,
+            isEndDay,
+            isMiddleDay,
+            isMultiDay
+        };
     };
 
     const navigateMonth = (direction: 'prev' | 'next') => {
@@ -131,23 +156,30 @@ const CalendarPage: React.FC = () => {
                                 key={day} 
                                 className={`${styles.calendarDay} ${isToday ? styles.today : ''}`}
                             >
-                                <div className={styles.dayNumber}>{day}</div>
-                                <div className={styles.eventsContainer}>
-                                    {dayEvents.slice(0, 3).map(event => (
-                                        <div
-                                            key={event.id}
-                                            className={styles.eventItem}
-                                            onClick={() => setSelectedEvent(event)}
-                                            title={`${event.name} - ${formatEventTime(event)}`}
-                                        >
-                                            <span className={styles.eventName}>
-                                                {event.name.length > 15 ? `${event.name.substring(0, 12)}...` : event.name}
-                                            </span>
-                                        </div>
-                                    ))}
-                                    {dayEvents.length > 3 && (
+                                <div className={styles.dayNumber}>{day}</div>                                <div className={styles.eventsContainer}>
+                                    {dayEvents.slice(0, 4).map(event => {
+                                        const spanInfo = getEventSpanInfo(event, day);
+                                        return (
+                                            <div
+                                                key={event.id}
+                                                className={`${styles.eventItem} ${
+                                                    spanInfo.isMultiDay ? 
+                                                        spanInfo.isStartDay ? styles.eventStart :
+                                                        spanInfo.isEndDay ? styles.eventEnd :
+                                                        spanInfo.isMiddleDay ? styles.eventMiddle : ''
+                                                    : styles.eventSingle
+                                                }`}
+                                                onClick={() => setSelectedEvent(event)}
+                                                title={`${event.name} - ${formatEventTime(event)}`}
+                                            >                                                <span className={styles.eventName}>
+                                                    {event.name.length > 25 ? `${event.name.substring(0, 22)}...` : event.name}
+                                                </span>
+                                            </div>
+                                        );
+                                    })}
+                                    {dayEvents.length > 4 && (
                                         <div className={styles.moreEvents}>
-                                            +{dayEvents.length - 3} more
+                                            +{dayEvents.length - 4} more
                                         </div>
                                     )}
                                 </div>

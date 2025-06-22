@@ -1,10 +1,25 @@
 import { Request, Response } from 'express';
 export declare class AuthController {
     /**
-     * Register a new user
+     * Register a new user with email verification
      */
     static register(req: Request, res: Response): Promise<Response<any, Record<string, any>>>;
     /**
+     * Verify email with token
+     */
+    static verifyEmail(req: Request, res: Response): Promise<Response<any, Record<string, any>>>;
+    /**
+     * Resend email verification
+     */
+    static resendEmailVerification(req: Request, res: Response): Promise<Response<any, Record<string, any>>>;
+    /**
+     * Request password reset
+     */
+    static requestPasswordReset(req: Request, res: Response): Promise<Response<any, Record<string, any>>>;
+    /**
+     * Reset password with token
+     */
+    static resetPassword(req: Request, res: Response): Promise<Response<any, Record<string, any>>>; /**
      * Login user
      */
     static login(req: Request, res: Response): Promise<Response<any, Record<string, any>>>; /**
