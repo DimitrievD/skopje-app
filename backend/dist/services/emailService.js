@@ -9,9 +9,10 @@ class EmailService {
     /**
      * Initialize email transporter
      */ static initialize() {
-        // Use real SMTP configuration if credentials are provided
         if (process.env.SMTP_USER && process.env.SMTP_PASS) {
             console.log('📧 Using real SMTP configuration for email sending');
+            // Special configuration for Gmail
+            const isGmail = (process.env.SMTP_HOST || '').includes('gmail.com');
             this.transporter = nodemailer_1.default.createTransport({
                 host: process.env.SMTP_HOST || 'smtp.gmail.com',
                 port: parseInt(process.env.SMTP_PORT || '587'),
@@ -19,7 +20,14 @@ class EmailService {
                 auth: {
                     user: process.env.SMTP_USER,
                     pass: process.env.SMTP_PASS
-                }
+                },
+                // Additional options for Gmail
+                ...(isGmail && {
+                    requireTLS: true,
+                    tls: {
+                        rejectUnauthorized: false
+                    }
+                })
             });
         }
         else {
@@ -80,6 +88,17 @@ class EmailService {
         }
         catch (error) {
             console.error('Failed to send email:', error);
+            // Provide specific guidance for Gmail authentication errors
+            if (error.code === 'EAUTH' && error.response?.includes('Username and Password not accepted')) {
+                console.error('🚨 Gmail Authentication Error:');
+                console.error('   This usually means you need to use an App Password instead of your regular Gmail password.');
+                console.error('   Steps to fix:');
+                console.error('   1. Enable 2-Factor Authentication on your Google Account');
+                console.error('   2. Go to https://myaccount.google.com/apppasswords');
+                console.error('   3. Generate a new App Password for "Mail"');
+                console.error('   4. Update SMTP_PASS in your .env file with the new App Password');
+                throw new Error('Gmail authentication failed. Please use an App Password instead of your regular password.');
+            }
             throw new Error('Failed to send email');
         }
     }

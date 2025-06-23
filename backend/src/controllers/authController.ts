@@ -196,6 +196,92 @@ export class AuthController {
     }
 
     /**
+     * Initiate Google OAuth flow - redirect user to Google
+     */
+    static async initiateGoogleAuth(req: Request, res: Response) {
+        try {
+            const userId = req.user?.id; // Optional: associate with logged-in user
+            const authUrl = OAuthService.getGoogleAuthUrl(userId);
+            
+            // Redirect user to Google OAuth URL
+            return res.redirect(authUrl);
+        } catch (error: any) {
+            console.error('Error initiating Google auth:', error.message);
+            return res.status(500).json({ message: 'Failed to initiate Google authentication' });
+        }
+    }
+
+    /**
+     * Handle Google OAuth callback
+     */
+    static async handleGoogleCallback(req: Request, res: Response) {
+        try {
+            const { code, state, error } = req.query;
+
+            // Handle OAuth errors
+            if (error) {
+                console.error('Google OAuth error:', error);
+                return res.redirect(`${config.frontendUrl}/auth/error?error=${encodeURIComponent(error as string)}`);
+            }
+
+            if (!code) {
+                return res.redirect(`${config.frontendUrl}/auth/error?error=missing_code`);
+            }
+
+            // Exchange code for tokens with state verification
+            const { tokens } = await OAuthService.exchangeCodeForTokens(code as string, state as string);
+            
+            if (!tokens.id_token) {
+                return res.redirect(`${config.frontendUrl}/auth/error?error=missing_id_token`);
+            }
+
+            // Use the existing Google auth flow with the ID token
+            const result = await OAuthService.handleGoogleAuth(tokens.id_token);
+            
+            // Set token as HTTP-only cookie
+            res.cookie('token', result.token, config.cookieConfig);
+            
+            // Redirect to frontend with success
+            return res.redirect(`${config.frontendUrl}/auth/success`);
+        } catch (error: any) {
+            console.error('Error handling Google callback:', error.message);
+            return res.redirect(`${config.frontendUrl}/auth/error?error=callback_failed`);
+        }
+    }
+
+    /**
+     * Revoke OAuth tokens for a provider
+     */
+    static async revokeOAuthTokens(req: Request, res: Response) {
+        try {
+            if (!req.user) {
+                return res.status(401).json({ message: 'Not authenticated' });
+            }
+
+            const { provider } = req.params;
+            
+            if (provider === 'google') {
+                // Get the user's Google OAuth account
+                const accounts = await OAuthService.getUserOAuthAccounts(req.user.id);
+                const googleAccount = accounts.find(acc => acc.provider === 'google');
+                
+                if (googleAccount && googleAccount.access_token) {
+                    // Revoke tokens with Google
+                    await OAuthService.revokeGoogleTokens(googleAccount.access_token);
+                }
+            }
+            
+            // Remove OAuth account from our database
+            await OAuthService.removeOAuthAccount(req.user.id, provider);
+            
+            return res.json({ message: `${provider} account disconnected and tokens revoked successfully` });
+        } catch (error: any) {
+            console.error('Error revoking OAuth tokens:', error.message);
+            return res.status(500).json({ message: 'Failed to revoke OAuth tokens' });
+        }
+    }
+
+    /**
      * Get Google OAuth URL
      */
     static async getGoogleAuthUrl(req: Request, res: Response) {

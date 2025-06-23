@@ -5,6 +5,7 @@ export declare const config: {
     disableAuth: boolean;
     databaseUrl: string | undefined;
     corsOrigin: string;
+    frontendUrl: string;
     googleClientId: string | undefined;
     googleClientSecret: string | undefined;
     googleRedirectUri: string;

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Wrapper } from '@googlemaps/react-wrapper';
 import { useAnimation } from '../../hooks/useAnimations';
+import config from '../../config';
 import styles from './Map.module.css';
 
 interface MapComponentProps {
@@ -93,11 +94,9 @@ const EventMap: React.FC<MapProps> = ({ location, address, eventName }) => {
         threshold: 0.1, 
         triggerOnce: true,
         delay: 150 
-    });
-
-    // Check if Google Maps API key is available
-    const hasApiKey = Boolean(process.env.REACT_APP_GOOGLE_MAPS_API_KEY && 
-                             process.env.REACT_APP_GOOGLE_MAPS_API_KEY !== 'your_google_maps_api_key_here');
+    });    // Check if Google Maps API key is available
+    const hasApiKey = Boolean(config.googleMapsApiKey && 
+                             config.googleMapsApiKey !== 'your_google_maps_api_key_here');
 
     useEffect(() => {
         if (!hasApiKey) {
@@ -236,7 +235,7 @@ const EventMap: React.FC<MapProps> = ({ location, address, eventName }) => {
                 {address && <p className={styles.address}>{address}</p>}
             </div>
             <Wrapper 
-                apiKey={process.env.REACT_APP_GOOGLE_MAPS_API_KEY || ''}
+                apiKey={config.googleMapsApiKey || ''}
                 version="weekly"
                 libraries={["maps", "marker"]}
                 render={(status) => {

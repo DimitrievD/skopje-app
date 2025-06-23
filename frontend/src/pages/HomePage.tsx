@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { formatTimeToHHMM } from '../utils/timeUtils';
+import { getHeroCardColorScheme } from '../utils/colorUtils';
 import { trackInteraction, trackEventAction } from '../services/trackingService';
 import useTracking from '../hooks/useTracking';
 import { useAnimation, useParallax } from '../hooks/useAnimations';
@@ -261,21 +262,28 @@ const HomePage: React.FC = () => {
                     </ul>
                 </nav>
             </header>            <section className={`${styles.hero} scale-in`} ref={parallaxRef}>
-                {data.heroCards.map((card, index) => (                    <div
-                        key={card.id} 
-                        className={`${styles.heroCard} card-emotional micro-interaction hover-lift stagger-${Math.min(index + 1, 6)}`}
-                        style={{ 
-                            backgroundColor: card.background_color || '#3B82F6'
-                        }}
-                        onClick={(e) => {
-                            handleRippleClick(e);
-                            handleHeroCardClick(card);
-                        }}
-                    >
-                        <h2 className="animate-text-reveal">{card.title}</h2>
-                        {card.subtitle && <p className="fade-in-up">{card.subtitle}</p>}
-                    </div>
-                ))}
+                {data.heroCards.map((card, index) => {
+                    const backgroundColor = card.background_color || '#3B82F6';
+                    const colorScheme = getHeroCardColorScheme(backgroundColor);
+                    
+                    return (
+                        <div
+                            key={card.id} 
+                            className={`${styles.heroCard} card-emotional micro-interaction hover-lift stagger-${Math.min(index + 1, 6)}`}
+                            style={{ 
+                                backgroundColor,
+                                ...colorScheme
+                            }}
+                            onClick={(e) => {
+                                handleRippleClick(e);
+                                handleHeroCardClick(card);
+                            }}
+                        >
+                            <h2 className="animate-text-reveal">{card.title}</h2>
+                            {card.subtitle && <p className="fade-in-up">{card.subtitle}</p>}
+                        </div>
+                    );
+                })}
             </section>
 
             <section className={styles.events}>

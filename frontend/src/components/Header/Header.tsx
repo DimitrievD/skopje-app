@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../AuthContext';
+import { useI18n } from '../../hooks/useI18n';
+import LanguageSwitcher from '../LanguageSwitcher';
 import styles from './Header.module.css';
 
 // Try to import the logo image, with fallback handling
@@ -14,6 +16,7 @@ try {
 
 const Header: React.FC = () => {
     const { user, logout, loading, canCreateEvents } = useAuth();
+    const { t } = useI18n();
     const navigate = useNavigate();
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -88,43 +91,40 @@ const Header: React.FC = () => {
             {/* Desktop Navigation */}
             <nav className={`${styles.mainNav} ${mobileMenuOpen ? styles.mobileOpen : ''}`}>
                 {!loading && (
-                    <>
-                        <Link 
+                    <>                        <Link 
                             to="/" 
                             className={`${styles.navLink} micro-interaction hover-bounce`}
                             onClick={handleRippleClick}
                         >
-                            Home
+                            {t('common.home')}
                         </Link>
                         <Link 
                             to="/calendar" 
                             className={`${styles.navLink} micro-interaction hover-pulse`}
                             onClick={handleRippleClick}
                         >
-                            Calendar
+                            {t('common.calendar')}
                         </Link>
                         {user ? (
                             <>
                                 {canCreateEvents() && (
-                                    <>
-                                        <Link 
+                                    <>                                        <Link 
                                             to="/create-event" 
                                             className={`${styles.navLink} micro-interaction hover-wiggle`}
                                             onClick={handleRippleClick}
                                         >
-                                            Create Event
+                                            {t('common.createEvent')}
                                         </Link>
                                         <Link 
                                             to="/my-events" 
                                             className={`${styles.navLink} micro-interaction hover-heartbeat`}
                                             onClick={handleRippleClick}
                                         >
-                                            My Events
+                                            {t('common.myEvents')}
                                         </Link>
                                     </>
-                                )}
-                                <span className={`${styles.userGreeting} animate-text-reveal`}>
-                                    Hi, {user.email}
+                                )}                                <span className={`${styles.userGreeting} animate-text-reveal`}>
+                                    {t('header.greeting', { name: user.email })}
                                 </span>
                                 <button 
                                     onClick={(e) => {
@@ -133,7 +133,7 @@ const Header: React.FC = () => {
                                     }} 
                                     className={`${styles.navButton} btn-emotional hover-bounce`}
                                 >
-                                    Logout
+                                    {t('common.logout')}
                                 </button>
                             </>                        ) : (
                             <>
@@ -142,10 +142,13 @@ const Header: React.FC = () => {
                                     className={`${styles.navLink} btn-emotional micro-interaction`}
                                     onClick={handleRippleClick}
                                 >
-                                    Login
+                                    {t('common.login')}
                                 </Link>
                             </>
                         )}
+                        
+                        {/* Language Switcher */}
+                        <LanguageSwitcher />
                     </>
                 )}
             </nav>

@@ -26,6 +26,10 @@ import styles from './App.module.css';
 import AnalyticsDashboard from './pages/AnalyticsDashboard/AnalyticsDashboard';
 import PrivacyPage from './pages/PrivacyPage/PrivacyPage';
 import TermsPage from './pages/TermsPage/TermsPage';
+// OAuth callback pages
+import OAuthSuccessPage from './pages/auth/OAuthSuccessPage';
+import OAuthErrorPage from './pages/auth/OAuthErrorPage';
+import OAuthTestPage from './pages/OAuthTestPage';
 
 function App() {
   return (
@@ -44,6 +48,11 @@ function App() {
                         <Route path="/reset-password" element={<ResetPasswordPage />} />
                         <Route path="/calendar" element={<CalendarPage />} />
                         <Route path="/event/:id" element={<EventDetailsPage />} />
+                        
+                        {/* OAuth callback routes */}
+                        <Route path="/auth/success" element={<OAuthSuccessPage />} />
+                        <Route path="/auth/error" element={<OAuthErrorPage />} />
+                        <Route path="/oauth-test" element={<OAuthTestPage />} />
                         
                         {/* Info Pages */}
                         <Route path="/tourism" element={<TourismPage />} />

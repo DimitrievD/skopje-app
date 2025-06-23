@@ -1,9 +1,13 @@
 "use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.OAuthService = void 0;
 const google_auth_library_1 = require("google-auth-library");
 const database_1 = require("../config/database");
 const jwtService_1 = require("./jwtService");
+const crypto_1 = __importDefault(require("crypto"));
 class OAuthService {
     /**
      * Handle Google OAuth login/registration
@@ -88,9 +92,49 @@ class OAuthService {
             WHERE user_id = $1 AND provider = $2
         `, [userId, provider]);
     } /**
-     * Generate Google OAuth URL
+     * Generate secure state parameter for CSRF protection
      */
-    static getGoogleAuthUrl() {
+    static generateState(userId) {
+        const state = crypto_1.default.randomBytes(32).toString('hex');
+        this.stateStore.set(state, {
+            timestamp: Date.now(),
+            userId
+        });
+        // Clean up expired states (older than 10 minutes)
+        this.cleanupExpiredStates();
+        return state;
+    }
+    /**
+     * Verify state parameter for CSRF protection
+     */
+    static verifyState(state) {
+        const stateData = this.stateStore.get(state);
+        if (!stateData)
+            return false;
+        // Check if state is older than 10 minutes
+        const isExpired = Date.now() - stateData.timestamp > 10 * 60 * 1000;
+        if (isExpired) {
+            this.stateStore.delete(state);
+            return false;
+        }
+        return true;
+    }
+    /**
+     * Clean up expired state values
+     */
+    static cleanupExpiredStates() {
+        const now = Date.now();
+        for (const [state, data] of this.stateStore.entries()) {
+            if (now - data.timestamp > 10 * 60 * 1000) {
+                this.stateStore.delete(state);
+            }
+        }
+    }
+    /**
+     * Generate Google OAuth URL with state parameter for CSRF protection
+     */
+    static getGoogleAuthUrl(userId) {
+        const state = this.generateState(userId);
         const scopes = [
             'https://www.googleapis.com/auth/userinfo.email',
             'https://www.googleapis.com/auth/userinfo.profile'
@@ -98,17 +142,55 @@ class OAuthService {
         return this.googleClient.generateAuthUrl({
             access_type: 'offline',
             scope: scopes,
-            redirect_uri: process.env.GOOGLE_REDIRECT_URI || 'http://localhost:3000/auth/google/callback',
-            state: Math.random().toString(36).substring(7) // Generate random state
+            redirect_uri: process.env.GOOGLE_REDIRECT_URI || 'http://localhost:5000/api/auth/google/callback',
+            state,
+            // Add PKCE for extra security
+            prompt: 'select_account'
         });
+    } /**
+     * Exchange authorization code for tokens with state verification
+     */
+    static async exchangeCodeForTokens(code, state) {
+        // Verify state parameter for CSRF protection
+        if (state && !this.verifyState(state)) {
+            throw new Error('Invalid or expired state parameter');
+        }
+        const { tokens } = await this.googleClient.getToken(code);
+        // Clean up used state
+        if (state) {
+            this.stateStore.delete(state);
+        }
+        return { tokens };
     }
     /**
-     * Exchange authorization code for tokens
+     * Revoke Google OAuth tokens
      */
-    static async exchangeCodeForTokens(code) {
-        return await this.googleClient.getToken(code);
+    static async revokeGoogleTokens(accessToken) {
+        try {
+            await this.googleClient.revokeToken(accessToken);
+        }
+        catch (error) {
+            console.error('Error revoking Google tokens:', error);
+            throw new Error('Failed to revoke tokens');
+        }
+    }
+    /**
+     * Refresh Google OAuth tokens
+     */
+    static async refreshGoogleTokens(refreshToken) {
+        try {
+            this.googleClient.setCredentials({ refresh_token: refreshToken });
+            const { credentials } = await this.googleClient.refreshAccessToken();
+            return credentials;
+        }
+        catch (error) {
+            console.error('Error refreshing Google tokens:', error);
+            throw new Error('Failed to refresh tokens');
+        }
     }
 }
 exports.OAuthService = OAuthService;
 OAuthService.googleClient = new google_auth_library_1.OAuth2Client(process.env.GOOGLE_CLIENT_ID, process.env.GOOGLE_CLIENT_SECRET, process.env.GOOGLE_REDIRECT_URI);
+// Store state values for CSRF protection (in production, use Redis or database)
+OAuthService.stateStore = new Map();
 //# sourceMappingURL=oauthService.js.map

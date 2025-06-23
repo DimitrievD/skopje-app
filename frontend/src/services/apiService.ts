@@ -1,8 +1,9 @@
 import axios, { AxiosResponse, AxiosError } from 'axios';
+import config from '../config';
 
 // Create axios instance with base configuration
 const api = axios.create({
-    baseURL: '/api', // The proxy will handle this in development
+    baseURL: config.apiUrl, // Use config for API URL
     withCredentials: true, // IMPORTANT: this sends the cookie
     timeout: 10000, // 10 second timeout
 });
@@ -66,6 +67,26 @@ export const authAPI = {
     
     resetPassword: (token: string, password: string) =>
         api.post('/auth/reset-password', { token, password }),
+    
+    // Google OAuth methods
+    getGoogleAuthUrl: () =>
+        api.get('/auth/google/url'),
+    
+    googleAuth: (token: string) =>
+        api.post('/auth/google', { token }),
+    
+    exchangeGoogleCode: (code: string, state?: string) =>
+        api.post('/auth/google/exchange', { code, state }),
+    
+    // OAuth account management
+    getOAuthAccounts: () =>
+        api.get('/auth/oauth-accounts'),
+    
+    removeOAuthAccount: (provider: string) =>
+        api.delete(`/auth/oauth-accounts/${provider}`),
+    
+    revokeOAuthTokens: (provider: string) =>
+        api.post(`/auth/oauth-accounts/${provider}/revoke`),
 };
 
 export const eventsAPI = {

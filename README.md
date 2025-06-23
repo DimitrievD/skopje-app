@@ -100,6 +100,31 @@ yourskopje-app/
 - [Docker Compose](https://docs.docker.com/compose/install/) (usually included with Docker Desktop)
 - A terminal or command-line interface (e.g., Terminal, PowerShell, WSL)
 
+## Deployment
+
+### 🚀 Cloud Deployment with Render
+
+Deploy to Render with automatic PR previews and continuous deployment:
+
+**Quick Deploy:**
+1. Push your code to GitHub
+2. Run setup validation: `./setup-render.sh` (Linux/Mac) or `setup-render.bat` (Windows)
+3. Go to [render.com](https://render.com) and create a new Blueprint
+4. Connect your GitHub repository
+5. Render will auto-detect `render.yaml` and deploy your app
+
+**Features:**
+- ✅ Automatic database provisioning (PostgreSQL)
+- ✅ Environment-based configuration
+- ✅ PR Previews for testing
+- ✅ Auto-deploy on main branch
+- ✅ Health monitoring and auto-restart
+- ✅ Free tier available
+
+For detailed instructions, see [RENDER_DEPLOYMENT.md](RENDER_DEPLOYMENT.md)
+
+### 🐳 Local Development
+
 ## Getting Started
 
 1.  **Clone the Repository**

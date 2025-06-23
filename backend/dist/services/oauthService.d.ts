@@ -1,6 +1,7 @@
 import { User, OAuthAccount } from '../types';
 export declare class OAuthService {
     private static googleClient;
+    private static stateStore;
     /**
      * Handle Google OAuth login/registration
      */
@@ -16,12 +17,33 @@ export declare class OAuthService {
      * Remove OAuth account
      */
     static removeOAuthAccount(userId: number, provider: string): Promise<void>; /**
-     * Generate Google OAuth URL
+     * Generate secure state parameter for CSRF protection
      */
-    static getGoogleAuthUrl(): string;
+    static generateState(userId?: number): string;
     /**
-     * Exchange authorization code for tokens
+     * Verify state parameter for CSRF protection
      */
-    static exchangeCodeForTokens(code: string): Promise<import("google-auth-library/build/src/auth/oauth2client").GetTokenResponse>;
+    static verifyState(state: string): boolean;
+    /**
+     * Clean up expired state values
+     */
+    private static cleanupExpiredStates;
+    /**
+     * Generate Google OAuth URL with state parameter for CSRF protection
+     */
+    static getGoogleAuthUrl(userId?: number): string; /**
+     * Exchange authorization code for tokens with state verification
+     */
+    static exchangeCodeForTokens(code: string, state?: string): Promise<{
+        tokens: import("google-auth-library").Credentials;
+    }>;
+    /**
+     * Revoke Google OAuth tokens
+     */
+    static revokeGoogleTokens(accessToken: string): Promise<void>;
+    /**
+     * Refresh Google OAuth tokens
+     */
+    static refreshGoogleTokens(refreshToken: string): Promise<import("google-auth-library").Credentials>;
 }
 //# sourceMappingURL=oauthService.d.ts.map

@@ -35,6 +35,18 @@ export declare class AuthController {
      */
     static googleAuth(req: Request, res: Response): Promise<Response<any, Record<string, any>>>;
     /**
+     * Initiate Google OAuth flow - redirect user to Google
+     */
+    static initiateGoogleAuth(req: Request, res: Response): Promise<void | Response<any, Record<string, any>>>;
+    /**
+     * Handle Google OAuth callback
+     */
+    static handleGoogleCallback(req: Request, res: Response): Promise<void>;
+    /**
+     * Revoke OAuth tokens for a provider
+     */
+    static revokeOAuthTokens(req: Request, res: Response): Promise<Response<any, Record<string, any>>>;
+    /**
      * Get Google OAuth URL
      */
     static getGoogleAuthUrl(req: Request, res: Response): Promise<Response<any, Record<string, any>>>;

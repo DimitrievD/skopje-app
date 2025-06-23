@@ -252,12 +252,11 @@
 }
 
 .heroCard {
-  background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(20px);
   border-radius: 20px;
   padding: 2.5rem;
   text-decoration: none;
-  color: var(--color-dark);
+  color: var(--hero-text-primary, var(--color-dark));
   transition: var(--transition-smooth);
   min-height: 180px;
   display: flex;
@@ -265,9 +264,10 @@
   justify-content: center;
   position: relative;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid var(--hero-border-color, rgba(255, 255, 255, 0.2));
   animation: fadeInUp 0.8s var(--transition-smooth);
   animation-fill-mode: both;
+  /* Remove the default background since it's set via style attribute */
 }
 
 .heroCard:nth-child(1) { animation-delay: 0.1s; }
@@ -282,7 +282,8 @@
   left: -100%;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(254, 205, 26, 0.2), transparent);
+  background: linear-gradient(90deg, transparent, var(--hero-overlay-color, rgba(254, 205, 26, 0.2)), transparent);
+  opacity: var(--hero-overlay-opacity, 0.2);
   transition: left 0.6s var(--transition-smooth);
 }
 
@@ -293,7 +294,7 @@
 .heroCard:hover {
   transform: translateY(-10px) scale(1.02);
   box-shadow: var(--shadow-strong);
-  background: rgba(255, 255, 255, 1);
+  background: var(--background-color);
 }
 
 .heroCard:active {
@@ -305,23 +306,97 @@
   margin: 0 0 0.75rem 0;
   font-size: var(--font-xl);
   font-weight: 700;
-  background: linear-gradient(135deg, var(--color-red), var(--color-yellow));
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--hero-text-primary);
   transition: var(--transition-smooth);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
 .heroCard:hover h2 {
   transform: scale(1.05);
+  color: var(--hero-text-accent);
 }
 
 .heroCard p {
   margin: 0;
-  color: rgba(34, 40, 49, 0.8);
+  color: var(--hero-text-secondary);
   font-size: var(--font-base);
   font-weight: 500;
   line-height: 1.6;
+  opacity: 0.9;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.heroCard:hover p {
+  opacity: 1;
+  color: var(--hero-text-primary);
+}
+
+/* Add subtle gradient overlay for enhanced readability */
+.heroCard::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg, 
+    rgba(0, 0, 0, 0.02) 0%, 
+    transparent 50%, 
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  pointer-events: none;
+  border-radius: 20px;
+}
+
+/* Specific color adjustments for common hero card background colors */
+.heroCard[style*="#3B82F6"] {
+  /* Blue background - ensure white text */
+  --hero-text-primary: #FFFFFF;
+  --hero-text-secondary: #E3F2FD;
+  --hero-text-accent: #BBDEFB;
+}
+
+.heroCard[style*="#10B981"] {
+  /* Green background - ensure white text */
+  --hero-text-primary: #FFFFFF;
+  --hero-text-secondary: #E8F5E8;
+  --hero-text-accent: #C8E6C9;
+}
+
+.heroCard[style*="#F59E0B"] {
+  /* Amber background - ensure dark text */
+  --hero-text-primary: #1A1A1A;
+  --hero-text-secondary: #2D3748;
+  --hero-text-accent: #4A5568;
+}
+
+.heroCard[style*="#8B5CF6"] {
+  /* Purple background - ensure white text */
+  --hero-text-primary: #FFFFFF;
+  --hero-text-secondary: #F3E8FF;
+  --hero-text-accent: #DDD6FE;
+}
+
+.heroCard[style*="#6366F1"] {
+  /* Indigo background - ensure white text */
+  --hero-text-primary: #FFFFFF;
+  --hero-text-secondary: #E0E7FF;
+  --hero-text-accent: #C7D2FE;
+}
+
+.heroCard[style*="#059669"] {
+  /* Emerald background - ensure white text */
+  --hero-text-primary: #FFFFFF;
+  --hero-text-secondary: #ECFDF5;
+  --hero-text-accent: #D1FAE5;
+}
+
+.heroCard[style*="#EF4444"] {
+  /* Red background - ensure white text */
+  --hero-text-primary: #FFFFFF;
+  --hero-text-secondary: #FEF2F2;
+  --hero-text-accent: #FECACA;
 }
 
 /* Enhanced Events Section with Staggered Animations */

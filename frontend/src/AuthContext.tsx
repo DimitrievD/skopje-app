@@ -18,6 +18,10 @@ interface AuthContextType {
     refreshUser: () => Promise<void>;
     setUser: (user: User | null) => void;
     canCreateEvents: () => boolean;
+    // OAuth methods
+    googleAuth: (token: string) => Promise<User>;
+    getOAuthAccounts: () => Promise<any[]>;
+    removeOAuthAccount: (provider: string) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -87,18 +91,50 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         }
     };
 
+    const googleAuth = async (token: string): Promise<User> => {
+        try {
+            const response = await authAPI.googleAuth(token);
+            const userData = response.data;
+            setUser(userData);
+            return userData;
+        } catch (error: any) {
+            const errorMessage = error.response?.data?.message || 'Google authentication failed';
+            throw new Error(errorMessage);
+        }
+    };
+
+    const getOAuthAccounts = async (): Promise<any[]> => {
+        try {
+            const response = await authAPI.getOAuthAccounts();
+            return response.data;
+        } catch (error: any) {
+            console.error('Failed to get OAuth accounts:', error);
+            throw new Error('Failed to retrieve OAuth accounts');
+        }
+    };
+
+    const removeOAuthAccount = async (provider: string): Promise<void> => {
+        try {
+            await authAPI.removeOAuthAccount(provider);
+        } catch (error: any) {
+            console.error('Failed to remove OAuth account:', error);
+            throw new Error(`Failed to remove ${provider} account`);
+        }
+    };
+
     const canCreateEventsHelper = () => canCreateEvents(user?.role);
 
-    return (
-        <AuthContext.Provider value={{ 
+    return (        <AuthContext.Provider value={{ 
             user, 
-            loading, 
-            login, 
+            loading,            login, 
             register, 
             logout, 
             refreshUser,
             setUser,
-            canCreateEvents: canCreateEventsHelper
+            canCreateEvents: canCreateEventsHelper,
+            googleAuth,
+            getOAuthAccounts,
+            removeOAuthAccount
         }}>
             {children}
         </AuthContext.Provider>
