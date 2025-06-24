@@ -1,23 +1,36 @@
 import { Event } from '../types';
 export declare class EventService {
-    static createEvent(name: string, description: string | undefined, start_date: string, end_date: string, creatorId: number, start_time?: string, end_time?: string): Promise<Event>;
     /**
-     * Get all events
+     * Create a new event with location
+     */
+    static createEvent(name: string, description: string | undefined, start_date: string, end_date: string, creatorId: number, start_time?: string, end_time?: string, location?: string, address?: string, latitude?: number, longitude?: number, locationId?: number): Promise<Event>;
+    /**
+     * Get all events with location info
      */
     static getAllEvents(): Promise<Event[]>;
     /**
-     * Get event by ID
+     * Get event by ID with location info
      */
     static getEventById(id: number): Promise<Event | null>;
     /**
      * Get events by creator
      */
-    static getEventsByCreator(creatorId: number): Promise<Event[]>; /**
+    static getEventsByCreator(creatorId: number): Promise<Event[]>;
+    /**
+     * Get featured upcoming events for homepage
+     */
+    static getFeaturedEvents(limit?: number): Promise<any[]>;
+    /**
      * Update an event
      */
-    static updateEvent(id: number, name?: string, description?: string, start_date?: string, end_date?: string, start_time?: string, end_time?: string): Promise<Event | null>; /**
+    static updateEvent(id: number, name?: string, description?: string, start_date?: string, end_date?: string, start_time?: string, end_time?: string, locationId?: number): Promise<Event | null>;
+    /**
      * Delete an event
      */
     static deleteEvent(id: number): Promise<boolean>;
+    /**
+     * Helper method to map database row to Event with Location
+     */
+    private static mapEventWithLocation;
 }
 //# sourceMappingURL=eventService.d.ts.map

@@ -5,6 +5,7 @@
   flex-direction: column;
   font-family: var(--font-main);
   animation: fadeInUp 0.8s var(--transition-smooth);
+  padding-bottom: 2rem; /* Add padding for new sections */
 }
 
 /* Loading and Error States with Enhanced Animations */
@@ -825,6 +826,41 @@
 .moreInfoBtn:active {
   transform: translateY(0);
   box-shadow: var(--shadow-active);
+}
+
+/* New Sections Styles */
+.whatsOnSection {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(167, 243, 208, 0.05));
+  border-radius: 16px;
+  padding: 2rem;
+  margin: 2rem 0;
+}
+
+.storiesSection {
+  background: linear-gradient(135deg, rgba(118, 75, 162, 0.05), rgba(236, 72, 153, 0.05));
+  border-radius: 16px;
+  padding: 2rem;
+  margin: 2rem 0;
+}
+
+.newSectionsLoading {
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Responsive adjustments for new sections */
+@media (max-width: 768px) {
+  .whatsOnSection,
+  .storiesSection {
+    padding: 1.5rem 1rem;
+    margin: 1.5rem 0;
+  }
+  
+  .newSectionsLoading {
+    padding: 1rem 0.5rem;
+  }
 }
 
 /* Footer */

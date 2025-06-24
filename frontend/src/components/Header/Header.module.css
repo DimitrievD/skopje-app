@@ -157,6 +157,33 @@
     text-transform: uppercase;
 }
 
+.loginButton {
+    background: rgba(255, 255, 255, 0.15) !important;
+    border: 2px solid rgba(255, 255, 255, 0.4) !important;
+    font-weight: 600;
+}
+
+.loginButton:hover {
+    background: rgba(255, 255, 255, 0.25) !important;
+    border-color: rgba(255, 255, 255, 0.6) !important;
+    transform: translateY(-2px) scale(1.02);
+}
+
+.registerButton {
+    background: rgba(255, 255, 255, 0.9) !important;
+    color: var(--color-red) !important;
+    border: 2px solid rgba(255, 255, 255, 0.9) !important;
+    font-weight: 600;
+}
+
+.registerButton:hover {
+    background: white !important;
+    color: var(--color-red) !important;
+    border-color: white !important;
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
 @media (max-width: 1200px) {
     .mainHeader { 
         padding: 1rem 1.5rem; 
@@ -285,6 +312,26 @@
     .navLink {
         padding: 0.875rem;
         font-size: 0.9rem;
+    }
+    
+    .loginButton,
+    .registerButton {
+        width: 100%;
+        margin: 0.5rem 0;
+        padding: 1rem;
+        text-align: center;
+        font-size: 1rem;
+    }
+    
+    .loginButton {
+        background: rgba(255, 255, 255, 0.2) !important;
+        border: 2px solid rgba(255, 255, 255, 0.5) !important;
+    }
+    
+    .registerButton {
+        background: rgba(255, 255, 255, 0.95) !important;
+        color: var(--color-red) !important;
+        border: 2px solid rgba(255, 255, 255, 0.95) !important;
     }
 }
 

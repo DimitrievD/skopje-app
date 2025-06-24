@@ -71,6 +71,37 @@
     gap: 1rem;
 }
 
+.coordinatesGroup {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin: 1rem 0;
+}
+
+.coordinatesGroup h4 {
+    color: #fff;
+    margin: 0 0 0.5rem 0;
+    font-size: 1.1rem;
+}
+
+.coordinatesNote {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    line-height: 1.4;
+}
+
+.coordinatesNote a {
+    color: var(--color-red);
+    text-decoration: none;
+    margin-left: 0.5rem;
+}
+
+.coordinatesNote a:hover {
+    text-decoration: underline;
+}
+
 .formGroup input:disabled,
 .formGroup textarea:disabled {
     background-color: #f5f5f5;
@@ -150,4 +181,70 @@
 .successMessage h2 {
     margin-bottom: 1rem;
     color: #2e7d32;
+}
+
+/* Location search styles */
+.locationSearchContainer {
+    position: relative;
+}
+
+.selectedLocationIndicator {
+    background: #e3f2fd;
+    color: #1976d2;
+    padding: 0.5rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+    border-left: 4px solid #1976d2;
+}
+
+.locationSearchResults {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+.locationSearchResult {
+    padding: 1rem;
+    border-bottom: 1px solid #f0f0f0;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.locationSearchResult:hover {
+    background-color: #f8f9fa;
+}
+
+.locationSearchResult:last-child {
+    border-bottom: none;
+}
+
+.locationName {
+    font-weight: bold;
+    color: #222831;
+    margin-bottom: 0.25rem;
+}
+
+.locationAddress {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 0.25rem;
+}
+
+.locationCategory {
+    color: var(--color-red);
+    font-size: 0.8rem;
+    text-transform: capitalize;
+    background: rgba(231, 76, 60, 0.1);
+    padding: 0.2rem 0.5rem;
+    border-radius: 12px;
+    display: inline-block;
 }

@@ -190,10 +190,20 @@ export class AuthService {
         const isMatch = await bcrypt.compare(password, user.password);
         if (!isMatch) {
             throw new Error('Invalid credentials');
-        }
-
-        // Check if email is verified
-        if (!user.is_email_verified) {
+        }        // Check if email is verified (skip for demo accounts)
+        const demoAccounts = [
+            'admin@yourskopje.com',
+            'creator@example.com', 
+            'admin',
+            'test@example.com',
+            'test2@example.com',
+            'test3@example.com',
+            'test4@example.com'
+        ];
+        
+        const isDemoAccount = demoAccounts.includes(user.email);
+        
+        if (!user.is_email_verified && !isDemoAccount) {
             throw new Error('Please verify your email before logging in');
         }
 

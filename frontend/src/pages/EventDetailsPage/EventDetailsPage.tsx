@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useAnimation, useRippleEffect } from '../../hooks/useAnimations';
+import { useLocationsWithEvents } from '../../hooks/useLocations';
 import apiService from '../../services/apiService';
-import EventMap from '../../components/Map/Map';
+import MapComponent from '../../components/MapComponent';
 import styles from './EventDetailsPage.module.css';
 
 // Try to import the logo image, with fallback handling
@@ -12,6 +13,18 @@ try {
 } catch (error) {
     console.warn('Logo image not found, will use fallback');
     logoImage = '/images/YourSkopjeNewLogo.png'; // Fallback to public path
+}
+
+interface Location {
+    id: number;
+    name: string;
+    address?: string;
+    latitude: number;
+    longitude: number;
+    description?: string;
+    category?: string;
+    is_permanent?: boolean;
+    events?: Event[];
 }
 
 interface Event {
@@ -28,6 +41,10 @@ interface Event {
     currency: string;
     website_url?: string;
     image_url?: string;
+    latitude?: number;
+    longitude?: number;
+    location_id?: number;
+    locationInfo?: Location;
 }
 
 const EventDetailsPage: React.FC = () => {
@@ -36,6 +53,8 @@ const EventDetailsPage: React.FC = () => {
     const [event, setEvent] = useState<Event | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
+    
+    const { locations, loading: locationsLoading } = useLocationsWithEvents();
     
     const { ref: pageRef } = useAnimation({ 
         threshold: 0.1, 
@@ -192,26 +211,6 @@ const EventDetailsPage: React.FC = () => {
                 </nav>
             </header>
 
-            <section className={`${styles.hero} hero-emotional`}>
-                <div className={`${styles.heroContent} container-emotional`}>
-                    <h1 className="hero-title-emotional">{event.name}</h1>
-                    <p className="hero-subtitle-emotional">{event.location}</p>
-                    <button 
-                        onClick={(e) => {
-                            createRipple(e);
-                            const element = document.querySelector('#info') as HTMLElement;
-                            if (element) {
-                                window.scrollTo({ top: element.offsetTop, behavior: 'smooth' });
-                            }
-                        }}
-                        className={`${styles.btn} btn-emotional hover-bounce`}
-                        data-vt-link
-                    >
-                        Learn More
-                    </button>
-                </div>
-            </section>
-
             <section id="info" className={styles.info}>
                 <div>
                     <h2>{event.name}</h2>
@@ -232,13 +231,76 @@ const EventDetailsPage: React.FC = () => {
                             Contact Organizer
                         </button>
                     )}
-                </div>                {/* Map Section */}
+                </div>                {/* Interactive Map Section */}
                 <div className={styles.mapSection}>
-                    <EventMap 
-                        location={event.location}
-                        address={event.address}
-                        eventName={event.name}
-                    />
+                    <h3>Event Location & Other Events</h3>
+                    {!locationsLoading && (
+                        <MapComponent 
+                            events={[
+                                // Current event as primary marker
+                                {
+                                    id: event.id,
+                                    lat: event.locationInfo?.latitude || event.latitude || 41.9973,
+                                    lng: event.locationInfo?.longitude || event.longitude || 21.4280,
+                                    title: event.name,
+                                    description: event.description || '',
+                                    category: 'current-event'
+                                },
+                                // All other locations with their events
+                                ...locations.flatMap(location => {
+                                    // Don't duplicate the current event's location
+                                    if (location.id === event.location_id) {
+                                        return [];
+                                    }
+                                    
+                                    return [{
+                                        id: location.id,
+                                        lat: location.latitude,
+                                        lng: location.longitude,
+                                        title: location.name,
+                                        description: location.events ? 
+                                            `${location.events.length} event(s) at this location:\n${location.events.map(e => e.name).join(', ')}` :
+                                            location.description || '',
+                                        category: location.category || 'venue'
+                                    }];
+                                })
+                            ]}
+                            center={[
+                                event.locationInfo?.latitude || event.latitude || 41.9973, 
+                                event.locationInfo?.longitude || event.longitude || 21.4280
+                            ]}
+                            zoom={14} // Show wider area to include other locations
+                            height="500px"
+                        />
+                    )}
+                    <div className={styles.locationInfo}>
+                        <div className={styles.currentLocation}>
+                            <h4>📍 This Event</h4>
+                            <p><strong>Venue:</strong> {event.locationInfo?.name || event.location}</p>
+                            {(event.locationInfo?.address || event.address) && (
+                                <p><strong>Address:</strong> {event.locationInfo?.address || event.address}</p>
+                            )}
+                            {event.locationInfo?.description && (
+                                <p><strong>About this venue:</strong> {event.locationInfo.description}</p>
+                            )}
+                        </div>
+                        {locations.length > 0 && (
+                            <div className={styles.otherLocations}>
+                                <h4>🗺️ Other Event Locations</h4>
+                                <p>Explore {locations.length} locations with ongoing events around Skopje.</p>
+                                <div className={styles.locationsList}>
+                                    {locations.filter(loc => loc.id !== event.location_id && loc.events && loc.events.length > 0).slice(0, 3).map(location => (
+                                        <div key={location.id} className={styles.locationCard}>
+                                            <strong>{location.name}</strong>
+                                            <span className={styles.eventCount}>
+                                                {location.events?.length} event{location.events?.length !== 1 ? 's' : ''}
+                                            </span>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+                    </div>
                 </div>
                 
                 <div>

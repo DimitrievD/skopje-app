@@ -1,8 +1,5 @@
 import { Request, Response } from 'express';
 export declare class EventController {
-    /**
-     * Create a new event
-     */
     static createEvent(req: Request, res: Response): Promise<Response<any, Record<string, any>>>; /**
      * Get all events
      */
@@ -15,6 +12,14 @@ export declare class EventController {
      * Get events by current user
      */
     static getMyEvents(req: Request, res: Response): Promise<Response<any, Record<string, any>>>;
+    /**
+     * Get featured events for homepage
+     */
+    static getFeaturedEvents(req: Request, res: Response): Promise<Response<any, Record<string, any>>>;
+    /**
+     * Get weekend events
+     */
+    static getWeekendEvents(req: Request, res: Response): Promise<Response<any, Record<string, any>>>;
     /**
      * Update an event
      */

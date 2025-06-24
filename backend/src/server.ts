@@ -12,12 +12,39 @@ const app = express();
 EmailService.initialize();
 
 // --- MIDDLEWARE SETUP ---
-app.use(cors({ 
-    origin: config.corsOrigin, 
-    credentials: true 
-}));
+// CORS Configuration for Public Development
+const corsOptions = {
+  origin: [
+    'http://localhost:3000', // Local development
+    config.corsOrigin, // Public frontend URL from environment
+    config.frontendUrl, // Alternative frontend URL
+  ].filter(Boolean), // Remove undefined values
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: [
+    'Origin',
+    'X-Requested-With',
+    'Content-Type',
+    'Accept',
+    'Authorization',
+    'Cache-Control',
+  ],
+  exposedHeaders: ['set-cookie'],
+  maxAge: 86400, // 24 hours
+};
+
+app.use(cors(corsOptions));
 app.use(express.json());
 app.use(cookieParser());
+
+// Request logging middleware
+app.use((req, res, next) => {
+    console.log(`📨 ${req.method} ${req.url} - ${new Date().toISOString()}`);
+    if (req.body && Object.keys(req.body).length > 0) {
+        console.log('📋 Body:', req.body);
+    }
+    next();
+});
 
 // --- ROUTES ---
 app.use('/api', routes);

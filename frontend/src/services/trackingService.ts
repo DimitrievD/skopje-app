@@ -19,7 +19,6 @@ class TrackingService {
     this.loadPreferences();
     this.initializeSession();
   }
-
   /**
    * Load tracking preferences from cookie
    */
@@ -27,7 +26,9 @@ class TrackingService {
     try {
       const cookieValue = this.getCookie('tracking_preferences');
       if (cookieValue) {
-        this.preferences = JSON.parse(cookieValue);
+        // Decode the cookie value before parsing as JSON
+        const decodedValue = decodeURIComponent(cookieValue);
+        this.preferences = JSON.parse(decodedValue);
       } else {
         // Default preferences
         this.preferences = {

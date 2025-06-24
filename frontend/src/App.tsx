@@ -1,9 +1,10 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Header from './components/Header/Header';
-import Footer from './components/Footer/Footer';
+import NewHeader from './components/layout/NewHeader';
+import NewFooter from './components/layout/NewFooter';
 import CookieConsent from './components/CookieConsent/CookieConsent';
 import HomePage from './pages/HomePage';
+import NewHomePage from './pages/NewHomePage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import EmailVerificationPage from './pages/EmailVerificationPage';
@@ -18,6 +19,7 @@ import FoodPage from './pages/FoodPage/FoodPage';
 import AboutPage from './pages/AboutPage/AboutPage';
 import ContactPage from './pages/ContactPage/ContactPage';
 import HelpPage from './pages/HelpPage/HelpPage';
+import TestApiPage from './pages/TestApiPage';
 import EventDetailsPage from './pages/EventDetailsPage/EventDetailsPage';
 import ProtectedRoute from './components/ProtectedRoute';
 import ConditionalEventRoute from './components/ConditionalEventRoute';
@@ -26,21 +28,28 @@ import styles from './App.module.css';
 import AnalyticsDashboard from './pages/AnalyticsDashboard/AnalyticsDashboard';
 import PrivacyPage from './pages/PrivacyPage/PrivacyPage';
 import TermsPage from './pages/TermsPage/TermsPage';
+import MapDemo from './pages/MapDemo';
+import SeeAndDoPage from './pages/SeeAndDoPage/SeeAndDoPage';
+import ItemDetailPage from './pages/ItemDetailPage/ItemDetailPage';
 // OAuth callback pages
 import OAuthSuccessPage from './pages/auth/OAuthSuccessPage';
 import OAuthErrorPage from './pages/auth/OAuthErrorPage';
 import OAuthTestPage from './pages/OAuthTestPage';
+// New article pages
+import ArticlesPage from './pages/ArticlesPage';
+import ArticlePage from './pages/ArticlePage';
 
 function App() {
   return (
     <AuthProvider>
         <Router>
             <div className={`${styles.container} gpu-accelerated`}>
-                <Header />
+                <NewHeader />
                 <main className="fade-in-up animate-breathe">
                     <Routes>
                         {/* Public Routes */}
                         <Route path="/" element={<HomePage />} />
+                        <Route path="/new-homepage" element={<NewHomePage />} />
                         <Route path="/login" element={<LoginPage />} />
                         <Route path="/register" element={<RegisterPage />} />
                         <Route path="/verify-email" element={<EmailVerificationPage />} />
@@ -58,6 +67,15 @@ function App() {
                         <Route path="/tourism" element={<TourismPage />} />
                         <Route path="/culture" element={<CulturePage />} />
                         <Route path="/food" element={<FoodPage />} />
+                        <Route path="/see-and-do" element={<SeeAndDoPage />} />
+                        <Route path="/see-and-do/:slug" element={<ItemDetailPage />} />
+                        
+                        {/* New Article Routes */}
+                        <Route path="/articles" element={<ArticlesPage />} />
+                        <Route path="/articles/:slug" element={<ArticlePage />} />
+                        
+                        <Route path="/test-api" element={<TestApiPage />} />
+                        <Route path="/map" element={<MapDemo />} />
                         <Route path="/about" element={<AboutPage />} />
                         <Route path="/contact" element={<ContactPage />} />
                         <Route path="/privacy" element={<PrivacyPage />} />
@@ -96,7 +114,7 @@ function App() {
                         } />
                     </Routes>
                 </main>
-                <Footer />
+                <NewFooter />
                 <CookieConsent />
             </div>
         </Router>

@@ -54,6 +54,19 @@ export interface HeroCard {
     is_active: boolean;
     created_at?: Date;
 }
+export interface Location {
+    id: number;
+    name: string;
+    address?: string;
+    latitude: number;
+    longitude: number;
+    description?: string;
+    category?: string;
+    is_permanent?: boolean;
+    created_at?: Date;
+    updated_at?: Date;
+    events?: Event[];
+}
 export interface Event {
     id: number;
     name: string;
@@ -64,6 +77,9 @@ export interface Event {
     end_time?: string;
     location?: string;
     address?: string;
+    latitude?: number;
+    longitude?: number;
+    location_id?: number;
     price?: number;
     currency?: string;
     capacity?: number;
@@ -73,6 +89,7 @@ export interface Event {
     is_featured?: boolean;
     status?: 'active' | 'cancelled' | 'postponed';
     categories?: Category[];
+    locationInfo?: Location;
     created_at?: Date;
     updated_at?: Date;
 }

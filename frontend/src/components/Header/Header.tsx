@@ -104,7 +104,42 @@ const Header: React.FC = () => {
                             onClick={handleRippleClick}
                         >
                             {t('common.calendar')}
+                        </Link>                        <Link 
+                            to="/map" 
+                            className={`${styles.navLink} micro-interaction hover-bounce`}
+                            onClick={handleRippleClick}
+                        >
+                            🗺️ Map
                         </Link>
+                        
+                        {/* Show See & Do only for logged in users, Auth buttons for non-logged in users */}
+                        {user ? (
+                            <Link 
+                                to="/see-and-do" 
+                                className={`${styles.navLink} micro-interaction hover-bounce`}
+                                onClick={handleRippleClick}
+                            >
+                                🎯 See & Do
+                            </Link>
+                        ) : (
+                            <>
+                                <Link 
+                                    to="/login" 
+                                    className={`${styles.navButton} ${styles.loginButton} btn-emotional micro-interaction`}
+                                    onClick={handleRippleClick}
+                                >
+                                    {t('common.login')}
+                                </Link>
+                                <Link 
+                                    to="/register" 
+                                    className={`${styles.navButton} ${styles.registerButton} btn-emotional micro-interaction`}
+                                    onClick={handleRippleClick}
+                                >
+                                    {t('common.register')}
+                                </Link>
+                            </>
+                        )}
+                        
                         {user ? (
                             <>
                                 {canCreateEvents() && (
@@ -135,17 +170,8 @@ const Header: React.FC = () => {
                                 >
                                     {t('common.logout')}
                                 </button>
-                            </>                        ) : (
-                            <>
-                                <Link 
-                                    to="/login" 
-                                    className={`${styles.navLink} btn-emotional micro-interaction`}
-                                    onClick={handleRippleClick}
-                                >
-                                    {t('common.login')}
-                                </Link>
                             </>
-                        )}
+                        ) : null}
                         
                         {/* Language Switcher */}
                         <LanguageSwitcher />

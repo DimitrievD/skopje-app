@@ -1,6 +1,20 @@
 import { useState, useEffect } from 'react';
 import { eventsAPI } from '../services/apiService';
 
+export interface Location {
+    id: number;
+    name: string;
+    address?: string;
+    latitude: number;
+    longitude: number;
+    description?: string;
+    category?: string;
+    is_permanent?: boolean;
+    created_at?: string;
+    updated_at?: string;
+    events?: Event[];
+}
+
 export interface Event {
     id: number;
     name: string;
@@ -9,7 +23,13 @@ export interface Event {
     end_date: string;
     start_time?: string;
     end_time?: string;
+    location?: string;
+    address?: string;
+    latitude?: number;
+    longitude?: number;
+    location_id?: number;
     creator_id: number;
+    locationInfo?: Location;
     created_at?: string;
     updated_at?: string;
 }
@@ -69,15 +89,18 @@ export const useMyEvents = () => {
 // Hook for managing event creation/updates
 export const useEventMutations = () => {
     const [loading, setLoading] = useState(false);
-    const [error, setError] = useState<string | null>(null);
-
-    const createEvent = async (eventData: { 
+    const [error, setError] = useState<string | null>(null);    const createEvent = async (eventData: { 
         name: string; 
         description?: string; 
         start_date?: string; 
         end_date?: string;
         start_time?: string;
         end_time?: string;
+        location?: string;
+        address?: string;
+        latitude?: number;
+        longitude?: number;
+        locationId?: number;
     }) => {
         try {
             setLoading(true);

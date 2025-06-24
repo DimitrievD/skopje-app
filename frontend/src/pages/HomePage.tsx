@@ -5,6 +5,14 @@ import { getHeroCardColorScheme } from '../utils/colorUtils';
 import { trackInteraction, trackEventAction } from '../services/trackingService';
 import useTracking from '../hooks/useTracking';
 import { useAnimation, useParallax } from '../hooks/useAnimations';
+import { homepageApi, Event as FeaturedEvent, Article as FeaturedArticle } from '../services/homepageApi';
+
+// Import new components
+import Hero from '../components/ui/Hero';
+import EventCard from '../components/cards/EventCard';
+import ArticleCard from '../components/cards/ArticleCard';
+import ContentGrid from '../components/layout/ContentGrid';
+
 import styles from './HomePage.module.css';
 
 interface MenuItem {
@@ -37,6 +45,9 @@ interface HomePageData {
     heroCards: HeroCard[];
     weekendEvents: Event[];
     featuredEvents: Event[];
+    // New fields for enhanced homepage
+    featuredEventsNew: FeaturedEvent[];
+    featuredArticles: FeaturedArticle[];
 }
 
 const HomePage: React.FC = () => {
@@ -46,10 +57,15 @@ const HomePage: React.FC = () => {
     const menuAnimation = useAnimation({ threshold: 0.2, delay: 200 });
     const eventsAnimation = useAnimation({ threshold: 0.1, delay: 400 });
     const parallaxRef = useParallax(0.3);
-    
-    const [data, setData] = useState<HomePageData | null>(null);
+      const [data, setData] = useState<HomePageData | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
+    
+    // New state for enhanced homepage features
+    const [featuredEvents, setFeaturedEvents] = useState<FeaturedEvent[]>([]);
+    const [featuredArticles, setFeaturedArticles] = useState<FeaturedArticle[]>([]);
+    const [newDataLoading, setNewDataLoading] = useState(true);
+    
     const navigate = useNavigate();
 
     const handleRippleClick = (event: React.MouseEvent<HTMLElement>) => {
@@ -79,10 +95,9 @@ const HomePage: React.FC = () => {
         setTimeout(() => {
             ripple.remove();
         }, 600);
-    };
-
-    useEffect(() => {
+    };    useEffect(() => {
         fetchHomePageData();
+        fetchNewHomePageData();
     }, []);
 
     const fetchHomePageData = async () => {
@@ -97,6 +112,26 @@ const HomePage: React.FC = () => {
             setError(err instanceof Error ? err.message : 'An error occurred');
         } finally {
             setLoading(false);
+        }
+    };
+
+    const fetchNewHomePageData = async () => {
+        try {
+            setNewDataLoading(true);
+            
+            // Fetch featured events and articles in parallel
+            const [eventsData, articlesData] = await Promise.all([
+                homepageApi.getFeaturedEvents(4),
+                homepageApi.getFeaturedArticles(3)
+            ]);
+            
+            setFeaturedEvents(eventsData);
+            setFeaturedArticles(articlesData);
+        } catch (err) {
+            console.error('Error fetching new homepage data:', err);
+            // Don't show error for new features, just log it
+        } finally {
+            setNewDataLoading(false);
         }
     };
 
@@ -208,10 +243,18 @@ const HomePage: React.FC = () => {
         return <div className={styles.error}>No data available</div>;
     }    return (
         <div className={`${styles.homePage} fade-in-up`}>
+            {/* Enhanced Hero Section */}
+            <Hero 
+                title="Welcome to Skopje"
+                subtitle="Discover the heart of Macedonia - where history meets modern life"
+                imageUrl="https://placehold.co/1200x400/667eea/ffffff?text=Beautiful+Skopje+Skyline"
+                className="animate-slide-in-left"
+            />
+
             <header className={`${styles.header} animate-slide-in-left`} ref={heroAnimation.ref}>
                 <h1 className={`${styles.logo} animate-gradient-shift animate-text-reveal`}>
                     This is Skopje
-                </h1>                <nav ref={menuAnimation.ref}>
+                </h1><nav ref={menuAnimation.ref}>
                     <ul className={`${styles.menu} fade-in-right`}>
                         {data.menuItems.map((item, index) => (
                             <li key={item.id} className={`${styles.menuItem} micro-interaction hover-bounce stagger-${Math.min(index + 1, 6)}`}>
@@ -347,6 +390,42 @@ const HomePage: React.FC = () => {
                         ))}
                     </div>
                 </section>
+            )}
+
+            {/* New Enhanced Sections */}
+            
+            {/* What's On Section - Featured Events */}
+            {!newDataLoading && featuredEvents.length > 0 && (
+                <ContentGrid 
+                    title="What's On"
+                    viewAllLink="/events"
+                    className={`${styles.whatsOnSection} fade-in-up`}
+                >
+                    {featuredEvents.map((event) => (
+                        <EventCard key={event.id} event={event} />
+                    ))}
+                </ContentGrid>
+            )}
+
+            {/* Discover Our Stories Section - Featured Articles */}
+            {!newDataLoading && featuredArticles.length > 0 && (
+                <ContentGrid 
+                    title="Discover Our Stories"
+                    viewAllLink="/articles"
+                    className={`${styles.storiesSection} fade-in-up`}
+                >
+                    {featuredArticles.map((article) => (
+                        <ArticleCard key={article.id} article={article} />
+                    ))}
+                </ContentGrid>
+            )}
+
+            {/* Loading state for new sections */}
+            {newDataLoading && (
+                <div className={styles.newSectionsLoading}>
+                    <div className="skeleton" style={{ height: '300px', marginBottom: '2rem', borderRadius: '12px' }} />
+                    <div className="skeleton" style={{ height: '300px', borderRadius: '12px' }} />
+                </div>
             )}
         </div>
     );

@@ -1,6 +1,17 @@
 {
+  "name": "yourskopje-app",
+  "version": "1.0.0",
+  "description": "YourSkopje full-stack application",
+  "scripts": {
+    "build": "echo 'Building from root - this is handled by individual services'",
+    "start": "echo 'Use docker-compose up or individual service scripts'"
+  },
   "devDependencies": {
     "concurrently": "^9.1.2",
-    "rimraf": "^6.0.1"
+    "rimraf": "^5.0.10"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
   }
 }
