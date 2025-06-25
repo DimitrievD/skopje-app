@@ -15,8 +15,7 @@ export declare class EventService {
     /**
      * Get events by creator
      */
-    static getEventsByCreator(creatorId: number): Promise<Event[]>;
-    /**
+    static getEventsByCreator(creatorId: number): Promise<Event[]>; /**
      * Get featured upcoming events for homepage
      */
     static getFeaturedEvents(limit?: number): Promise<any[]>;

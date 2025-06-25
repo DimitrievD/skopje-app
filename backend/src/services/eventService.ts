@@ -115,28 +115,24 @@ export class EventService {
         `, [creatorId]);
         
         return result.rows.map(this.mapEventWithLocation);
-    }
-
-    /**
+    }    /**
      * Get featured upcoming events for homepage
-     */
-    static async getFeaturedEvents(limit: number = 4): Promise<any[]> {
+     */    static async getFeaturedEvents(limit: number = 4): Promise<any[]> {
         const sql = `
             SELECT 
                 e.id,
                 e.name as title,
                 e.name as slug,
-                e.image_url as "imageUrl",
                 e.start_date,
+                e.end_date,
                 e.start_time,
-                e.start_date || 'T' || COALESCE(e.start_time, '00:00:00') || '.000Z' as "startDatetime",
-                COALESCE(l.name, e.location) as location_name
+                e.end_time,
+                e.description,
+                e.location,
+                e.image_url
             FROM events e
-            LEFT JOIN locations l ON e.location_id = l.id
-            WHERE e.status = 'active' 
-                AND e.start_date >= date('now')
-                AND e.is_featured = 1
-            ORDER BY e.start_date ASC, e.start_time ASC
+            WHERE e.start_date >= date('now')
+            ORDER BY e.start_date ASC
             LIMIT ?
         `;
         
@@ -146,10 +142,10 @@ export class EventService {
             id: event.id,
             title: event.title,
             slug: event.slug || `event-${event.id}`,
-            imageUrl: event.imageUrl || 'https://placehold.co/400x300/667eea/ffffff?text=Event',
-            startDatetime: event.startDatetime,
+            imageUrl: event.image_url || 'https://placehold.co/400x300/667eea/ffffff?text=Event',
+            startDatetime: event.start_date + 'T' + (event.start_time || '00:00:00') + '.000Z',
             location: {
-                name: event.location_name || 'TBA'
+                name: event.location || 'TBD'
             }
         }));
     }

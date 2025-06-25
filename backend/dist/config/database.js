@@ -51,6 +51,8 @@ if (isPostgres) {
     });
 }
 const query = async (text, params) => {
+    console.log(`🗄️ Database query: ${text.substring(0, 50)}...`);
+    console.log(`📊 Using database: ${isPostgres ? 'PostgreSQL' : 'SQLite'}`);
     if (isPostgres && pool) {
         const result = await pool.query(text, params);
         return result;

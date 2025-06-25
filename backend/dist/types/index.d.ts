@@ -1,10 +1,12 @@
 export interface UserPayload {
     id: number;
     role: string;
+    email: string;
 }
 export interface User {
     id: number;
     email: string;
+    username?: string;
     password?: string;
     role: string;
     first_name?: string;
@@ -92,6 +94,17 @@ export interface Event {
     locationInfo?: Location;
     created_at?: Date;
     updated_at?: Date;
+}
+export interface LocationEventsResponse {
+    location: {
+        id: number;
+        name: string;
+        address?: string;
+        description?: string;
+        category?: string;
+    };
+    events: Event[];
+    totalUpcomingEvents: number;
 }
 declare global {
     namespace Express {

@@ -1,8 +1,5 @@
 import { Request, Response } from 'express';
 export declare class AuthController {
-    /**
-     * Register a new user with email verification
-     */
     static register(req: Request, res: Response): Promise<Response<any, Record<string, any>>>;
     /**
      * Verify email with token
@@ -62,5 +59,9 @@ export declare class AuthController {
      * Exchange Google OAuth code for access token
      */
     static exchangeGoogleCode(req: Request, res: Response): Promise<Response<any, Record<string, any>>>;
+    /**
+     * Test endpoint to manually verify a user (for development only)
+     */
+    static manualVerifyEmail(req: Request, res: Response): Promise<Response<any, Record<string, any>>>;
 }
 //# sourceMappingURL=authController.d.ts.map

@@ -5,23 +5,24 @@ const express_validator_1 = require("express-validator");
 const authService_1 = require("../services/authService");
 const oauthService_1 = require("../services/oauthService");
 const config_1 = require("../config");
+const database_1 = require("../config/database");
 class AuthController {
-    /**
-     * Register a new user with email verification
-     */
     static async register(req, res) {
         try {
             const errors = (0, express_validator_1.validationResult)(req);
             if (!errors.isEmpty()) {
                 return res.status(400).json({ errors: errors.array() });
             }
-            const { email, password, firstName, lastName } = req.body;
-            const { user, message } = await authService_1.AuthService.registerWithEmailVerification(email, password, firstName, lastName);
+            const { email, password, firstName, lastName, username } = req.body;
+            const { user, message } = await authService_1.AuthService.registerWithEmailVerification(email, password, firstName, lastName, username);
             return res.status(201).json({ user, message });
         }
         catch (error) {
             console.error('Registration error:', error.message);
-            if (error.message === 'User already exists') {
+            // Handle specific validation errors
+            if (error.message === 'Email is already in use' ||
+                error.message === 'Username is already in use' ||
+                error.message === 'Both email and username are already in use') {
                 return res.status(400).json({ message: error.message });
             }
             return res.status(500).json({ message: 'Server error' });
@@ -110,7 +111,8 @@ class AuthController {
             const { user, token } = await authService_1.AuthService.loginEnhanced(email, password);
             // Set token as HTTP-only cookie
             res.cookie('token', token, config_1.config.cookieConfig);
-            return res.json(user);
+            // Return both user and token for frontend compatibility
+            return res.json({ user, token });
         }
         catch (error) {
             console.error('Login error:', error.message);
@@ -319,6 +321,27 @@ class AuthController {
         catch (error) {
             console.error('Error exchanging Google code:', error.message);
             return res.status(500).json({ message: 'OAuth code exchange failed' });
+        }
+    }
+    /**
+     * Test endpoint to manually verify a user (for development only)
+     */
+    static async manualVerifyEmail(req, res) {
+        try {
+            const { email } = req.body;
+            if (!email) {
+                return res.status(400).json({ message: 'Email is required' });
+            }
+            // Update user as verified
+            const result = await (0, database_1.query)('UPDATE users SET is_email_verified = 1 WHERE email = $1', [email]);
+            if (result.changes === 0) {
+                return res.status(404).json({ message: 'User not found' });
+            }
+            return res.json({ message: `Email ${email} has been manually verified.` });
+        }
+        catch (error) {
+            console.error('Manual verification error:', error.message);
+            return res.status(500).json({ message: 'Server error' });
         }
     }
 }

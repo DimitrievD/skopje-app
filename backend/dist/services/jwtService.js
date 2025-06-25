@@ -7,11 +7,12 @@ exports.JWTService = void 0;
 const jsonwebtoken_1 = __importDefault(require("jsonwebtoken"));
 const config_1 = require("../config");
 class JWTService {
-    /**
-     * Generate a JWT token for a user
-     */
     static generateToken(payload) {
-        return jsonwebtoken_1.default.sign(payload, config_1.config.jwtSecret, { expiresIn: '1d' });
+        return jsonwebtoken_1.default.sign(payload, config_1.config.jwtSecret, {
+            expiresIn: '7d',
+            issuer: 'yourskopje',
+            subject: payload.id.toString()
+        });
     }
     /**
      * Verify and decode a JWT token

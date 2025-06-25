@@ -9,7 +9,7 @@ class EmailService {
     /**
      * Initialize email transporter
      */ static initialize() {
-        if (process.env.SMTP_USER && process.env.SMTP_PASS) {
+        if (process.env.SMTP_USER && process.env.SMTP_PASS && process.env.SMTP_PASS !== 'REPLACE_WITH_NEW_APP_PASSWORD') {
             console.log('📧 Using real SMTP configuration for email sending');
             // Special configuration for Gmail
             const isGmail = (process.env.SMTP_HOST || '').includes('gmail.com');

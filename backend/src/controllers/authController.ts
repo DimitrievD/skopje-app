@@ -3,6 +3,7 @@ import { validationResult } from 'express-validator';
 import { AuthService } from '../services/authService';
 import { OAuthService } from '../services/oauthService';
 import { config } from '../config';
+import { query } from '../config/database';
 
 export class AuthController {    /**
      * Register a new user with email verification
@@ -20,13 +21,15 @@ export class AuthController {    /**
                 password, 
                 firstName, 
                 lastName, 
-                username
-            );
+                username            );
             
             return res.status(201).json({ user, message });
         } catch (error: any) {
             console.error('Registration error:', error.message);
-            if (error.message === 'Email already exists' || error.message === 'Username already exists') {
+            // Handle specific validation errors
+            if (error.message === 'Email is already in use' || 
+                error.message === 'Username is already in use' || 
+                error.message === 'Both email and username are already in use') {
                 return res.status(400).json({ message: error.message });
             }
             return res.status(500).json({ message: 'Server error' });
@@ -125,10 +128,12 @@ export class AuthController {    /**
                 return res.status(400).json({ errors: errors.array() });
             }            const { email, password } = req.body;
             const { user, token } = await AuthService.loginEnhanced(email, password);
+            
             // Set token as HTTP-only cookie
             res.cookie('token', token, config.cookieConfig);
             
-            return res.json(user);
+            // Return both user and token for frontend compatibility
+            return res.json({ user, token });
         } catch (error: any) {
             console.error('Login error:', error.message);
             if (error.message === 'Invalid credentials' || error.message === 'Please verify your email before logging in') {
@@ -360,6 +365,34 @@ export class AuthController {    /**
         } catch (error: any) {
             console.error('Error exchanging Google code:', error.message);
             return res.status(500).json({ message: 'OAuth code exchange failed' });
+        }
+    }
+
+    /**
+     * Test endpoint to manually verify a user (for development only)
+     */
+    static async manualVerifyEmail(req: Request, res: Response) {
+        try {
+            const { email } = req.body;
+
+            if (!email) {
+                return res.status(400).json({ message: 'Email is required' });
+            }
+
+            // Update user as verified
+            const result = await query(
+                'UPDATE users SET is_email_verified = 1 WHERE email = $1',
+                [email]
+            );
+
+            if (result.changes === 0) {
+                return res.status(404).json({ message: 'User not found' });
+            }
+
+            return res.json({ message: `Email ${email} has been manually verified.` });
+        } catch (error: any) {
+            console.error('Manual verification error:', error.message);
+            return res.status(500).json({ message: 'Server error' });
         }
     }
 }

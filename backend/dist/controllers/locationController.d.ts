@@ -25,6 +25,10 @@ export declare class LocationController {
      */
     static deleteLocation(req: Request, res: Response): Promise<void>;
     /**
+     * Get upcoming events for a specific location
+     */
+    static getLocationEvents(req: Request, res: Response): Promise<void>;
+    /**
      * Search locations
      */
     static searchLocations(req: Request, res: Response): Promise<void>;

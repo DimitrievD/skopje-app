@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Location } from './useEvents';
-
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:3001/api';
+import config from '../config';
 
 export const useLocations = () => {
     const [locations, setLocations] = useState<Location[]>([]);
@@ -12,7 +11,7 @@ export const useLocations = () => {
         try {
             setLoading(true);
             setError(null);
-            const response = await fetch(`${API_BASE_URL}/locations`);
+            const response = await fetch(`${config.apiUrl}/locations`);
             if (!response.ok) {
                 throw new Error('Failed to fetch locations');
             }
@@ -43,7 +42,7 @@ export const useLocationsWithEvents = () => {
         try {
             setLoading(true);
             setError(null);
-            const response = await fetch(`${API_BASE_URL}/locations/with-events`);
+            const response = await fetch(`${config.apiUrl}/locations/with-events`);
             if (!response.ok) {
                 throw new Error('Failed to fetch locations with events');
             }
@@ -84,7 +83,7 @@ export const useLocationMutations = () => {
             setLoading(true);
             setError(null);
 
-            const response = await fetch(`${API_BASE_URL}/locations`, {
+            const response = await fetch(`${config.apiUrl}/locations`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -112,7 +111,7 @@ export const useLocationMutations = () => {
             setLoading(true);
             setError(null);
 
-            const response = await fetch(`${API_BASE_URL}/locations/search?q=${encodeURIComponent(query)}`);
+            const response = await fetch(`${config.apiUrl}/locations/search?q=${encodeURIComponent(query)}`);
             if (!response.ok) {
                 throw new Error('Failed to search locations');
             }

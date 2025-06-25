@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { getMockData } from '../utils/mockData';
+import config from '../config';
 
 interface UseFetchResult<T> {
   data: T | null;
@@ -21,8 +22,7 @@ export function useFetch<T>(url: string): UseFetchResult<T> {
         setError(null);
         
         // Try to fetch from API first
-        const apiBaseUrl = process.env.REACT_APP_API_URL || 'http://localhost:5000';
-        const fullUrl = url.startsWith('http') ? url : `${apiBaseUrl}${url}`;
+        const fullUrl = url.startsWith('http') ? url : `${config.apiUrl.replace('/api', '')}${url}`;
         
         const response = await fetch(fullUrl);
         

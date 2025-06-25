@@ -1,18 +1,28 @@
 {
   "name": "backend",
   "version": "1.0.0",
-  "main": "dist/server.js",  "scripts": {
+  "main": "dist/server.js",
+  "scripts": {
     "start": "node dist/server.js",
     "build": "tsc",
-    "postbuild": "node init-db.js",
-    "dev": "tsc -w & nodemon dist/server.js",
+    "dev": "concurrently \"tsc -w\" \"nodemon dist/server.js\"",
     "dev:watch": "concurrently \"tsc -w\" \"nodemon dist/server.js\"",
     "clean": "rimraf dist",
     "prebuild": "npm run clean",
+    "script": "ts-node -r tsconfig-paths/register src/scripts/runner.ts",
+    "script:list": "npm run script",
+    "cleanup": "ts-node -r tsconfig-paths/register src/scripts/cleanup.ts",
+    "init-db": "npm run script init-db",
+    "populate-db": "npm run script populate-db",
+    "create-users": "npm run script create-users",
+    "migrate:username": "npm run script migrate-username",
+    "debug:db": "npm run script check-db",
+    "debug:schema": "npm run script check-schema",
+    "test:creds": "npm run script test-creds",
     "test": "echo \"Error: no test specified\" && exit 1",
-    "lint": "tslint --project tsconfig.json",
-    "type-check": "tsc --noEmit",
-    "init-db": "node init-db.js"
+    "lint": "eslint src/**/*.ts",
+    "lint:fix": "eslint src/**/*.ts --fix",
+    "type-check": "tsc --noEmit"
   },
   "dependencies": {
     "@types/nodemailer": "^6.4.17",
@@ -49,9 +59,14 @@
     "@types/passport-jwt": "^4.0.1",
     "@types/pg": "^8.10.4",
     "@types/uuid": "^9.0.5",
+    "@typescript-eslint/eslint-plugin": "^6.21.0",
+    "@typescript-eslint/parser": "^6.21.0",
     "concurrently": "^8.2.2",
+    "eslint": "^8.50.0",
     "nodemon": "^3.0.1",
     "rimraf": "^5.0.10",
+    "ts-node": "^10.9.1",
+    "tsconfig-paths": "^4.2.0",
     "typescript": "^5.2.2"
   }
 }

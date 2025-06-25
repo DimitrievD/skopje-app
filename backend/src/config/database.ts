@@ -21,9 +21,13 @@ if (isPostgres) {
 }
 
 export const query = async (text: string, params?: any[]): Promise<any> => {
+  console.log(`🗄️ Database query: ${text.substring(0, 50)}...`);
+  console.log(`📊 Using database: ${isPostgres ? 'PostgreSQL' : 'SQLite'}`);
+  
   if (isPostgres && pool) {
     const result = await pool.query(text, params);
-    return result;  } else {
+    return result;
+  } else {
     // Import SQLite only when needed
     const sqliteModule = await import('./sqlite');
     const result = await sqliteModule.query(text, params || []);

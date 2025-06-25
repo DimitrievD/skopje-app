@@ -1,4 +1,5 @@
 import axios from 'axios';
+import config from '../config';
 import {
     Item,
     Category,
@@ -10,10 +11,8 @@ import {
     ApiResponse
 } from '../types/seeAndDo';
 
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
-
 const api = axios.create({
-    baseURL: API_BASE_URL,
+    baseURL: config.apiUrl, // Use config for consistent API URL (http://localhost:5000/api)
     timeout: 10000,
     headers: {
         'Content-Type': 'application/json',

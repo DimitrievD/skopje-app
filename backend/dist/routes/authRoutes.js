@@ -16,6 +16,8 @@ router.post('/register', validators_1.registerValidator, authController_1.AuthCo
 router.post('/login', validators_1.loginValidator, authController_1.AuthController.login);
 router.post('/logout', authController_1.AuthController.logout);
 router.get('/me', middleware_1.protect, authController_1.AuthController.getProfile);
+// Test/development routes
+router.post('/manual-verify', authController_1.AuthController.manualVerifyEmail);
 // Email verification routes
 router.get('/verify-email', authController_1.AuthController.verifyEmail);
 router.post('/resend-verification', validators_1.resendVerificationValidator, authController_1.AuthController.resendEmailVerification);

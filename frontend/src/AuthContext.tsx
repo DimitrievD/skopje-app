@@ -34,22 +34,20 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     // Check if user is logged in on app start
     useEffect(() => {
         checkLoggedIn();
-    }, []);
-
-    const checkLoggedIn = async () => {
+    }, []);    const checkLoggedIn = async () => {
         try {
             const response = await authAPI.getProfile();
             setUser(response.data);
         } catch (error) {
-            console.log('User not logged in');
+            // User not logged in - this is expected behavior, don't log as error
             setUser(null);
         } finally {
             setLoading(false);
         }
-    };    const login = async (emailOrUsername: string, password: string): Promise<User> => {
+    };const login = async (emailOrUsername: string, password: string): Promise<User> => {
         try {
             const response = await authAPI.login(emailOrUsername, password);
-            const userData = response.data;
+            const userData = response.data.user; // Extract user from response data
             setUser(userData);
             return userData;
         } catch (error: any) {

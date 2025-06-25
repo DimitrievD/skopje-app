@@ -65,28 +65,32 @@ class HomePageService {
         const result = await (0, database_1.query)(`
             SELECT DISTINCT
                 e.id, e.name, e.description, e.start_date, e.end_date,
-                e.start_time, e.end_time, e.location, e.address,
-                e.price, e.currency, e.capacity, e.image_url, e.website_url,
-                e.creator_id, e.is_featured, e.status, e.created_at, e.updated_at
+                e.start_time, e.end_time, e.location, e.image_url,
+                e.creator_id, e.created_at
             FROM events e
-            WHERE e.status = 'active' 
-                AND e.start_date >= date('now')
-                AND (e.is_featured = 1 OR e.start_date <= date('now', '+7 days'))
-            ORDER BY e.is_featured DESC, e.start_date ASC
+            WHERE e.start_date >= date('now')
+            ORDER BY e.start_date ASC
             LIMIT ?
         `, [limit]);
         const events = Array.isArray(result.rows) ? result.rows : [];
-        // Get categories for each event separately
-        for (const event of events) {
-            const categoriesResult = await (0, database_1.query)(`
-                SELECT c.id, c.name, c.icon, c.color
-                FROM categories c
-                JOIN event_categories ec ON c.id = ec.category_id
-                WHERE ec.event_id = ?
-            `, [event.id]);
-            event.categories = Array.isArray(categoriesResult.rows) ? categoriesResult.rows : [];
-        }
-        return events;
+        // Transform events to match expected interface with defaults
+        return events.map((event) => ({
+            ...event,
+            start_date: event.start_date,
+            end_date: event.end_date,
+            start_time: event.start_time,
+            end_time: event.end_time,
+            location: event.location,
+            address: null,
+            price: null,
+            currency: 'EUR',
+            capacity: null,
+            image_url: null,
+            website_url: null,
+            is_featured: false,
+            status: 'active',
+            categories: []
+        }));
     }
     /**
      * Get all categories
@@ -104,17 +108,33 @@ class HomePageService {
         const result = await (0, database_1.query)(`
             SELECT 
                 e.id, e.name, e.description, e.start_date, e.end_date,
-                e.start_time, e.end_time, e.location, e.address,
-                e.price, e.currency, e.capacity, e.image_url, e.website_url,
-                e.creator_id, e.is_featured, e.status, e.created_at, e.updated_at
+                e.start_time, e.end_time, e.location, e.image_url,
+                e.creator_id, e.created_at
             FROM events e
-            WHERE e.status = 'active' 
-                AND e.start_date >= date('now')
+            WHERE e.start_date >= date('now')
                 AND e.start_date <= date('now', '+3 days')
-            ORDER BY e.start_date ASC, e.start_time ASC
+            ORDER BY e.start_date ASC
             LIMIT 10
         `);
-        return Array.isArray(result.rows) ? result.rows : [];
+        const events = Array.isArray(result.rows) ? result.rows : [];
+        // Transform events to match expected interface with defaults
+        return events.map((event) => ({
+            ...event,
+            start_date: event.start_date,
+            end_date: event.end_date,
+            start_time: event.start_time,
+            end_time: event.end_time,
+            location: event.location,
+            address: null,
+            price: null,
+            currency: 'EUR',
+            capacity: null,
+            image_url: null,
+            website_url: null,
+            is_featured: false,
+            status: 'active',
+            categories: []
+        }));
     }
 }
 exports.HomePageService = HomePageService;

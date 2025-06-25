@@ -4,7 +4,12 @@
   "description": "YourSkopje full-stack application",
   "scripts": {
     "build": "echo 'Building from root - this is handled by individual services'",
-    "start": "echo 'Use docker-compose up or individual service scripts'"
+    "start": "echo 'Use docker-compose up or individual service scripts'",
+    "setup:oauth": "scripts/setup/setup-oauth.bat",
+    "setup:render": "scripts/setup/setup-render.bat",
+    "dev:start": "scripts/dev/start-dev-public.bat",
+    "test:auth": "scripts/testing/test-auth.bat",
+    "cleanup": "scripts/cleanup.bat"
   },
   "devDependencies": {
     "concurrently": "^9.1.2",

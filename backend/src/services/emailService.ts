@@ -12,8 +12,8 @@ export class EmailService {
 
     /**
      * Initialize email transporter
-     */    static initialize() {        // Use real SMTP configuration if credentials are provided
-        if (process.env.SMTP_USER && process.env.SMTP_PASS) {
+     */    static initialize() {        // Use real SMTP configuration if credentials are provided and not using placeholder
+        if (process.env.SMTP_USER && process.env.SMTP_PASS && process.env.SMTP_PASS !== 'REPLACE_WITH_NEW_APP_PASSWORD') {
             console.log('📧 Using real SMTP configuration for email sending');
             
             // Special configuration for Gmail

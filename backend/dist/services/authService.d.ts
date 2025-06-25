@@ -3,11 +3,10 @@ export declare class AuthService {
     /**
      * Register a new user
      */
-    static register(email: string, password: string): Promise<Omit<User, 'password'>>;
-    /**
+    static register(email: string, password: string): Promise<Omit<User, 'password'>>; /**
      * Register a new user with email verification
      */
-    static registerWithEmailVerification(email: string, password: string, firstName?: string, lastName?: string): Promise<{
+    static registerWithEmailVerification(email: string, password: string, firstName?: string, lastName?: string, username?: string): Promise<{
         user: Omit<User, 'password'>;
         message: string;
     }>;
@@ -30,15 +29,13 @@ export declare class AuthService {
     static login(email: string, password: string): Promise<{
         user: Omit<User, 'password'>;
         token: string;
-    }>;
-    /**
-     * Login user (enhanced to check email verification)
+    }>; /**
+     * Login user (enhanced to check email verification and support email/username)
      */
-    static loginEnhanced(email: string, password: string): Promise<{
+    static loginEnhanced(emailOrUsername: string, password: string): Promise<{
         user: Omit<User, 'password'>;
         token: string;
-    }>;
-    /**
+    }>; /**
      * Get user by ID
      */
     static getUserById(id: number): Promise<Omit<User, 'password'> | null>;

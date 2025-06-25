@@ -29,6 +29,12 @@
     "start:original": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
+    "test:quick": "node scripts/quick-test.js",
+    "test:comprehensive": "node scripts/comprehensive-test.js",
+    "test:pages": "react-scripts test --testNamePattern=\"PageComponents\" --watchAll=false",
+    "test:api": "react-scripts test --testNamePattern=\"ApiIntegration\" --watchAll=false",
+    "test:e2e": "react-scripts test --testNamePattern=\"EndToEnd\" --watchAll=false",
+    "test:all": "react-scripts test --testNamePattern=\"(PageComponents|ApiIntegration|EndToEnd)\" --watchAll=false",
     "eject": "react-scripts eject",
     "debug": "node scripts/debug-frontend.js"
   },

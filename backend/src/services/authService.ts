@@ -38,43 +38,59 @@ export class AuthService {
         lastName?: string,
         username?: string
     ): Promise<{ user: Omit<User, 'password'>, message: string }> {
-        // Check if user already exists by email
-        const existingEmail = await query('SELECT * FROM users WHERE email = $1', [email]);
-        if (existingEmail.rows.length > 0) {
-            throw new Error('Email already exists');
-        }
-
-        // Check if username already exists (if provided)
-        if (username) {
-            const existingUsername = await query('SELECT * FROM users WHERE username = $1', [username]);
-            if (existingUsername.rows.length > 0) {
-                throw new Error('Username already exists');
-            }
+        // Check for existing email and username conflicts
+        const existingEmail = await query('SELECT id FROM users WHERE email = $1', [email]);
+        const existingUsername = username ? await query('SELECT id FROM users WHERE username = $1', [username]) : { rows: [] };
+        
+        const emailExists = existingEmail.rows.length > 0;
+        const usernameExists = existingUsername.rows.length > 0;
+        
+        // Provide specific error messages based on what already exists
+        if (emailExists && usernameExists) {
+            throw new Error('Both email and username are already in use');
+        } else if (emailExists) {
+            throw new Error('Email is already in use');
+        } else if (usernameExists) {
+            throw new Error('Username is already in use');
         }
 
         // Hash password
         const salt = await bcrypt.genSalt(10);
         const hashedPassword = await bcrypt.hash(password, salt);
 
-        // Create user with unverified email
+        // Check if this should be auto-verified (admin/creator accounts)
+        const privilegedEmails = ['admin@yourskopje.com', 'creator@example.com'];
+        const shouldAutoVerify = privilegedEmails.includes(email);
+
+        // Create user with verification status and username support
         const newUserResult = await query(
-            'INSERT INTO users (email, username, password, first_name, last_name, is_email_verified) VALUES ($1, $2, $3, $4, $5, false) RETURNING id, email, username, role, first_name, last_name, is_email_verified, created_at',
-            [email, username || null, hashedPassword, firstName || null, lastName || null]
+            'INSERT INTO users (email, username, password, first_name, last_name, is_email_verified) VALUES ($1, $2, $3, $4, $5, $6) RETURNING id, email, username, role, first_name, last_name, is_email_verified, created_at',
+            [email, username || null, hashedPassword, firstName || null, lastName || null, shouldAutoVerify]
         );
         
         const user = newUserResult.rows[0];
 
-        // Generate email verification token
+        if (shouldAutoVerify) {
+            // For privileged accounts, skip email verification
+            console.log(`Auto-verified privileged account during registration: ${email}`);
+            return {
+                user,
+                message: 'Registration successful! Privileged account auto-verified.'
+            };
+        }        // Generate email verification token
         const token = uuidv4();
         const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000); // 24 hours from now
 
         await query(
             'INSERT INTO email_verification_tokens (user_id, token, expires_at) VALUES ($1, $2, $3)',
-            [user.id, token, expiresAt]
-        );
-
-        // Send verification email
-        await EmailService.sendEmailVerification(email, token, firstName);
+            [user.id, token, expiresAt.toISOString()]
+        );// Send verification email
+        try {
+            await EmailService.sendEmailVerification(email, token, firstName);
+        } catch (emailError: any) {
+            console.error('Failed to send verification email:', emailError.message);
+            // Continue with registration even if email fails
+        }
 
         return {
             user,
@@ -85,13 +101,12 @@ export class AuthService {
     /**
      * Verify email with token
      */
-    static async verifyEmail(token: string): Promise<{ user: Omit<User, 'password'>, message: string }> {
-        // Find valid token
+    static async verifyEmail(token: string): Promise<{ user: Omit<User, 'password'>, message: string }> {        // Find valid token
         const tokenResult = await query(`
             SELECT evt.*, u.email, u.first_name 
             FROM email_verification_tokens evt
             JOIN users u ON evt.user_id = u.id
-            WHERE evt.token = $1 AND evt.expires_at > NOW()
+            WHERE evt.token = $1 AND evt.expires_at > datetime('now')
         `, [token]);
 
         if (tokenResult.rows.length === 0) {
@@ -113,10 +128,13 @@ export class AuthService {
         const user = await this.getUserById(tokenData.user_id);
         if (!user) {
             throw new Error('User not found');
+        }        // Send welcome email
+        try {
+            await EmailService.sendWelcomeEmail(tokenData.email, tokenData.first_name);
+        } catch (emailError: any) {
+            console.error('Failed to send welcome email:', emailError.message);
+            // Continue even if welcome email fails
         }
-
-        // Send welcome email
-        await EmailService.sendWelcomeEmail(tokenData.email, tokenData.first_name);
 
         return {
             user,
@@ -141,19 +159,20 @@ export class AuthService {
         }
 
         // Delete any existing tokens for this user
-        await query('DELETE FROM email_verification_tokens WHERE user_id = $1', [user.id]);
-
-        // Generate new token
+        await query('DELETE FROM email_verification_tokens WHERE user_id = $1', [user.id]);        // Generate new token
         const token = uuidv4();
         const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000); // 24 hours from now
 
         await query(
             'INSERT INTO email_verification_tokens (user_id, token, expires_at) VALUES ($1, $2, $3)',
-            [user.id, token, expiresAt]
-        );
-
-        // Send verification email
-        await EmailService.sendEmailVerification(email, token, user.first_name);
+            [user.id, token, expiresAt.toISOString()]
+        );// Send verification email
+        try {
+            await EmailService.sendEmailVerification(email, token, user.first_name);
+        } catch (emailError: any) {
+            console.error('Failed to send verification email:', emailError.message);
+            throw new Error('Failed to send verification email. Please try again later.');
+        }
 
         return {
             message: 'Verification email sent! Please check your email.'
@@ -186,11 +205,17 @@ export class AuthService {
      * Login user (enhanced to check email verification and support email/username)
      */
     static async loginEnhanced(emailOrUsername: string, password: string): Promise<{ user: Omit<User, 'password'>, token: string }> {
-        // Find user by email or username
+        console.log(`🔍 Login attempt for: ${emailOrUsername}`);
+          // Find user by email OR username
         const userResult = await query(
-            'SELECT * FROM users WHERE email = $1 OR username = $1', 
-            [emailOrUsername]
+            'SELECT * FROM users WHERE email = $1 OR username = $2', 
+            [emailOrUsername, emailOrUsername]
         );
+        
+        console.log(`👥 Users found: ${userResult.rows.length}`);
+        if (userResult.rows.length > 0) {
+            console.log(`📧 Found user: ${userResult.rows[0].email}, username: ${userResult.rows[0].username}`);
+        }
         
         if (userResult.rows.length === 0) {
             throw new Error('Invalid credentials');
@@ -200,12 +225,11 @@ export class AuthService {
 
         // Check password
         const isMatch = await bcrypt.compare(password, user.password);
+        console.log(`🔐 Password match: ${isMatch}`);
         if (!isMatch) {
             throw new Error('Invalid credentials');
-        }
-
-        // Check if email is verified (skip for demo accounts)
-        const demoAccounts = [
+        }        // Check if email is verified (skip for admin/creator accounts and demo accounts)
+        const privilegedAccounts = [
             'admin@yourskopje.com',
             'creator@example.com', 
             'admin',
@@ -214,10 +238,18 @@ export class AuthService {
             'test3@example.com',
             'test4@example.com'
         ];
+          const isPrivilegedAccount = privilegedAccounts.includes(user.email) ||
+                                  user.role === 'admin' ||
+                                  user.role === 'creator';
         
-        const isDemoAccount = demoAccounts.includes(user.email) || demoAccounts.includes(user.username);
+        // Auto-verify admin/creator accounts if they're not already verified
+        if (!user.is_email_verified && isPrivilegedAccount) {
+            await query('UPDATE users SET is_email_verified = true WHERE id = $1', [user.id]);
+            user.is_email_verified = true;
+            console.log(`Auto-verified privileged account: ${user.email}`);
+        }
         
-        if (!user.is_email_verified && !isDemoAccount) {
+        if (!user.is_email_verified && !isPrivilegedAccount) {
             throw new Error('Please verify your email before logging in');
         }
 
@@ -234,7 +266,7 @@ export class AuthService {
      */
     static async getUserById(id: number): Promise<Omit<User, 'password'> | null> {
         const userResult = await query(
-            'SELECT id, email, username, role, first_name, last_name, avatar_url, is_email_verified, created_at FROM users WHERE id = $1', 
+            'SELECT id, email, role, first_name, last_name, avatar_url, is_email_verified, created_at FROM users WHERE id = $1', 
             [id]
         );
         if (userResult.rows.length === 0) {
@@ -262,16 +294,18 @@ export class AuthService {
         await query('DELETE FROM password_reset_tokens WHERE user_id = $1', [user.id]);
 
         // Generate reset token
-        const token = uuidv4();
-        const expiresAt = new Date(Date.now() + 60 * 60 * 1000); // 1 hour from now
+        const token = uuidv4();        const expiresAt = new Date(Date.now() + 60 * 60 * 1000); // 1 hour from now
 
         await query(
             'INSERT INTO password_reset_tokens (user_id, token, expires_at) VALUES ($1, $2, $3)',
-            [user.id, token, expiresAt]
-        );
-
-        // Send reset email
-        await EmailService.sendPasswordReset(email, token, user.first_name);
+            [user.id, token, expiresAt.toISOString()]
+        );// Send reset email
+        try {
+            await EmailService.sendPasswordReset(email, token, user.first_name);
+        } catch (emailError: any) {
+            console.error('Failed to send password reset email:', emailError.message);
+            // Don't reveal email service failure for security
+        }
 
         return {
             message: 'If an account with that email exists, you will receive password reset instructions.'
@@ -281,13 +315,12 @@ export class AuthService {
     /**
      * Reset password with token
      */
-    static async resetPassword(token: string, newPassword: string): Promise<{ message: string }> {
-        // Find valid token
+    static async resetPassword(token: string, newPassword: string): Promise<{ message: string }> {        // Find valid token
         const tokenResult = await query(`
             SELECT prt.*, u.email 
             FROM password_reset_tokens prt
             JOIN users u ON prt.user_id = u.id
-            WHERE prt.token = $1 AND prt.expires_at > NOW() AND prt.used_at IS NULL
+            WHERE prt.token = $1 AND prt.expires_at > datetime('now') AND prt.used_at IS NULL
         `, [token]);
 
         if (tokenResult.rows.length === 0) {
@@ -304,11 +337,9 @@ export class AuthService {
         await query(
             'UPDATE users SET password = $1 WHERE id = $2',
             [hashedPassword, tokenData.user_id]
-        );
-
-        // Mark token as used
+        );        // Mark token as used
         await query(
-            'UPDATE password_reset_tokens SET used_at = NOW() WHERE token = $1',
+            'UPDATE password_reset_tokens SET used_at = datetime(\'now\') WHERE token = $1',
             [token]
         );
 

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useRippleEffect } from '../../hooks/useAnimations';
+import { authAPI } from '../../services/apiService';
 import styles from './OAuthLogin.module.css';
 
 interface OAuthLoginProps {
@@ -9,12 +10,12 @@ interface OAuthLoginProps {
 
 const OAuthLogin: React.FC<OAuthLoginProps> = ({ onSuccess, onError }) => {
     const [loading, setLoading] = useState(false);
-    const { ref: buttonRef, createRipple } = useRippleEffect<HTMLButtonElement>();const handleGoogleLogin = async () => {
+    const { ref: buttonRef, createRipple } = useRippleEffect<HTMLButtonElement>();    const handleGoogleLogin = async () => {
         setLoading(true);
         try {
-            // Get Google Auth URL
-            const response = await fetch('/api/auth/google/url');
-            const { authUrl } = await response.json();
+            // Get Google Auth URL using the configured API service
+            const response = await authAPI.getGoogleAuthUrl();
+            const { authUrl } = response.data;
             
             // Open popup window for OAuth
             const popup = window.open(

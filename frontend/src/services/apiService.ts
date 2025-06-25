@@ -3,7 +3,7 @@ import config from '../config';
 
 // Create axios instance with base configuration
 const api = axios.create({
-    baseURL: config.apiUrl, // Use config for API URL
+    baseURL: config.apiUrl, // Use config for API URL (http://localhost:5000/api)
     withCredentials: true, // IMPORTANT: this sends the cookie
     timeout: 10000, // 10 second timeout
 });
@@ -28,8 +28,11 @@ api.interceptors.response.use(
     (error: AxiosError) => {
         // Handle common errors
         if (error.response?.status === 401) {
-            // Unauthorized - redirect to login if needed
-            console.warn('Unauthorized request');
+            // Don't log 401 errors for /auth/me as they're expected when not logged in
+            const isAuthMeRequest = error.config?.url?.includes('/auth/me');
+            if (!isAuthMeRequest) {
+                console.warn('Unauthorized request');
+            }
         } else if (error.response?.status === 403) {
             // Forbidden
             console.warn('Forbidden request');

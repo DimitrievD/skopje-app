@@ -98,15 +98,9 @@ const HomePage: React.FC = () => {
     };    useEffect(() => {
         fetchHomePageData();
         fetchNewHomePageData();
-    }, []);
-
-    const fetchHomePageData = async () => {
+    }, []);    const fetchHomePageData = async () => {
         try {
-            const response = await fetch('/api/homepage');
-            if (!response.ok) {
-                throw new Error('Failed to fetch homepage data');
-            }
-            const homePageData = await response.json();
+            const homePageData = await homepageApi.getHomepageData();
             setData(homePageData);
         } catch (err) {
             setError(err instanceof Error ? err.message : 'An error occurred');
