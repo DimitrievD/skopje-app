@@ -1,11 +1,13 @@
 export interface UserPayload {
     id: number;
     role: string;
+    email: string; // Added for better token context
 }
 
 export interface User {
     id: number;
     email: string;
+    username?: string; // Added username field
     password?: string; // nullable for OAuth users
     role: string;
     first_name?: string;
@@ -99,6 +101,18 @@ export interface Event {
     locationInfo?: Location;
     created_at?: Date;
     updated_at?: Date;
+}
+
+export interface LocationEventsResponse {
+    location: {
+        id: number;
+        name: string;
+        address?: string;
+        description?: string;
+        category?: string;
+    };
+    events: Event[];
+    totalUpcomingEvents: number;
 }
 
 // Add 'user' property to Express Request type

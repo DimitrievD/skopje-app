@@ -4,7 +4,7 @@ import { useAuth } from '../AuthContext';
 import OAuthLogin from '../components/OAuthLogin/OAuthLogin';
 
 const LoginPage: React.FC = () => {
-    const [email, setEmail] = useState('');
+    const [emailOrUsername, setEmailOrUsername] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
@@ -25,7 +25,7 @@ const LoginPage: React.FC = () => {
         setLoading(true);
 
         try {
-            await login(email, password);
+            await login(emailOrUsername, password);
             navigate('/'); // Navigate to home after successful login
         } catch (err: any) {
             setError(err.message || 'Failed to log in. Please check your credentials.');
@@ -57,16 +57,16 @@ const LoginPage: React.FC = () => {
                 fontSize: 'clamp(1.25rem, 2.5vw, 1.5rem)'
             }}>Login to YourSkopje</h2>
             
-            <form onSubmit={handleSubmit}>
-                <div style={{ marginBottom: '1rem' }}>
+            <form onSubmit={handleSubmit}>                <div style={{ marginBottom: '1rem' }}>
                     <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 'bold' }}>
-                        Email
+                        Email or Username
                     </label>                    <input 
-                        type="email" 
-                        value={email} 
-                        onChange={(e) => setEmail(e.target.value)} 
+                        type="text" 
+                        value={emailOrUsername} 
+                        onChange={(e) => setEmailOrUsername(e.target.value)} 
                         required 
                         disabled={loading}
+                        placeholder="Enter your email or username"
                         style={{
                             width: '100%',
                             padding: 'clamp(0.625rem, 1.5vw, 0.75rem)',
@@ -76,7 +76,7 @@ const LoginPage: React.FC = () => {
                             minHeight: '44px'
                         }}
                     />
-                </div>                <div style={{ marginBottom: '1rem' }}>
+                </div><div style={{ marginBottom: '1rem' }}>
                     <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 'bold' }}>
                         Password
                     </label>

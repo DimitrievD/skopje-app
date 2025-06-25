@@ -28,16 +28,28 @@ export class AuthService {
         console.log('Insert result:', newUserResult);
         
         return newUserResult.rows[0];
-    }
-
-    /**
+    }    /**
      * Register a new user with email verification
      */
-    static async registerWithEmailVerification(email: string, password: string, firstName?: string, lastName?: string): Promise<{ user: Omit<User, 'password'>, message: string }> {
-        // Check if user already exists
-        const existingUser = await query('SELECT * FROM users WHERE email = $1', [email]);
-        if (existingUser.rows.length > 0) {
-            throw new Error('User already exists');
+    static async registerWithEmailVerification(
+        email: string, 
+        password: string, 
+        firstName?: string, 
+        lastName?: string,
+        username?: string
+    ): Promise<{ user: Omit<User, 'password'>, message: string }> {
+        // Check if user already exists by email
+        const existingEmail = await query('SELECT * FROM users WHERE email = $1', [email]);
+        if (existingEmail.rows.length > 0) {
+            throw new Error('Email already exists');
+        }
+
+        // Check if username already exists (if provided)
+        if (username) {
+            const existingUsername = await query('SELECT * FROM users WHERE username = $1', [username]);
+            if (existingUsername.rows.length > 0) {
+                throw new Error('Username already exists');
+            }
         }
 
         // Hash password
@@ -46,8 +58,8 @@ export class AuthService {
 
         // Create user with unverified email
         const newUserResult = await query(
-            'INSERT INTO users (email, password, first_name, last_name, is_email_verified) VALUES ($1, $2, $3, $4, false) RETURNING id, email, role, first_name, last_name, is_email_verified, created_at',
-            [email, hashedPassword, firstName || null, lastName || null]
+            'INSERT INTO users (email, username, password, first_name, last_name, is_email_verified) VALUES ($1, $2, $3, $4, $5, false) RETURNING id, email, username, role, first_name, last_name, is_email_verified, created_at',
+            [email, username || null, hashedPassword, firstName || null, lastName || null]
         );
         
         const user = newUserResult.rows[0];
@@ -164,22 +176,22 @@ export class AuthService {
         const isMatch = await bcrypt.compare(password, user.password);
         if (!isMatch) {
             throw new Error('Invalid credentials');
-        }
-
-        // Generate token
-        const payload: UserPayload = { id: user.id, role: user.role };
-        const token = JWTService.generateToken(payload);        // Return user without password
+        }        // Generate token
+        const payload: UserPayload = { id: user.id, role: user.role, email: user.email };
+        const token = JWTService.generateToken(payload);// Return user without password
         const { password: _, ...userWithoutPassword } = user;
         
         return { user: userWithoutPassword, token };
-    }
-
-    /**
-     * Login user (enhanced to check email verification)
+    }    /**
+     * Login user (enhanced to check email verification and support email/username)
      */
-    static async loginEnhanced(email: string, password: string): Promise<{ user: Omit<User, 'password'>, token: string }> {
-        // Find user
-        const userResult = await query('SELECT * FROM users WHERE email = $1', [email]);
+    static async loginEnhanced(emailOrUsername: string, password: string): Promise<{ user: Omit<User, 'password'>, token: string }> {
+        // Find user by email or username
+        const userResult = await query(
+            'SELECT * FROM users WHERE email = $1 OR username = $1', 
+            [emailOrUsername]
+        );
+        
         if (userResult.rows.length === 0) {
             throw new Error('Invalid credentials');
         }
@@ -190,7 +202,9 @@ export class AuthService {
         const isMatch = await bcrypt.compare(password, user.password);
         if (!isMatch) {
             throw new Error('Invalid credentials');
-        }        // Check if email is verified (skip for demo accounts)
+        }
+
+        // Check if email is verified (skip for demo accounts)
         const demoAccounts = [
             'admin@yourskopje.com',
             'creator@example.com', 
@@ -201,27 +215,28 @@ export class AuthService {
             'test4@example.com'
         ];
         
-        const isDemoAccount = demoAccounts.includes(user.email);
+        const isDemoAccount = demoAccounts.includes(user.email) || demoAccounts.includes(user.username);
         
         if (!user.is_email_verified && !isDemoAccount) {
             throw new Error('Please verify your email before logging in');
         }
 
         // Generate token
-        const payload: UserPayload = { id: user.id, role: user.role };
+        const payload: UserPayload = { id: user.id, role: user.role, email: user.email };
         const token = JWTService.generateToken(payload);
 
         // Return user without password
         const { password: _, ...userWithoutPassword } = user;
         
         return { user: userWithoutPassword, token };
-    }
-
-    /**
+    }    /**
      * Get user by ID
      */
     static async getUserById(id: number): Promise<Omit<User, 'password'> | null> {
-        const userResult = await query('SELECT id, email, role, created_at FROM users WHERE id = $1', [id]);
+        const userResult = await query(
+            'SELECT id, email, username, role, first_name, last_name, avatar_url, is_email_verified, created_at FROM users WHERE id = $1', 
+            [id]
+        );
         if (userResult.rows.length === 0) {
             return null;
         }

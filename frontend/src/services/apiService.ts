@@ -44,11 +44,11 @@ api.interceptors.response.use(
 
 // API service methods
 export const authAPI = {
-    login: (email: string, password: string) => 
-        api.post('/auth/login', { email, password }),
+    login: (emailOrUsername: string, password: string) => 
+        api.post('/auth/login', { email: emailOrUsername, password }),
     
-    register: (email: string, password: string, firstName?: string, lastName?: string) => 
-        api.post('/auth/register', { email, password, firstName, lastName }),
+    register: (email: string, password: string, firstName?: string, lastName?: string, username?: string) => 
+        api.post('/auth/register', { email, password, firstName, lastName, username }),
     
     logout: () => 
         api.post('/auth/logout'),

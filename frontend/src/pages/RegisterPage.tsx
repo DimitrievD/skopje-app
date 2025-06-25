@@ -4,6 +4,7 @@ import { authAPI } from '../services/apiService';
 
 const RegisterPage: React.FC = () => {
     const [email, setEmail] = useState('');
+    const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');
     const [firstName, setFirstName] = useState('');
@@ -34,9 +35,10 @@ const RegisterPage: React.FC = () => {
         setLoading(true);
 
         try {
-            const response = await authAPI.register(email, password, firstName, lastName);
+            const response = await authAPI.register(email, password, firstName, lastName, username);
             setSuccess(response.data.message || 'Registration successful! Please check your email to verify your account.');
             setEmail('');
+            setUsername('');
             setPassword('');
             setConfirmPassword('');
             setFirstName('');
@@ -70,6 +72,20 @@ const RegisterPage: React.FC = () => {
                     textAlign: 'center'
                 }}>
                     {success}
+                </div>
+            )}
+
+            {error && (
+                <div style={{ 
+                    color: 'red', 
+                    marginBottom: '1rem',
+                    padding: '0.75rem',
+                    backgroundColor: '#f8d7da',
+                    border: '1px solid #f5c6cb',
+                    borderRadius: '4px',
+                    textAlign: 'center'
+                }}>
+                    {error}
                 </div>
             )}
 
@@ -131,7 +147,35 @@ const RegisterPage: React.FC = () => {
                             fontSize: '1rem'
                         }}
                     />
-                </div>                <div style={{ marginBottom: '1rem' }}>
+                </div>
+
+                <div style={{ marginBottom: '1rem' }}>
+                    <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 'bold' }}>
+                        Username <span style={{ fontSize: '0.9rem', color: '#666' }}>(Optional - for login)</span>
+                    </label>
+                    <input 
+                        type="text" 
+                        value={username} 
+                        onChange={(e) => setUsername(e.target.value)} 
+                        disabled={loading}
+                        placeholder="alphanumeric and underscore only"
+                        pattern="^[a-zA-Z0-9_]+$"
+                        minLength={3}
+                        maxLength={50}
+                        style={{
+                            width: '100%',
+                            padding: '0.75rem',
+                            border: '1px solid #ddd',
+                            borderRadius: '4px',
+                            fontSize: '1rem'
+                        }}
+                    />
+                    <small style={{ color: '#666', fontSize: '0.8rem' }}>
+                        Choose a username to login with instead of email
+                    </small>
+                </div>
+
+                <div style={{ marginBottom: '1rem' }}>
                     <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 'bold' }}>
                         Password *
                     </label>
@@ -214,19 +258,6 @@ const RegisterPage: React.FC = () => {
                         </button>
                     </div>
                 </div>
-
-                {error && (
-                    <div style={{ 
-                        color: 'red', 
-                        marginBottom: '1rem',
-                        padding: '0.5rem',
-                        backgroundColor: '#fee',
-                        border: '1px solid #fcc',
-                        borderRadius: '4px'
-                    }}>
-                        {error}
-                    </div>
-                )}
 
                 <button 
                     type="submit" 

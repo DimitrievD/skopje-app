@@ -4,8 +4,7 @@ import { AuthService } from '../services/authService';
 import { OAuthService } from '../services/oauthService';
 import { config } from '../config';
 
-export class AuthController {
-    /**
+export class AuthController {    /**
      * Register a new user with email verification
      */
     static async register(req: Request, res: Response) {
@@ -15,13 +14,19 @@ export class AuthController {
                 return res.status(400).json({ errors: errors.array() });
             }
 
-            const { email, password, firstName, lastName } = req.body;
-            const { user, message } = await AuthService.registerWithEmailVerification(email, password, firstName, lastName);
+            const { email, password, firstName, lastName, username } = req.body;
+            const { user, message } = await AuthService.registerWithEmailVerification(
+                email, 
+                password, 
+                firstName, 
+                lastName, 
+                username
+            );
             
             return res.status(201).json({ user, message });
         } catch (error: any) {
             console.error('Registration error:', error.message);
-            if (error.message === 'User already exists') {
+            if (error.message === 'Email already exists' || error.message === 'Username already exists') {
                 return res.status(400).json({ message: error.message });
             }
             return res.status(500).json({ message: 'Server error' });

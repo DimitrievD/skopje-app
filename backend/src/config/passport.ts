@@ -28,7 +28,10 @@ passport.use(new JwtStrategy({
     algorithms: ['HS256']
 }, async (payload: UserPayload, done) => {
     try {
-        const userResult = await query('SELECT id, email, role, first_name, last_name, avatar_url, is_email_verified FROM users WHERE id = $1', [payload.id]);
+        const userResult = await query(
+            'SELECT id, email, username, role, first_name, last_name, avatar_url, is_email_verified FROM users WHERE id = $1', 
+            [payload.id]
+        );
         
         if (userResult.rows.length > 0) {
             return done(null, userResult.rows[0]);
@@ -113,7 +116,10 @@ passport.serializeUser((user: any, done) => {
 // Deserialize user from session
 passport.deserializeUser(async (id: number, done) => {
     try {
-        const userResult = await query('SELECT id, email, role, first_name, last_name, avatar_url, is_email_verified FROM users WHERE id = $1', [id]);
+        const userResult = await query(
+            'SELECT id, email, username, role, first_name, last_name, avatar_url, is_email_verified FROM users WHERE id = $1', 
+            [id]
+        );
         
         if (userResult.rows.length > 0) {
             done(null, userResult.rows[0]);

@@ -4,21 +4,26 @@ import { useAuth } from '../AuthContext';
 
 interface ProtectedRouteProps {
     allowedRoles?: string[];
+    redirectTo?: string;
 }
 
-const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ allowedRoles }) => {
+const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ allowedRoles, redirectTo = "/login" }) => {
     const { user, loading } = useAuth();
 
     if (loading) {
-        return <div>Loading...</div>; // Or a spinner component
+        return (
+            <div className="flex items-center justify-center min-h-screen">
+                <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-blue-600"></div>
+            </div>
+        );
     }
 
     if (!user) {
-        return <Navigate to="/login" replace />;
+        return <Navigate to={redirectTo} replace />;
     }
     
     if (allowedRoles && !allowedRoles.includes(user.role)) {
-        return <Navigate to="/" replace />; // Or a custom "Access Denied" page
+        return <Navigate to="/unauthorized" replace />;
     }
 
     return <Outlet />;

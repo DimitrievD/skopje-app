@@ -138,6 +138,44 @@ export class LocationController {
     }
 
     /**
+     * Get upcoming events for a specific location
+     */
+    static async getLocationEvents(req: Request, res: Response): Promise<void> {
+        try {
+            const id = parseInt(req.params.id);
+            const limit = parseInt(req.query.limit as string) || 5;
+            
+            const location = await LocationService.getLocationById(id);
+            
+            if (!location) {
+                res.status(404).json({ error: 'Location not found' });
+                return;
+            }
+
+            // Get upcoming events for this location
+            const upcomingEvents = location.events
+                ?.filter(event => new Date(event.start_date) >= new Date())
+                ?.sort((a, b) => new Date(a.start_date).getTime() - new Date(b.start_date).getTime())
+                ?.slice(0, limit) || [];
+
+            res.json({
+                location: {
+                    id: location.id,
+                    name: location.name,
+                    address: location.address,
+                    description: location.description,
+                    category: location.category
+                },
+                events: upcomingEvents,
+                totalUpcomingEvents: location.events?.filter(event => new Date(event.start_date) >= new Date()).length || 0
+            });
+        } catch (error) {
+            console.error('Error getting location events:', error);
+            res.status(500).json({ error: 'Failed to retrieve location events' });
+        }
+    }
+
+    /**
      * Search locations
      */
     static async searchLocations(req: Request, res: Response): Promise<void> {

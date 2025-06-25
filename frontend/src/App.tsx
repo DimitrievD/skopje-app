@@ -22,7 +22,7 @@ import HelpPage from './pages/HelpPage/HelpPage';
 import TestApiPage from './pages/TestApiPage';
 import EventDetailsPage from './pages/EventDetailsPage/EventDetailsPage';
 import ProtectedRoute from './components/ProtectedRoute';
-import ConditionalEventRoute from './components/ConditionalEventRoute';
+// import ConditionalEventRoute from './components/ConditionalEventRoute'; // No longer needed with role-based routing
 import { AuthProvider } from './AuthContext';
 import styles from './App.module.css';
 import AnalyticsDashboard from './pages/AnalyticsDashboard/AnalyticsDashboard';
@@ -38,6 +38,7 @@ import OAuthTestPage from './pages/OAuthTestPage';
 // New article pages
 import ArticlesPage from './pages/ArticlesPage';
 import ArticlePage from './pages/ArticlePage';
+import UnauthorizedPage from './pages/UnauthorizedPage';
 
 function App() {
   return (
@@ -55,6 +56,7 @@ function App() {
                         <Route path="/verify-email" element={<EmailVerificationPage />} />
                         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
                         <Route path="/reset-password" element={<ResetPasswordPage />} />
+                        <Route path="/unauthorized" element={<UnauthorizedPage />} />
                         <Route path="/calendar" element={<CalendarPage />} />
                         <Route path="/event/:id" element={<EventDetailsPage />} />
                         
@@ -83,20 +85,18 @@ function App() {
                         <Route path="/help" element={<HelpPage />} />
                         
                         {/* Protected Routes - Require Authentication */}
-                        <Route element={<ProtectedRoute allowedRoles={['user', 'creator']} />}>
+                        <Route element={<ProtectedRoute allowedRoles={['user', 'admin', 'creator']} />}>
                             <Route path="/my-events" element={<MyEventsPage />} />
                         </Route>
                         
-                        {/* Event Creation Route - Environment-aware access control */}
-                        <Route path="/create-event" element={
-                            <ConditionalEventRoute>
-                                <CreateEventPage />
-                            </ConditionalEventRoute>
-                        } />
+                        {/* Creator/Admin Only Routes */}
+                        <Route element={<ProtectedRoute allowedRoles={['creator', 'admin']} />}>
+                            <Route path="/create-event" element={<CreateEventPage />} />
+                        </Route>
 
-                        {/* Admin Analytics Route */}
-                        <Route path="/admin" element={<ProtectedRoute allowedRoles={['creator', 'admin']} />}>
-                            <Route path="analytics" element={<AnalyticsDashboard />} />
+                        {/* Admin Only Routes */}
+                        <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
+                            <Route path="/admin/analytics" element={<AnalyticsDashboard />} />
                         </Route>
 
                         {/* 404 Route */}

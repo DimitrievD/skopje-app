@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../AuthContext';
 import { useI18n } from '../../hooks/useI18n';
 import LanguageSwitcher from '../LanguageSwitcher';
+import { RoleGuard } from '../RoleGuard';
 import styles from './Header.module.css';
 
 // Try to import the logo image, with fallback handling
@@ -15,7 +16,7 @@ try {
 }
 
 const Header: React.FC = () => {
-    const { user, logout, loading, canCreateEvents } = useAuth();
+    const { user, logout, loading } = useAuth();
     const { t } = useI18n();
     const navigate = useNavigate();
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -139,26 +140,25 @@ const Header: React.FC = () => {
                                 </Link>
                             </>
                         )}
-                        
-                        {user ? (
+                          {user ? (
                             <>
-                                {canCreateEvents() && (
-                                    <>                                        <Link 
-                                            to="/create-event" 
-                                            className={`${styles.navLink} micro-interaction hover-wiggle`}
-                                            onClick={handleRippleClick}
-                                        >
-                                            {t('common.createEvent')}
-                                        </Link>
-                                        <Link 
-                                            to="/my-events" 
-                                            className={`${styles.navLink} micro-interaction hover-heartbeat`}
-                                            onClick={handleRippleClick}
-                                        >
-                                            {t('common.myEvents')}
-                                        </Link>
-                                    </>
-                                )}                                <span className={`${styles.userGreeting} animate-text-reveal`}>
+                                <RoleGuard allowedRoles={['admin', 'creator']}>
+                                    <Link 
+                                        to="/create-event" 
+                                        className={`${styles.navLink} micro-interaction hover-wiggle`}
+                                        onClick={handleRippleClick}
+                                    >
+                                        {t('common.createEvent')}
+                                    </Link>
+                                    <Link 
+                                        to="/my-events" 
+                                        className={`${styles.navLink} micro-interaction hover-heartbeat`}
+                                        onClick={handleRippleClick}
+                                    >                                        {t('common.myEvents')}
+                                    </Link>
+                                </RoleGuard>
+                                
+                                <span className={`${styles.userGreeting} animate-text-reveal`}>
                                     {t('header.greeting', { name: user.email })}
                                 </span>
                                 <button 

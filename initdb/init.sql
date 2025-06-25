@@ -15,8 +15,9 @@ DROP TABLE IF EXISTS users;
 CREATE TABLE IF NOT EXISTS users (
     id SERIAL PRIMARY KEY,
     email VARCHAR(100) UNIQUE NOT NULL,
+    username VARCHAR(50) UNIQUE, -- Optional username for login
     password TEXT,  -- nullable for OAuth users
-    role VARCHAR(20) NOT NULL DEFAULT 'viewer', -- 'viewer' or 'creator'
+    role VARCHAR(20) NOT NULL DEFAULT 'user', -- 'user', 'admin', 'creator'
     first_name VARCHAR(100),
     last_name VARCHAR(100),
     avatar_url TEXT,

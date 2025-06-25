@@ -72,10 +72,8 @@ export class OAuthService {
                     ON CONFLICT (provider, provider_account_id) 
                     DO UPDATE SET access_token = $3
                 `, [user.id, payload.sub, token]);
-            }
-
-            // Generate JWT token
-            const jwtToken = JWTService.generateToken({ id: user.id, role: user.role });
+            }            // Generate JWT token
+            const jwtToken = JWTService.generateToken({ id: user.id, role: user.role, email: user.email });
 
             // Remove password from response
             const { password, ...userWithoutPassword } = user;

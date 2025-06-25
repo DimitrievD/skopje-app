@@ -12,12 +12,13 @@ interface User {
 interface AuthContextType {
     user: User | null;
     loading: boolean;
-    login: (email: string, password: string) => Promise<User>;
-    register: (email: string, password: string) => Promise<User>;
+    login: (emailOrUsername: string, password: string) => Promise<User>;
+    register: (email: string, password: string, firstName?: string, lastName?: string, username?: string) => Promise<User>;
     logout: () => Promise<void>;
     refreshUser: () => Promise<void>;
     setUser: (user: User | null) => void;
     canCreateEvents: () => boolean;
+    hasRole: (roles: string[]) => boolean;
     // OAuth methods
     googleAuth: (token: string) => Promise<User>;
     getOAuthAccounts: () => Promise<any[]>;
@@ -45,11 +46,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         } finally {
             setLoading(false);
         }
-    };
-
-    const login = async (email: string, password: string): Promise<User> => {
+    };    const login = async (emailOrUsername: string, password: string): Promise<User> => {
         try {
-            const response = await authAPI.login(email, password);
+            const response = await authAPI.login(emailOrUsername, password);
             const userData = response.data;
             setUser(userData);
             return userData;
@@ -59,11 +58,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         }
     };
 
-    const register = async (email: string, password: string): Promise<User> => {
+    const register = async (email: string, password: string, firstName?: string, lastName?: string, username?: string): Promise<User> => {
         try {
-            const response = await authAPI.register(email, password);
-            const userData = response.data;
-            setUser(userData);
+            const response = await authAPI.register(email, password, firstName, lastName, username);
+            const userData = response.data.user;
+            // Don't set user automatically since email verification is required
             return userData;
         } catch (error: any) {
             const errorMessage = error.response?.data?.message || 'Registration failed';
@@ -124,6 +123,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
     const canCreateEventsHelper = () => canCreateEvents(user?.role);
 
+    const hasRole = (roles: string[]) => {
+        return user ? roles.includes(user.role) : false;
+    };
+
     return (        <AuthContext.Provider value={{ 
             user, 
             loading,            login, 
@@ -132,6 +135,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
             refreshUser,
             setUser,
             canCreateEvents: canCreateEventsHelper,
+            hasRole,
             googleAuth,
             getOAuthAccounts,
             removeOAuthAccount

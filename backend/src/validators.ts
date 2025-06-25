@@ -5,10 +5,13 @@ export const registerValidator = [
     body('password', 'Password is required and must be at least 6 characters').isLength({ min: 6 }),
     body('firstName', 'First name should be between 2 and 50 characters').optional().isLength({ min: 2, max: 50 }),
     body('lastName', 'Last name should be between 2 and 50 characters').optional().isLength({ min: 2, max: 50 }),
+    body('username', 'Username should be between 3 and 50 characters and alphanumeric').optional()
+        .isLength({ min: 3, max: 50 })
+        .matches(/^[a-zA-Z0-9_]+$/, 'Username can only contain letters, numbers and underscores'),
 ];
 
 export const loginValidator = [
-    body('email', 'Please include a valid email').isEmail(),
+    body('email', 'Please provide email/username and password').not().isEmpty(),
     body('password', 'Password is required').exists(),
 ];
 
