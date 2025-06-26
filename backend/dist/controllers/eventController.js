@@ -165,6 +165,46 @@ class EventController {
             return res.status(500).json({ message: 'Server error' });
         }
     }
+    /**
+     * Get events by date range for calendar
+     */
+    static async getEventsByDateRange(req, res) {
+        try {
+            const { startDate, endDate } = req.query;
+            if (!startDate || !endDate) {
+                return res.status(400).json({
+                    message: 'Both startDate and endDate query parameters are required'
+                });
+            }
+            const events = await eventService_1.EventService.getEventsByDateRange(startDate, endDate);
+            return res.json(events);
+        }
+        catch (error) {
+            console.error('Get events by date range error:', error);
+            return res.status(500).json({ message: 'Server error' });
+        }
+    }
+    /**
+     * Get events for a specific month
+     */
+    static async getEventsForMonth(req, res) {
+        try {
+            const { year, month } = req.params;
+            const yearNum = parseInt(year, 10);
+            const monthNum = parseInt(month, 10);
+            if (isNaN(yearNum) || isNaN(monthNum) || monthNum < 1 || monthNum > 12) {
+                return res.status(400).json({
+                    message: 'Invalid year or month parameters'
+                });
+            }
+            const events = await eventService_1.EventService.getEventsForMonth(yearNum, monthNum);
+            return res.json(events);
+        }
+        catch (error) {
+            console.error('Get events for month error:', error);
+            return res.status(500).json({ message: 'Server error' });
+        }
+    }
 }
 exports.EventController = EventController;
 //# sourceMappingURL=eventController.js.map

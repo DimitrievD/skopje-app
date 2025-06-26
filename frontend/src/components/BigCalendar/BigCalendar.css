@@ -1,0 +1,636 @@
+/* BigCalendar custom styles - Enhanced version */
+.big-calendar-container {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+  border: 1px solid rgba(229, 231, 235, 0.3);
+  /* Double the original height but manageable */
+  height: 100%;
+  min-height: 900px;
+}
+
+/* Override react-big-calendar styles */
+.rbc-calendar {
+  height: 100% !important;
+}
+
+/* Toolbar styling */
+.rbc-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+  color: white;
+  border-bottom: none;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.rbc-toolbar-label h2 {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: white;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.rbc-btn-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rbc-btn-prev,
+.rbc-btn-next,
+.rbc-btn-today,
+.rbc-btn-view {
+  padding: 10px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 14px;
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+}
+
+.rbc-btn-prev:hover,
+.rbc-btn-next:hover,
+.rbc-btn-today:hover,
+.rbc-btn-view:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.rbc-btn-view.rbc-active {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+}
+
+/* Calendar header styling */
+.rbc-header {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border-bottom: 2px solid #e2e8f0;
+  padding: 16px 12px;
+  font-weight: 700;
+  color: #374151;
+  text-align: center;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Month view styling */
+.rbc-month-view {
+  border: none;
+  background: white;
+}
+
+/* Updated row height to accommodate 4 events per day */
+.rbc-month-view .rbc-row {
+  min-height: 200px !important;
+  overflow: visible; /* Allow showing more than 4 events with popup */
+}
+
+.rbc-month-view .rbc-row-content {
+  min-height: 200px !important;
+}
+
+/* Updated date cell height to match the new row height for 4 events per day */
+.rbc-date-cell {
+  padding: 8px;
+  border-right: 1px solid #f1f5f9;
+  border-bottom: 1px solid #f1f5f9;
+  min-height: 200px !important; /* Match the row height - accommodates 4 events */
+  position: relative;
+  transition: all 0.2s ease;
+  overflow: visible;
+}
+
+.rbc-date-cell:hover {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  box-shadow: inset 0 0 0 2px #e2e8f0;
+}
+
+.rbc-off-range-bg {
+  background: #fafafa;
+  color: #9ca3af;
+}
+
+.rbc-today {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%) !important;
+  box-shadow: inset 0 0 0 2px #f59e0b;
+}
+
+.rbc-date-cell .rbc-button-link {
+  font-weight: 700;
+  color: #374151;
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  display: inline-block;
+}
+
+.rbc-date-cell .rbc-button-link:hover {
+  background: rgba(99, 102, 241, 0.1);
+  color: #6366f1;
+}
+
+.rbc-off-range .rbc-button-link {
+  color: #9ca3af;
+}
+
+.rbc-current .rbc-button-link {
+  color: #dc2626;
+  font-weight: 900;
+  background: rgba(220, 38, 38, 0.1);
+}
+
+/* Event styling - Enhanced for taller cells and multiple events */
+.rbc-event {
+  border-radius: 8px;
+  padding: 6px 10px !important; /* Consistent padding */
+  margin: 2px 0 !important; /* Consistent margin */
+  font-size: 12px !important; /* Readable font size */
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+  min-height: 30px !important; /* Consistent min height */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: #3b82f6 !important; /* Ensure blue background */
+  color: white !important; /* Ensure white text */
+  border: 1px solid #2563eb !important;
+  z-index: 10;
+}
+
+.rbc-event .rbc-event-label {
+  color: white !important;
+  font-weight: 600 !important;
+}
+
+.rbc-event .rbc-event-content {
+  color: white !important;
+}
+
+.rbc-month-view .rbc-event {
+  margin: 1px 0 !important; /* Tighter spacing for month view */
+  font-size: 11px !important; /* Slightly smaller for month view */
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  min-height: 25px !important; /* Optimized height for month view */
+  padding: 4px 8px !important; /* Tighter padding for month view */
+  background-color: #3b82f6 !important; /* Ensure blue background */
+  color: white !important; /* Ensure white text */
+  border: 1px solid #2563eb !important;
+  line-height: 1.2;
+  overflow: visible;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rbc-event::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+}
+
+.rbc-event:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  z-index: 10;
+}
+
+.rbc-event-content {
+  line-height: 1.4;
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.rbc-event-title {
+  font-weight: 700;
+  margin-bottom: 4px;
+  font-size: 13px;
+}
+
+.rbc-event-location {
+  font-size: 11px;
+  opacity: 0.9;
+  margin-top: 2px;
+  font-weight: 500;
+}
+
+.rbc-event-price {
+  font-size: 11px;
+  opacity: 0.9;
+  margin-top: 2px;
+  font-weight: 600;
+}
+
+.rbc-event-description {
+  font-size: 10px;
+  opacity: 0.8;
+  margin-top: 3px;
+  line-height: 1.3;
+  font-weight: 400;
+}
+
+/* Improve text visibility on dark backgrounds */
+.rbc-event-content {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Event categories with distinct colors */
+.rbc-event.category-restaurant {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: white;
+}
+
+.rbc-event.category-entertainment {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: white;
+}
+
+.rbc-event.category-culture {
+  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  color: white;
+}
+
+.rbc-event.category-shopping {
+  background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+  color: white;
+}
+
+.rbc-event.category-outdoor {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+}
+
+/* Week/Day view styling */
+.rbc-time-view {
+  border: none;
+}
+
+.rbc-time-header {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.rbc-time-content {
+  border-top: 1px solid #e2e8f0;
+}
+
+.rbc-time-gutter {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border-right: 2px solid #e2e8f0;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+.rbc-time-slot {
+  border-top: 1px solid #f1f5f9;
+  padding: 2px 0;
+  transition: background-color 0.2s ease;
+}
+
+.rbc-time-slot:hover {
+  background: rgba(99, 102, 241, 0.05);
+}
+
+.rbc-current-time-indicator {
+  background: linear-gradient(90deg, #dc2626 0%, #ef4444 100%);
+  height: 3px;
+  z-index: 3;
+  border-radius: 2px;
+  box-shadow: 0 2px 4px rgba(220, 38, 38, 0.3);
+}
+
+/* Time grid events - Enhanced for side-by-side display */
+.rbc-time-view .rbc-event {
+  border-radius: 6px;
+  padding: 6px 8px; /* Increased padding */
+  font-size: 12px; /* Increased font size */
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* CHANGE: Removed styling that conflicts with the default overlap algorithm.
+   The default algorithm applies width and left positions via inline styles,
+   so we don't need to force widths with max-width anymore.
+   The flexbox rules are no longer necessary. */
+
+/* NEW: Style for events that are overlapping, using our custom class */
+.rbc-event.rbc-event-overlapping {
+  /* Add a subtle border to distinguish stacked events */
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  /* The 'left' and 'width' are handled by the calendar's style prop */
+}
+
+/* Week and Day view enhancements for concurrent events */
+.rbc-time-view {
+  border: none;
+}
+
+.rbc-time-content {
+  border-top: 1px solid #e2e8f0;
+}
+
+.rbc-time-slot {
+  border-top: 1px solid #f1f5f9;
+  padding: 2px 0;
+}
+
+.rbc-time-header {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.rbc-time-header-cell {
+  padding: 16px 8px;
+  font-weight: 700;
+  color: #374151;
+  text-align: center;
+  font-size: 0.95rem;
+  border-left: 1px solid #e2e8f0;
+}
+
+/* Enhanced concurrent event handling */
+.rbc-time-content .rbc-event {
+  border-left: 4px solid;
+  border-radius: 4px;
+  padding: 4px 8px;
+  margin: 0 2px;
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.95;
+  backdrop-filter: blur(10px);
+}
+
+.rbc-time-content .rbc-event:hover {
+  opacity: 1;
+  z-index: 1000;
+  transform: scale(1.02);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.rbc-day-slot {
+  border-top: 1px solid #f8fafc;
+}
+
+.rbc-current .rbc-day-slot {
+  background: linear-gradient(135deg, rgba(252, 211, 77, 0.1) 0%, rgba(251, 191, 36, 0.1) 100%);
+}
+
+/* Better visualization for overlapping events */
+.rbc-event-overlaps {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* Agenda view styling */
+.rbc-agenda-view {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.rbc-agenda-view table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.rbc-agenda-view .rbc-agenda-date-cell,
+.rbc-agenda-view .rbc-agenda-time-cell,
+.rbc-agenda-view .rbc-agenda-event-cell {
+  padding: 16px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: top;
+  color: #000000 !important; /* Force black text */
+}
+
+.rbc-agenda-view .rbc-agenda-date-cell {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  font-weight: 700;
+  color: #374151 !important;
+  width: 150px;
+}
+
+.rbc-agenda-view .rbc-agenda-time-cell {
+  background: #fafafa;
+  color: #374151 !important;
+  width: 120px;
+  font-weight: 600;
+}
+
+.rbc-agenda-view .rbc-agenda-event-cell {
+  background: white;
+  color: #000000 !important;
+}
+
+.rbc-agenda-view .rbc-agenda-event-cell * {
+  color: #000000 !important;
+}
+
+.rbc-agenda-view tbody tr:hover {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+}
+
+.rbc-agenda-view tbody tr:hover .rbc-agenda-date-cell,
+.rbc-agenda-view tbody tr:hover .rbc-agenda-time-cell,
+.rbc-agenda-view tbody tr:hover .rbc-agenda-event-cell {
+  color: #000000 !important;
+}
+
+.rbc-agenda-view tbody tr:hover .rbc-agenda-event-cell * {
+  color: #000000 !important;
+}
+
+/* Popup styling */
+.rbc-overlay {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  padding: 20px;
+  max-width: 350px;
+  backdrop-filter: blur(10px);
+}
+
+.rbc-overlay-header {
+  font-weight: 700;
+  color: #374151;
+  margin-bottom: 12px;
+  font-size: 1.1rem;
+}
+
+/* Show more button styling */
+.rbc-show-more {
+  background-color: #f3f4f6 !important;
+  color: #374151 !important;
+  border: 1px solid #d1d5db !important;
+  border-radius: 4px;
+  padding: 2px 6px !important;
+  font-size: 10px !important;
+  margin: 1px 0 !important;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.rbc-show-more:hover {
+  background-color: #e5e7eb !important;
+  color: #111827 !important;
+}
+
+/* Ensure events are visible and properly sized */
+.rbc-month-view .rbc-event-container {
+  margin: 1px 0;
+}
+
+.rbc-month-view .rbc-row-content {
+  position: relative;
+  z-index: 1;
+}
+
+.rbc-month-view .rbc-row-content .rbc-event {
+  position: relative;
+  z-index: 2;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .rbc-toolbar {
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+  }
+  
+  .rbc-toolbar-label h2 {
+    font-size: 1.5rem;
+  }
+  
+  .rbc-btn-group {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .rbc-btn-prev,
+  .rbc-btn-next,
+  .rbc-btn-today,
+  .rbc-btn-view {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  
+  /* CHANGE: Adjusted responsive height for month cells */
+  .rbc-date-cell {
+    min-height: 120px;
+    padding: 8px;
+  }
+
+  .rbc-month-view .rbc-row {
+    min-height: 120px;
+  }
+  
+  .rbc-event {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+
+  .rbc-agenda-date-cell,
+  .rbc-agenda-time-cell,
+  .rbc-agenda-event-cell {
+    padding: 12px 8px;
+  }
+}
+
+/* Fix for all-day events */
+.rbc-allday-cell {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border-bottom: 2px solid #e2e8f0;
+  padding: 12px;
+}
+
+.rbc-row-bg {
+  background: white;
+}
+
+/* Custom scrollbar for time views */
+.rbc-time-content::-webkit-scrollbar {
+  width: 10px;
+}
+
+.rbc-time-content::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 5px;
+}
+
+.rbc-time-content::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #cbd5e1 0%, #94a3b8 100%);
+  border-radius: 5px;
+}
+
+.rbc-time-content::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #94a3b8 0%, #64748b 100%);
+}
+
+/* Animation for event appearance */
+@keyframes eventFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rbc-event {
+  animation: eventFadeIn 0.3s ease-out;
+}
+
+/* Loading state styling */
+.big-calendar-container.loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.big-calendar-container.loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border: 4px solid #f3f4f6;
+  border-top: 4px solid #6366f1;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

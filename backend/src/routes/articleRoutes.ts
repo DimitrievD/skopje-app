@@ -5,6 +5,7 @@ import { protect, authorize } from '../middleware';
 const router = Router();
 
 // Article routes
+router.get('/homepage', ArticleController.getHomepageData); // Public route for homepage data
 router.get('/featured', ArticleController.getFeaturedArticles); // Public route for featured articles
 router.get('/', ArticleController.getAllArticles); // Public route for all articles
 router.get('/:slug', ArticleController.getArticleBySlug); // Public route for individual articles

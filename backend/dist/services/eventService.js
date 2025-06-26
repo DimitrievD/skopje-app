@@ -18,6 +18,44 @@ class EventService {
         }
         const newEvent = await (0, database_1.query)('INSERT INTO events (name, description, start_date, end_date, start_time, end_time, location, address, latitude, longitude, location_id, creator_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING *', [name, description, start_date, end_date, start_time, end_time, location, address, latitude, longitude, finalLocationId, creatorId]);
         return newEvent.rows[0];
+    } /**
+     * Get events by date range for calendar view
+     */
+    static async getEventsByDateRange(startDate, endDate) {
+        const result = await (0, database_1.query)(`
+            SELECT 
+                e.id, e.name, e.description, e.start_date, e.end_date, 
+                e.start_time, e.end_time, e.location, e.address, 
+                e.latitude, e.longitude, e.location_id, e.price, e.currency,
+                e.capacity, e.image_url, e.website_url, e.creator_id, 
+                e.is_featured, e.status, e.created_at, e.updated_at,
+                l.name as location_name, l.category as location_category,
+                l.description as location_description, l.is_permanent as location_is_permanent
+            FROM events e
+            LEFT JOIN locations l ON e.location_id = l.id
+            WHERE e.status = 'active' 
+            AND e.end_date >= ? 
+            AND e.start_date <= ?
+            ORDER BY e.start_date ASC, e.start_time ASC
+        `, [startDate, endDate]);
+        return result.rows.map((row) => ({
+            ...row,
+            locationInfo: row.location_name ? {
+                id: row.location_id,
+                name: row.location_name,
+                category: row.location_category,
+                description: row.location_description,
+                is_permanent: row.location_is_permanent
+            } : null
+        }));
+    }
+    /**
+     * Get events for a specific month
+     */
+    static async getEventsForMonth(year, month) {
+        const startDate = `${year}-${month.toString().padStart(2, '0')}-01`;
+        const endDate = `${year}-${month.toString().padStart(2, '0')}-31`;
+        return this.getEventsByDateRange(startDate, endDate);
     }
     /**
      * Get all events with location info

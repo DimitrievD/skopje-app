@@ -163,5 +163,95 @@ router.get('/agenda/upcoming', async (req, res) => {
         return res.status(500).json({ message: 'Server error' });
     }
 });
+// Magazine-style homepage API routes
+router.get('/api/articles/homepage', async (req, res) => {
+    try {
+        const { ArticleService } = await Promise.resolve().then(() => __importStar(require('../services/articleService')));
+        const homepageData = await ArticleService.getHomepageData();
+        return res.json(homepageData);
+    }
+    catch (error) {
+        console.error('Error in articles/homepage route:', error);
+        return res.status(500).json({ message: 'Server error' });
+    }
+});
+router.get('/api/articles', async (req, res) => {
+    try {
+        const { ArticleService } = await Promise.resolve().then(() => __importStar(require('../services/articleService')));
+        const page = parseInt(req.query.page) || 1;
+        const limit = parseInt(req.query.limit) || 12;
+        const category = req.query.category;
+        const result = await ArticleService.getArticlesPaginated(page, limit, category);
+        return res.json(result);
+    }
+    catch (error) {
+        console.error('Error in articles route:', error);
+        return res.status(500).json({ message: 'Server error' });
+    }
+});
+router.get('/api/articles/:slug', async (req, res) => {
+    try {
+        const { ArticleService } = await Promise.resolve().then(() => __importStar(require('../services/articleService')));
+        const { slug } = req.params;
+        // First check if there's an article with this slug
+        const sql = `
+      SELECT 
+        a.id,
+        a.title,
+        a.slug,
+        a.excerpt,
+        a.content,
+        a.featured_image_url,
+        a.status,
+        a.created_at,
+        c.id as category_id,
+        c.name as category_name,
+        c.slug as category_slug,
+        u.first_name || ' ' || u.last_name as author_name
+      FROM articles a
+      LEFT JOIN categories c ON a.category_id = c.id
+      LEFT JOIN users u ON a.author_id = u.id
+      WHERE a.slug = $1 AND a.status = 'published'
+    `;
+        const { query } = await Promise.resolve().then(() => __importStar(require('../config/database')));
+        const result = await query(sql, [slug]);
+        if (!result.rows || result.rows.length === 0) {
+            return res.status(404).json({ message: 'Article not found' });
+        }
+        const row = result.rows[0];
+        const article = {
+            id: row.id,
+            title: row.title,
+            slug: row.slug,
+            excerpt: row.excerpt,
+            content: row.content,
+            featured_image_url: row.featured_image_url,
+            status: row.status,
+            created_at: row.created_at,
+            category: row.category_id ? {
+                id: row.category_id,
+                name: row.category_name,
+                slug: row.category_slug
+            } : undefined,
+            authorName: row.author_name
+        };
+        return res.json(article);
+    }
+    catch (error) {
+        console.error('Error in article by slug route:', error);
+        return res.status(500).json({ message: 'Server error' });
+    }
+});
+router.get('/api/categories', async (req, res) => {
+    try {
+        const { CategoryService } = await Promise.resolve().then(() => __importStar(require('../services/categoryService')));
+        const categories = await CategoryService.getAllCategories();
+        return res.json(categories);
+    }
+    catch (error) {
+        console.error('Error in categories route:', error);
+        return res.status(500).json({ message: 'Server error' });
+    }
+});
 exports.default = router;
 //# sourceMappingURL=index.js.map

@@ -50,14 +50,12 @@ interface HomePageData {
     featuredArticles: FeaturedArticle[];
 }
 
-const HomePage: React.FC = () => {
-    // Initialize tracking and animations
+const HomePage: React.FC = () => {    // Initialize tracking and animations
     const track = useTracking();
     const heroAnimation = useAnimation({ threshold: 0.3 });
     const menuAnimation = useAnimation({ threshold: 0.2, delay: 200 });
-    const eventsAnimation = useAnimation({ threshold: 0.1, delay: 400 });
     const parallaxRef = useParallax(0.3);
-      const [data, setData] = useState<HomePageData | null>(null);
+    const [data, setData] = useState<HomePageData | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     

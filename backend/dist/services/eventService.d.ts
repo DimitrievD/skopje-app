@@ -3,7 +3,14 @@ export declare class EventService {
     /**
      * Create a new event with location
      */
-    static createEvent(name: string, description: string | undefined, start_date: string, end_date: string, creatorId: number, start_time?: string, end_time?: string, location?: string, address?: string, latitude?: number, longitude?: number, locationId?: number): Promise<Event>;
+    static createEvent(name: string, description: string | undefined, start_date: string, end_date: string, creatorId: number, start_time?: string, end_time?: string, location?: string, address?: string, latitude?: number, longitude?: number, locationId?: number): Promise<Event>; /**
+     * Get events by date range for calendar view
+     */
+    static getEventsByDateRange(startDate: string, endDate: string): Promise<Event[]>;
+    /**
+     * Get events for a specific month
+     */
+    static getEventsForMonth(year: number, month: number): Promise<Event[]>;
     /**
      * Get all events with location info
      */

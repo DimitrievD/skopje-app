@@ -3,8 +3,8 @@ import MapComponent from '../components/MapComponent';
 import './MapDemo.css';
 
 const MapDemo = () => {  const [selectedEvent, setSelectedEvent] = useState(null);
-  const [mapCenter, setMapCenter] = useState([41.9973, 21.4280]); // Skopje
-  const [mapZoom, setMapZoom] = useState(12);
+  const mapCenter = [41.9973, 21.4280]; // Skopje
+  const mapZoom = 12;
   const [categoryFilter, setCategoryFilter] = useState('all');
 
   // Extended sample events for demonstration
@@ -57,25 +57,11 @@ const MapDemo = () => {  const [selectedEvent, setSelectedEvent] = useState(null
     console.log('Marker clicked:', event);
     setSelectedEvent(event);
   }, []);
-
   // Handle cluster click
   const handleClusterClick = useCallback((leafletEvent, cluster) => {
     console.log('Cluster clicked with', cluster.getChildCount(), 'markers');
     // Additional custom behavior can be added here
   }, []);
-
-  // Preset locations for quick navigation
-  const presetLocations = [
-    { name: 'City Center', lat: 41.9973, lng: 21.4280, zoom: 14 },
-    { name: 'Old Town', lat: 41.9967, lng: 21.4247, zoom: 16 },
-    { name: 'Vodno Mountain', lat: 42.0045, lng: 21.4123, zoom: 13 },
-    { name: 'Matka Canyon', lat: 42.0156, lng: 21.3987, zoom: 15 }
-  ];
-
-  const navigateToLocation = (location) => {
-    setMapCenter([location.lat, location.lng]);
-    setMapZoom(location.zoom);
-  };
 
   return (
     <div className="map-demo-container">
@@ -84,25 +70,8 @@ const MapDemo = () => {  const [selectedEvent, setSelectedEvent] = useState(null
         <p>Discover amazing places in Skopje with our interactive map featuring smart clustering</p>
       </div>
 
-      <div className="map-demo-content">
-        {/* Controls Panel */}
+      <div className="map-demo-content">        {/* Controls Panel */}
         <div className="map-controls-panel">
-          {/* Location Presets */}
-          <div className="control-section">
-            <h3>📍 Quick Navigation</h3>
-            <div className="preset-buttons">
-              {presetLocations.map((location, index) => (
-                <button
-                  key={index}
-                  onClick={() => navigateToLocation(location)}
-                  className="preset-button"
-                >
-                  {location.name}
-                </button>
-              ))}
-            </div>
-          </div>
-
           {/* Category Filter */}
           <div className="control-section">
             <h3>🏷️ Filter by Category</h3>
@@ -170,19 +139,8 @@ const MapDemo = () => {  const [selectedEvent, setSelectedEvent] = useState(null
                       <span className="meta-value">
                         👥 {selectedEvent.visitors.toLocaleString()}
                       </span>
-                    </div>
-                  )}
+                    </div>                  )}
                 </div>
-                <button 
-                  onClick={() => navigateToLocation({
-                    lat: selectedEvent.lat,
-                    lng: selectedEvent.lng,
-                    zoom: 17
-                  })}
-                  className="navigate-button"
-                >
-                  🔍 Zoom to Location
-                </button>
               </div>
             </div>
           )}
@@ -235,10 +193,8 @@ const MapDemo = () => {  const [selectedEvent, setSelectedEvent] = useState(null
       {/* Usage Instructions */}
       <div className="usage-instructions">
         <h3>💡 How to Use</h3>
-        <ul>
-          <li><strong>Clustering:</strong> Markers are automatically grouped when zoomed out. Click clusters to zoom in.</li>
+        <ul>          <li><strong>Clustering:</strong> Markers are automatically grouped when zoomed out. Click clusters to zoom in.</li>
           <li><strong>Individual Markers:</strong> Click any marker to see detailed information.</li>
-          <li><strong>Navigation:</strong> Use preset buttons for quick navigation to popular areas.</li>
           <li><strong>Filtering:</strong> Use the category dropdown to show only specific types of locations.</li>
           <li><strong>Controls:</strong> Use map controls or mouse/touch to pan and zoom.</li>
         </ul>

@@ -113,4 +113,17 @@ export class ArticleController {
             return res.status(500).json({ message: 'Server error' });
         }
     }
+
+    /**
+     * Get homepage data (hero article, featured grid, latest articles, sidebar)
+     */
+    static async getHomepageData(req: Request, res: Response) {
+        try {
+            const homepageData = await ArticleService.getHomepageData();
+            return res.json(homepageData);
+        } catch (error) {
+            console.error('Get homepage data error:', error);
+            return res.status(500).json({ message: 'Server error' });
+        }
+    }
 }

@@ -34,6 +34,17 @@ const MapComponent = ({
   const loadedEventsRef = useRef(null);
   const markersLoadedRef = useRef(false);
 
+  const onMarkerClickHandlerRef = useRef(onMarkerClick);
+  const onClusterClickHandlerRef = useRef(onClusterClick);
+
+  useEffect(() => {
+    onMarkerClickHandlerRef.current = onMarkerClick;
+  }, [onMarkerClick]);
+
+  useEffect(() => {
+    onClusterClickHandlerRef.current = onClusterClick;
+  }, [onClusterClick]);
+
   // Sample event data for demonstration
   const sampleEvents = [
     { id: 1, lat: 41.9973, lng: 21.4280, title: 'Macedonia Square', description: 'Central square of Skopje', category: 'landmark' },
@@ -118,83 +129,51 @@ const MapComponent = ({
     if (!mapRef.current || mapInstanceRef.current) return;
 
     try {
-      // Create map instance
       const map = L.map(mapRef.current, {
         center: center,
         zoom: zoom,
         zoomControl: true,
-        preferCanvas: true, // Better performance for many markers
+        preferCanvas: true,
         maxZoom: 18,
-        minZoom: 3
+        minZoom: 3,
       });
 
-      // Add OpenStreetMap tiles
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-        maxZoom: 18,
-        tileSize: 256,
-        zoomOffset: 0
       }).addTo(map);
 
-      // Create marker cluster group with custom options
       const clusterGroup = L.markerClusterGroup({
         chunkedLoading: true,
-        chunkInterval: 200, // ms between processing chunks
-        chunkDelay: 50,     // ms delay before processing next chunk
-        maxClusterRadius: 50, // Maximum radius a cluster will cover
+        maxClusterRadius: 50,
         spiderfyOnMaxZoom: true,
         showCoverageOnHover: false,
-        zoomToBoundsOnClick: true,
         iconCreateFunction: createClusterIcon,
-        // Performance optimizations
-        removeOutsideVisibleBounds: true,
-        animate: true,
-        animateAddingMarkers: false
       });
 
-      // Store references
       mapInstanceRef.current = map;
       clusterGroupRef.current = clusterGroup;
-
-      // Add cluster group to map
       map.addLayer(clusterGroup);
 
-      // Map event listeners
-      map.on('zoomend', () => {
-        console.log('Current zoom level:', map.getZoom());
-      });      map.on('moveend', () => {
-        console.log('Map moved to:', map.getCenter());
-      });
-
-      // Close popup when clicking on empty map area
+      // Event listener for closing popups
       map.on('click', () => {
         if (currentPopupRef.current && mapInstanceRef.current) {
           mapInstanceRef.current.closePopup();
           currentPopupRef.current = null;
         }
       });
-
-      // Cluster event listeners
+      
+      // Event listener for cluster clicks
       clusterGroup.on('clusterclick', (event) => {
         const cluster = event.layer;
-        const bounds = cluster.getBounds();
-        
-        console.log('Cluster clicked with', cluster.getChildCount(), 'markers');
-        
-        // Custom zoom-in behavior
-        map.fitBounds(bounds, {
+        map.fitBounds(cluster.getBounds(), {
           padding: [20, 20],
-          maxZoom: map.getZoom() + 2
+          maxZoom: map.getZoom() + 2,
         });
 
-        // Call custom handler if provided
-        if (onClusterClick) {
-          onClusterClick(event, cluster);
+        // Use the ref to call the latest handler
+        if (onClusterClickHandlerRef.current) {
+          onClusterClickHandlerRef.current(event, cluster);
         }
-      });
-
-      clusterGroup.on('spiderfied', (event) => {
-        console.log('Cluster spiderfied with', event.markers.length, 'markers');
       });
 
       setMapReady(true);
@@ -204,7 +183,7 @@ const MapComponent = ({
       console.error('Error initializing map:', error);
     }
 
-    // Cleanup function
+    // Cleanup function: runs only when the component unmounts
     return () => {
       if (mapInstanceRef.current) {
         mapInstanceRef.current.remove();
@@ -213,7 +192,8 @@ const MapComponent = ({
         setMapReady(false);
       }
     };
-  }, [center, zoom, onClusterClick]);
+    // The empty dependency array ensures this runs ONLY ONCE.
+  }, []);
   // Load markers with chunked processing for performance
   useEffect(() => {
     if (!mapReady || !clusterGroupRef.current || !dataToUse.length) return;

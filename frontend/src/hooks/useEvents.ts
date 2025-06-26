@@ -42,12 +42,16 @@ export const useEvents = () => {
         try {
             setLoading(true);
             setError(null);
+            console.log('useEvents: Fetching events...');
             const response = await eventsAPI.getAll();
-            setEvents(Array.isArray(response.data) ? response.data : []);
+            console.log('useEvents: API response:', response);
+            const eventsData = Array.isArray(response.data) ? response.data : [];
+            console.log('useEvents: Events data:', eventsData);
+            setEvents(eventsData);
         } catch (err: any) {
+            console.error('useEvents: Error fetching events:', err);
             setError(err.response?.data?.message || 'Failed to fetch events');
             setEvents([]); // Ensure events is always an array even on error
-            console.error('Error fetching events:', err);
         } finally {
             setLoading(false);
         }

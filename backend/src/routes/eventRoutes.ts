@@ -9,6 +9,8 @@ const router = Router();
 router.get('/', EventController.getAllEvents);
 router.get('/featured', EventController.getFeaturedEvents);
 router.get('/weekend', EventController.getWeekendEvents);
+router.get('/date-range', EventController.getEventsByDateRange);
+router.get('/month/:year/:month', EventController.getEventsForMonth);
 router.get('/:id', EventController.getEventById);
 
 // Protected routes - require authentication

@@ -28,5 +28,13 @@ export declare class EventController {
      * Delete an event
      */
     static deleteEvent(req: Request, res: Response): Promise<Response<any, Record<string, any>>>;
+    /**
+     * Get events by date range for calendar
+     */
+    static getEventsByDateRange(req: Request, res: Response): Promise<Response<any, Record<string, any>>>;
+    /**
+     * Get events for a specific month
+     */
+    static getEventsForMonth(req: Request, res: Response): Promise<Response<any, Record<string, any>>>;
 }
 //# sourceMappingURL=eventController.d.ts.map

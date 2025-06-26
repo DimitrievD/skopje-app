@@ -12,6 +12,7 @@ import ForgotPasswordPage from './pages/ForgotPasswordPage';
 import ResetPasswordPage from './pages/ResetPasswordPage';
 import CreateEventPage from './pages/CreateEventPage/CreateEventPage';
 import MyEventsPage from './pages/MyEventsPage/MyEventsPage';
+import CalendarPageNew from './pages/CalendarPage/CalendarPageNew';
 import CalendarPage from './pages/CalendarPage/CalendarPage';
 import TourismPage from './pages/TourismPage/TourismPage';
 import CulturePage from './pages/CulturePage/CulturePage';
@@ -58,6 +59,7 @@ function App() {
                         <Route path="/reset-password" element={<ResetPasswordPage />} />
                         <Route path="/unauthorized" element={<UnauthorizedPage />} />
                         <Route path="/calendar" element={<CalendarPage />} />
+                        <Route path="/calendar-new" element={<CalendarPageNew />} />
                         <Route path="/event/:id" element={<EventDetailsPage />} />
                         
                         {/* OAuth callback routes */}
