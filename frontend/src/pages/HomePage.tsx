@@ -32,7 +32,7 @@ interface HeroCard {
 
 interface Event {
     id: number;
-    name: string;
+    title: string;
     start_date: string;
     start_time?: string;
     price?: number;
@@ -178,7 +178,7 @@ const HomePage: React.FC = () => {    // Initialize tracking and animations
         }
     };const handleEventClick = (event: Event) => {
         // Track event interaction
-        trackEventAction('view_details', event.id, event.name);
+        trackEventAction('view_details', event.id, event.title);
         navigate(`/event/${event.id}`);
     };
 
@@ -335,7 +335,7 @@ const HomePage: React.FC = () => {    // Initialize tracking and animations
                                 {formatDate(event.start_date)}
                             </div>
                             <div className={styles.eventInfo}>
-                                <h3>{event.name}</h3>
+                                <h3>{event.title}</h3>
                                 <span className={styles.eventPrice}>
                                     {formatPrice(event.price, event.currency)}
                                 </span>
@@ -357,7 +357,7 @@ const HomePage: React.FC = () => {    // Initialize tracking and animations
                                 className={`${styles.featuredCard} interactive`}
                                 style={{ animationDelay: `${index * 0.1}s` }}
                             >
-                                <h3>{event.name}</h3>
+                                <h3>{event.title}</h3>
                                 <p className={styles.featuredDate}>
                                     {formatDate(event.start_date)}
                                     {event.start_time && ` at ${formatTimeToHHMM(event.start_time)}`}
@@ -372,7 +372,7 @@ const HomePage: React.FC = () => {    // Initialize tracking and animations
                                 )}                                <button 
                                     className={`${styles.moreInfoBtn} hover-heartbeat`}
                                     onClick={() => {
-                                        track.interaction('featured_event', 'click', { event_id: event.id, event_name: event.name });
+                                        track.interaction('featured_event', 'click', { event_id: event.id, event_name: event.title });
                                         handleEventClick(event);
                                     }}
                                 >

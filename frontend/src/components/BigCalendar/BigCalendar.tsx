@@ -34,9 +34,8 @@ interface BigCalendarProps {
 }
 
 const mapApiEventToCalendarEvent = (apiEvent: Event): BigCalendarEvent | null => {
-  // ... (Your existing mapping logic is solid, no changes needed)
   try {
-    const { id, name, start_date, start_time, end_date, end_time, description, location, address, latitude, longitude, locationInfo, ...rest } = apiEvent;
+    const { id, title, start_date, start_time, end_date, end_time, description, location, address, latitude, longitude, ...rest } = apiEvent;
     const isAllDay = !start_time || ['00:00', '00:00:00'].includes(start_time);
     let start: Date, end: Date;
 
@@ -60,7 +59,20 @@ const mapApiEventToCalendarEvent = (apiEvent: Event): BigCalendarEvent | null =>
         return null;
     }
 
-    return { id, title: name, start, end, allDay: isAllDay, resource: apiEvent, description, location, address, latitude, longitude, locationInfo, ...rest, };
+    return { 
+      id, 
+      title, 
+      start, 
+      end, 
+      allDay: isAllDay, 
+      resource: apiEvent, 
+      description, 
+      location, 
+      address, 
+      latitude, 
+      longitude, 
+      ...rest 
+    };
   } catch (error) {
     console.error('Error transforming event:', apiEvent, error);
     return null;

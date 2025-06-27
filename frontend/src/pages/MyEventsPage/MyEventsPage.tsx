@@ -18,7 +18,8 @@ const MyEventsPage: React.FC = () => {
         }
     };
 
-    const formatDate = (dateString: string) => {
+    const formatDate = (dateString?: string) => {
+        if (!dateString) return 'Date TBA';
         try {
             const date = new Date(dateString);
             return date.toLocaleDateString('en-US', {
@@ -93,12 +94,12 @@ const MyEventsPage: React.FC = () => {
                         <div key={event.id} className={styles.eventCard}>
                             <div className={styles.eventImage}>
                                 <img 
-                                    src={`https://placehold.co/300x200/222831/FECD1A?text=${encodeURIComponent(event.name)}`}
-                                    alt={event.name}
+                                    src={`https://placehold.co/300x200/222831/FECD1A?text=${encodeURIComponent(event.title)}`}
+                                    alt={event.title}
                                 />
                             </div>
                             <div className={styles.eventContent}>
-                                <h3 className={styles.eventTitle}>{event.name}</h3>                                <p className={styles.eventDescription}>
+                                <h3 className={styles.eventTitle}>{event.title}</h3>                                <p className={styles.eventDescription}>
                                     {event.description || 'No description provided'}
                                 </p>
                                 <p className={styles.eventDate}>
@@ -113,7 +114,7 @@ const MyEventsPage: React.FC = () => {
                                     </button>
                                     <button 
                                         className={styles.deleteButton}
-                                        onClick={() => handleDeleteEvent(event.id, event.name)}
+                                        onClick={() => handleDeleteEvent(event.id, event.title)}
                                         disabled={deleting}
                                     >
                                         {deleting ? 'Deleting...' : 'Delete'}

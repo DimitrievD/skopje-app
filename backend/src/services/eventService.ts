@@ -1,305 +1,314 @@
-import { query } from '../config/database';
-import { Event, Location } from '../types';
-import { LocationService } from './locationService';
+import { Pool } from 'pg';
+import { Event, EventQuery, EventsResponse, Category, Tag } from '../types';
 
 export class EventService {
-    /**
-     * Create a new event with location
-     */
-    static async createEvent(
-        name: string, 
-        description: string | undefined, 
-        start_date: string, 
-        end_date: string, 
-        creatorId: number,
-        start_time?: string, 
-        end_time?: string,
-        location?: string,
-        address?: string,
-        latitude?: number,
-        longitude?: number,
-        locationId?: number
-    ): Promise<Event> {
-        let finalLocationId = locationId;
+    private pool: Pool;
 
-        // If no locationId provided but we have coordinates and location name, find or create location
-        if (!finalLocationId && latitude && longitude && location) {
-            const locationObj = await LocationService.findOrCreateLocationByCoordinates(
-                location,
-                latitude,
-                longitude,
-                address,
-                undefined, // description
-                'venue' // default category
-            );
-            finalLocationId = locationObj.id;
+    constructor(pool: Pool) {
+        this.pool = pool;
+    }
+
+    /**
+     * Get paginated list of events with filters
+     */
+    async getEvents(query: EventQuery): Promise<EventsResponse> {
+        const {
+            page = 1,
+            limit = 12,
+            category,
+            tags = [],
+            q,
+            featured,
+            minRating,
+            maxPrice,
+            hasLocation,
+            startDate,
+            endDate,
+        } = query;
+
+        const offset = (page - 1) * limit;
+        const conditions: string[] = ['e.is_active = true'];
+        const params: any[] = [];
+        let paramIndex = 1;
+
+        if (category) {
+            conditions.push(`c.slug = $${paramIndex}`);
+            params.push(category);
+            paramIndex++;
         }
 
-        const newEvent = await query(
-            'INSERT INTO events (name, description, start_date, end_date, start_time, end_time, location, address, latitude, longitude, location_id, creator_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING *',
-            [name, description, start_date, end_date, start_time, end_time, location, address, latitude, longitude, finalLocationId, creatorId]
-        );
-        
-        return newEvent.rows[0];
-    }    /**
-     * Get events by date range for calendar view
-     */
-    static async getEventsByDateRange(startDate: string, endDate: string): Promise<Event[]> {
-        const result = await query(`
-            SELECT 
-                e.id, e.name, e.description, e.start_date, e.end_date, 
-                e.start_time, e.end_time, e.location, e.address, 
-                e.latitude, e.longitude, e.location_id, e.price, e.currency,
-                e.capacity, e.image_url, e.website_url, e.creator_id, 
-                e.is_featured, e.status, e.created_at, e.updated_at,
-                l.name as location_name, l.category as location_category,
-                l.description as location_description, l.is_permanent as location_is_permanent
-            FROM events e
-            LEFT JOIN locations l ON e.location_id = l.id
-            WHERE e.status = 'active' 
-            AND e.end_date >= ? 
-            AND e.start_date <= ?
-            ORDER BY e.start_date ASC, e.start_time ASC
-        `, [startDate, endDate]);
+        if (tags.length > 0) {
+            conditions.push(`
+                EXISTS (
+                    SELECT 1 FROM events_tags et
+                    JOIN tags t ON t.id = et.tag_id
+                    WHERE et.event_id = e.id
+                    AND t.name = ANY($${paramIndex})
+                )
+            `);
+            params.push(tags);
+            paramIndex++;
+        }
 
-        return result.rows.map((row: any) => ({
+        if (q) {
+            conditions.push(`
+                (
+                    to_tsvector('english', e.title || ' ' || e.description) @@ plainto_tsquery('english', $${paramIndex})
+                    OR LOWER(e.title) LIKE LOWER($${paramIndex + 1})
+                    OR LOWER(e.description) LIKE LOWER($${paramIndex + 2})
+                    OR LOWER(e.location) LIKE LOWER($${paramIndex + 3})
+                )
+            `);
+            params.push(q, `%${q}%`, `%${q}%`, `%${q}%`);
+            paramIndex += 4;
+        }
+
+        if (featured !== undefined) {
+            conditions.push(`e.is_featured = $${paramIndex}`);
+            params.push(featured);
+            paramIndex++;
+        }
+
+        if (minRating !== undefined) {
+            conditions.push(`e.rating >= $${paramIndex}`);
+            params.push(minRating);
+            paramIndex++;
+        }
+
+        if (maxPrice !== undefined) {
+            conditions.push(`(e.price <= $${paramIndex} OR e.price IS NULL)`);
+            params.push(maxPrice);
+            paramIndex++;
+        }
+
+        if (hasLocation !== undefined) {
+            if (hasLocation) {
+                conditions.push(`e.latitude IS NOT NULL AND e.longitude IS NOT NULL`);
+            } else {
+                conditions.push(`(e.latitude IS NULL OR e.longitude IS NULL)`);
+            }
+        }
+
+        if (startDate) {
+            conditions.push(`e.end_date >= $${paramIndex}`);
+            params.push(startDate);
+            paramIndex++;
+        }
+
+        if (endDate) {
+            conditions.push(`e.start_date <= $${paramIndex}`);
+            params.push(endDate);
+            paramIndex++;
+        }
+
+        const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
+
+        const countQuery = `
+            SELECT COUNT(DISTINCT e.id) as total
+            FROM events e
+            JOIN categories c ON c.id = e.category_id
+            ${whereClause}
+        `;
+
+        const countResult = await this.pool.query(countQuery, params);
+        const total = parseInt(countResult.rows[0].total);
+
+        const eventsQuery = `
+            SELECT 
+                e.*,
+                c.name as category_name,
+                COALESCE(
+                    JSON_AGG(
+                        DISTINCT JSONB_BUILD_OBJECT('id', t.id, 'name', t.name)
+                    ) FILTER (WHERE t.id IS NOT NULL),
+                    '[]'::json
+                ) as tags
+            FROM events e
+            JOIN categories c ON c.id = e.category_id
+            LEFT JOIN events_tags et ON et.event_id = e.id
+            LEFT JOIN tags t ON t.id = et.tag_id
+            ${whereClause}
+            GROUP BY e.id, c.name
+            ORDER BY 
+                CASE WHEN e.is_featured THEN 0 ELSE 1 END,
+                e.start_date ASC,
+                e.rating DESC,
+                e.created_at DESC
+            LIMIT $${paramIndex} OFFSET $${paramIndex + 1}
+        `;
+
+        params.push(limit, offset);
+
+        const eventsResult = await this.pool.query(eventsQuery, params);
+        const events = eventsResult.rows.map((row: any) => ({
             ...row,
-            locationInfo: row.location_name ? {
-                id: row.location_id,
-                name: row.location_name,
-                category: row.location_category,
-                description: row.location_description,
-                is_permanent: row.location_is_permanent
-            } : null
+            tags: row.tags || [],
+            latitude: row.latitude ? parseFloat(row.latitude) : null,
+            longitude: row.longitude ? parseFloat(row.longitude) : null,
+            price: row.price ? parseFloat(row.price) : null,
+            rating: row.rating ? parseFloat(row.rating) : null
         }));
+
+        const totalPages = Math.ceil(total / limit);
+
+        return {
+            events,
+            total,
+            page,
+            limit,
+            totalPages
+        };
     }
 
-    /**
-     * Get events for a specific month
-     */
-    static async getEventsForMonth(year: number, month: number): Promise<Event[]> {
-        const startDate = `${year}-${month.toString().padStart(2, '0')}-01`;
-        const endDate = `${year}-${month.toString().padStart(2, '0')}-31`;
-        
-        return this.getEventsByDateRange(startDate, endDate);
-    }
-
-    /**
-     * Get all events with location info
-     */
-    static async getAllEvents(): Promise<Event[]> {
-        const result = await query(`
+    async getEventBySlug(slug: string): Promise<Event | null> {
+        const query = `
             SELECT 
                 e.*,
-                l.id as location_info_id,
-                l.name as location_info_name,
-                l.address as location_info_address,
-                l.latitude as location_info_latitude,
-                l.longitude as location_info_longitude,
-                l.description as location_info_description,
-                l.category as location_info_category,
-                l.is_permanent as location_info_is_permanent
+                c.name as category_name,
+                COALESCE(
+                    JSON_AGG(
+                        DISTINCT JSONB_BUILD_OBJECT('id', t.id, 'name', t.name)
+                    ) FILTER (WHERE t.id IS NOT NULL),
+                    '[]'::json
+                ) as tags,
+                COALESCE(
+                    JSON_AGG(
+                        DISTINCT JSONB_BUILD_OBJECT(
+                            'id', img.id,
+                            'image_url', img.image_url,
+                            'alt_text', img.alt_text,
+                            'sort_order', img.sort_order
+                        )
+                    ) FILTER (WHERE img.id IS NOT NULL),
+                    '[]'::json
+                ) as images
             FROM events e
-            LEFT JOIN locations l ON e.location_id = l.id
-            ORDER BY e.start_date DESC
-        `);
-        
-        return result.rows.map(this.mapEventWithLocation);
-    }
+            JOIN categories c ON c.id = e.category_id
+            LEFT JOIN events_tags et ON et.event_id = e.id
+            LEFT JOIN tags t ON t.id = et.tag_id
+            LEFT JOIN event_images img ON img.event_id = e.id
+            WHERE e.slug = $1 AND e.is_active = true
+            GROUP BY e.id, c.name
+        `;
 
-    /**
-     * Get event by ID with location info
-     */
-    static async getEventById(id: number): Promise<Event | null> {
-        const eventResult = await query(`
-            SELECT 
-                e.*,
-                l.id as location_info_id,
-                l.name as location_info_name,
-                l.address as location_info_address,
-                l.latitude as location_info_latitude,
-                l.longitude as location_info_longitude,
-                l.description as location_info_description,
-                l.category as location_info_category,
-                l.is_permanent as location_info_is_permanent
-            FROM events e
-            LEFT JOIN locations l ON e.location_id = l.id
-            WHERE e.id = ?
-        `, [id]);
+        const result = await this.pool.query(query, [slug]);
         
-        if (!eventResult.rows || eventResult.rows.length === 0) {
+        if (result.rows.length === 0) {
             return null;
         }
-        
-        return this.mapEventWithLocation(eventResult.rows[0]);
-    }
 
-    /**
-     * Get events by creator
-     */
-    static async getEventsByCreator(creatorId: number): Promise<Event[]> {
-        const result = await query(`
-            SELECT 
-                e.*,
-                l.id as location_info_id,
-                l.name as location_info_name,
-                l.address as location_info_address,
-                l.latitude as location_info_latitude,
-                l.longitude as location_info_longitude,
-                l.description as location_info_description,
-                l.category as location_info_category,
-                l.is_permanent as location_info_is_permanent
-            FROM events e
-            LEFT JOIN locations l ON e.location_id = l.id
-            WHERE e.creator_id = ?
-            ORDER BY e.start_date DESC
-        `, [creatorId]);
-        
-        return result.rows.map(this.mapEventWithLocation);
-    }    /**
-     * Get featured upcoming events for homepage
-     */    static async getFeaturedEvents(limit: number = 4): Promise<any[]> {
-        const sql = `
-            SELECT 
-                e.id,
-                e.name as title,
-                e.name as slug,
-                e.start_date,
-                e.end_date,
-                e.start_time,
-                e.end_time,
-                e.description,
-                e.location,
-                e.image_url
-            FROM events e
-            WHERE e.start_date >= date('now')
-            ORDER BY e.start_date ASC
-            LIMIT ?
-        `;
-        
-        const result = await query(sql, [limit]);
-        
-        return result.rows.map((event: any) => ({
-            id: event.id,
-            title: event.title,
-            slug: event.slug || `event-${event.id}`,
-            imageUrl: event.image_url || 'https://placehold.co/400x300/667eea/ffffff?text=Event',
-            startDatetime: event.start_date + 'T' + (event.start_time || '00:00:00') + '.000Z',
-            location: {
-                name: event.location || 'TBD'
-            }
-        }));
-    }
-
-    /**
-     * Update an event
-     */
-    static async updateEvent(
-        id: number, 
-        name?: string, 
-        description?: string, 
-        start_date?: string, 
-        end_date?: string, 
-        start_time?: string, 
-        end_time?: string,
-        locationId?: number
-    ): Promise<Event | null> {
-        let updateFields: string[] = [];
-        let updateValues: any[] = [];
-        let paramCounter = 1;
-
-        if (name !== undefined) {
-            updateFields.push(`name = ?`);
-            updateValues.push(name);
-        }
-        if (description !== undefined) {
-            updateFields.push(`description = ?`);
-            updateValues.push(description);
-        }
-        if (start_date !== undefined) {
-            updateFields.push(`start_date = ?`);
-            updateValues.push(start_date);
-        }
-        if (end_date !== undefined) {
-            updateFields.push(`end_date = ?`);
-            updateValues.push(end_date);
-        }
-        if (start_time !== undefined) {
-            updateFields.push(`start_time = ?`);
-            updateValues.push(start_time);
-        }
-        if (end_time !== undefined) {
-            updateFields.push(`end_time = ?`);
-            updateValues.push(end_time);
-        }
-        if (locationId !== undefined) {
-            updateFields.push(`location_id = ?`);
-            updateValues.push(locationId);
-        }
-
-        if (updateFields.length === 0) {
-            return this.getEventById(id);
-        }
-
-        updateFields.push('updated_at = CURRENT_TIMESTAMP');
-        updateValues.push(id);
-        const updateQuery = `UPDATE events SET ${updateFields.join(', ')} WHERE id = ?`;
-        
-        await query(updateQuery, updateValues);
-        return this.getEventById(id);
-    }
-
-    /**
-     * Delete an event
-     */
-    static async deleteEvent(id: number): Promise<boolean> {
-        const deleteResult = await query('DELETE FROM events WHERE id = ?', [id]);
-        return (deleteResult.changes ?? 0) > 0;
-    }
-
-    /**
-     * Helper method to map database row to Event with Location
-     */
-    private static mapEventWithLocation(row: any): Event {
-        const event: Event = {
-            id: row.id,
-            name: row.name,
-            description: row.description,
-            start_date: row.start_date,
-            end_date: row.end_date,
-            start_time: row.start_time,
-            end_time: row.end_time,
-            location: row.location,
-            address: row.address,
-            latitude: row.latitude,
-            longitude: row.longitude,
-            location_id: row.location_id,
-            price: row.price,
-            currency: row.currency,
-            capacity: row.capacity,
-            image_url: row.image_url,
-            website_url: row.website_url,
-            creator_id: row.creator_id,
-            is_featured: row.is_featured,
-            status: row.status,
-            created_at: row.created_at,
-            updated_at: row.updated_at
+        const row = result.rows[0];
+        return {
+            ...row,
+            tags: row.tags || [],
+            images: row.images || [],
+            latitude: row.latitude ? parseFloat(row.latitude) : null,
+            longitude: row.longitude ? parseFloat(row.longitude) : null,
+            price: row.price ? parseFloat(row.price) : null,
+            rating: row.rating ? parseFloat(row.rating) : null
         };
+    }
 
-        // Add location info if available
-        if (row.location_info_id) {
-            event.locationInfo = {
-                id: row.location_info_id,
-                name: row.location_info_name,
-                address: row.location_info_address,
-                latitude: row.location_info_latitude,
-                longitude: row.location_info_longitude,
-                description: row.location_info_description,
-                category: row.location_info_category,
-                is_permanent: row.location_info_is_permanent
-            };
-        }
+    async getCategories(): Promise<Category[]> {
+        const query = `
+            SELECT id, name, slug, created_at, updated_at
+            FROM categories
+            ORDER BY name
+        `;
 
-        return event;
+        const result = await this.pool.query(query);
+        return result.rows;
+    }
+
+    async getTags(): Promise<Tag[]> {
+        const query = `
+            SELECT id, name, created_at
+            FROM tags
+            ORDER BY name
+        `;
+
+        const result = await this.pool.query(query);
+        return result.rows;
+    }
+
+    async getPopularTags(limit: number = 20): Promise<Tag[]> {
+        const query = `
+            SELECT t.id, t.name, t.created_at, COUNT(et.event_id) as usage_count
+            FROM tags t
+            JOIN events_tags et ON et.tag_id = t.id
+            JOIN events e ON e.id = et.event_id
+            WHERE e.is_active = true
+            GROUP BY t.id, t.name, t.created_at
+            ORDER BY usage_count DESC, t.name
+            LIMIT $1
+        `;
+
+        const result = await this.pool.query(query, [limit]);
+        return result.rows;
+    }
+
+    async getRelatedEvents(eventId: number, limit: number = 6): Promise<Event[]> {
+        const query = `
+            WITH current_event AS (
+                SELECT category_id, array_agg(et.tag_id) as tag_ids
+                FROM events e
+                LEFT JOIN events_tags et ON et.event_id = e.id
+                WHERE e.id = $1
+                GROUP BY e.category_id
+            ),
+            related AS (
+                SELECT 
+                    e.id,
+                    e.title,
+                    e.description,
+                    e.main_image_url,
+                    e.category_id,
+                    c.name as category_name,
+                    e.slug,
+                    e.location,
+                    e.rating,
+                    e.price,
+                    e.currency,
+                    e.is_featured,
+                    e.start_date,
+                    -- Calculate relevance score
+                    CASE 
+                        WHEN e.category_id = ce.category_id THEN 3
+                        ELSE 0
+                    END +
+                    COALESCE(
+                        array_length(
+                            array(
+                                SELECT unnest(array_agg(et.tag_id)) 
+                                INTERSECT 
+                                SELECT unnest(ce.tag_ids)
+                            ), 1
+                        ), 0
+                    ) as relevance_score
+                FROM events e
+                JOIN categories c ON c.id = e.category_id
+                LEFT JOIN events_tags et ON et.event_id = e.id
+                CROSS JOIN current_event ce
+                WHERE e.id != $1 AND e.is_active = true
+                GROUP BY e.id, c.name, ce.category_id, ce.tag_ids
+                HAVING (
+                    e.category_id = ce.category_id OR
+                    array_agg(et.tag_id) && ce.tag_ids
+                )
+            )
+            SELECT 
+                id, title, description, main_image_url, category_id, 
+                category_name, slug, location, rating, price, currency, is_featured, start_date
+            FROM related
+            ORDER BY relevance_score DESC, is_featured DESC, start_date ASC, rating DESC
+            LIMIT $2
+        `;
+
+        const result = await this.pool.query(query, [eventId, limit]);
+        return result.rows.map(row => ({
+            ...row,
+            price: row.price ? parseFloat(row.price) : null,
+            rating: row.rating ? parseFloat(row.rating) : null
+        }));
     }
 }

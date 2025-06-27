@@ -29,7 +29,7 @@ interface Location {
 
 interface Event {
     id: number;
-    name: string;
+    title: string;
     description: string;
     start_date: string;
     end_date: string;
@@ -213,7 +213,7 @@ const EventDetailsPage: React.FC = () => {
 
             <section id="info" className={styles.info}>
                 <div>
-                    <h2>{event.name}</h2>
+                    <h2>{event.title}</h2>
                     <p>— {event.location}</p>
                 </div>
                 <div>
@@ -242,7 +242,7 @@ const EventDetailsPage: React.FC = () => {
                                     id: event.id,
                                     lat: event.locationInfo?.latitude || event.latitude || 41.9973,
                                     lng: event.locationInfo?.longitude || event.longitude || 21.4280,
-                                    title: event.name,
+                                    title: event.title,
                                     description: event.description || '',
                                     category: 'current-event'
                                 },
@@ -259,7 +259,7 @@ const EventDetailsPage: React.FC = () => {
                                         lng: location.longitude,
                                         title: location.name,
                                         description: location.events ? 
-                                            `${location.events.length} event(s) at this location:\n${location.events.map(e => e.name).join(', ')}` :
+                                            `${location.events.length} event(s) at this location:\n${location.events.map(e => e.title).join(', ')}` :
                                             location.description || '',
                                         category: location.category || 'venue'
                                     }];

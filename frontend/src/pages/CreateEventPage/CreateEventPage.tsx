@@ -68,7 +68,7 @@ const CreateEventPage: React.FC = () => {
 
         try {
             await createEvent({
-                name,
+                title: name,
                 description: description || undefined,
                 start_date: startDate || undefined,
                 end_date: endDate || undefined,
@@ -77,8 +77,7 @@ const CreateEventPage: React.FC = () => {
                 location: location || undefined,
                 address: address || undefined,
                 latitude: latitude ? parseFloat(latitude) : undefined,
-                longitude: longitude ? parseFloat(longitude) : undefined,
-                locationId: selectedLocation?.id
+                longitude: longitude ? parseFloat(longitude) : undefined
             });
             
             setSuccess(true);

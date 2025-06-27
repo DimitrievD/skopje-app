@@ -93,31 +93,70 @@ export const authAPI = {
 };
 
 export const eventsAPI = {
-    getAll: () => 
-        api.get('/events'),
+    // Get all events with optional filters
+    getAll: (params?: {
+        page?: number;
+        limit?: number;
+        category?: string;
+        tags?: string[];
+        q?: string;
+        featured?: boolean;
+        minRating?: number;
+        maxPrice?: number;
+        hasLocation?: boolean;
+        startDate?: string;
+        endDate?: string;
+    }) => 
+        api.get('/events', { params }),
     
     getById: (id: number) => 
         api.get(`/events/${id}`),
+
+    getBySlug: (slug: string) => 
+        api.get(`/events/slug/${slug}`),
     
     getMyEvents: () => 
         api.get('/events/my'),
-      create: (eventData: { 
-        name: string; 
+
+    getFeatured: (limit?: number) =>
+        api.get('/events', { params: { featured: true, limit } }),
+
+    getCategories: () =>
+        api.get('/events/categories'),
+
+    getTags: (popular?: boolean, limit?: number) =>
+        api.get('/events/tags', { params: { popular, limit } }),
+
+    getRelated: (id: number, limit?: number) =>
+        api.get(`/events/${id}/related`, { params: { limit } }),
+
+    getSearchSuggestions: (q: string, limit?: number) =>
+        api.get('/events/search/suggestions', { params: { q, limit } }),
+
+    create: (eventData: { 
+        title: string; 
         description?: string; 
         start_date?: string; 
         end_date?: string;
         start_time?: string;
         end_time?: string;
+        location?: string;
+        address?: string;
+        price?: number;
+        category_id?: number;
     }) => 
         api.post('/events', eventData),
     
     update: (id: number, eventData: { 
-        name?: string; 
+        title?: string; 
         description?: string; 
         start_date?: string; 
         end_date?: string;
         start_time?: string;
         end_time?: string;
+        location?: string;
+        address?: string;
+        price?: number;
     }) => 
         api.put(`/events/${id}`, eventData),
     

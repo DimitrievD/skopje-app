@@ -50,8 +50,8 @@ function App() {
                 <main className="fade-in-up animate-breathe">
                     <Routes>
                         {/* Public Routes */}
-                        <Route path="/" element={<HomePage />} />
-                        <Route path="/new-homepage" element={<NewHomePage />} />
+                        <Route path="/" element={<NewHomePage />} />
+                        <Route path="/old-homepage" element={<HomePage />} />
                         <Route path="/login" element={<LoginPage />} />
                         <Route path="/register" element={<RegisterPage />} />
                         <Route path="/verify-email" element={<EmailVerificationPage />} />

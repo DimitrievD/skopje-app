@@ -2,11 +2,17 @@ import express from 'express';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import { config } from './config';
-import routes from './routes';
+import { createRootRouter } from './routes';
 import { startServerWithPortCleanup } from './utils/portManager';
 import { EmailService } from './services/emailService';
+import { Pool } from 'pg';
 
 const app = express();
+
+// Database Pool
+const pool = new Pool({
+    connectionString: config.databaseUrl,
+});
 
 // Initialize email service
 EmailService.initialize();
@@ -47,7 +53,7 @@ app.use((req, res, next) => {
 });
 
 // --- ROUTES ---
-app.use('/api', routes);
+app.use('/api', createRootRouter(pool));
 
 // --- ERROR HANDLING ---
 app.use((err: any, req: any, res: any, next: any) => {

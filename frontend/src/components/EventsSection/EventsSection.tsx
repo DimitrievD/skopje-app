@@ -136,10 +136,12 @@ const EventsSection: React.FC = () => {
         setCurrentEventIndex((prev) => (prev - 1 + safeEvents.length) % safeEvents.length);
     };
 
-    const formatDate = (startDate: string, endDate: string) => {
+    const formatDate = (startDate?: string, endDate?: string) => {
+        if (!startDate) return 'Date TBA';
+        
         try {
             const start = new Date(startDate);
-            const end = new Date(endDate);
+            const end = endDate ? new Date(endDate) : start;
             
             const startFormatted = start.toLocaleDateString('en-US', {
                 year: 'numeric',
@@ -153,7 +155,7 @@ const EventsSection: React.FC = () => {
                 day: 'numeric'
             });
             
-            if (startFormatted === endFormatted) {
+            if (startFormatted === endFormatted || !endDate) {
                 return startFormatted;
             } else {
                 return `${startFormatted} - ${endFormatted}`;
@@ -175,7 +177,7 @@ const EventsSection: React.FC = () => {
                 {/* Event Content */}
                 <div className={`${styles.eventContent} fade-in-right stagger-2`}>
                     <h3 className={`${styles.eventTitle} animate-text-reveal`}>
-                        {currentEvent.name}
+                        {currentEvent.title}
                     </h3>
                     
                     <p className={`${styles.eventDate} fade-in-up stagger-3`}>

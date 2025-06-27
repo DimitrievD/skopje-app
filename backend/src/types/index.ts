@@ -78,41 +78,72 @@ export interface Location {
 
 export interface Event {
     id: number;
-    name: string;
-    description?: string;
-    start_date: Date;
-    end_date: Date;
-    start_time?: string;
-    end_time?: string;
+    title: string;
+    description: string;
+    main_image_url?: string;
+    category_id: number;
+    category_name?: string;
+    slug: string;
     location?: string;
     address?: string;
     latitude?: number;
     longitude?: number;
-    location_id?: number;
     price?: number;
     currency?: string;
-    capacity?: number;
-    image_url?: string;
     website_url?: string;
-    creator_id: number;
+    phone?: string;
+    email?: string;
+    opening_hours?: any;
+    rating?: number;
+    review_count?: number;
     is_featured?: boolean;
-    status?: 'active' | 'cancelled' | 'postponed';
-    categories?: Category[];
-    locationInfo?: Location;
-    created_at?: Date;
+    is_active?: boolean;
+    start_date?: Date;
+    end_date?: Date;
+    start_time?: string;
+    end_time?: string;
+    creator_id?: number;
+    created_at: Date;
     updated_at?: Date;
+    tags?: Tag[];
+    images?: EventImage[];
 }
 
-export interface LocationEventsResponse {
-    location: {
-        id: number;
-        name: string;
-        address?: string;
-        description?: string;
-        category?: string;
-    };
+export interface EventImage {
+    id: number;
+    event_id: number;
+    image_url: string;
+    alt_text?: string;
+    sort_order?: number;
+    created_at?: Date;
+}
+
+export interface Tag {
+    id: number;
+    name: string;
+    created_at?: Date;
+}
+
+export interface EventQuery {
+    page?: number;
+    limit?: number;
+    category?: string;
+    tags?: string[];
+    q?: string;
+    featured?: boolean;
+    minRating?: number;
+    maxPrice?: number;
+    hasLocation?: boolean;
+    startDate?: string;
+    endDate?: string;
+}
+
+export interface EventsResponse {
     events: Event[];
-    totalUpcomingEvents: number;
+    total: number;
+    page: number;
+    limit: number;
+    totalPages: number;
 }
 
 // Add 'user' property to Express Request type

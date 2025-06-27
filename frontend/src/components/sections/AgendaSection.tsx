@@ -1,11 +1,12 @@
 import React from 'react';
 import { useFetch } from '../../hooks/useFetch';
-import { AgendaResponse, ContentGridResponse } from '../../interfaces/data-types';
+import { useFeaturedEvents } from '../../hooks/useFeaturedEvents';
+import { ContentGridResponse } from '../../interfaces/data-types';
 import ArticleCard from '../common/ArticleCard';
 import '../NewHomepage.css';
 
 const AgendaSection: React.FC = () => {
-  const { data: agendaEvents, isLoading, error } = useFetch<AgendaResponse>('/api/agenda/upcoming');
+  const { events: featuredEvents, loading: eventsLoading, error: eventsError } = useFeaturedEvents(5);
   const { data: tipsContent, isLoading: tipsLoading, error: tipsError } = useFetch<ContentGridResponse>('/api/content-grid/tips');
 
   const formatEventDate = (dateString: string) => {
@@ -24,6 +25,7 @@ const AgendaSection: React.FC = () => {
   const handleEventClick = (linkUrl: string) => {
     window.location.href = linkUrl;
   };
+  
   return (
     <section className="agenda-section">
       <div className="container">
@@ -40,7 +42,7 @@ const AgendaSection: React.FC = () => {
               </a>
             </div>
 
-            {isLoading ? (
+            {eventsLoading ? (
               <div className="loading-state">
                 {[...Array(5)].map((_, i) => (
                   <div key={i} className="loading-item">
@@ -51,19 +53,20 @@ const AgendaSection: React.FC = () => {
                     </div>
                   </div>
                 ))}
-              </div>            ) : error || !agendaEvents || agendaEvents.length === 0 ? (
+              </div>
+            ) : eventsError || !featuredEvents || featuredEvents.length === 0 ? (
               <div className="empty-state">
-                <p>No upcoming events in the agenda.</p>
+                <p>No featured events available.</p>
               </div>
             ) : (
               <div className="event-list">
-                {agendaEvents.slice(0, 5).map((event) => {
-                  const eventDate = formatEventDate(event.startDate);
+                {featuredEvents.slice(0, 5).map((event) => {
+                  const eventDate = formatEventDate(event.startDatetime);
                   
                   return (
                     <div
                       key={event.id}
-                      onClick={() => handleEventClick(event.linkUrl)}
+                      onClick={() => handleEventClick(`/events/slug/${event.slug}`)}
                       className="event-item"
                     >
                       {/* Date Badge */}
@@ -84,11 +87,11 @@ const AgendaSection: React.FC = () => {
                                 {eventDate.time}
                               </span>
                               <span className="event-category">
-                                {event.category}
+                                Featured Event
                               </span>
                             </div>
                           </div>
-                          {event.isFree && (
+                          {(!event.price || event.price === 0) && (
                             <span className="event-free-badge">
                               FREE
                             </span>

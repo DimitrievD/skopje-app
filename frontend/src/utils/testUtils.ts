@@ -27,7 +27,7 @@ export const mockGenerators = {
   // Generate mock event
   event: (overrides = {}) => ({
     id: 1,
-    name: 'Test Event',
+    title: 'Test Event',
     description: 'A test event description',
     start_date: '2024-06-01',
     end_date: '2024-06-01',
@@ -151,11 +151,11 @@ export const responseGenerators = {
       mockGenerators.heroCard({ id: 2, title: 'Local Events' }),
     ],
     featuredEvents: [
-      mockGenerators.event({ id: 1, name: 'Summer Festival', is_featured: true }),
-      mockGenerators.event({ id: 2, name: 'Art Exhibition', is_featured: true }),
+      mockGenerators.event({ id: 1, title: 'Summer Festival', is_featured: true }),
+      mockGenerators.event({ id: 2, title: 'Art Exhibition', is_featured: true }),
     ],
     weekendEvents: [
-      mockGenerators.event({ id: 3, name: 'Weekend Market' }),
+      mockGenerators.event({ id: 3, title: 'Weekend Market' }),
     ],
     categories: [
       mockGenerators.category({ id: 1, name: 'Culture' }),
@@ -166,7 +166,7 @@ export const responseGenerators = {
   // Events list response
   events: (count = 3) => 
     Array.from({ length: count }, (_, i) => 
-      mockGenerators.event({ id: i + 1, name: `Event ${i + 1}` })
+      mockGenerators.event({ id: i + 1, title: `Event ${i + 1}` })
     ),
 
   // Locations list response

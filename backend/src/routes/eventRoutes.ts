@@ -1,24 +1,36 @@
 import { Router } from 'express';
 import { EventController } from '../controllers/eventController';
-import { protect, authorize, authorizeAdmin, authorizeCreator } from '../middleware';
-import { createEventValidator } from '../validators';
+import { protect, authorize } from '../middleware';
+import { Pool } from 'pg';
 
-const router = Router();
+export const createEventRoutes = (pool: Pool) => {
+    const router = Router();
+    const eventController = new EventController(pool);
 
-// Public routes
-router.get('/', EventController.getAllEvents);
-router.get('/featured', EventController.getFeaturedEvents);
-router.get('/weekend', EventController.getWeekendEvents);
-router.get('/date-range', EventController.getEventsByDateRange);
-router.get('/month/:year/:month', EventController.getEventsForMonth);
-router.get('/:id', EventController.getEventById);
+    // Unified routes for events, categories, tags, etc.
+    router.get('/', eventController.getEvents.bind(eventController));
+    router.get('/slug/:slug', eventController.getEventBySlug.bind(eventController));
+    router.get('/categories', eventController.getCategories.bind(eventController));
+    router.get('/tags', eventController.getTags.bind(eventController));
+    router.get('/:id/related', eventController.getRelatedEvents.bind(eventController));
+    router.get('/search/suggestions', eventController.getSearchSuggestions.bind(eventController));
 
-// Protected routes - require authentication
-router.get('/my', protect, EventController.getMyEvents);
+    // Potentially keep old routes for backward compatibility or specific queries
+    router.get('/featured', (req, res) => {
+        req.query.featured = 'true';
+        eventController.getEvents.bind(eventController)(req, res);
+    });
 
-// Creator/Admin only routes
-router.post('/', protect, authorizeCreator, createEventValidator, EventController.createEvent);
-router.put('/:id', protect, authorize('creator', 'admin'), createEventValidator, EventController.updateEvent);
-router.delete('/:id', protect, authorize('creator', 'admin'), EventController.deleteEvent);
+    // Example of a more specific route if needed in future
+    router.get('/date-range', (req, res) => {
+        // You can add specific validation or logic here if needed
+        eventController.getEvents.bind(eventController)(req, res);
+    });
 
-export default router;
+    // Admin/Creator routes (example)
+    // router.post('/', protect, authorize('creator', 'admin'), eventController.createEvent.bind(eventController));
+    // router.put('/slug/:slug', protect, authorize('creator', 'admin'), eventController.updateEvent.bind(eventController));
+    // router.delete('/slug/:slug', protect, authorize('creator', 'admin'), eventController.deleteEvent.bind(eventController));
+
+    return router;
+};

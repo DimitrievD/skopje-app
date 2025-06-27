@@ -17,21 +17,35 @@ export interface Location {
 
 export interface Event {
     id: number;
-    name: string;
+    title: string;
     description?: string;
-    start_date: string;
-    end_date: string;
-    start_time?: string;
-    end_time?: string;
+    main_image_url?: string;
+    category_id: number;
+    category_name?: string;
+    slug: string;
     location?: string;
     address?: string;
     latitude?: number;
     longitude?: number;
-    location_id?: number;
-    creator_id: number;
-    locationInfo?: Location;
+    price?: number;
+    currency?: string;
+    website_url?: string;
+    phone?: string;
+    email?: string;
+    opening_hours?: any;
+    rating?: number;
+    review_count?: number;
+    is_featured?: boolean;
+    is_active?: boolean;
+    start_date?: string;
+    end_date?: string;
+    start_time?: string;
+    end_time?: string;
+    creator_id?: number;
     created_at?: string;
     updated_at?: string;
+    tags?: { id: number; name: string; }[];
+    images?: { id: number; image_url: string; alt_text?: string; }[];
 }
 
 // Hook for fetching all events
@@ -45,7 +59,17 @@ export const useEvents = () => {
             console.log('useEvents: Fetching events...');
             const response = await eventsAPI.getAll();
             console.log('useEvents: API response:', response);
-            const eventsData = Array.isArray(response.data) ? response.data : [];
+            
+            // Handle new API response structure with success and data properties
+            let eventsData = [];
+            if (response.data?.success && response.data?.data?.events) {
+                eventsData = response.data.data.events;
+            } else if (Array.isArray(response.data?.data)) {
+                eventsData = response.data.data;
+            } else if (Array.isArray(response.data)) {
+                eventsData = response.data;
+            }
+            
             console.log('useEvents: Events data:', eventsData);
             setEvents(eventsData);
         } catch (err: any) {
@@ -94,7 +118,7 @@ export const useMyEvents = () => {
 export const useEventMutations = () => {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);    const createEvent = async (eventData: { 
-        name: string; 
+        title: string; 
         description?: string; 
         start_date?: string; 
         end_date?: string;
@@ -104,7 +128,8 @@ export const useEventMutations = () => {
         address?: string;
         latitude?: number;
         longitude?: number;
-        locationId?: number;
+        price?: number;
+        category_id?: number;
     }) => {
         try {
             setLoading(true);
@@ -121,12 +146,15 @@ export const useEventMutations = () => {
     };
 
     const updateEvent = async (id: number, eventData: { 
-        name?: string; 
+        title?: string; 
         description?: string; 
         start_date?: string; 
         end_date?: string;
         start_time?: string;
         end_time?: string;
+        location?: string;
+        address?: string;
+        price?: number;
     }) => {
         try {
             setLoading(true);
