@@ -4,6 +4,7 @@ import styles from './EventCard.module.css';
 
 interface EventCardProps {
   event: {
+    id: number;
     title: string;
     slug: string;
     imageUrl: string;
@@ -43,7 +44,7 @@ const EventCard: React.FC<EventCardProps> = ({ event }) => {
   };
 
   return (
-    <Link to={`/events/${event.slug}`} className={styles.eventCard}>
+    <Link to={`/event/${event.id}`} className={styles.eventCard}>
       <div className={styles.imageContainer}>
         <img 
           src={event.imageUrl} 

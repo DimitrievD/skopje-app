@@ -1,48 +1,27 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useEvents } from '../../hooks/useEvents';
 import LoadingSpinner from '../../components/LoadingSpinner/LoadingSpinner';
 import BigCalendar from '../../components/BigCalendar/BigCalendar';
 
 const CalendarPageNew: React.FC = () => {
   const { events, loading, error } = useEvents();
+  const navigate = useNavigate();
 
   console.log('CalendarPageNew: events received:', events?.length, events);
 
-  // Add some test events for immediate testing
-  const testEvents = [
-    {
-      id: 999,
-      name: "Test Event Today",
-      description: "Test event for today",
-      start_date: "2025-06-26",
-      start_time: "14:00",
-      end_date: "2025-06-26", 
-      end_time: "16:00",
-      location: "Test Location",
-      creator_id: 1
-    },
-    {
-      id: 998,
-      name: "Test Event Tomorrow",
-      description: "Test event for tomorrow",
-      start_date: "2025-06-27",
-      start_time: "10:00",
-      end_date: "2025-06-27",
-      end_time: "12:00", 
-      location: "Test Location 2",
-      creator_id: 1
-    }
-  ];
-
-  // Combine real events with test events
-  const allEvents = [...(events || []), ...testEvents];
-  console.log('All events including test events:', allEvents);
-
   const handleEventClick = (event: any) => {
-    // Navigate to event details or open detailed modal
     console.log('Event clicked:', event);
-    // You can implement navigation here:
-    // navigate(`/event/${event.id}`);
+    
+    // Get the original event data
+    const originalEvent = event.resource || event;
+    
+    if (originalEvent?.id) {
+      // Navigate to the event details page
+      navigate(`/event/${originalEvent.id}`);
+    } else {
+      console.warn('Event clicked but no ID found:', originalEvent);
+    }
   };
 
   if (loading) {
@@ -67,7 +46,7 @@ const CalendarPageNew: React.FC = () => {
   return (
     <div className="w-full h-screen">
       <BigCalendar 
-        events={allEvents}
+        events={events || []}
         onEventClick={handleEventClick}
         style={{ height: '100%', width: '100%' }}
       />
