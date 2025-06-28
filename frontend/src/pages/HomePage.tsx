@@ -320,7 +320,7 @@ const HomePage: React.FC = () => {    // Initialize tracking and animations
                     );
                 })}
             </section>
-
+            {/* Weekend Events Section */}
             <section className={styles.events}>
                 <h2>Weekend tips: {formatDate(new Date().toISOString())} – {formatDate(new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString())}</h2>
                 <ul className={styles.eventList}>

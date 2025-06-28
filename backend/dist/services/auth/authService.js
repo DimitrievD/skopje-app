@@ -5,9 +5,9 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.AuthService = void 0;
 const bcryptjs_1 = __importDefault(require("bcryptjs"));
-const database_1 = require("../config/database");
-const jwtService_1 = require("./jwtService");
-const emailService_1 = require("./emailService");
+const database_1 = require("../../config/database");
+const jwtService_1 = require("../home/jwtService");
+const emailService_1 = require("../email/emailService");
 const uuid_1 = require("uuid");
 class AuthService {
     /**

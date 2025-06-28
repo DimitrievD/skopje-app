@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.TrackingController = void 0;
-const trackingService_1 = require("../services/trackingService");
+const trackingService_1 = require("../services/tracking/trackingService");
 const uuid_1 = require("uuid");
 class TrackingController {
     /**
