@@ -1,0 +1,382 @@
+.cookieConsent {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  box-shadow: 0 -4px 25px rgba(0, 0, 0, 0.2);
+  padding: 1.25rem;
+  z-index: 999999;
+  border-top: 3px solid #D72323;
+  animation: slideUp 0.3s ease-out, bounce 2s ease-in-out 0.5s;
+  max-height: 50vh;
+  overflow-y: auto;
+  transform: translateZ(0);
+  will-change: transform;
+  pointer-events: auto;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  60% {
+    transform: translateY(-5px);
+  }
+}
+
+.consentContent {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.consentText {
+  flex: 1;
+  min-width: 300px;
+}
+
+.consentText h4 {
+  margin: 0 0 0.5rem 0;
+  color: #333;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.consentText p {
+  margin: 0;
+  color: #555;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.consentText a {
+  color: #D72323;
+  text-decoration: none;
+  font-weight: 500;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.consentText a:hover {
+  border-bottom-color: #D72323;
+}
+
+.consentActions {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.acceptBtn, .settingsBtn, .necessaryBtn {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  min-width: 140px;
+  text-align: center;
+}
+
+.acceptBtn {
+  background: #D72323;
+  color: white;
+  box-shadow: 0 2px 8px rgba(215, 35, 35, 0.3);
+}
+
+.acceptBtn:hover {
+  background: #b91c1c;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(215, 35, 35, 0.4);
+}
+
+.necessaryBtn {
+  background: #6b7280;
+  color: white;
+  box-shadow: 0 2px 8px rgba(107, 114, 128, 0.3);
+}
+
+.necessaryBtn:hover {
+  background: #4b5563;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(107, 114, 128, 0.4);
+}
+
+.settingsBtn {
+  background: transparent;
+  color: #D72323;
+  border: 2px solid #D72323;
+}
+
+.settingsBtn:hover {
+  background: #D72323;
+  color: white;
+  transform: translateY(-1px);
+}
+
+/* Settings Modal */
+.settingsModal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.settingsContent {
+  background: white;
+  border-radius: 8px;
+  padding: 2rem;
+  max-width: 500px;
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.settingsHeader {
+  margin-bottom: 1.5rem;
+}
+
+.settingsHeader h3 {
+  margin: 0 0 0.5rem 0;
+  color: #333;
+}
+
+.settingsHeader p {
+  margin: 0;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.settingsGroup {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.settingsGroup:last-of-type {
+  border-bottom: none;
+  margin-bottom: 2rem;
+}
+
+.settingItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.settingInfo h4 {
+  margin: 0 0 0.25rem 0;
+  color: #333;
+  font-size: 1rem;
+}
+
+.settingInfo p {
+  margin: 0;
+  color: #666;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: 0.3s;
+  border-radius: 24px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.3s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: #D72323;
+}
+
+input:checked + .slider:before {
+  transform: translateX(26px);
+}
+
+.settingsActions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+}
+
+.saveBtn, .cancelBtn {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 4px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+}
+
+.saveBtn {
+  background: #D72323;
+  color: white;
+}
+
+.saveBtn:hover {
+  background: #b91c1c;
+}
+
+.cancelBtn {
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+.cancelBtn:hover {
+  background: #e5e7eb;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .cookieConsent {
+    padding: 1rem;
+    max-height: 60vh;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100vw;
+  }
+
+  .consentContent {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+  
+  .consentText {
+    min-width: auto;
+    text-align: center;
+  }
+  
+  .consentActions {
+    justify-content: center;
+    flex-direction: column;
+    gap: 0.75rem;
+    position: sticky;
+    bottom: 0;
+    background: inherit;
+    padding-top: 1rem;
+  }
+  .acceptBtn, .settingsBtn, .necessaryBtn {
+    width: 100%;
+    min-width: auto;
+    min-height: 48px;
+  }
+  
+  .settingsContent {
+    margin: 1rem;
+    padding: 1.5rem;
+    max-height: 50vh;
+    overflow-y: auto;
+  }
+  
+  .settingItem {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  
+  .settingsActions {
+    flex-direction: column;
+    position: sticky;
+    bottom: 0;
+    background: inherit;
+    padding-top: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .cookieConsent {
+    padding: 0.875rem;
+    max-height: 70vh;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100vw;
+  }
+
+  .consentText h4 {
+    font-size: 1rem;
+  }
+
+  .consentText p {
+    font-size: 0.85rem;
+  }
+  .acceptBtn, .settingsBtn, .necessaryBtn {
+    padding: 1rem 1rem;
+    font-size: 0.9rem;
+    min-height: 52px;
+  }
+
+  .consentActions {
+    gap: 1rem;
+    padding-top: 1.25rem;
+  }
+}

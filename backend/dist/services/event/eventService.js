@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.EventService = void 0;
-const database_1 = require("../config/database");
-const locationService_1 = require("./locationService");
+const database_1 = require("../../config/database");
+const locationService_1 = require("../locationService");
 class EventService {
     /**
      * Create a new event with location

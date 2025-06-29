@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.SeeAndDoSQLiteService = void 0;
-const database_1 = require("../config/database");
+const database_1 = require("../../config/database");
 class SeeAndDoSQLiteService {
     /**
      * Get paginated list of items with filters

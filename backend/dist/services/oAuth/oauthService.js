@@ -5,7 +5,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.OAuthService = void 0;
 const google_auth_library_1 = require("google-auth-library");
-const database_1 = require("../config/database");
+const database_1 = require("../../config/database");
 const jwtService_1 = require("./jwtService");
 const crypto_1 = __importDefault(require("crypto"));
 class OAuthService {

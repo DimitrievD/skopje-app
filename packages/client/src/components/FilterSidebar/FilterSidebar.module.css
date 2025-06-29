@@ -1,0 +1,371 @@
+.sidebar {
+    background: white;
+    border-radius: 12px;
+    padding: 0;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #374151;
+    margin: 0;
+}
+
+.resetButton {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.resetButton:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(239, 68, 68, 0.3);
+}
+
+.resetButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.section {
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.section:last-child {
+    border-bottom: none;
+}
+
+.sectionHeader {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    background: none;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #374151;
+}
+
+.sectionHeader:hover {
+    background: #f8fafc;
+}
+
+.arrow {
+    transition: transform 0.3s ease;
+    color: #9ca3af;
+    font-size: 0.8rem;
+}
+
+.arrow.expanded {
+    transform: rotate(180deg);
+}
+
+.sectionContent {
+    padding: 0 1.5rem 1.5rem;
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        max-height: 0;
+    }
+    to {
+        opacity: 1;
+        max-height: 500px;
+    }
+}
+
+.filterOption {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    margin-bottom: 0.75rem;
+    position: relative;
+    font-size: 0.9rem;
+}
+
+.filterOption:last-child {
+    margin-bottom: 0;
+}
+
+.filterOption input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.checkmark {
+    height: 18px;
+    width: 18px;
+    background-color: #fff;
+    border: 2px solid #d1d5db;
+    border-radius: 3px;
+    margin-right: 0.75rem;
+    position: relative;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.filterOption input[type="radio"] + .checkmark {
+    border-radius: 50%;
+}
+
+.filterOption input:checked + .checkmark {
+    background-color: #667eea;
+    border-color: #667eea;
+}
+
+.filterOption input:checked + .checkmark::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+}
+
+.filterOption input[type="checkbox"]:checked + .checkmark::after {
+    width: 4px;
+    height: 8px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: translate(-50%, -60%) rotate(45deg);
+    background: none;
+    border-radius: 0;
+}
+
+.label {
+    color: #374151;
+    user-select: none;
+    line-height: 1.4;
+}
+
+.filterOption:hover .checkmark {
+    border-color: #667eea;
+}
+
+/* Tag Styles */
+.tagContainer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.tagButton {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    color: #64748b;
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: capitalize;
+}
+
+.tagButton:hover:not(:disabled) {
+    background: #e2e8f0;
+    border-color: #cbd5e1;
+}
+
+.tagButton.active {
+    background: #667eea;
+    border-color: #667eea;
+    color: white;
+}
+
+.tagButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Price Input Styles */
+.priceInputContainer {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+    position: relative;
+}
+
+.priceInput {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    transition: border-color 0.3s ease;
+}
+
+.priceInput:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.clearPriceButton {
+    position: absolute;
+    right: 0.5rem;
+    background: none;
+    border: none;
+    color: #9ca3af;
+    cursor: pointer;
+    padding: 0.25rem;
+    border-radius: 3px;
+    transition: color 0.2s ease;
+}
+
+.clearPriceButton:hover {
+    color: #374151;
+}
+
+.priceQuickFilters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+}
+
+.priceQuickButton {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    color: #64748b;
+    padding: 0.5rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.priceQuickButton:hover:not(:disabled) {
+    background: #e2e8f0;
+    border-color: #cbd5e1;
+}
+
+.priceQuickButton.active {
+    background: #667eea;
+    border-color: #667eea;
+    color: white;
+}
+
+.priceQuickButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Active Filters */
+.activeFilters {
+    padding: 1.5rem;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+}
+
+.activeFiltersTitle {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #374151;
+    margin: 0 0 0.75rem 0;
+}
+
+.activeFiltersList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.activeFilter {
+    display: flex;
+    align-items: center;
+    background: #667eea;
+    color: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    gap: 0.5rem;
+}
+
+.activeFilter button {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: 0.1rem 0.3rem;
+    border-radius: 50%;
+    font-size: 0.7rem;
+    line-height: 1;
+    transition: background-color 0.2s ease;
+}
+
+.activeFilter button:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .sidebar {
+        margin-bottom: 1rem;
+    }
+    
+    .header {
+        padding: 1rem;
+    }
+    
+    .sectionHeader {
+        padding: 0.75rem 1rem;
+    }
+    
+    .sectionContent {
+        padding: 0 1rem 1rem;
+    }
+    
+    .activeFilters {
+        padding: 1rem;
+    }
+    
+    .priceQuickFilters {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Loading state */
+.sidebar:has(input:disabled) {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+/* Focus styles for better accessibility */
+.sectionHeader:focus,
+.tagButton:focus,
+.priceQuickButton:focus {
+    outline: 2px solid #667eea;
+    outline-offset: 2px;
+}
+
+.filterOption:focus-within .checkmark {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}

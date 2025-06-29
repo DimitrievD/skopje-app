@@ -4,8 +4,8 @@ exports.AuthController = void 0;
 const express_validator_1 = require("express-validator");
 const authService_1 = require("../services/authService");
 const oauthService_1 = require("../services/oauthService");
-const config_1 = require("../config");
-const database_1 = require("../config/database");
+const config_1 = require("../../config");
+const database_1 = require("../../config/database");
 class AuthController {
     static async register(req, res) {
         try {

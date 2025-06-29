@@ -1,0 +1,55 @@
+
+> @yourskopje/server@1.0.0 build C:\Users\damja\OneDrive\Desktop\yourskopje-app\packages\server
+> tsc
+
+src/controllers/eventController.ts(38,23): error TS2551: Property 'category' does not exist on type '{ page: number; limit: number; categoryId?: number | undefined; startDate?: string | undefined; endDate?: string | undefined; featured?: boolean | undefined; search?: string | undefined; }'. Did you mean 'categoryId'?
+src/controllers/eventController.ts(43,27): error TS2339: Property 'tags' does not exist on type '{ page: number; limit: number; categoryId?: number | undefined; startDate?: string | undefined; endDate?: string | undefined; featured?: boolean | undefined; search?: string | undefined; }'.
+src/controllers/eventController.ts(45,27): error TS2339: Property 'tags' does not exist on type '{ page: number; limit: number; categoryId?: number | undefined; startDate?: string | undefined; endDate?: string | undefined; featured?: boolean | undefined; search?: string | undefined; }'.
+src/controllers/eventController.ts(50,23): error TS2339: Property 'q' does not exist on type '{ page: number; limit: number; categoryId?: number | undefined; startDate?: string | undefined; endDate?: string | undefined; featured?: boolean | undefined; search?: string | undefined; }'.
+src/controllers/eventController.ts(60,27): error TS2339: Property 'minRating' does not exist on type '{ page: number; limit: number; categoryId?: number | undefined; startDate?: string | undefined; endDate?: string | undefined; featured?: boolean | undefined; search?: string | undefined; }'.
+src/controllers/eventController.ts(67,27): error TS2339: Property 'maxPrice' does not exist on type '{ page: number; limit: number; categoryId?: number | undefined; startDate?: string | undefined; endDate?: string | undefined; featured?: boolean | undefined; search?: string | undefined; }'.
+src/controllers/eventController.ts(72,23): error TS2339: Property 'hasLocation' does not exist on type '{ page: number; limit: number; categoryId?: number | undefined; startDate?: string | undefined; endDate?: string | undefined; featured?: boolean | undefined; search?: string | undefined; }'.
+src/controllers/eventController.ts(239,17): error TS2353: Object literal may only specify known properties, and 'q' does not exist in type '{ page: number; limit: number; categoryId?: number | undefined; startDate?: string | undefined; endDate?: string | undefined; featured?: boolean | undefined; search?: string | undefined; }'.
+src/controllers/locationController.ts(157,44): error TS2769: No overload matches this call.
+  Overload 1 of 4, '(value: string | number | Date): Date', gave the following error.
+    Argument of type 'Date | undefined' is not assignable to parameter of type 'string | number | Date'.
+      Type 'undefined' is not assignable to type 'string | number | Date'.
+  Overload 2 of 4, '(value: string | number): Date', gave the following error.
+    Argument of type 'Date | undefined' is not assignable to parameter of type 'string | number'.
+      Type 'undefined' is not assignable to type 'string | number'.
+src/controllers/locationController.ts(158,43): error TS2769: No overload matches this call.
+  Overload 1 of 4, '(value: string | number | Date): Date', gave the following error.
+    Argument of type 'Date | undefined' is not assignable to parameter of type 'string | number | Date'.
+      Type 'undefined' is not assignable to type 'string | number | Date'.
+  Overload 2 of 4, '(value: string | number): Date', gave the following error.
+    Argument of type 'Date | undefined' is not assignable to parameter of type 'string | number'.
+      Type 'undefined' is not assignable to type 'string | number'.
+src/controllers/locationController.ts(158,78): error TS2769: No overload matches this call.
+  Overload 1 of 4, '(value: string | number | Date): Date', gave the following error.
+    Argument of type 'Date | undefined' is not assignable to parameter of type 'string | number | Date'.
+      Type 'undefined' is not assignable to type 'string | number | Date'.
+  Overload 2 of 4, '(value: string | number): Date', gave the following error.
+    Argument of type 'Date | undefined' is not assignable to parameter of type 'string | number'.
+      Type 'undefined' is not assignable to type 'string | number'.
+src/controllers/locationController.ts(170,80): error TS2769: No overload matches this call.
+  Overload 1 of 4, '(value: string | number | Date): Date', gave the following error.
+    Argument of type 'Date | undefined' is not assignable to parameter of type 'string | number | Date'.
+      Type 'undefined' is not assignable to type 'string | number | Date'.
+  Overload 2 of 4, '(value: string | number): Date', gave the following error.
+    Argument of type 'Date | undefined' is not assignable to parameter of type 'string | number'.
+      Type 'undefined' is not assignable to type 'string | number'.
+src/routes/articleRoutes.ts(5,7): error TS2742: The inferred type of 'router' cannot be named without a reference to '.pnpm/@types+express-serve-static-core@4.19.6/node_modules/@types/express-serve-static-core'. This is likely not portable. A type annotation is necessary.
+src/routes/authRoutes.ts(13,7): error TS2742: The inferred type of 'router' cannot be named without a reference to '.pnpm/@types+express-serve-static-core@4.19.6/node_modules/@types/express-serve-static-core'. This is likely not portable. A type annotation is necessary.
+src/routes/eventRoutes.ts(6,14): error TS2742: The inferred type of 'createEventRoutes' cannot be named without a reference to '.pnpm/@types+express-serve-static-core@4.19.6/node_modules/@types/express-serve-static-core'. This is likely not portable. A type annotation is necessary.
+src/routes/healthRoutes.ts(3,7): error TS2742: The inferred type of 'router' cannot be named without a reference to '.pnpm/@types+express-serve-static-core@4.19.6/node_modules/@types/express-serve-static-core'. This is likely not portable. A type annotation is necessary.
+src/routes/homePageRoutes.ts(4,7): error TS2742: The inferred type of 'router' cannot be named without a reference to '.pnpm/@types+express-serve-static-core@4.19.6/node_modules/@types/express-serve-static-core'. This is likely not portable. A type annotation is necessary.
+src/routes/index.ts(11,14): error TS2742: The inferred type of 'createRootRouter' cannot be named without a reference to '.pnpm/@types+express-serve-static-core@4.19.6/node_modules/@types/express-serve-static-core'. This is likely not portable. A type annotation is necessary.
+src/routes/locationRoutes.ts(5,7): error TS2742: The inferred type of 'router' cannot be named without a reference to '.pnpm/@types+express-serve-static-core@4.19.6/node_modules/@types/express-serve-static-core'. This is likely not portable. A type annotation is necessary.
+src/routes/trackingRoutes.ts(5,7): error TS2742: The inferred type of 'router' cannot be named without a reference to '.pnpm/@types+express-serve-static-core@4.19.6/node_modules/@types/express-serve-static-core'. This is likely not portable. A type annotation is necessary.
+src/services/eventService.ts(18,13): error TS2339: Property 'category' does not exist on type '{ page: number; limit: number; categoryId?: number | undefined; startDate?: string | undefined; endDate?: string | undefined; featured?: boolean | undefined; search?: string | undefined; }'.
+src/services/eventService.ts(19,13): error TS2339: Property 'tags' does not exist on type '{ page: number; limit: number; categoryId?: number | undefined; startDate?: string | undefined; endDate?: string | undefined; featured?: boolean | undefined; search?: string | undefined; }'.
+src/services/eventService.ts(20,13): error TS2339: Property 'q' does not exist on type '{ page: number; limit: number; categoryId?: number | undefined; startDate?: string | undefined; endDate?: string | undefined; featured?: boolean | undefined; search?: string | undefined; }'.
+src/services/eventService.ts(22,13): error TS2339: Property 'minRating' does not exist on type '{ page: number; limit: number; categoryId?: number | undefined; startDate?: string | undefined; endDate?: string | undefined; featured?: boolean | undefined; search?: string | undefined; }'.
+src/services/eventService.ts(23,13): error TS2339: Property 'maxPrice' does not exist on type '{ page: number; limit: number; categoryId?: number | undefined; startDate?: string | undefined; endDate?: string | undefined; featured?: boolean | undefined; search?: string | undefined; }'.
+src/services/eventService.ts(24,13): error TS2339: Property 'hasLocation' does not exist on type '{ page: number; limit: number; categoryId?: number | undefined; startDate?: string | undefined; endDate?: string | undefined; featured?: boolean | undefined; search?: string | undefined; }'.
+ ELIFECYCLE  Command failed with exit code 1.

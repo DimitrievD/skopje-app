@@ -1,0 +1,255 @@
+.container {
+    position: relative;
+    max-width: 600px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.form {
+    width: 100%;
+}
+
+.inputContainer {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: white;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.inputContainer:focus-within {
+    border-color: #667eea;
+    box-shadow: 0 4px 20px rgba(102, 126, 234, 0.15);
+    transform: translateY(-1px);
+}
+
+.input {
+    flex: 1;
+    padding: 1rem 1.5rem;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    background: transparent;
+    color: #374151;
+}
+
+.input::placeholder {
+    color: #9ca3af;
+    opacity: 1;
+}
+
+.clearButton {
+    background: none;
+    border: none;
+    color: #9ca3af;
+    cursor: pointer;
+    padding: 0.5rem;
+    margin-right: 0.5rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    font-size: 0.9rem;
+    width: 24px;
+    height: 24px;
+}
+
+.clearButton:hover {
+    background: #f3f4f6;
+    color: #374151;
+}
+
+.searchButton {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    font-size: 1.1rem;
+    min-width: 60px;
+}
+
+.searchButton:hover {
+    background: linear-gradient(135deg, #5a67d8, #6b46c1);
+    transform: scale(1.02);
+}
+
+.searchButton:active {
+    transform: scale(0.98);
+}
+
+/* Dropdown Styles */
+.dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    margin-top: 0.5rem;
+    max-height: 400px;
+    overflow-y: auto;
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.suggestionItem {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.suggestionItem:hover {
+    background: #f8fafc;
+}
+
+.suggestionItem:focus {
+    background: #f1f5f9;
+    outline: none;
+}
+
+.suggestionItem:last-child {
+    border-bottom: none;
+}
+
+.suggestionMain {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.suggestionTitle {
+    font-weight: 600;
+    color: #374151;
+    font-size: 0.95rem;
+    margin-bottom: 0.25rem;
+}
+
+.suggestionCategory {
+    font-size: 0.8rem;
+    color: #667eea;
+    text-transform: capitalize;
+    background: #eef2ff;
+    padding: 0.15rem 0.5rem;
+    border-radius: 6px;
+    align-self: flex-start;
+}
+
+.suggestionLocation {
+    font-size: 0.8rem;
+    color: #9ca3af;
+    margin-left: 1rem;
+    flex-shrink: 0;
+}
+
+.loadingItem {
+    padding: 1rem 1.5rem;
+    text-align: center;
+    color: #9ca3af;
+    font-style: italic;
+}
+
+.noResults {
+    padding: 1rem 1.5rem;
+    text-align: center;
+    color: #9ca3af;
+    font-style: italic;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        max-width: 100%;
+    }
+    
+    .input {
+        padding: 0.875rem 1rem;
+        font-size: 0.95rem;
+    }
+    
+    .searchButton {
+        padding: 0.875rem 1rem;
+        min-width: 50px;
+    }
+    
+    .suggestionItem {
+        padding: 0.875rem 1rem;
+    }
+    
+    .suggestionTitle {
+        font-size: 0.9rem;
+    }
+    
+    .suggestionLocation {
+        display: none; /* Hide location on mobile for cleaner look */
+    }
+}
+
+@media (max-width: 480px) {
+    .input {
+        padding: 0.75rem;
+        font-size: 0.9rem;
+    }
+    
+    .searchButton {
+        padding: 0.75rem;
+        font-size: 1rem;
+    }
+    
+    .clearButton {
+        margin-right: 0.25rem;
+    }
+}
+
+/* Accessibility improvements */
+@media (prefers-reduced-motion: reduce) {
+    .inputContainer,
+    .searchButton,
+    .suggestionItem {
+        transition: none;
+    }
+    
+    .dropdown {
+        animation: none;
+    }
+}
+
+/* Focus styles for better accessibility */
+.input:focus {
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.suggestionItem:focus-visible {
+    outline: 2px solid #667eea;
+    outline-offset: -2px;
+}

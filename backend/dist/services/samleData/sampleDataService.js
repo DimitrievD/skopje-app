@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.SampleDataService = void 0;
-const database_1 = require("../config/database");
+const database_1 = require("../../config/database");
 class SampleDataService {
     static async createSampleEvents() {
         console.log('Creating sample events with proper date/time formatting...');
