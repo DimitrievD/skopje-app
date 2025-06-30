@@ -1,12 +1,77 @@
 import React, { useMemo, useState, Children } from 'react';
-import { Calendar, momentLocalizer, Views, View } from 'react-big-calendar';
+import { Calendar, momentLocalizer, Views, View, ToolbarProps } from 'react-big-calendar';
 import moment from 'moment';
+import { parseISO, isValid, parse } from 'date-fns';
 import 'react-big-calendar/lib/css/react-big-calendar.css';
 import './BigCalendar.css'; // Make sure this path is correct
-import { Event } from '../../hooks/useEvents'; // Assuming this is your event type
+import { Event, Location } from '../../hooks/useEvents'; // Assuming this is your event type
 
 // Setup the localizer by providing the moment Object to the correct localizer.
 const localizer = momentLocalizer(moment);
+
+/**
+ * Robust date parsing function that handles multiple date formats
+ */
+const parseDate = (dateString: string | undefined, timeString?: string): Date | null => {
+  if (!dateString) return null;
+  
+  try {
+    // Handle different date formats
+    let parsedDate: Date;
+    
+    // Case 1: ISO 8601 format (e.g., "2023-10-26T10:00:00.000Z")
+    if (dateString.includes('T') && (dateString.includes('Z') || dateString.includes('+'))) {
+      parsedDate = parseISO(dateString);
+      if (isValid(parsedDate)) {
+        return parsedDate;
+      }
+    }
+    
+    // Case 2: Date with time string (e.g., "2023-10-26" + "10:00")
+    if (timeString) {
+      const dateTimeString = `${dateString}T${timeString}`;
+      parsedDate = parseISO(dateTimeString);
+      if (isValid(parsedDate)) {
+        return parsedDate;
+      }
+    }
+    
+    // Case 3: Date only in YYYY-MM-DD format
+    if (dateString.match(/^\d{4}-\d{2}-\d{2}$/)) {
+      parsedDate = parseISO(dateString);
+      if (isValid(parsedDate)) {
+        return parsedDate;
+      }
+    }
+    
+    // Case 4: Date in DD/MM/YYYY or MM/DD/YYYY format
+    if (dateString.includes('/')) {
+      // Try DD/MM/YYYY first
+      parsedDate = parse(dateString, 'dd/MM/yyyy', new Date());
+      if (isValid(parsedDate)) {
+        return parsedDate;
+      }
+      
+      // Try MM/DD/YYYY
+      parsedDate = parse(dateString, 'MM/dd/yyyy', new Date());
+      if (isValid(parsedDate)) {
+        return parsedDate;
+      }
+    }
+    
+    // Case 5: Fallback to native Date constructor
+    parsedDate = new Date(dateString);
+    if (isValid(parsedDate)) {
+      return parsedDate;
+    }
+    
+    console.warn(`Unable to parse date: ${dateString}`);
+    return null;
+  } catch (error) {
+    console.warn(`Error parsing date: ${dateString}`, error);
+    return null;
+  }
+};
 
 // Interface for events that react-big-calendar will use.
 interface BigCalendarEvent {
@@ -15,13 +80,13 @@ interface BigCalendarEvent {
   start: Date;
   end: Date;
   allDay: boolean;
-  resource?: any;
+  resource?: Event;
   description?: string;
   location?: string;
   address?: string;
   latitude?: number;
   longitude?: number;
-  locationInfo?: any;
+  locationInfo?: Location;
 }
 
 interface BigCalendarProps {
@@ -61,27 +126,52 @@ const mapApiEventToCalendarEvent = (apiEvent: Event): BigCalendarEvent | null =>
     const eventEndDate = endDate || end_date;
     const eventEndTime = endTime || end_time;
     
+    // Robust date parsing using the parseDate helper function
+    let start: Date | null, end: Date | null;
+    
     const isAllDay = !eventStartTime || ['00:00', '00:00:00'].includes(eventStartTime);
-    let start: Date, end: Date;
-
+    
     if (isAllDay) {
-      start = moment.utc(eventStartDate, 'YYYY-MM-DD').toDate();
-      const momentEnd = moment.utc(eventEndDate || eventStartDate, 'YYYY-MM-DD').add(1, 'day');
-      end = momentEnd.toDate();
-    } else {
-      start = moment(`${eventStartDate}T${eventStartTime}`).toDate();
-      const effectiveEndDate = eventEndDate || eventStartDate;
-      const effectiveEndTime = eventEndTime || moment(start).add(2, 'hours').format('HH:mm');
-      let momentEnd = moment(`${effectiveEndDate}T${effectiveEndTime}`);
-      if (momentEnd.isSameOrBefore(start)) {
-        momentEnd = moment(start).add(2, 'hours');
+      // For all-day events, parse just the date
+      start = parseDate(eventStartDate);
+      end = parseDate(eventEndDate || eventStartDate);
+      
+      // If end date is the same as start date, make it end at the end of the day
+      if (start && end && start.getTime() === end.getTime()) {
+        end = new Date(end);
+        end.setDate(end.getDate() + 1);
       }
-      end = momentEnd.toDate();
+    } else {
+      // For timed events, parse date and time together
+      start = parseDate(eventStartDate, eventStartTime);
+      end = parseDate(eventEndDate || eventStartDate, eventEndTime);
+      
+      // If no end time provided, default to 2 hours after start
+      if (start && !end) {
+        end = new Date(start);
+        end.setHours(end.getHours() + 2);
+      }
+      
+      // If end is before or equal to start, set end to 2 hours after start
+      if (start && end && end.getTime() <= start.getTime()) {
+        end = new Date(start);
+        end.setHours(end.getHours() + 2);
+      }
     }
     
-    if (isNaN(start.getTime()) || isNaN(end.getTime())) {
-        console.error('Failed to parse dates for event, skipping:', apiEvent);
-        return null;
+    // Validate that we have valid dates
+    if (!start || !end || !isValid(start) || !isValid(end)) {
+      console.warn('Failed to parse dates for event, skipping:', {
+        id,
+        title,
+        eventStartDate,
+        eventStartTime,
+        eventEndDate,
+        eventEndTime,
+        parsedStart: start,
+        parsedEnd: end
+      });
+      return null;
     }
 
     return { 
@@ -150,7 +240,9 @@ const BigCalendar: React.FC<BigCalendarProps> = ({
     if (!events || events.length === 0) return [];
     
     const finalEvents: BigCalendarEvent[] = [];
-    const transformedEvents = events.map(mapApiEventToCalendarEvent).filter((e): e is BigCalendarEvent => e !== null);
+    const transformedEvents = events
+      .map(mapApiEventToCalendarEvent)
+      .filter((e): e is BigCalendarEvent => e !== null);
 
     transformedEvents.forEach(baseEvent => {
       const isMultiDay = !moment(baseEvent.start).isSame(moment(baseEvent.end).subtract(1, 'millisecond'), 'day');
@@ -164,7 +256,7 @@ const BigCalendar: React.FC<BigCalendarProps> = ({
        * new cell structure.
        */
       if (baseEvent.allDay && isMultiDay) {
-        let current = moment(baseEvent.start);
+        const current = moment(baseEvent.start);
         const last = moment(baseEvent.end);
 
         while (current.isBefore(last, 'day')) {
@@ -199,7 +291,9 @@ const BigCalendar: React.FC<BigCalendarProps> = ({
       <div className="rbc-event-content" title={`${event.title}\n${event.description || ''}\n${event.location || ''}`}>
         <div className="rbc-event-title"><strong>{event.title}</strong></div>
         {event.location && <div className="rbc-event-location">📍 {event.location}</div>}
-        {event.resource?.price > 0 && <div className="rbc-event-price">💰 {event.resource.price} {event.resource.currency || 'EUR'}</div>}
+        {event.resource?.price && event.resource.price > 0 && (
+          <div className="rbc-event-price">💰 {event.resource.price} {event.resource.currency || 'EUR'}</div>
+        )}
         {event.description && <div className="rbc-event-description">{event.description.substring(0, 50)}</div>}
       </div>
     ),
@@ -207,20 +301,33 @@ const BigCalendar: React.FC<BigCalendarProps> = ({
       dateCellWrapper: CustomDateCellWrapper, // <-- THIS ACTIVATES THE FIX
       event: MonthEvent,
     },
-    toolbar: ({ label, onNavigate, onView, views, view }: any) => (
-      // ... (Your custom toolbar is great!)
-      <div className="rbc-toolbar">
-        <div className="rbc-btn-group">
-          <button type="button" onClick={() => onNavigate('PREV')} className="rbc-btn-prev">← Previous</button>
-          <button type="button" onClick={() => onNavigate('TODAY')} className="rbc-btn-today">Today</button>
-          <button type="button" onClick={() => onNavigate('NEXT')} className="rbc-btn-next">Next →</button>
+    toolbar: (props: ToolbarProps<BigCalendarEvent, object>) => {
+      const { label, onNavigate, onView, view } = props;
+      const availableViews = [Views.MONTH, Views.WEEK, Views.DAY, Views.AGENDA];
+      return (
+        // ... (Your custom toolbar is great!)
+        <div className="rbc-toolbar">
+          <div className="rbc-btn-group">
+            <button type="button" onClick={() => onNavigate('PREV')} className="rbc-btn-prev">← Previous</button>
+            <button type="button" onClick={() => onNavigate('TODAY')} className="rbc-btn-today">Today</button>
+            <button type="button" onClick={() => onNavigate('NEXT')} className="rbc-btn-next">Next →</button>
+          </div>
+          <div className="rbc-toolbar-label"><h2>{label}</h2></div>
+          <div className="rbc-btn-group">
+            {availableViews.map((viewName: View) => (
+              <button 
+                key={viewName} 
+                type="button" 
+                className={`rbc-btn-view ${view === viewName ? 'rbc-active' : ''}`} 
+                onClick={() => onView(viewName)}
+              >
+                {viewName.charAt(0).toUpperCase() + viewName.slice(1)}
+              </button>
+            ))}
+          </div>
         </div>
-        <div className="rbc-toolbar-label"><h2>{label}</h2></div>
-        <div className="rbc-btn-group">
-          {views.map((viewName: View) => (<button key={viewName} type="button" className={`rbc-btn-view ${view === viewName ? 'rbc-active' : ''}`} onClick={() => onView(viewName)}>{viewName.charAt(0).toUpperCase() + viewName.slice(1)}</button>))}
-        </div>
-      </div>
-    )
+      );
+    }
   }), []);
 
   return (

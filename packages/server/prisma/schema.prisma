@@ -26,6 +26,8 @@ model User {
   // Relations
   oauthAccounts     OAuthAccount[]
   createdEvents     Event[]         @relation("EventCreator")
+  ownedVenues       Venue[]         @relation("VenueOwner")
+  venueRatings      VenueRating[]   @relation("UserVenueRatings")
   emailTokens       EmailToken[]
   userSessions      UserSession[]
 
@@ -105,6 +107,7 @@ model Event {
   endTime       String?       @map("end_time")
   creatorId     Int?          @map("creator_id")
   locationId    Int?          @map("location_id")
+  venueId       Int?          @map("venue_id")
   createdAt     DateTime      @default(now()) @map("created_at")
   updatedAt     DateTime      @updatedAt @map("updated_at")
   
@@ -112,6 +115,7 @@ model Event {
   category      Category      @relation(fields: [categoryId], references: [id])
   creator       User?         @relation("EventCreator", fields: [creatorId], references: [id])
   locationRef   Location?     @relation(fields: [locationId], references: [id])
+  venue         Venue?        @relation("VenueEvents", fields: [venueId], references: [id])
   images        EventImage[]
   tags          EventTag[]
 
@@ -206,4 +210,50 @@ model UserSession {
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@map("user_sessions")
+}
+
+model Venue {
+  id            Int           @id @default(autoincrement())
+  name          String
+  description   String?
+  address       String?
+  latitude      Float?
+  longitude     Float?
+  phone         String?
+  email         String?
+  websiteUrl    String?       @map("website_url")
+  category      String?
+  openingHours  String?       @map("opening_hours")
+  mainImageUrl  String?       @map("main_image_url")
+  rating        Float?        @default(0)
+  reviewCount   Int           @default(0) @map("review_count")
+  ownerId       Int?          @map("owner_id")
+  isActive      Boolean       @default(true) @map("is_active")
+  createdAt     DateTime      @default(now()) @map("created_at")
+  updatedAt     DateTime      @updatedAt @map("updated_at")
+  
+  // Relations
+  owner         User?         @relation("VenueOwner", fields: [ownerId], references: [id])
+  ratings       VenueRating[]
+  events        Event[]       @relation("VenueEvents")
+
+  @@map("venues")
+}
+
+model VenueRating {
+  id          Int      @id @default(autoincrement())
+  venueId     Int      @map("venue_id")
+  userId      Int      @map("user_id")
+  rating      Int      // 1-5 stars
+  comment     String?
+  isAnonymous Boolean  @default(false) @map("is_anonymous")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+  
+  // Relations
+  venue       Venue    @relation(fields: [venueId], references: [id], onDelete: Cascade)
+  user        User     @relation("UserVenueRatings", fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([venueId, userId]) // One rating per user per venue
+  @@map("venue_ratings")
 }

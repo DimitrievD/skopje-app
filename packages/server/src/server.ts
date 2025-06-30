@@ -2,7 +2,6 @@ import express from 'express';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import { config } from './config';
-import { createRootRouter } from './routes';
 import { startServerWithPortCleanup } from './utils/portManager';
 import { EmailService } from './services/emailService';
 import { Pool } from 'pg';
@@ -55,7 +54,9 @@ app.use((req, res, next) => {
 
 // --- ROUTES ---
 app.use('/api/v1', apiV1Routes);
-app.use('/api', createRootRouter(pool));
+
+// Backward compatibility - expose v1 routes directly under /api
+app.use('/api', apiV1Routes);
 
 // --- ERROR HANDLING ---
 app.use((err: any, req: any, res: any, next: any) => {

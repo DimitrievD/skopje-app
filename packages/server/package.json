@@ -8,32 +8,24 @@
     "start": "node dist/server.js",
     "clean": "rimraf dist",
     "prebuild": "npm run clean",
-    "script": "tsx src/scripts/runner.ts",
-    "script:list": "npm run script",
-    "cleanup": "tsx src/scripts/cleanup.ts",
-    "init-db": "npm run script init-db",
-    "populate-db": "npm run script populate-db",
-    "create-users": "npm run script create-users",
-    "migrate:username": "npm run script migrate-username",
-    "debug:db": "npm run script check-db",
-    "debug:schema": "npm run script check-schema",
-    "test:creds": "npm run script test-creds",
     "test": "echo \"Error: no test specified\" && exit 1",
     "lint": "eslint src/**/*.ts",
     "lint:fix": "eslint src/**/*.ts --fix",
     "type-check": "tsc --noEmit",
-    "db:migrate": "tsx src/scripts/runner.ts migrate",
-    "db:push": "echo \"Database push not implemented\"",
-    "db:seed": "tsx src/scripts/runner.ts populate-db",
-    "db:studio": "echo \"Database studio not implemented\""
+    "db:migrate": "prisma migrate dev",
+    "db:push": "prisma db push",
+    "db:seed": "tsx src/prisma/seed.ts",
+    "db:studio": "prisma studio",
+    "generate": "prisma generate"
   },
   "prisma": {
     "seed": "tsx src/prisma/seed.ts"
   },
   "dependencies": {
-    "@yourskopje/shared": "workspace:*",
+    "@prisma/client": "^5.8.0",
     "@types/nodemailer": "^6.4.17",
     "@types/sqlite3": "^3.1.11",
+    "@yourskopje/shared": "workspace:*",
     "bcryptjs": "^2.4.3",
     "cookie-parser": "^1.4.6",
     "cors": "^2.8.5",
@@ -50,12 +42,11 @@
     "passport-google-oauth20": "^2.0.0",
     "passport-jwt": "^4.0.1",
     "pg": "^8.11.5",
-    "sqlite3": "^5.1.7",
-    "uuid": "^9.0.1",
-    "zod": "^3.22.4",
     "pino": "^8.17.2",
     "pino-pretty": "^10.3.1",
-    "@prisma/client": "^5.8.0"
+    "sqlite3": "^5.1.7",
+    "uuid": "^9.0.1",
+    "zod": "^3.22.4"
   },
   "devDependencies": {
     "@types/bcryptjs": "^2.4.6",
@@ -75,11 +66,11 @@
     "concurrently": "^8.2.2",
     "eslint": "^8.56.0",
     "nodemon": "^3.0.2",
-    "rimraf": "^5.0.5",
+    "prisma": "^5.8.0",
+    "rimraf": "^5.0.10",
     "ts-node": "^10.9.2",
     "tsconfig-paths": "^4.2.0",
     "tsx": "^4.7.0",
-    "typescript": "^5.3.0",
-    "prisma": "^5.8.0"
+    "typescript": "^5.3.0"
   }
 }

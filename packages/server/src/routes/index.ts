@@ -1,26 +1,20 @@
 import { Router } from 'express';
 import { Pool } from 'pg';
 import authRoutes from './authRoutes';
-import { createEventRoutes } from './eventRoutes';
-import locationRoutes from './locationRoutes';
-import homePageRoutes from './homePageRoutes';
-import trackingRoutes from './trackingRoutes';
-import healthRoutes from './healthRoutes';
-import articleRoutes from './articleRoutes';
 
 export const createRootRouter = (pool: Pool): Router => {
     const router = Router();
 
     // Mount routes
     router.use('/auth', authRoutes);
-    router.use('/events', createEventRoutes());
-    router.use('/locations', locationRoutes);
-    router.use('/articles', articleRoutes);
-    router.use('/homepage', homePageRoutes);
-    router.use('/track', trackingRoutes);
+    // router.use('/events', createEventRoutes());
+    // router.use('/locations', locationRoutes);
+    // router.use('/articles', articleRoutes);
+    // router.use('/homepage', homePageRoutes);
+    // router.use('/track', trackingRoutes);
 
     // Health check routes
-    router.use('/', healthRoutes);
+    // router.use('/', healthRoutes);
 
     // Add missing frontend API routes that map to existing homepage functionality
     // These are the routes that the frontend components are actually calling
@@ -225,8 +219,10 @@ export const createRootRouter = (pool: Pool): Router => {
 
     router.get('/api/categories', async (req, res) => {
         try {
-            const { CategoryService } = await import('../services/categoryService');
-            const categories = await CategoryService.getAllCategories();
+            const { CategoryService } = await import('../services/category.service');
+            const prisma = (await import('../config/prisma')).default;
+            const categoryService = new CategoryService(prisma);
+            const categories = await categoryService.findAll();
             return res.json(categories);
         } catch (error) {
             console.error('Error in categories route:', error);

@@ -5,12 +5,16 @@ import CookieConsent from './components/CookieConsent/CookieConsent';
 import HomePage from './pages/HomePage';
 import NewHomePage from './pages/NewHomePage';
 import LoginPage from './pages/LoginPage';
+import LoginPageEnhanced from './pages/LoginPageEnhanced';
 import RegisterPage from './pages/RegisterPage';
 import EmailVerificationPage from './pages/EmailVerificationPage';
 import ForgotPasswordPage from './pages/ForgotPasswordPage';
+import ForgotPasswordPageEnhanced from './pages/ForgotPasswordPageEnhanced';
 import ResetPasswordPage from './pages/ResetPasswordPage';
+import ResetPasswordPageEnhanced from './pages/ResetPasswordPageEnhanced';
 import CreateEventPage from './pages/CreateEventPage/CreateEventPage';
 import MyEventsPage from './pages/MyEventsPage/MyEventsPage';
+import MySavedEventsPage from './pages/MySavedEventsPage';
 import CalendarPageNew from './pages/CalendarPage/CalendarPageNew';
 import CalendarPage from './pages/CalendarPage/CalendarPage';
 import TourismPage from './pages/TourismPage/TourismPage';
@@ -21,6 +25,7 @@ import ContactPage from './pages/ContactPage/ContactPage';
 import HelpPage from './pages/HelpPage/HelpPage';
 import TestApiPage from './pages/TestApiPage';
 import EventDetailsPage from './pages/EventDetailsPage/EventDetailsPage';
+import EventDetailPageEnhanced from './pages/EventDetailPageEnhanced';
 import ProtectedRoute from './components/ProtectedRoute';
 // import ConditionalEventRoute from './components/ConditionalEventRoute'; // No longer needed with role-based routing
 import { AuthProvider } from './AuthContext';
@@ -41,9 +46,17 @@ import ArticlePage from './pages/ArticlePage';
 import UnauthorizedPage from './pages/UnauthorizedPage';
 import DebugPage from './pages/DebugPage';
 
+// Import dashboard components
+import CreateArticlePage from './pages/dashboards/CreateArticlePage';
+import MyVenuePage from './pages/dashboards/MyVenuePage';
+import AdminDashboard from './pages/dashboards/AdminDashboard';
+import { NotificationProvider } from './components/notifications/NotificationSystem';
+import VenueRatingsDemoPage from './pages/VenueRatingsDemoPage';
+
 function App() {
   return (
     <AuthProvider>
+      <NotificationProvider>
         <Router>
             <div className={`${styles.container} gpu-accelerated`}>
                 <NewHeader />
@@ -56,15 +69,20 @@ function App() {
                         <Route path="/" element={<NewHomePage />} />
                         <Route path="/old-homepage" element={<HomePage />} />
                         <Route path="/newhomepage" element={<NewHomePage />} />
-                        <Route path="/login" element={<LoginPage />} />
+                        <Route path="/login" element={<LoginPageEnhanced />} />
+                        <Route path="/login-old" element={<LoginPage />} />
                         <Route path="/register" element={<RegisterPage />} />
                         <Route path="/verify-email" element={<EmailVerificationPage />} />
-                        <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-                        <Route path="/reset-password" element={<ResetPasswordPage />} />
+                        <Route path="/forgot-password" element={<ForgotPasswordPageEnhanced />} />
+                        <Route path="/forgot-password-old" element={<ForgotPasswordPage />} />
+                        <Route path="/reset-password" element={<ResetPasswordPageEnhanced />} />
+                        <Route path="/reset-password-old" element={<ResetPasswordPage />} />
                         <Route path="/unauthorized" element={<UnauthorizedPage />} />
                         <Route path="/calendar" element={<CalendarPage />} />
                         <Route path="/calendar-new" element={<CalendarPageNew />} />
-                        <Route path="/event/:id" element={<EventDetailsPage />} />
+                        <Route path="/event/:id" element={<EventDetailPageEnhanced />} />
+                        <Route path="/event-old/:id" element={<EventDetailsPage />} />
+                        <Route path="/events/:id" element={<EventDetailPageEnhanced />} />
                         
                         {/* OAuth callback routes */}
                         <Route path="/auth/success" element={<OAuthSuccessPage />} />
@@ -84,6 +102,7 @@ function App() {
                         
                         <Route path="/test-api" element={<TestApiPage />} />
                         <Route path="/map" element={<MapDemo />} />
+                        <Route path="/venue-ratings-demo" element={<VenueRatingsDemoPage />} />
                         <Route path="/about" element={<AboutPage />} />
                         <Route path="/contact" element={<ContactPage />} />
                         <Route path="/privacy" element={<PrivacyPage />} />
@@ -93,16 +112,24 @@ function App() {
                         {/* Protected Routes - Require Authentication */}
                         <Route element={<ProtectedRoute allowedRoles={['user', 'admin', 'creator']} />}>
                             <Route path="/my-events" element={<MyEventsPage />} />
+                            <Route path="/my-saved-events" element={<MySavedEventsPage />} />
                         </Route>
                         
                         {/* Creator/Admin Only Routes */}
-                        <Route element={<ProtectedRoute allowedRoles={['creator', 'admin']} />}>
+                        <Route element={<ProtectedRoute allowedRoles={['creator', 'admin', 'WRITER', 'ADMIN']} />}>
                             <Route path="/create-event" element={<CreateEventPage />} />
+                            <Route path="/create-article" element={<CreateArticlePage />} />
+                        </Route>
+
+                        {/* Venue Owner Routes */}
+                        <Route element={<ProtectedRoute allowedRoles={['VENUE_OWNER', 'ADMIN']} />}>
+                            <Route path="/my-venue" element={<MyVenuePage />} />
                         </Route>
 
                         {/* Admin Only Routes */}
-                        <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
+                        <Route element={<ProtectedRoute allowedRoles={['admin', 'ADMIN']} />}>
                             <Route path="/admin/analytics" element={<AnalyticsDashboard />} />
+                            <Route path="/admin" element={<AdminDashboard />} />
                         </Route>
 
                         {/* 404 Route */}
@@ -124,6 +151,7 @@ function App() {
                 <CookieConsent />
             </div>
         </Router>
+      </NotificationProvider>
     </AuthProvider>
   );
 }

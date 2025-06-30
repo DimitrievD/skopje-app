@@ -1,44 +1,32 @@
-import { User } from '../types';
+import { User } from '@prisma/client';
+export interface UserWithoutPassword extends Omit<User, 'password'> {
+}
 export declare class AuthService {
     /**
      * Register a new user
      */
-    static register(email: string, password: string): Promise<Omit<User, 'password'>>; /**
+    static register(email: string, password: string): Promise<UserWithoutPassword>;
+    /**
      * Register a new user with email verification
      */
     static registerWithEmailVerification(email: string, password: string, firstName?: string, lastName?: string, username?: string): Promise<{
-        user: Omit<User, 'password'>;
+        user: UserWithoutPassword;
         message: string;
     }>;
     /**
      * Verify email with token
      */
     static verifyEmail(token: string): Promise<{
-        user: Omit<User, 'password'>;
+        user: UserWithoutPassword;
         message: string;
     }>;
     /**
-     * Resend email verification
+     * Login user (supports both email and username)
      */
-    static resendEmailVerification(email: string): Promise<{
-        message: string;
+    static login(emailOrUsername: string, password: string): Promise<{
+        user: UserWithoutPassword;
+        token: string;
     }>;
-    /**
-     * Login user and return token
-     */
-    static login(email: string, password: string): Promise<{
-        user: Omit<User, 'password'>;
-        token: string;
-    }>; /**
-     * Login user (enhanced to check email verification and support email/username)
-     */
-    static loginEnhanced(emailOrUsername: string, password: string): Promise<{
-        user: Omit<User, 'password'>;
-        token: string;
-    }>; /**
-     * Get user by ID
-     */
-    static getUserById(id: number): Promise<Omit<User, 'password'> | null>;
     /**
      * Request password reset
      */
@@ -52,12 +40,23 @@ export declare class AuthService {
         message: string;
     }>;
     /**
-     * Hash password
+     * Get user by ID
      */
-    static hashPassword(password: string): Promise<string>;
+    static getUserById(id: number): Promise<UserWithoutPassword | null>;
     /**
-     * Compare password with hash
+     * Update user profile
      */
-    static comparePassword(password: string, hash: string): Promise<boolean>;
+    static updateProfile(id: number, updates: {
+        firstName?: string;
+        lastName?: string;
+        username?: string;
+        avatarUrl?: string;
+    }): Promise<UserWithoutPassword>;
+    /**
+     * Resend email verification
+     */
+    static resendEmailVerification(email: string): Promise<{
+        message: string;
+    }>;
 }
 //# sourceMappingURL=authService.d.ts.map

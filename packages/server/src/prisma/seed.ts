@@ -1,4 +1,5 @@
 import { PrismaClient } from '@prisma/client';
+import bcrypt from 'bcryptjs';
 
 const prisma = new PrismaClient();
 
@@ -94,7 +95,7 @@ async function main() {
       update: {},
       create: {
         name: 'Old Bazaar',
-        address: 'Čaršija, Skopje 1000',
+        address: 'Čarшија, Skopje 1000',
         latitude: 42.0019,
         longitude: 21.4370,
         description: 'Historic Ottoman-era marketplace',
@@ -178,7 +179,7 @@ async function main() {
         slug: 'old-bazaar-cultural-night',
         categoryId: cultureCategory!.id,
         location: 'Old Bazaar',
-        address: 'Čaršija, Skopje 1000',
+        address: 'Čarшија, Skopje 1000',
         latitude: 42.0019,
         longitude: 21.4370,
         price: 0.00,
@@ -387,6 +388,31 @@ async function main() {
   ]);
 
   console.log(`✅ Created ${menuItems.length} menu items`);
+
+  // Create admin user for testing
+  console.log('👑 Creating admin user...');
+  const adminEmail = 'admin@yourskopje.com';
+  const adminPassword = 'admin123';
+  
+  // Hash password
+  const salt = await bcrypt.genSalt(10);
+  const hashedPassword = await bcrypt.hash(adminPassword, salt);
+  
+  const adminUser = await prisma.user.upsert({
+    where: { email: adminEmail },
+    update: {},
+    create: {
+      email: adminEmail,
+      username: 'admin',
+      password: hashedPassword,
+      firstName: 'Admin',
+      lastName: 'User',
+      role: 'ADMIN',
+      isEmailVerified: true
+    }
+  });
+
+  console.log(`✅ Admin user created: ${adminUser.email} (ID: ${adminUser.id})`);
 
   console.log('🎉 Database seed completed successfully!');
   console.log('\n📊 Summary:');

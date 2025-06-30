@@ -1,34 +1,46 @@
 import bcrypt from 'bcryptjs';
-import { query } from '../config/database';
-import { User, UserPayload } from '../types';
+import { PrismaClient, User } from '@prisma/client';
 import { JWTService } from './jwtService';
 import { EmailService } from './emailService';
 import { v4 as uuidv4 } from 'uuid';
+import prisma from '../config/prisma';
+import { UserPayload } from '../types';
+
+export interface UserWithoutPassword extends Omit<User, 'password'> {}
 
 export class AuthService {
     /**
      * Register a new user
      */
-    static async register(email: string, password: string): Promise<Omit<User, 'password'>> {
+    static async register(email: string, password: string): Promise<UserWithoutPassword> {
         // Check if user already exists
-        const existingUser = await query('SELECT * FROM users WHERE email = $1', [email]);
-        if (existingUser.rows.length > 0) {
+        const existingUser = await prisma.user.findUnique({
+            where: { email }
+        });
+        if (existingUser) {
             throw new Error('User already exists');
-        }        // Hash password
+        }
+        
+        // Hash password
         const salt = await bcrypt.genSalt(10);
         const hashedPassword = await bcrypt.hash(password, salt);
         console.log('Password hashed successfully');
 
         // Create user
         console.log('Attempting to insert user with email:', email);
-        const newUserResult = await query(
-            'INSERT INTO users (email, password) VALUES ($1, $2) RETURNING id, email, role, created_at',
-            [email, hashedPassword]
-        );
-        console.log('Insert result:', newUserResult);
+        const newUser = await prisma.user.create({
+            data: {
+                email,
+                password: hashedPassword
+            }
+        });
+        console.log('User created:', newUser);
         
-        return newUserResult.rows[0];
-    }    /**
+        const { password: _, ...userWithoutPassword } = newUser;
+        return userWithoutPassword;
+    }
+
+    /**
      * Register a new user with email verification
      */
     static async registerWithEmailVerification(
@@ -37,20 +49,22 @@ export class AuthService {
         firstName?: string, 
         lastName?: string,
         username?: string
-    ): Promise<{ user: Omit<User, 'password'>, message: string }> {
+    ): Promise<{ user: UserWithoutPassword, message: string }> {
         // Check for existing email and username conflicts
-        const existingEmail = await query('SELECT id FROM users WHERE email = $1', [email]);
-        const existingUsername = username ? await query('SELECT id FROM users WHERE username = $1', [username]) : { rows: [] };
+        const existingEmail = await prisma.user.findUnique({
+            where: { email }
+        });
         
-        const emailExists = existingEmail.rows.length > 0;
-        const usernameExists = existingUsername.rows.length > 0;
+        const existingUsername = username ? await prisma.user.findUnique({
+            where: { username }
+        }) : null;
         
         // Provide specific error messages based on what already exists
-        if (emailExists && usernameExists) {
+        if (existingEmail && existingUsername) {
             throw new Error('Both email and username are already in use');
-        } else if (emailExists) {
+        } else if (existingEmail) {
             throw new Error('Email is already in use');
-        } else if (usernameExists) {
+        } else if (existingUsername) {
             throw new Error('Username is already in use');
         }
 
@@ -63,12 +77,18 @@ export class AuthService {
         const shouldAutoVerify = privilegedEmails.includes(email);
 
         // Create user with verification status and username support
-        const newUserResult = await query(
-            'INSERT INTO users (email, username, password, first_name, last_name, is_email_verified) VALUES ($1, $2, $3, $4, $5, $6) RETURNING id, email, username, role, first_name, last_name, is_email_verified, created_at',
-            [email, username || null, hashedPassword, firstName || null, lastName || null, shouldAutoVerify]
-        );
+        const newUser = await prisma.user.create({
+            data: {
+                email,
+                username: username || null,
+                password: hashedPassword,
+                firstName: firstName || null,
+                lastName: lastName || null,
+                isEmailVerified: shouldAutoVerify
+            }
+        });
         
-        const user = newUserResult.rows[0];
+        const { password: _, ...user } = newUser;
 
         if (shouldAutoVerify) {
             // For privileged accounts, skip email verification
@@ -77,14 +97,22 @@ export class AuthService {
                 user,
                 message: 'Registration successful! Privileged account auto-verified.'
             };
-        }        // Generate email verification token
+        }
+
+        // Generate email verification token
         const token = uuidv4();
         const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000); // 24 hours from now
 
-        await query(
-            'INSERT INTO email_verification_tokens (user_id, token, expires_at) VALUES ($1, $2, $3)',
-            [user.id, token, expiresAt.toISOString()]
-        );// Send verification email
+        await prisma.emailToken.create({
+            data: {
+                userId: user.id,
+                token,
+                type: 'verification',
+                expiresAt
+            }
+        });
+
+        // Send verification email
         try {
             await EmailService.sendEmailVerification(email, token, firstName);
         } catch (emailError: any) {
@@ -101,265 +129,267 @@ export class AuthService {
     /**
      * Verify email with token
      */
-    static async verifyEmail(token: string): Promise<{ user: Omit<User, 'password'>, message: string }> {        // Find valid token
-        const tokenResult = await query(`
-            SELECT evt.*, u.email, u.first_name 
-            FROM email_verification_tokens evt
-            JOIN users u ON evt.user_id = u.id
-            WHERE evt.token = $1 AND evt.expires_at > datetime('now')
-        `, [token]);
+    static async verifyEmail(token: string): Promise<{ user: UserWithoutPassword, message: string }> {
+        // Find the token
+        const emailToken = await prisma.emailToken.findFirst({
+            where: {
+                token,
+                type: 'verification',
+                used: false,
+                expiresAt: {
+                    gt: new Date()
+                }
+            },
+            include: {
+                user: true
+            }
+        });
 
-        if (tokenResult.rows.length === 0) {
+        if (!emailToken) {
             throw new Error('Invalid or expired verification token');
         }
 
-        const tokenData = tokenResult.rows[0];
+        // Mark user as verified and token as used
+        const [updatedUser] = await prisma.$transaction([
+            prisma.user.update({
+                where: { id: emailToken.userId },
+                data: { isEmailVerified: true }
+            }),
+            prisma.emailToken.update({
+                where: { id: emailToken.id },
+                data: { used: true }
+            })
+        ]);
 
-        // Update user as verified
-        await query(
-            'UPDATE users SET is_email_verified = true WHERE id = $1',
-            [tokenData.user_id]
-        );
-
-        // Delete the used token
-        await query('DELETE FROM email_verification_tokens WHERE token = $1', [token]);
-
-        // Get updated user
-        const user = await this.getUserById(tokenData.user_id);
-        if (!user) {
-            throw new Error('User not found');
-        }        // Send welcome email
-        try {
-            await EmailService.sendWelcomeEmail(tokenData.email, tokenData.first_name);
-        } catch (emailError: any) {
-            console.error('Failed to send welcome email:', emailError.message);
-            // Continue even if welcome email fails
-        }
+        const { password: _, ...user } = updatedUser;
 
         return {
             user,
-            message: 'Email verified successfully! Welcome to YourSkopje!'
+            message: 'Email verified successfully!'
         };
     }
 
     /**
-     * Resend email verification
+     * Login user (supports both email and username)
      */
-    static async resendEmailVerification(email: string): Promise<{ message: string }> {
-        // Find user
-        const userResult = await query('SELECT * FROM users WHERE email = $1', [email]);
-        if (userResult.rows.length === 0) {
-            throw new Error('User not found');
-        }
+    static async login(emailOrUsername: string, password: string): Promise<{ user: UserWithoutPassword, token: string }> {
+        // Find user by email or username
+        const user = await prisma.user.findFirst({
+            where: {
+                OR: [
+                    { email: emailOrUsername },
+                    { username: emailOrUsername }
+                ]
+            }
+        });
 
-        const user = userResult.rows[0];
-
-        if (user.is_email_verified) {
-            throw new Error('Email is already verified');
-        }
-
-        // Delete any existing tokens for this user
-        await query('DELETE FROM email_verification_tokens WHERE user_id = $1', [user.id]);        // Generate new token
-        const token = uuidv4();
-        const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000); // 24 hours from now
-
-        await query(
-            'INSERT INTO email_verification_tokens (user_id, token, expires_at) VALUES ($1, $2, $3)',
-            [user.id, token, expiresAt.toISOString()]
-        );// Send verification email
-        try {
-            await EmailService.sendEmailVerification(email, token, user.first_name);
-        } catch (emailError: any) {
-            console.error('Failed to send verification email:', emailError.message);
-            throw new Error('Failed to send verification email. Please try again later.');
-        }
-
-        return {
-            message: 'Verification email sent! Please check your email.'
-        };
-    }
-
-    /**
-     * Login user and return token
-     */
-    static async login(email: string, password: string): Promise<{ user: Omit<User, 'password'>, token: string }> {
-        // Find user
-        const userResult = await query('SELECT * FROM users WHERE email = $1', [email]);
-        if (userResult.rows.length === 0) {
+        if (!user) {
             throw new Error('Invalid credentials');
         }
-
-        const user = userResult.rows[0];
 
         // Check password
-        const isMatch = await bcrypt.compare(password, user.password);
-        if (!isMatch) {
-            throw new Error('Invalid credentials');
-        }        // Generate token
-        const payload: UserPayload = { id: user.id, role: user.role, email: user.email };
-        const token = JWTService.generateToken(payload);// Return user without password
-        const { password: _, ...userWithoutPassword } = user;
-        
-        return { user: userWithoutPassword, token };
-    }    /**
-     * Login user (enhanced to check email verification and support email/username)
-     */
-    static async loginEnhanced(emailOrUsername: string, password: string): Promise<{ user: Omit<User, 'password'>, token: string }> {
-        console.log(`🔍 Login attempt for: ${emailOrUsername}`);
-          // Find user by email OR username
-        const userResult = await query(
-            'SELECT * FROM users WHERE email = $1 OR username = $2', 
-            [emailOrUsername, emailOrUsername]
-        );
-        
-        console.log(`👥 Users found: ${userResult.rows.length}`);
-        if (userResult.rows.length > 0) {
-            console.log(`📧 Found user: ${userResult.rows[0].email}, username: ${userResult.rows[0].username}`);
-        }
-        
-        if (userResult.rows.length === 0) {
+        const isPasswordValid = await bcrypt.compare(password, user.password || '');
+        if (!isPasswordValid) {
             throw new Error('Invalid credentials');
         }
 
-        const user = userResult.rows[0];
-
-        // Check password
-        const isMatch = await bcrypt.compare(password, user.password);
-        console.log(`🔐 Password match: ${isMatch}`);
-        if (!isMatch) {
-            throw new Error('Invalid credentials');
-        }        // Check if email is verified (skip for admin/creator accounts and demo accounts)
-        const privilegedAccounts = [
-            'admin@yourskopje.com',
-            'creator@example.com', 
-            'admin',
-            'test@example.com',
-            'test2@example.com',
-            'test3@example.com',
-            'test4@example.com'
-        ];
-          const isPrivilegedAccount = privilegedAccounts.includes(user.email) ||
-                                  user.role === 'admin' ||
-                                  user.role === 'creator';
-        
-        // Auto-verify admin/creator accounts if they're not already verified
-        if (!user.is_email_verified && isPrivilegedAccount) {
-            await query('UPDATE users SET is_email_verified = true WHERE id = $1', [user.id]);
-            user.is_email_verified = true;
-            console.log(`Auto-verified privileged account: ${user.email}`);
-        }
-        
-        if (!user.is_email_verified && !isPrivilegedAccount) {
+        // Check if email is verified
+        if (!user.isEmailVerified) {
             throw new Error('Please verify your email before logging in');
         }
 
-        // Generate token
+        // Generate JWT token
         const payload: UserPayload = { id: user.id, role: user.role, email: user.email };
         const token = JWTService.generateToken(payload);
 
-        // Return user without password
         const { password: _, ...userWithoutPassword } = user;
-        
+
         return { user: userWithoutPassword, token };
-    }    /**
-     * Get user by ID
-     */
-    static async getUserById(id: number): Promise<Omit<User, 'password'> | null> {
-        const userResult = await query(
-            'SELECT id, email, role, first_name, last_name, avatar_url, is_email_verified, created_at FROM users WHERE id = $1', 
-            [id]
-        );
-        if (userResult.rows.length === 0) {
-            return null;
-        }
-        return userResult.rows[0];
     }
 
     /**
      * Request password reset
      */
     static async requestPasswordReset(email: string): Promise<{ message: string }> {
-        // Find user
-        const userResult = await query('SELECT * FROM users WHERE email = $1', [email]);
-        if (userResult.rows.length === 0) {
-            // Don't reveal if email exists for security
-            return {
-                message: 'If an account with that email exists, you will receive password reset instructions.'
-            };
+        const user = await prisma.user.findUnique({
+            where: { email }
+        });
+
+        if (!user) {
+            // Don't reveal if email exists or not for security
+            return { message: 'If the email exists, a password reset link has been sent.' };
         }
 
-        const user = userResult.rows[0];
+        // Delete any existing password reset tokens for this user
+        await prisma.emailToken.deleteMany({
+            where: {
+                userId: user.id,
+                type: 'password_reset'
+            }
+        });
 
-        // Delete any existing reset tokens for this user
-        await query('DELETE FROM password_reset_tokens WHERE user_id = $1', [user.id]);
+        // Generate new token
+        const token = uuidv4();
+        const expiresAt = new Date(Date.now() + 60 * 60 * 1000); // 1 hour from now
 
-        // Generate reset token
-        const token = uuidv4();        const expiresAt = new Date(Date.now() + 60 * 60 * 1000); // 1 hour from now
+        await prisma.emailToken.create({
+            data: {
+                userId: user.id,
+                token,
+                type: 'password_reset',
+                expiresAt
+            }
+        });
 
-        await query(
-            'INSERT INTO password_reset_tokens (user_id, token, expires_at) VALUES ($1, $2, $3)',
-            [user.id, token, expiresAt.toISOString()]
-        );// Send reset email
+        // Send reset email
         try {
-            await EmailService.sendPasswordReset(email, token, user.first_name);
+            await EmailService.sendPasswordReset(email, token, user.firstName || undefined);
         } catch (emailError: any) {
             console.error('Failed to send password reset email:', emailError.message);
-            // Don't reveal email service failure for security
+            throw new Error('Failed to send password reset email');
         }
 
-        return {
-            message: 'If an account with that email exists, you will receive password reset instructions.'
-        };
+        return { message: 'If the email exists, a password reset link has been sent.' };
     }
 
     /**
      * Reset password with token
      */
-    static async resetPassword(token: string, newPassword: string): Promise<{ message: string }> {        // Find valid token
-        const tokenResult = await query(`
-            SELECT prt.*, u.email 
-            FROM password_reset_tokens prt
-            JOIN users u ON prt.user_id = u.id
-            WHERE prt.token = $1 AND prt.expires_at > datetime('now') AND prt.used_at IS NULL
-        `, [token]);
+    static async resetPassword(token: string, newPassword: string): Promise<{ message: string }> {
+        // Find the token
+        const emailToken = await prisma.emailToken.findFirst({
+            where: {
+                token,
+                type: 'password_reset',
+                used: false,
+                expiresAt: {
+                    gt: new Date()
+                }
+            },
+            include: {
+                user: true
+            }
+        });
 
-        if (tokenResult.rows.length === 0) {
+        if (!emailToken) {
             throw new Error('Invalid or expired reset token');
         }
-
-        const tokenData = tokenResult.rows[0];
 
         // Hash new password
         const salt = await bcrypt.genSalt(10);
         const hashedPassword = await bcrypt.hash(newPassword, salt);
 
-        // Update password
-        await query(
-            'UPDATE users SET password = $1 WHERE id = $2',
-            [hashedPassword, tokenData.user_id]
-        );        // Mark token as used
-        await query(
-            'UPDATE password_reset_tokens SET used_at = datetime(\'now\') WHERE token = $1',
-            [token]
-        );
+        // Update password and mark token as used
+        await prisma.$transaction([
+            prisma.user.update({
+                where: { id: emailToken.userId },
+                data: { password: hashedPassword }
+            }),
+            prisma.emailToken.update({
+                where: { id: emailToken.id },
+                data: { used: true }
+            })
+        ]);
 
-        return {
-            message: 'Password reset successful! You can now log in with your new password.'
-        };
+        return { message: 'Password reset successfully!' };
     }
 
     /**
-     * Hash password
+     * Get user by ID
      */
-    static async hashPassword(password: string): Promise<string> {
-        const salt = await bcrypt.genSalt(10);
-        return bcrypt.hash(password, salt);
+    static async getUserById(id: number): Promise<UserWithoutPassword | null> {
+        const user = await prisma.user.findUnique({
+            where: { id }
+        });
+
+        if (!user) {
+            return null;
+        }
+
+        const { password: _, ...userWithoutPassword } = user;
+        return userWithoutPassword;
     }
 
     /**
-     * Compare password with hash
+     * Update user profile
      */
-    static async comparePassword(password: string, hash: string): Promise<boolean> {
-        return bcrypt.compare(password, hash);
+    static async updateProfile(
+        id: number, 
+        updates: {
+            firstName?: string;
+            lastName?: string;
+            username?: string;
+            avatarUrl?: string;
+        }
+    ): Promise<UserWithoutPassword> {
+        // If updating username, check if it's already taken
+        if (updates.username) {
+            const existingUser = await prisma.user.findFirst({
+                where: {
+                    username: updates.username,
+                    id: { not: id }
+                }
+            });
+
+            if (existingUser) {
+                throw new Error('Username is already taken');
+            }
+        }
+
+        const updatedUser = await prisma.user.update({
+            where: { id },
+            data: updates
+        });
+
+        const { password: _, ...userWithoutPassword } = updatedUser;
+        return userWithoutPassword;
+    }
+
+    /**
+     * Resend email verification
+     */
+    static async resendEmailVerification(email: string): Promise<{ message: string }> {
+        const user = await prisma.user.findUnique({
+            where: { email }
+        });
+
+        if (!user) {
+            throw new Error('User not found');
+        }
+
+        if (user.isEmailVerified) {
+            return { message: 'Email is already verified' };
+        }
+
+        // Delete any existing verification tokens for this user
+        await prisma.emailToken.deleteMany({
+            where: {
+                userId: user.id,
+                type: 'verification'
+            }
+        });
+
+        // Generate new token
+        const token = uuidv4();
+        const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000); // 24 hours from now
+
+        await prisma.emailToken.create({
+            data: {
+                userId: user.id,
+                token,
+                type: 'verification',
+                expiresAt
+            }
+        });
+
+        // Send verification email
+        try {
+            await EmailService.sendEmailVerification(email, token, user.firstName || undefined);
+        } catch (emailError: any) {
+            console.error('Failed to send verification email:', emailError.message);
+            throw new Error('Failed to send verification email');
+        }
+
+        return { message: 'Verification email sent successfully' };
     }
 }

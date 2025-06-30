@@ -1,1 +1,0 @@
-{"version":3,"file":"check-schema.d.ts","sourceRoot":"","sources":["../../../src/scripts/debug/check-schema.ts"],"names":[],"mappings":";AAEA;;;GAGG;AAiBH,cAAM,aAAa;IACjB,OAAO,CAAC,EAAE,CAAmB;gBAEjB,MAAM,EAAE,MAAM;YAUZ,UAAU;IASlB,WAAW,IAAI,OAAO,CAAC,IAAI,CAAC;YAwBpB,eAAe;IAiBvB,KAAK,IAAI,OAAO,CAAC,IAAI,CAAC;CAa7B;AAqBD,OAAO,EAAE,aAAa,EAAE,CAAC"}

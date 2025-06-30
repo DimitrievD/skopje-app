@@ -5,45 +5,57 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.AuthService = void 0;
 const bcryptjs_1 = __importDefault(require("bcryptjs"));
-const database_1 = require("../config/database");
 const jwtService_1 = require("./jwtService");
 const emailService_1 = require("./emailService");
 const uuid_1 = require("uuid");
+const prisma_1 = __importDefault(require("../config/prisma"));
 class AuthService {
     /**
      * Register a new user
      */
     static async register(email, password) {
         // Check if user already exists
-        const existingUser = await (0, database_1.query)('SELECT * FROM users WHERE email = $1', [email]);
-        if (existingUser.rows.length > 0) {
+        const existingUser = await prisma_1.default.user.findUnique({
+            where: { email }
+        });
+        if (existingUser) {
             throw new Error('User already exists');
-        } // Hash password
+        }
+        // Hash password
         const salt = await bcryptjs_1.default.genSalt(10);
         const hashedPassword = await bcryptjs_1.default.hash(password, salt);
         console.log('Password hashed successfully');
         // Create user
         console.log('Attempting to insert user with email:', email);
-        const newUserResult = await (0, database_1.query)('INSERT INTO users (email, password) VALUES ($1, $2) RETURNING id, email, role, created_at', [email, hashedPassword]);
-        console.log('Insert result:', newUserResult);
-        return newUserResult.rows[0];
-    } /**
+        const newUser = await prisma_1.default.user.create({
+            data: {
+                email,
+                password: hashedPassword
+            }
+        });
+        console.log('User created:', newUser);
+        const { password: _, ...userWithoutPassword } = newUser;
+        return userWithoutPassword;
+    }
+    /**
      * Register a new user with email verification
      */
     static async registerWithEmailVerification(email, password, firstName, lastName, username) {
         // Check for existing email and username conflicts
-        const existingEmail = await (0, database_1.query)('SELECT id FROM users WHERE email = $1', [email]);
-        const existingUsername = username ? await (0, database_1.query)('SELECT id FROM users WHERE username = $1', [username]) : { rows: [] };
-        const emailExists = existingEmail.rows.length > 0;
-        const usernameExists = existingUsername.rows.length > 0;
+        const existingEmail = await prisma_1.default.user.findUnique({
+            where: { email }
+        });
+        const existingUsername = username ? await prisma_1.default.user.findUnique({
+            where: { username }
+        }) : null;
         // Provide specific error messages based on what already exists
-        if (emailExists && usernameExists) {
+        if (existingEmail && existingUsername) {
             throw new Error('Both email and username are already in use');
         }
-        else if (emailExists) {
+        else if (existingEmail) {
             throw new Error('Email is already in use');
         }
-        else if (usernameExists) {
+        else if (existingUsername) {
             throw new Error('Username is already in use');
         }
         // Hash password
@@ -53,8 +65,17 @@ class AuthService {
         const privilegedEmails = ['admin@yourskopje.com', 'creator@example.com'];
         const shouldAutoVerify = privilegedEmails.includes(email);
         // Create user with verification status and username support
-        const newUserResult = await (0, database_1.query)('INSERT INTO users (email, username, password, first_name, last_name, is_email_verified) VALUES ($1, $2, $3, $4, $5, $6) RETURNING id, email, username, role, first_name, last_name, is_email_verified, created_at', [email, username || null, hashedPassword, firstName || null, lastName || null, shouldAutoVerify]);
-        const user = newUserResult.rows[0];
+        const newUser = await prisma_1.default.user.create({
+            data: {
+                email,
+                username: username || null,
+                password: hashedPassword,
+                firstName: firstName || null,
+                lastName: lastName || null,
+                isEmailVerified: shouldAutoVerify
+            }
+        });
+        const { password: _, ...user } = newUser;
         if (shouldAutoVerify) {
             // For privileged accounts, skip email verification
             console.log(`Auto-verified privileged account during registration: ${email}`);
@@ -62,10 +83,19 @@ class AuthService {
                 user,
                 message: 'Registration successful! Privileged account auto-verified.'
             };
-        } // Generate email verification token
+        }
+        // Generate email verification token
         const token = (0, uuid_1.v4)();
         const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000); // 24 hours from now
-        await (0, database_1.query)('INSERT INTO email_verification_tokens (user_id, token, expires_at) VALUES ($1, $2, $3)', [user.id, token, expiresAt.toISOString()]); // Send verification email
+        await prisma_1.default.emailToken.create({
+            data: {
+                userId: user.id,
+                token,
+                type: 'verification',
+                expiresAt
+            }
+        });
+        // Send verification email
         try {
             await emailService_1.EmailService.sendEmailVerification(email, token, firstName);
         }
@@ -82,209 +112,223 @@ class AuthService {
      * Verify email with token
      */
     static async verifyEmail(token) {
-        const tokenResult = await (0, database_1.query)(`
-            SELECT evt.*, u.email, u.first_name 
-            FROM email_verification_tokens evt
-            JOIN users u ON evt.user_id = u.id
-            WHERE evt.token = $1 AND evt.expires_at > datetime('now')
-        `, [token]);
-        if (tokenResult.rows.length === 0) {
+        // Find the token
+        const emailToken = await prisma_1.default.emailToken.findFirst({
+            where: {
+                token,
+                type: 'verification',
+                used: false,
+                expiresAt: {
+                    gt: new Date()
+                }
+            },
+            include: {
+                user: true
+            }
+        });
+        if (!emailToken) {
             throw new Error('Invalid or expired verification token');
         }
-        const tokenData = tokenResult.rows[0];
-        // Update user as verified
-        await (0, database_1.query)('UPDATE users SET is_email_verified = true WHERE id = $1', [tokenData.user_id]);
-        // Delete the used token
-        await (0, database_1.query)('DELETE FROM email_verification_tokens WHERE token = $1', [token]);
-        // Get updated user
-        const user = await this.getUserById(tokenData.user_id);
-        if (!user) {
-            throw new Error('User not found');
-        } // Send welcome email
-        try {
-            await emailService_1.EmailService.sendWelcomeEmail(tokenData.email, tokenData.first_name);
-        }
-        catch (emailError) {
-            console.error('Failed to send welcome email:', emailError.message);
-            // Continue even if welcome email fails
-        }
+        // Mark user as verified and token as used
+        const [updatedUser] = await prisma_1.default.$transaction([
+            prisma_1.default.user.update({
+                where: { id: emailToken.userId },
+                data: { isEmailVerified: true }
+            }),
+            prisma_1.default.emailToken.update({
+                where: { id: emailToken.id },
+                data: { used: true }
+            })
+        ]);
+        const { password: _, ...user } = updatedUser;
         return {
             user,
-            message: 'Email verified successfully! Welcome to YourSkopje!'
+            message: 'Email verified successfully!'
         };
     }
     /**
-     * Resend email verification
+     * Login user (supports both email and username)
      */
-    static async resendEmailVerification(email) {
-        // Find user
-        const userResult = await (0, database_1.query)('SELECT * FROM users WHERE email = $1', [email]);
-        if (userResult.rows.length === 0) {
-            throw new Error('User not found');
-        }
-        const user = userResult.rows[0];
-        if (user.is_email_verified) {
-            throw new Error('Email is already verified');
-        }
-        // Delete any existing tokens for this user
-        await (0, database_1.query)('DELETE FROM email_verification_tokens WHERE user_id = $1', [user.id]); // Generate new token
-        const token = (0, uuid_1.v4)();
-        const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000); // 24 hours from now
-        await (0, database_1.query)('INSERT INTO email_verification_tokens (user_id, token, expires_at) VALUES ($1, $2, $3)', [user.id, token, expiresAt.toISOString()]); // Send verification email
-        try {
-            await emailService_1.EmailService.sendEmailVerification(email, token, user.first_name);
-        }
-        catch (emailError) {
-            console.error('Failed to send verification email:', emailError.message);
-            throw new Error('Failed to send verification email. Please try again later.');
-        }
-        return {
-            message: 'Verification email sent! Please check your email.'
-        };
-    }
-    /**
-     * Login user and return token
-     */
-    static async login(email, password) {
-        // Find user
-        const userResult = await (0, database_1.query)('SELECT * FROM users WHERE email = $1', [email]);
-        if (userResult.rows.length === 0) {
+    static async login(emailOrUsername, password) {
+        // Find user by email or username
+        const user = await prisma_1.default.user.findFirst({
+            where: {
+                OR: [
+                    { email: emailOrUsername },
+                    { username: emailOrUsername }
+                ]
+            }
+        });
+        if (!user) {
             throw new Error('Invalid credentials');
         }
-        const user = userResult.rows[0];
         // Check password
-        const isMatch = await bcryptjs_1.default.compare(password, user.password);
-        if (!isMatch) {
-            throw new Error('Invalid credentials');
-        } // Generate token
-        const payload = { id: user.id, role: user.role, email: user.email };
-        const token = jwtService_1.JWTService.generateToken(payload); // Return user without password
-        const { password: _, ...userWithoutPassword } = user;
-        return { user: userWithoutPassword, token };
-    } /**
-     * Login user (enhanced to check email verification and support email/username)
-     */
-    static async loginEnhanced(emailOrUsername, password) {
-        console.log(`🔍 Login attempt for: ${emailOrUsername}`);
-        // Find user by email OR username
-        const userResult = await (0, database_1.query)('SELECT * FROM users WHERE email = $1 OR username = $2', [emailOrUsername, emailOrUsername]);
-        console.log(`👥 Users found: ${userResult.rows.length}`);
-        if (userResult.rows.length > 0) {
-            console.log(`📧 Found user: ${userResult.rows[0].email}, username: ${userResult.rows[0].username}`);
-        }
-        if (userResult.rows.length === 0) {
+        const isPasswordValid = await bcryptjs_1.default.compare(password, user.password || '');
+        if (!isPasswordValid) {
             throw new Error('Invalid credentials');
         }
-        const user = userResult.rows[0];
-        // Check password
-        const isMatch = await bcryptjs_1.default.compare(password, user.password);
-        console.log(`🔐 Password match: ${isMatch}`);
-        if (!isMatch) {
-            throw new Error('Invalid credentials');
-        } // Check if email is verified (skip for admin/creator accounts and demo accounts)
-        const privilegedAccounts = [
-            'admin@yourskopje.com',
-            'creator@example.com',
-            'admin',
-            'test@example.com',
-            'test2@example.com',
-            'test3@example.com',
-            'test4@example.com'
-        ];
-        const isPrivilegedAccount = privilegedAccounts.includes(user.email) ||
-            user.role === 'admin' ||
-            user.role === 'creator';
-        // Auto-verify admin/creator accounts if they're not already verified
-        if (!user.is_email_verified && isPrivilegedAccount) {
-            await (0, database_1.query)('UPDATE users SET is_email_verified = true WHERE id = $1', [user.id]);
-            user.is_email_verified = true;
-            console.log(`Auto-verified privileged account: ${user.email}`);
-        }
-        if (!user.is_email_verified && !isPrivilegedAccount) {
+        // Check if email is verified
+        if (!user.isEmailVerified) {
             throw new Error('Please verify your email before logging in');
         }
-        // Generate token
+        // Generate JWT token
         const payload = { id: user.id, role: user.role, email: user.email };
         const token = jwtService_1.JWTService.generateToken(payload);
-        // Return user without password
         const { password: _, ...userWithoutPassword } = user;
         return { user: userWithoutPassword, token };
-    } /**
-     * Get user by ID
-     */
-    static async getUserById(id) {
-        const userResult = await (0, database_1.query)('SELECT id, email, role, first_name, last_name, avatar_url, is_email_verified, created_at FROM users WHERE id = $1', [id]);
-        if (userResult.rows.length === 0) {
-            return null;
-        }
-        return userResult.rows[0];
     }
     /**
      * Request password reset
      */
     static async requestPasswordReset(email) {
-        // Find user
-        const userResult = await (0, database_1.query)('SELECT * FROM users WHERE email = $1', [email]);
-        if (userResult.rows.length === 0) {
-            // Don't reveal if email exists for security
-            return {
-                message: 'If an account with that email exists, you will receive password reset instructions.'
-            };
+        const user = await prisma_1.default.user.findUnique({
+            where: { email }
+        });
+        if (!user) {
+            // Don't reveal if email exists or not for security
+            return { message: 'If the email exists, a password reset link has been sent.' };
         }
-        const user = userResult.rows[0];
-        // Delete any existing reset tokens for this user
-        await (0, database_1.query)('DELETE FROM password_reset_tokens WHERE user_id = $1', [user.id]);
-        // Generate reset token
+        // Delete any existing password reset tokens for this user
+        await prisma_1.default.emailToken.deleteMany({
+            where: {
+                userId: user.id,
+                type: 'password_reset'
+            }
+        });
+        // Generate new token
         const token = (0, uuid_1.v4)();
         const expiresAt = new Date(Date.now() + 60 * 60 * 1000); // 1 hour from now
-        await (0, database_1.query)('INSERT INTO password_reset_tokens (user_id, token, expires_at) VALUES ($1, $2, $3)', [user.id, token, expiresAt.toISOString()]); // Send reset email
+        await prisma_1.default.emailToken.create({
+            data: {
+                userId: user.id,
+                token,
+                type: 'password_reset',
+                expiresAt
+            }
+        });
+        // Send reset email
         try {
-            await emailService_1.EmailService.sendPasswordReset(email, token, user.first_name);
+            await emailService_1.EmailService.sendPasswordReset(email, token, user.firstName || undefined);
         }
         catch (emailError) {
             console.error('Failed to send password reset email:', emailError.message);
-            // Don't reveal email service failure for security
+            throw new Error('Failed to send password reset email');
         }
-        return {
-            message: 'If an account with that email exists, you will receive password reset instructions.'
-        };
+        return { message: 'If the email exists, a password reset link has been sent.' };
     }
     /**
      * Reset password with token
      */
     static async resetPassword(token, newPassword) {
-        const tokenResult = await (0, database_1.query)(`
-            SELECT prt.*, u.email 
-            FROM password_reset_tokens prt
-            JOIN users u ON prt.user_id = u.id
-            WHERE prt.token = $1 AND prt.expires_at > datetime('now') AND prt.used_at IS NULL
-        `, [token]);
-        if (tokenResult.rows.length === 0) {
+        // Find the token
+        const emailToken = await prisma_1.default.emailToken.findFirst({
+            where: {
+                token,
+                type: 'password_reset',
+                used: false,
+                expiresAt: {
+                    gt: new Date()
+                }
+            },
+            include: {
+                user: true
+            }
+        });
+        if (!emailToken) {
             throw new Error('Invalid or expired reset token');
         }
-        const tokenData = tokenResult.rows[0];
         // Hash new password
         const salt = await bcryptjs_1.default.genSalt(10);
         const hashedPassword = await bcryptjs_1.default.hash(newPassword, salt);
-        // Update password
-        await (0, database_1.query)('UPDATE users SET password = $1 WHERE id = $2', [hashedPassword, tokenData.user_id]); // Mark token as used
-        await (0, database_1.query)('UPDATE password_reset_tokens SET used_at = datetime(\'now\') WHERE token = $1', [token]);
-        return {
-            message: 'Password reset successful! You can now log in with your new password.'
-        };
+        // Update password and mark token as used
+        await prisma_1.default.$transaction([
+            prisma_1.default.user.update({
+                where: { id: emailToken.userId },
+                data: { password: hashedPassword }
+            }),
+            prisma_1.default.emailToken.update({
+                where: { id: emailToken.id },
+                data: { used: true }
+            })
+        ]);
+        return { message: 'Password reset successfully!' };
     }
     /**
-     * Hash password
+     * Get user by ID
      */
-    static async hashPassword(password) {
-        const salt = await bcryptjs_1.default.genSalt(10);
-        return bcryptjs_1.default.hash(password, salt);
+    static async getUserById(id) {
+        const user = await prisma_1.default.user.findUnique({
+            where: { id }
+        });
+        if (!user) {
+            return null;
+        }
+        const { password: _, ...userWithoutPassword } = user;
+        return userWithoutPassword;
     }
     /**
-     * Compare password with hash
+     * Update user profile
      */
-    static async comparePassword(password, hash) {
-        return bcryptjs_1.default.compare(password, hash);
+    static async updateProfile(id, updates) {
+        // If updating username, check if it's already taken
+        if (updates.username) {
+            const existingUser = await prisma_1.default.user.findFirst({
+                where: {
+                    username: updates.username,
+                    id: { not: id }
+                }
+            });
+            if (existingUser) {
+                throw new Error('Username is already taken');
+            }
+        }
+        const updatedUser = await prisma_1.default.user.update({
+            where: { id },
+            data: updates
+        });
+        const { password: _, ...userWithoutPassword } = updatedUser;
+        return userWithoutPassword;
+    }
+    /**
+     * Resend email verification
+     */
+    static async resendEmailVerification(email) {
+        const user = await prisma_1.default.user.findUnique({
+            where: { email }
+        });
+        if (!user) {
+            throw new Error('User not found');
+        }
+        if (user.isEmailVerified) {
+            return { message: 'Email is already verified' };
+        }
+        // Delete any existing verification tokens for this user
+        await prisma_1.default.emailToken.deleteMany({
+            where: {
+                userId: user.id,
+                type: 'verification'
+            }
+        });
+        // Generate new token
+        const token = (0, uuid_1.v4)();
+        const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000); // 24 hours from now
+        await prisma_1.default.emailToken.create({
+            data: {
+                userId: user.id,
+                token,
+                type: 'verification',
+                expiresAt
+            }
+        });
+        // Send verification email
+        try {
+            await emailService_1.EmailService.sendEmailVerification(email, token, user.firstName || undefined);
+        }
+        catch (emailError) {
+            console.error('Failed to send verification email:', emailError.message);
+            throw new Error('Failed to send verification email');
+        }
+        return { message: 'Verification email sent successfully' };
     }
 }
 exports.AuthService = AuthService;

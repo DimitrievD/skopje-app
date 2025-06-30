@@ -164,6 +164,46 @@ export const eventsAPI = {
         api.delete(`/events/${id}`),
 };
 
+export const locationsAPI = {
+    // Get all locations
+    getAll: () => 
+        api.get('/v1/locations'),
+    
+    // Get all locations with their events
+    getAllWithEvents: () => 
+        api.get('/v1/locations/with-events'),
+    
+    // Search locations
+    search: (params?: { q?: string; hasEvents?: boolean }) =>
+        api.get('/v1/locations/search', { params }),
+    
+    // Get location by ID
+    getById: (id: number) =>
+        api.get(`/v1/locations/${id}`),
+    
+    // Get events for a specific location
+    getLocationEvents: (id: number, params?: { limit?: number; upcoming?: boolean }) =>
+        api.get(`/v1/locations/${id}/events`, { params }),
+};
+
+// Venues API (alias for locations for backward compatibility)
+export const venuesAPI = locationsAPI;
+
+// User saved events API
+export const userAPI = {
+    // Get saved events for the current user
+    getSavedEvents: () =>
+        api.get('/auth/me/saved-events'),
+    
+    // Save an event
+    saveEvent: (eventId: number) =>
+        api.post('/auth/me/saved-events', { eventId }),
+    
+    // Remove a saved event
+    removeSavedEvent: (eventId: number) =>
+        api.delete(`/auth/me/saved-events/${eventId}`),
+};
+
 export const healthAPI = {
     check: () => 
         api.get('/health'),

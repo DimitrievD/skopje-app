@@ -1,8 +1,6 @@
 import { PrismaClient, Event, Prisma, Category, Tag } from '@prisma/client';
 import { EventQuery } from '@yourskopje/shared/validators';
-
-// Create a single instance of PrismaClient to be shared
-const prisma = new PrismaClient();
+import prisma from '../config/prisma';
 
 export interface CreateEventRequest {
   title: string;

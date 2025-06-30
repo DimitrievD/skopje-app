@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../AuthContext';
 import OAuthLogin from '../components/OAuthLogin/OAuthLogin';
+import { useNotifications } from '../components/notifications/NotificationSystem';
 
 const LoginPage: React.FC = () => {
     const [emailOrUsername, setEmailOrUsername] = useState('');
@@ -11,6 +12,7 @@ const LoginPage: React.FC = () => {
     const [showPassword, setShowPassword] = useState(false);
     const navigate = useNavigate();
     const { login, user, setUser } = useAuth();
+    const { addNotification } = useNotifications();
 
     // Redirect if already logged in
     React.useEffect(() => {
@@ -26,9 +28,12 @@ const LoginPage: React.FC = () => {
 
         try {
             await login(emailOrUsername, password);
+            addNotification('success', 'Login successful! Welcome back.');
             navigate('/'); // Navigate to home after successful login
-        } catch (err: any) {
-            setError(err.message || 'Failed to log in. Please check your credentials.');
+        } catch (err: unknown) {
+            const errorMessage = err instanceof Error ? err.message : 'Failed to log in. Please check your credentials.';
+            setError(errorMessage);
+            addNotification('error', errorMessage);
         } finally {
             setLoading(false);
         }
@@ -36,11 +41,13 @@ const LoginPage: React.FC = () => {
 
     const handleOAuthSuccess = (userData: any) => {
         setUser(userData);
+        addNotification('success', 'Login successful! Welcome back.');
         navigate('/');
     };
 
     const handleOAuthError = (errorMessage: string) => {
         setError(errorMessage);
+        addNotification('error', errorMessage);
     };    return (
         <div style={{ 
             padding: 'clamp(1rem, 2vw, 2rem)', 

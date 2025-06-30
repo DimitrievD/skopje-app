@@ -39,23 +39,17 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.createRootRouter = void 0;
 const express_1 = require("express");
 const authRoutes_1 = __importDefault(require("./authRoutes"));
-const eventRoutes_1 = require("./eventRoutes");
-const locationRoutes_1 = __importDefault(require("./locationRoutes"));
-const homePageRoutes_1 = __importDefault(require("./homePageRoutes"));
-const trackingRoutes_1 = __importDefault(require("./trackingRoutes"));
-const healthRoutes_1 = __importDefault(require("./healthRoutes"));
-const articleRoutes_1 = __importDefault(require("./articleRoutes"));
 const createRootRouter = (pool) => {
     const router = (0, express_1.Router)();
     // Mount routes
     router.use('/auth', authRoutes_1.default);
-    router.use('/events', (0, eventRoutes_1.createEventRoutes)());
-    router.use('/locations', locationRoutes_1.default);
-    router.use('/articles', articleRoutes_1.default);
-    router.use('/homepage', homePageRoutes_1.default);
-    router.use('/track', trackingRoutes_1.default);
+    // router.use('/events', createEventRoutes());
+    // router.use('/locations', locationRoutes);
+    // router.use('/articles', articleRoutes);
+    // router.use('/homepage', homePageRoutes);
+    // router.use('/track', trackingRoutes);
     // Health check routes
-    router.use('/', healthRoutes_1.default);
+    // router.use('/', healthRoutes);
     // Add missing frontend API routes that map to existing homepage functionality
     // These are the routes that the frontend components are actually calling
     // Hero content route
@@ -243,8 +237,10 @@ const createRootRouter = (pool) => {
     });
     router.get('/api/categories', async (req, res) => {
         try {
-            const { CategoryService } = await Promise.resolve().then(() => __importStar(require('../services/categoryService')));
-            const categories = await CategoryService.getAllCategories();
+            const { CategoryService } = await Promise.resolve().then(() => __importStar(require('../services/category.service')));
+            const prisma = (await Promise.resolve().then(() => __importStar(require('../config/prisma')))).default;
+            const categoryService = new CategoryService(prisma);
+            const categories = await categoryService.findAll();
             return res.json(categories);
         }
         catch (error) {

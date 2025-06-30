@@ -127,7 +127,7 @@ export class AuthController {    /**
             if (!errors.isEmpty()) {
                 return res.status(400).json({ errors: errors.array() });
             }            const { email, password } = req.body;
-            const { user, token } = await AuthService.loginEnhanced(email, password);
+            const { user, token } = await AuthService.login(email, password);
             
             // Set token as HTTP-only cookie
             res.cookie('token', token, config.cookieConfig);

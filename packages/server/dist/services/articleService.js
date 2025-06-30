@@ -149,9 +149,9 @@ class ArticleService {
                 excerpt,
                 featured_image_url as "imageUrl"
             FROM articles
-            WHERE status = 'published'
+            WHERE is_active = 1
             ORDER BY created_at DESC
-            LIMIT $1
+            LIMIT ?
         `;
         const result = await (0, database_1.query)(sql, [limit]);
         return result.rows.map((article) => ({

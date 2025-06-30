@@ -10,7 +10,7 @@ import {
     resendVerificationValidator 
 } from '../validators';
 
-const router = Router();
+const router: Router = Router();
 
 // Initialize passport middleware
 router.use(passport.initialize());

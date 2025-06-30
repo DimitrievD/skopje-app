@@ -7,10 +7,10 @@ const express_1 = __importDefault(require("express"));
 const cors_1 = __importDefault(require("cors"));
 const cookie_parser_1 = __importDefault(require("cookie-parser"));
 const config_1 = require("./config");
-const routes_1 = require("./routes");
 const portManager_1 = require("./utils/portManager");
 const emailService_1 = require("./services/emailService");
 const pg_1 = require("pg");
+const v1_1 = __importDefault(require("./api/v1"));
 const app = (0, express_1.default)();
 // Database Pool
 const pool = new pg_1.Pool({
@@ -51,7 +51,9 @@ app.use((req, res, next) => {
     next();
 });
 // --- ROUTES ---
-app.use('/api', (0, routes_1.createRootRouter)(pool));
+app.use('/api/v1', v1_1.default);
+// Backward compatibility - expose v1 routes directly under /api
+app.use('/api', v1_1.default);
 // --- ERROR HANDLING ---
 app.use((err, req, res, next) => {
     console.error('Error:', err);

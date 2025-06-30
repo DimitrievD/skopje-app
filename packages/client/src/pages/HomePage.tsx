@@ -9,9 +9,11 @@ import { homepageApi, Event as FeaturedEvent, Article as FeaturedArticle } from 
 
 // Import new components
 import Hero from '../components/ui/Hero';
-import EventCard from '../components/cards/EventCard';
-import ArticleCard from '../components/cards/ArticleCard';
-import ContentGrid from '../components/layout/ContentGrid';
+
+// Import new UX components
+import { LoadingPage } from '../components/ui/Loading';
+import { ErrorPage } from '../components/ui/ErrorDisplay';
+import { useNotifications } from '../components/notifications/NotificationSystem';
 
 import styles from './HomePage.module.css';
 
@@ -50,7 +52,8 @@ interface HomePageData {
     featuredArticles: FeaturedArticle[];
 }
 
-const HomePage: React.FC = () => {    // Initialize tracking and animations
+const HomePage: React.FC = () => {
+    // Initialize tracking and animations
     const track = useTracking();
     const heroAnimation = useAnimation({ threshold: 0.3 });
     const menuAnimation = useAnimation({ threshold: 0.2, delay: 200 });
@@ -65,6 +68,7 @@ const HomePage: React.FC = () => {    // Initialize tracking and animations
     const [newDataLoading, setNewDataLoading] = useState(true);
     
     const navigate = useNavigate();
+    const { addNotification } = useNotifications();
 
     const handleRippleClick = (event: React.MouseEvent<HTMLElement>) => {
         const element = event.currentTarget;
@@ -94,38 +98,46 @@ const HomePage: React.FC = () => {    // Initialize tracking and animations
             ripple.remove();
         }, 600);
     };    useEffect(() => {
-        fetchHomePageData();
-        fetchNewHomePageData();
-    }, []);    const fetchHomePageData = async () => {
-        try {
-            const homePageData = await homepageApi.getHomepageData();
-            setData(homePageData);
-        } catch (err) {
-            setError(err instanceof Error ? err.message : 'An error occurred');
-        } finally {
-            setLoading(false);
-        }
-    };
+        const fetchHomePageData = async () => {
+            try {
+                const homePageData = await homepageApi.getHomepageData();
+                setData(homePageData);
+            } catch (err) {
+                const errorMessage = err instanceof Error ? err.message : 'Failed to load homepage data';
+                setError(errorMessage);
+                addNotification('error', errorMessage);
+            } finally {
+                setLoading(false);
+            }
+        };
 
-    const fetchNewHomePageData = async () => {
-        try {
-            setNewDataLoading(true);
-            
-            // Fetch featured events and articles in parallel
-            const [eventsData, articlesData] = await Promise.all([
-                homepageApi.getFeaturedEvents(4),
-                homepageApi.getFeaturedArticles(3)
-            ]);
-            
-            setFeaturedEvents(eventsData);
-            setFeaturedArticles(articlesData);
-        } catch (err) {
-            console.error('Error fetching new homepage data:', err);
-            // Don't show error for new features, just log it
-        } finally {
-            setNewDataLoading(false);
-        }
-    };
+        const fetchNewHomePageData = async () => {
+            try {
+                setNewDataLoading(true);
+                
+                // Fetch featured events and articles in parallel
+                const [eventsData, articlesData] = await Promise.all([
+                    homepageApi.getFeaturedEvents(4),
+                    homepageApi.getFeaturedArticles(3)
+                ]);
+                
+                setFeaturedEvents(eventsData);
+                setFeaturedArticles(articlesData);
+            } catch (err) {
+                console.error('Error fetching new homepage data:', err);
+                addNotification('warning', 'Some content may not be available right now');
+            } finally {
+                setNewDataLoading(false);
+            }
+        };
+
+        const initializeHomePage = async () => {
+            await fetchHomePageData();
+            await fetchNewHomePageData();
+        };
+        
+        initializeHomePage();
+    }, [addNotification]);
 
     const formatPrice = (price?: number, currency?: string) => {
         if (!price || price === 0) return 'Free';
@@ -190,44 +202,16 @@ const HomePage: React.FC = () => {    // Initialize tracking and animations
             has_submenu: !!menuItem.submenu?.length
         });
     };    if (loading) {
-        return (
-            <div className={`${styles.loading} fade-in-up`}>
-                <div className="skeleton" style={{ 
-                    height: '60px', 
-                    marginBottom: '2rem',
-                    borderRadius: 'var(--border-radius)' 
-                }}>
-                </div>
-                <div className="skeleton" style={{ 
-                    height: '200px', 
-                    marginBottom: '2rem',
-                    borderRadius: 'var(--border-radius)' 
-                }}>
-                </div>
-                <div className="skeleton" style={{ 
-                    height: '300px',
-                    borderRadius: 'var(--border-radius)' 
-                }}>
-                </div>
-                <p className="loading-dots">Loading homepage</p>
-            </div>
-        );
+        return <LoadingPage message="Loading homepage..." />;
     }
 
     if (error) {
         return (
-            <div className={`${styles.error} card-emotional fade-in-up`}>
-                <p style={{ color: '#d32f2f', marginBottom: '1rem' }}>Error: {error}</p>
-                <button 
-                    onClick={(e) => {
-                        handleRippleClick(e);
-                        fetchHomePageData();
-                    }}
-                    className="btn-emotional btn-secondary hover-bounce"
-                >
-                    Try Again
-                </button>
-            </div>
+            <ErrorPage 
+                message={error}
+                onRetry={() => window.location.reload()}
+                showRetry={true}
+            />
         );
     }
 
@@ -386,37 +370,88 @@ const HomePage: React.FC = () => {    // Initialize tracking and animations
 
             {/* New Enhanced Sections */}
             
-            {/* What's On Section - Featured Events */}
+            {/* Happening This Week Section */}
             {!newDataLoading && featuredEvents.length > 0 && (
-                <ContentGrid 
-                    title="What's On"
-                    viewAllLink="/events"
-                    className={`${styles.whatsOnSection} fade-in-up`}
-                >
-                    {featuredEvents.map((event) => (
-                        <EventCard key={event.id} event={event} />
-                    ))}
-                </ContentGrid>
+                <section className={`${styles.happeningSection} fade-in-up`}>
+                    <div className="flex justify-between items-center mb-6">
+                        <h2 className="text-2xl font-bold text-gray-900">Happening This Week</h2>
+                        <Link to="/calendar" className="text-blue-600 hover:text-blue-700 font-medium">
+                            View All Events →
+                        </Link>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {featuredEvents.slice(0, 3).map((event, index) => (
+                            <div 
+                                key={event.id}
+                                className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow duration-300"
+                                style={{ animationDelay: `${index * 0.1}s` }}
+                            >
+                                {event.imageUrl && (
+                                    <img 
+                                        src={event.imageUrl} 
+                                        alt={event.title}
+                                        className="w-full h-48 object-cover"
+                                    />
+                                )}
+                                <div className="p-4">
+                                    <h3 className="font-semibold text-gray-900 mb-2">{event.title}</h3>
+                                    {event.startDatetime && (
+                                        <p className="text-sm text-blue-600 font-medium">
+                                            {formatDate(event.startDatetime)}
+                                        </p>
+                                    )}
+                                    {event.location && (
+                                        <p className="text-sm text-gray-500 mt-1">📍 {event.location.name}</p>
+                                    )}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </section>
             )}
 
             {/* Discover Our Stories Section - Featured Articles */}
             {!newDataLoading && featuredArticles.length > 0 && (
-                <ContentGrid 
-                    title="Discover Our Stories"
-                    viewAllLink="/articles"
-                    className={`${styles.storiesSection} fade-in-up`}
-                >
-                    {featuredArticles.map((article) => (
-                        <ArticleCard key={article.id} article={article} />
-                    ))}
-                </ContentGrid>
+                <section className={`${styles.storiesSection} fade-in-up`}>
+                    <div className="flex justify-between items-center mb-6">
+                        <h2 className="text-2xl font-bold text-gray-900">Discover Our Stories</h2>
+                        <Link to="/articles" className="text-blue-600 hover:text-blue-700 font-medium">
+                            Read More Stories →
+                        </Link>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {featuredArticles.map((article, index) => (
+                            <div 
+                                key={article.id}
+                                className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow duration-300"
+                                style={{ animationDelay: `${index * 0.1}s` }}
+                            >
+                                {article.imageUrl && (
+                                    <img 
+                                        src={article.imageUrl} 
+                                        alt={article.title}
+                                        className="w-full h-48 object-cover"
+                                    />
+                                )}
+                                <div className="p-4">
+                                    <h3 className="font-semibold text-gray-900 mb-2">{article.title}</h3>
+                                    <p className="text-sm text-gray-600 mb-3">{article.excerpt}</p>
+                                    <div className="flex justify-between items-center text-sm text-gray-500">
+                                        <span>Featured Article</span>
+                                        <span>Recently Published</span>
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </section>
             )}
 
             {/* Loading state for new sections */}
             {newDataLoading && (
                 <div className={styles.newSectionsLoading}>
-                    <div className="skeleton" style={{ height: '300px', marginBottom: '2rem', borderRadius: '12px' }} />
-                    <div className="skeleton" style={{ height: '300px', borderRadius: '12px' }} />
+                    <div className="animate-pulse bg-gray-300 rounded-lg mb-8" style={{ height: '300px' }} />
+                    <div className="animate-pulse bg-gray-300 rounded-lg" style={{ height: '300px' }} />
                 </div>
             )}
         </div>
