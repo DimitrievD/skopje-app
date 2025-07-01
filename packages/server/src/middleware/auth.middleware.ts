@@ -18,16 +18,21 @@ export type UserRole = 'USER' | 'VENUE_OWNER' | 'WRITER' | 'ADMIN';
  */
 export const authenticate = async (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
   try {
-    const authHeader = req.headers.authorization;
+    let token: string | undefined;
     
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
-      return res.status(401).json({ error: 'No token provided' });
+    // First try to get token from Authorization header
+    const authHeader = req.headers.authorization;
+    if (authHeader && authHeader.startsWith('Bearer ')) {
+      token = authHeader.substring(7); // Remove 'Bearer ' prefix
     }
-
-    const token = authHeader.substring(7); // Remove 'Bearer ' prefix
+    
+    // If no Authorization header, try to get token from cookies
+    if (!token && req.cookies && req.cookies.token) {
+      token = req.cookies.token;
+    }
     
     if (!token) {
-      return res.status(401).json({ error: 'No token provided' });
+      return res.status(401).json({ message: 'Access denied. No token provided.' });
     }
 
     // Verify JWT token

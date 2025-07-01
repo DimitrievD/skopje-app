@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import eventsRoutes from './events/events.routes';
 import categoriesRoutes from './categories/categories.routes';
+import articlesRoutes from './articles/articles.routes';
 import adminRoutes from './admin';
 import authRoutes from './auth';
 import { venueRatingsRouter } from '../../routes/venueRatings';
@@ -26,6 +27,7 @@ router.get('/health', (req, res) => {
 router.use('/auth', authRoutes);
 router.use('/events', eventsRoutes);
 router.use('/categories', categoriesRoutes);
+router.use('/articles', articlesRoutes);
 router.use('/admin', adminRoutes);
 router.use('/', venueRatingsRouter);
 router.use('/', venuesRouter);

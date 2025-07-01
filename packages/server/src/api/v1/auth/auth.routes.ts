@@ -1,7 +1,7 @@
 import { Router, Response } from 'express';
 import { AuthService } from '../../../services/authService';
 import { z } from 'zod';
-import { AuthenticatedRequest } from '../../../middleware/auth.middleware';
+import { AuthenticatedRequest, authenticate } from '../../../middleware/auth.middleware';
 
 const router: Router = Router();
 
@@ -265,6 +265,43 @@ router.post('/reset-password', async (req: any, res: Response) => {
       });
     }
 
+    res.status(500).json({
+      success: false,
+      error: 'Internal server error'
+    });
+  }
+});
+
+/**
+ * GET /api/v1/auth/me
+ * Get current user profile
+ */
+router.get('/me', authenticate, async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    if (!req.user) {
+      return res.status(401).json({
+        success: false,
+        error: 'Not authenticated'
+      });
+    }
+
+    const user = await AuthService.getUserById(req.user.id);
+    
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        error: 'User not found'
+      });
+    }
+
+    res.json({
+      success: true,
+      data: user
+    });
+
+  } catch (error) {
+    console.error('Get profile error:', error);
+    
     res.status(500).json({
       success: false,
       error: 'Internal server error'
