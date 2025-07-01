@@ -1,8 +1,7 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Wrapper } from '@googlemaps/react-wrapper';
-import { useLocationsWithEvents } from '../../hooks/useLocations';
-import { locationsAPI } from '../../services/apiService';
-import config from '../../config';
+import React, { useState, useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
+import LeafletMap from './LeafletMap';
+import { useLocations } from '../../hooks/useLocations';
 import LoadingSpinner from '../LoadingSpinner/LoadingSpinner';
 import styles from './Map.module.css';
 
@@ -28,207 +27,144 @@ interface LocationWithEvents {
 
 interface InteractiveMapProps {
     onEventClick?: (eventId: number) => void;
-    center?: google.maps.LatLngLiteral;
+    center?: [number, number];
     zoom?: number;
+    height?: string;
+    width?: string;
+    className?: string;
 }
 
-const InteractiveMapComponent: React.FC<{ 
-    locations: LocationWithEvents[]; 
-    onEventClick?: (eventId: number) => void;
-    center: google.maps.LatLngLiteral;
-    zoom: number;
-}> = ({ locations, onEventClick, center, zoom }) => {
-    const ref = useRef<HTMLDivElement>(null);
-    const [map, setMap] = useState<google.maps.Map>();
-    const [infoWindow, setInfoWindow] = useState<google.maps.InfoWindow>();
-    const [markers, setMarkers] = useState<google.maps.Marker[]>([]);
-
-    useEffect(() => {
-        const initMap = async () => {
-            if (ref.current && !map && window.google) {
-                try {
-                    const { Map } = await window.google.maps.importLibrary("maps") as google.maps.MapsLibrary;
-                    
-                    const newMap = new Map(ref.current, {
-                        center,
-                        zoom,
-                        styles: [
-                            {
-                                featureType: 'poi',
-                                elementType: 'labels',
-                                stylers: [{ visibility: 'off' }]
-                            },
-                            {
-                                featureType: 'road',
-                                elementType: 'labels.icon',
-                                stylers: [{ visibility: 'off' }]
-                            }
-                        ]
-                    });
-                    
-                    const newInfoWindow = new google.maps.InfoWindow();
-                    
-                    setMap(newMap);
-                    setInfoWindow(newInfoWindow);
-                } catch (error) {
-                    console.error('Error initializing map:', error);
-                }
-            }
-        };
-
-        initMap();
-    }, [map, center, zoom]);
-
-    useEffect(() => {
-        if (map && locations.length > 0) {
-            // Clear existing markers
-            markers.forEach(marker => marker.setMap(null));
-            
-            const newMarkers: google.maps.Marker[] = [];
-            
-            locations.forEach((location) => {
-                const marker = new google.maps.Marker({
-                    position: { lat: location.latitude, lng: location.longitude },
-                    map,
-                    title: location.name,
-                    icon: {
-                        url: 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(`
-                            <svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-                                <circle cx="16" cy="16" r="12" fill="#3B82F6" stroke="white" stroke-width="2"/>
-                                <text x="16" y="20" text-anchor="middle" fill="white" font-size="12" font-weight="bold">${location.events?.length || 0}</text>
-                            </svg>
-                        `),
-                        scaledSize: new google.maps.Size(32, 32),
-                        anchor: new google.maps.Point(16, 16)
-                    }
-                });
-
-                marker.addListener('click', () => {
-                    if (infoWindow) {
-                        const eventsHtml = location.events?.length ? 
-                            location.events.map(event => `
-                                <div class="event-item" style="border-bottom: 1px solid #e5e7eb; padding: 8px 0; cursor: pointer;" 
-                                     onclick="window.handleEventClick(${event.id})">
-                                    <h4 style="margin: 0 0 4px 0; font-weight: bold; color: #1f2937;">${event.title}</h4>
-                                    <p style="margin: 0; font-size: 14px; color: #6b7280;">
-                                        ${event.startDate ? new Date(event.startDate).toLocaleDateString() : ''} 
-                                        ${event.startTime ? event.startTime : ''}
-                                    </p>
-                                    ${event.price ? `<p style="margin: 4px 0 0 0; font-size: 14px; font-weight: bold; color: #059669;">€${event.price}</p>` : ''}
-                                </div>
-                            `).join('') : 
-                            '<p style="color: #6b7280;">No upcoming events</p>';
-
-                        const content = `
-                            <div style="max-width: 300px; font-family: system-ui, -apple-system, sans-serif;">
-                                <h3 style="margin: 0 0 8px 0; color: #1f2937;">${location.name}</h3>
-                                ${location.address ? `<p style="margin: 0 0 12px 0; color: #6b7280; font-size: 14px;">${location.address}</p>` : ''}
-                                ${location.description ? `<p style="margin: 0 0 12px 0; color: #374151; font-size: 14px;">${location.description}</p>` : ''}
-                                <div style="border-top: 1px solid #e5e7eb; padding-top: 12px;">
-                                    <h4 style="margin: 0 0 8px 0; color: #1f2937;">Upcoming Events (${location.events?.length || 0})</h4>
-                                    ${eventsHtml}
-                                </div>
-                            </div>
-                        `;
-
-                        infoWindow.setContent(content);
-                        infoWindow.open(map, marker);
-                    }
-                });
-
-                newMarkers.push(marker);
-            });
-
-            setMarkers(newMarkers);
-
-            // Add global event handler for event clicks
-            (window as unknown as { handleEventClick: (eventId: number) => void }).handleEventClick = (eventId: number) => {
-                if (onEventClick) {
-                    onEventClick(eventId);
-                }
-            };
-        }
-    }, [map, locations, infoWindow, onEventClick, markers]);
-
-    return <div ref={ref} className={styles.map} style={{ height: '100%', width: '100%' }} />;
-};
-
-const InteractiveMap: React.FC<InteractiveMapProps> = ({ 
-    onEventClick, 
-    center = { lat: 41.9973, lng: 21.4280 }, // Skopje center
-    zoom = 13 
+const InteractiveMap: React.FC<InteractiveMapProps> = ({
+    onEventClick,
+    center = [41.9973, 21.4280], // Default to Skopje, Macedonia
+    zoom = 12,
+    height = '400px',
+    width = '100%',
+    className = ''
 }) => {
-    const { locations, loading, error } = useLocationsWithEvents();
-    const [locationsWithEvents, setLocationsWithEvents] = useState<LocationWithEvents[]>([]);
+    const navigate = useNavigate();
+    const { locations, loading, error } = useLocations();
+    const [selectedLocation, setSelectedLocation] = useState<LocationWithEvents | null>(null);
 
-    useEffect(() => {
-        const fetchLocationEvents = async () => {
-            if (locations.length > 0) {
-                try {
-                    const locationsWithEventsData = await Promise.all(
-                        locations.map(async (location) => {
-                            try {
-                                const response = await locationsAPI.getLocationEvents(location.id, { 
-                                    upcoming: true, 
-                                    limit: 10 
-                                });
-                                return {
-                                    ...location,
-                                    events: response.data || []
-                                };
-                            } catch (err) {
-                                console.warn(`Failed to fetch events for location ${location.id}:`, err);
-                                return {
-                                    ...location,
-                                    events: []
-                                };
-                            }
-                        })
-                    );
-                    setLocationsWithEvents(locationsWithEventsData);
-                } catch (err) {
-                    console.error('Error fetching location events:', err);
-                    setLocationsWithEvents(locations.map(loc => ({ ...loc, events: [] })));
+    // Convert locations to map markers
+    const markers = useMemo(() => {
+        if (!locations) return [];
+        
+        return locations.map((location: LocationWithEvents) => ({
+            id: location.id,
+            position: [location.latitude, location.longitude] as [number, number],
+            title: location.name,
+            description: location.description || location.address || '',
+            onClick: () => {
+                setSelectedLocation(location);
+                // If there are events at this location, trigger callback with first event
+                if (location.events && location.events.length > 0 && onEventClick) {
+                    onEventClick(location.events[0].id);
                 }
             }
-        };
+        }));
+    }, [locations, onEventClick]);
 
-        fetchLocationEvents();
-    }, [locations]);
-
-    if (!config.googleMapsApiKey) {
-        return (
-            <div className="h-96 flex items-center justify-center bg-gray-100 rounded-lg">
-                <p className="text-gray-600">Google Maps API key not configured</p>
-            </div>
-        );
-    }
+    const handleEventClick = (eventId: number) => {
+        if (onEventClick) {
+            onEventClick(eventId);
+        } else {
+            // Default behavior: navigate to event detail page
+            navigate(`/events/${eventId}`);
+        }
+    };
 
     if (loading) {
         return (
-            <div className="h-96 flex items-center justify-center">
-                <LoadingSpinner />
+            <div className={`${styles.mapContainer} ${className}`} style={{ height, width }}>
+                <div className="flex items-center justify-center h-full">
+                    <LoadingSpinner />
+                </div>
             </div>
         );
     }
 
     if (error) {
         return (
-            <div className="h-96 flex items-center justify-center bg-gray-100 rounded-lg">
-                <p className="text-red-600">Error loading map: {error}</p>
+            <div className={`${styles.mapContainer} ${className}`} style={{ height, width }}>
+                <div className="flex items-center justify-center h-full">
+                    <div className="text-center">
+                        <p className="text-red-600 mb-2">Error loading map</p>
+                        <p className="text-sm text-gray-600">{error}</p>
+                    </div>
+                </div>
             </div>
         );
     }
 
     return (
-        <Wrapper apiKey={config.googleMapsApiKey}>
-            <InteractiveMapComponent 
-                locations={locationsWithEvents}
-                onEventClick={onEventClick}
+        <div className={`${styles.mapContainer} ${className}`}>
+            <LeafletMap
                 center={center}
                 zoom={zoom}
+                markers={markers}
+                height={height}
+                width={width}
+                className="interactive-map"
             />
-        </Wrapper>
+            
+            {/* Location details panel */}
+            {selectedLocation && (
+                <div className={styles.locationPanel}>
+                    <div className="bg-white p-4 rounded-lg shadow-lg max-w-sm">
+                        <div className="flex justify-between items-start mb-2">
+                            <h3 className="font-bold text-lg">{selectedLocation.name}</h3>
+                            <button 
+                                onClick={() => setSelectedLocation(null)}
+                                className="text-gray-500 hover:text-gray-700"
+                            >
+                                ×
+                            </button>
+                        </div>
+                        
+                        {selectedLocation.address && (
+                            <p className="text-sm text-gray-600 mb-2">{selectedLocation.address}</p>
+                        )}
+                        
+                        {selectedLocation.description && (
+                            <p className="text-sm text-gray-700 mb-3">{selectedLocation.description}</p>
+                        )}
+                        
+                        {selectedLocation.events && selectedLocation.events.length > 0 && (
+                            <div>
+                                <h4 className="font-semibold text-sm mb-2">
+                                    Events at this location ({selectedLocation.events.length}):
+                                </h4>
+                                <div className="space-y-2">
+                                    {selectedLocation.events.slice(0, 3).map(event => (
+                                        <div 
+                                            key={event.id}
+                                            className="border border-gray-200 rounded p-2 cursor-pointer hover:bg-gray-50"
+                                            onClick={() => handleEventClick(event.id)}
+                                        >
+                                            <p className="font-medium text-sm">{event.title}</p>
+                                            {event.startDate && (
+                                                <p className="text-xs text-gray-500">
+                                                    {event.startDate} {event.startTime && `at ${event.startTime}`}
+                                                </p>
+                                            )}
+                                            {event.price && (
+                                                <p className="text-xs text-green-600">${event.price}</p>
+                                            )}
+                                        </div>
+                                    ))}
+                                    {selectedLocation.events.length > 3 && (
+                                        <p className="text-xs text-gray-500 text-center">
+                                            +{selectedLocation.events.length - 3} more events
+                                        </p>
+                                    )}
+                                </div>
+                            </div>
+                        )}
+                    </div>
+                </div>
+            )}
+        </div>
     );
 };
 

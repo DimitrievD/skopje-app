@@ -1,5 +1,5 @@
 import React, { useState, useCallback } from 'react';
-import MapComponent from '../components/MapComponent';
+import LeafletMap from '../components/Map/LeafletMap';
 import './MapDemo.css';
 
 interface DemoEvent {
@@ -104,11 +104,17 @@ const MapDemo: React.FC = () => {
       </div>
 
       <div className="map-container">
-        <MapComponent
-          events={filteredEvents}
+        <LeafletMap
           center={mapCenter}
           zoom={mapZoom}
-          onMarkerClick={handleMarkerClick}
+          markers={filteredEvents.map(event => ({
+            id: event.id,
+            position: [event.lat, event.lng],
+            title: event.title,
+            description: `${event.description} (${event.rating}⭐, ${event.visitors} visitors)`,
+            onClick: () => handleMarkerClick(event)
+          }))}
+          height="100%"
         />
       </div>
 

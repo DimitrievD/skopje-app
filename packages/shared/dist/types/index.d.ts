@@ -181,4 +181,5 @@ declare global {
         }
     }
 }
+export * from './venue';
 //# sourceMappingURL=index.d.ts.map

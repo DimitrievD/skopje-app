@@ -79,13 +79,13 @@ const HeroSectionWorking: React.FC = () => {
   };
 
   return (
-    <section className="hero-section">
+    <section className="hero-section content-section">
       <div className="container">
         <div className="hero-grid">
           {/* Main banner */}
           <div className="hero-main-col">
             <div 
-              className="main-banner"
+              className="main-banner modern-card animate-on-scroll"
               onClick={handleMainBannerClick}
               style={{
                 backgroundImage: `url(${contentToRender.mainBanner.imageUrl})`,
@@ -106,7 +106,7 @@ const HeroSectionWorking: React.FC = () => {
               <Card
                 key={index}
                 onClick={() => handleGridItemClick(item.linkUrl)}
-                className="hero-grid-item"
+                className="hero-grid-item modern-card animate-on-scroll"
               >
                 <div className="grid-item-content">
                   <h3 className="grid-item-title">{item.title}</h3>

@@ -130,7 +130,7 @@ const ContentGridSectionWorking: React.FC<ContentGridSectionProps> = ({
   const contentToRender = (articles && articles.length > 0) ? articles : getFallbackData(type);
 
   return (
-    <section className="content-grid-section">
+    <section className="content-grid-section content-section">
       <div className="container">
         <div className="section-header">
           <h2 className="section-title">{title}</h2>

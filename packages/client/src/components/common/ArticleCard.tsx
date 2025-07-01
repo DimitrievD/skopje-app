@@ -17,7 +17,7 @@ const ArticleCard: React.FC<ArticleCardProps> = ({ article, onClick }) => {
     }
   };
   return (
-    <Card onClick={handleClick} hover className="article-card">
+    <Card onClick={handleClick} hover className="article-card modern-card animate-on-scroll">
       <div className="card-image">
         <img
           src={article.imageUrl}

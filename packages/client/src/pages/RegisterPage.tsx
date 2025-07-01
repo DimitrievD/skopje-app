@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { authAPI } from '../services/apiService';
+import styles from './RegisterPage.module.css';
 
 const RegisterPage: React.FC = () => {
     const [email, setEmail] = useState('');
@@ -14,6 +15,24 @@ const RegisterPage: React.FC = () => {
     const [loading, setLoading] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
+    const validatePassword = (password: string) => {
+        const requirements = {
+            length: password.length >= 6,
+            lowercase: /[a-z]/.test(password),
+            uppercase: /[A-Z]/.test(password),
+            number: /\d/.test(password)
+        };
+        
+        const score = Object.values(requirements).filter(Boolean).length;
+        return { requirements, score };
+    };
+
+    const getPasswordStrength = (score: number) => {
+        if (score < 2) return { text: 'Weak', class: styles.strengthWeak };
+        if (score < 4) return { text: 'Medium', class: styles.strengthMedium };
+        return { text: 'Strong', class: styles.strengthStrong };
+    };
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -43,270 +62,205 @@ const RegisterPage: React.FC = () => {
             setConfirmPassword('');
             setFirstName('');
             setLastName('');
-        } catch (err: any) {
-            setError(err.response?.data?.message || 'Failed to register. Please try again.');
+        } catch (err: unknown) {
+            const errorMessage = err && typeof err === 'object' && 'response' in err
+                ? (err as { response?: { data?: { message?: string } } }).response?.data?.message || 'Failed to register. Please try again.'
+                : 'Failed to register. Please try again.';
+            setError(errorMessage);
         } finally {
             setLoading(false);
         }
     };
 
+    const passwordValidation = validatePassword(password);
+    const passwordStrength = getPasswordStrength(passwordValidation.score);
+
     return (
-        <div style={{ 
-            padding: '2rem', 
-            maxWidth: '500px', 
-            margin: '2rem auto',
-            backgroundColor: 'white',
-            borderRadius: '8px',
-            boxShadow: '0 2px 10px rgba(0,0,0,0.1)'
-        }}>
-            <h2 style={{ textAlign: 'center', marginBottom: '1.5rem' }}>Join YourSkopje</h2>
-            
-            {success && (
-                <div style={{ 
-                    color: 'green', 
-                    marginBottom: '1rem',
-                    padding: '0.75rem',
-                    backgroundColor: '#d4edda',
-                    border: '1px solid #c3e6cb',
-                    borderRadius: '4px',
-                    textAlign: 'center'
-                }}>
-                    {success}
-                </div>
-            )}
+        <div className={styles.container}>
+            <div className={styles.registerCard}>
+                <h2 className={styles.title}>Join YourSkopje</h2>
+                <p className={styles.subtitle}>Create your account to discover amazing events and experiences</p>
+                
+                {success && (
+                    <div className={styles.successMessage}>
+                        {success}
+                    </div>
+                )}
 
-            {error && (
-                <div style={{ 
-                    color: 'red', 
-                    marginBottom: '1rem',
-                    padding: '0.75rem',
-                    backgroundColor: '#f8d7da',
-                    border: '1px solid #f5c6cb',
-                    borderRadius: '4px',
-                    textAlign: 'center'
-                }}>
-                    {error}
-                </div>
-            )}
+                {error && (
+                    <div className={styles.errorMessage}>
+                        {error}
+                    </div>
+                )}
 
-            <form onSubmit={handleSubmit}>
-                <div style={{ display: 'flex', gap: '1rem', marginBottom: '1rem' }}>
-                    <div style={{ flex: 1 }}>
-                        <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 'bold' }}>
-                            First Name
+                <form onSubmit={handleSubmit} className={styles.form}>
+                    <div className={styles.formRow}>
+                        <div className={styles.formGroup}>
+                            <label className={styles.label}>
+                                First Name
+                            </label>
+                            <input 
+                                type="text" 
+                                value={firstName} 
+                                onChange={(e) => setFirstName(e.target.value)} 
+                                required 
+                                disabled={loading}
+                                placeholder="Enter your first name"
+                                className={styles.input}
+                            />
+                        </div>
+                        
+                        <div className={styles.formGroup}>
+                            <label className={styles.label}>
+                                Last Name
+                            </label>
+                            <input 
+                                type="text" 
+                                value={lastName} 
+                                onChange={(e) => setLastName(e.target.value)} 
+                                required 
+                                disabled={loading}
+                                placeholder="Enter your last name"
+                                className={styles.input}
+                            />
+                        </div>
+                    </div>
+
+                    <div className={styles.formGroup}>
+                        <label className={styles.label}>
+                            Email Address
+                        </label>
+                        <input 
+                            type="email" 
+                            value={email} 
+                            onChange={(e) => setEmail(e.target.value)} 
+                            required 
+                            disabled={loading}
+                            placeholder="Enter your email address"
+                            className={styles.input}
+                        />
+                    </div>
+
+                    <div className={styles.formGroup}>
+                        <label className={styles.label}>
+                            Username
                         </label>
                         <input 
                             type="text" 
-                            value={firstName} 
-                            onChange={(e) => setFirstName(e.target.value)} 
+                            value={username} 
+                            onChange={(e) => setUsername(e.target.value)} 
+                            required 
                             disabled={loading}
-                            style={{
-                                width: '100%',
-                                padding: '0.75rem',
-                                border: '1px solid #ddd',
-                                borderRadius: '4px',
-                                fontSize: '1rem'
-                            }}
+                            placeholder="Choose a username"
+                            className={styles.input}
                         />
                     </div>
-                    <div style={{ flex: 1 }}>
-                        <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 'bold' }}>
-                            Last Name
+
+                    <div className={styles.formGroup}>
+                        <label className={styles.label}>
+                            Password
                         </label>
-                        <input 
-                            type="text" 
-                            value={lastName} 
-                            onChange={(e) => setLastName(e.target.value)} 
-                            disabled={loading}
-                            style={{
-                                width: '100%',
-                                padding: '0.75rem',
-                                border: '1px solid #ddd',
-                                borderRadius: '4px',
-                                fontSize: '1rem'
-                            }}
-                        />
+                        <div className={styles.inputContainer}>
+                            <input 
+                                type={showPassword ? "text" : "password"} 
+                                value={password} 
+                                onChange={(e) => setPassword(e.target.value)} 
+                                required 
+                                disabled={loading}
+                                placeholder="Create a strong password"
+                                className={`${styles.input} ${styles.inputWithIcon}`}
+                            />
+                            <button
+                                type="button"
+                                onClick={() => setShowPassword(!showPassword)}
+                                className={styles.showPasswordButton}
+                                disabled={loading}
+                            >
+                                {showPassword ? '👁️' : '👁️‍🗨️'}
+                            </button>
+                        </div>
+                        
+                        {password && (
+                            <>
+                                <div className={`${styles.passwordStrength} ${passwordStrength.class}`}>
+                                    Password strength: {passwordStrength.text}
+                                </div>
+                                
+                                <div className={styles.requirements}>
+                                    <div className={styles.requirementsTitle}>Password Requirements:</div>
+                                    <ul className={styles.requirementsList}>
+                                        <li className={`${styles.requirementItem} ${
+                                            passwordValidation.requirements.length ? styles.requirementMet : styles.requirementNotMet
+                                        }`}>
+                                            {passwordValidation.requirements.length ? '✓' : '×'} At least 6 characters
+                                        </li>
+                                        <li className={`${styles.requirementItem} ${
+                                            passwordValidation.requirements.lowercase ? styles.requirementMet : styles.requirementNotMet
+                                        }`}>
+                                            {passwordValidation.requirements.lowercase ? '✓' : '×'} One lowercase letter
+                                        </li>
+                                        <li className={`${styles.requirementItem} ${
+                                            passwordValidation.requirements.uppercase ? styles.requirementMet : styles.requirementNotMet
+                                        }`}>
+                                            {passwordValidation.requirements.uppercase ? '✓' : '×'} One uppercase letter
+                                        </li>
+                                        <li className={`${styles.requirementItem} ${
+                                            passwordValidation.requirements.number ? styles.requirementMet : styles.requirementNotMet
+                                        }`}>
+                                            {passwordValidation.requirements.number ? '✓' : '×'} One number
+                                        </li>
+                                    </ul>
+                                </div>
+                            </>
+                        )}
                     </div>
-                </div>
 
-                <div style={{ marginBottom: '1rem' }}>
-                    <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 'bold' }}>
-                        Email *
-                    </label>
-                    <input 
-                        type="email" 
-                        value={email} 
-                        onChange={(e) => setEmail(e.target.value)} 
-                        required 
-                        disabled={loading}
-                        style={{
-                            width: '100%',
-                            padding: '0.75rem',
-                            border: '1px solid #ddd',
-                            borderRadius: '4px',
-                            fontSize: '1rem'
-                        }}
-                    />
-                </div>
-
-                <div style={{ marginBottom: '1rem' }}>
-                    <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 'bold' }}>
-                        Username <span style={{ fontSize: '0.9rem', color: '#666' }}>(Optional - for login)</span>
-                    </label>
-                    <input 
-                        type="text" 
-                        value={username} 
-                        onChange={(e) => setUsername(e.target.value)} 
-                        disabled={loading}
-                        placeholder="alphanumeric and underscore only"
-                        pattern="^[a-zA-Z0-9_]+$"
-                        minLength={3}
-                        maxLength={50}
-                        style={{
-                            width: '100%',
-                            padding: '0.75rem',
-                            border: '1px solid #ddd',
-                            borderRadius: '4px',
-                            fontSize: '1rem'
-                        }}
-                    />
-                    <small style={{ color: '#666', fontSize: '0.8rem' }}>
-                        Choose a username to login with instead of email
-                    </small>
-                </div>
-
-                <div style={{ marginBottom: '1rem' }}>
-                    <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 'bold' }}>
-                        Password *
-                    </label>
-                    <div style={{ position: 'relative' }}>
-                        <input 
-                            type={showPassword ? "text" : "password"} 
-                            value={password} 
-                            onChange={(e) => setPassword(e.target.value)} 
-                            required 
-                            disabled={loading}
-                            minLength={6}
-                            style={{
-                                width: '100%',
-                                padding: '0.75rem',
-                                paddingRight: '2.5rem',
-                                border: '1px solid #ddd',
-                                borderRadius: '4px',
-                                fontSize: '1rem'
-                            }}
-                        />
-                        <button
-                            type="button"
-                            onClick={() => setShowPassword(!showPassword)}
-                            style={{
-                                position: 'absolute',
-                                right: '0.5rem',
-                                top: '50%',
-                                transform: 'translateY(-50%)',
-                                background: 'none',
-                                border: 'none',
-                                cursor: 'pointer',
-                                fontSize: '0.9rem',
-                                color: '#666',
-                                padding: '0.25rem'
-                            }}
-                        >
-                            {showPassword ? '👁️' : '👁️‍🗨️'}
-                        </button>
+                    <div className={styles.formGroup}>
+                        <label className={styles.label}>
+                            Confirm Password
+                        </label>
+                        <div className={styles.inputContainer}>
+                            <input 
+                                type={showConfirmPassword ? "text" : "password"} 
+                                value={confirmPassword} 
+                                onChange={(e) => setConfirmPassword(e.target.value)} 
+                                required 
+                                disabled={loading}
+                                placeholder="Confirm your password"
+                                className={`${styles.input} ${styles.inputWithIcon}`}
+                            />
+                            <button
+                                type="button"
+                                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                                className={styles.showPasswordButton}
+                                disabled={loading}
+                            >
+                                {showConfirmPassword ? '👁️' : '👁️‍🗨️'}
+                            </button>
+                        </div>
                     </div>
-                    <small style={{ color: '#666', fontSize: '0.8rem' }}>
-                        Minimum 6 characters
-                    </small>
-                </div>                <div style={{ marginBottom: '1rem' }}>
-                    <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 'bold' }}>
-                        Confirm Password *
-                    </label>
-                    <div style={{ position: 'relative' }}>
-                        <input 
-                            type={showConfirmPassword ? "text" : "password"} 
-                            value={confirmPassword} 
-                            onChange={(e) => setConfirmPassword(e.target.value)} 
-                            required 
-                            disabled={loading}
-                            style={{
-                                width: '100%',
-                                padding: '0.75rem',
-                                paddingRight: '2.5rem',
-                                border: '1px solid #ddd',
-                                borderRadius: '4px',
-                                fontSize: '1rem'
-                            }}
-                        />
-                        <button
-                            type="button"
-                            onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                            style={{
-                                position: 'absolute',
-                                right: '0.5rem',
-                                top: '50%',
-                                transform: 'translateY(-50%)',
-                                background: 'none',
-                                border: 'none',
-                                cursor: 'pointer',
-                                fontSize: '0.9rem',
-                                color: '#666',
-                                padding: '0.25rem'
-                            }}
-                        >
-                            {showConfirmPassword ? '👁️' : '👁️‍🗨️'}
-                        </button>
-                    </div>
-                </div>
 
-                <button 
-                    type="submit" 
-                    disabled={loading || !!success}
-                    style={{
-                        width: '100%',
-                        padding: '0.75rem',
-                        backgroundColor: loading || !!success ? '#ccc' : '#FECD1A',
-                        color: '#222831',
-                        border: 'none',
-                        borderRadius: '4px',
-                        fontSize: '1rem',
-                        fontWeight: 'bold',
-                        cursor: loading || !!success ? 'not-allowed' : 'pointer'
-                    }}
-                >
-                    {loading ? 'Creating Account...' : 'Register'}
-                </button>
-            </form>
-
-            <div style={{ textAlign: 'center', marginTop: '1rem' }}>
-                <p>Already have an account? <Link to="/login">Login here</Link></p>
-            </div>
-
-            {success && (
-                <div style={{ textAlign: 'center', marginTop: '1rem' }}>
-                    <p style={{ color: '#666', fontSize: '0.9rem' }}>
-                        Didn't receive the email? Check your spam folder or{' '}
-                        <button
-                            onClick={() => {
-                                if (email) {
-                                    authAPI.resendVerification(email)
-                                        .then(() => setSuccess('Verification email resent! Please check your email.'))
-                                        .catch((err) => setError(err.response?.data?.message || 'Failed to resend email'));
-                                }
-                            }}
-                            style={{
-                                background: 'none',
-                                border: 'none',
-                                color: '#D72323',
-                                cursor: 'pointer',
-                                textDecoration: 'underline'
-                            }}
-                        >
-                            resend verification email
-                        </button>
+                    <button 
+                        type="submit" 
+                        disabled={loading || password !== confirmPassword || password.length < 6}
+                        className={styles.submitButton}
+                    >
+                        {loading ? 'Creating Account...' : 'Create Account'}
+                    </button>
+                </form>
+                
+                <div className={styles.footer}>
+                    <p className={styles.footerText}>
+                        Already have an account?
                     </p>
+                    <Link 
+                        to="/login" 
+                        className={styles.loginLink}
+                    >
+                        Sign In
+                    </Link>
                 </div>
-            )}
+            </div>
         </div>
     );
 };

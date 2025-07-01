@@ -258,9 +258,7 @@ const EventDetailsPage: React.FC = () => {
                                         lat: location.latitude,
                                         lng: location.longitude,
                                         title: location.name,
-                                        description: location.events ? 
-                                            `${location.events.length} event(s) at this location:\n${location.events.map(e => e.title).join(', ')}` :
-                                            location.description || '',
+                                        description: location.description || 'Venue location',
                                         category: location.category || 'venue'
                                     }];
                                 })
@@ -289,11 +287,11 @@ const EventDetailsPage: React.FC = () => {
                                 <h4>🗺️ Other Event Locations</h4>
                                 <p>Explore {locations.length} locations with ongoing events around Skopje.</p>
                                 <div className={styles.locationsList}>
-                                    {locations.filter(loc => loc.id !== event.location_id && loc.events && loc.events.length > 0).slice(0, 3).map(location => (
+                                    {locations.filter(loc => loc.id !== event.location_id).slice(0, 3).map(location => (
                                         <div key={location.id} className={styles.locationCard}>
                                             <strong>{location.name}</strong>
                                             <span className={styles.eventCount}>
-                                                {location.events?.length} event{location.events?.length !== 1 ? 's' : ''}
+                                                Location available
                                             </span>
                                         </div>
                                     ))}

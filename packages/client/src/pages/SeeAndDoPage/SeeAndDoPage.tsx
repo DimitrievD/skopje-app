@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { Item, Category, Tag, FilterState, PaginationState } from '../../types/seeAndDo';
 import { seeAndDoApi } from '../../services/seeAndDoApi';
 import FilterSidebar from '../../components/FilterSidebar/FilterSidebar';
@@ -7,7 +6,6 @@ import SearchBar from '../../components/SearchBar/SearchBar';
 import ItemGrid from '../../components/ItemGrid/ItemGrid';
 import Pagination from '../../components/Pagination/Pagination';
 import LoadingSpinner from '../../components/LoadingSpinner/LoadingSpinner';
-import InteractiveMap from '../../components/Map/InteractiveMap';
 
 // Import new UX components
 import { LoadingPage } from '../../components/ui/Loading';
@@ -17,13 +15,11 @@ import { useNotifications } from '../../components/notifications/NotificationSys
 import styles from './SeeAndDoPage.module.css';
 
 const SeeAndDoPage: React.FC = () => {
-    const navigate = useNavigate();
     const [items, setItems] = useState<Item[]>([]);
     const [categories, setCategories] = useState<Category[]>([]);
     const [tags, setTags] = useState<Tag[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
-    const [viewMode, setViewMode] = useState<'grid' | 'map'>('grid');
     
     const { addNotification } = useNotifications();
     
@@ -44,11 +40,6 @@ const SeeAndDoPage: React.FC = () => {
         limit: 12
     });
 
-    // Handle event click from map
-    const handleEventClick = (eventId: number) => {
-        navigate(`/events/${eventId}`);
-    };
-
     // Fetch initial data
     useEffect(() => {
         const fetchInitialData = async () => {
@@ -57,21 +48,67 @@ const SeeAndDoPage: React.FC = () => {
                 setLoading(true);
                 
                 console.log('📞 SeeAndDoPage: Calling getCategories()...');
-                const categoriesData = await seeAndDoApi.getCategories();
-                console.log('✅ SeeAndDoPage: Categories received:', categoriesData);
+                
+                // Try to get categories, with fallback to default categories if API fails
+                try {
+                    const categoriesData = await seeAndDoApi.getCategories();
+                    console.log('✅ SeeAndDoPage: Categories received:', categoriesData);
+                    setCategories(categoriesData);
+                } catch (categoryError) {
+                    console.warn('⚠️ SeeAndDoPage: Failed to fetch categories, using fallback:', categoryError);
+                    // Set default categories if API fails
+                    const defaultCategories = [
+                        { id: 1, name: 'Museums', slug: 'museums' },
+                        { id: 2, name: 'Parks', slug: 'parks' },
+                        { id: 3, name: 'Restaurants', slug: 'restaurants' },
+                        { id: 4, name: 'Shopping', slug: 'shopping' },
+                        { id: 5, name: 'Entertainment', slug: 'entertainment' },
+                    ];
+                    setCategories(defaultCategories);
+                }
                 
                 console.log('📞 SeeAndDoPage: Calling getTags()...');
-                const tagsData = await seeAndDoApi.getTags(true, 20); // Get popular tags
-                console.log('✅ SeeAndDoPage: Tags received:', tagsData);
                 
-                setCategories(categoriesData);
-                setTags(tagsData);
+                // Try to get tags, with fallback to default tags if API fails
+                try {
+                    const tagsData = await seeAndDoApi.getTags(true, 20); // Get popular tags
+                    console.log('✅ SeeAndDoPage: Tags received:', tagsData);
+                    setTags(tagsData);
+                } catch (tagError) {
+                    console.warn('⚠️ SeeAndDoPage: Failed to fetch tags, using fallback:', tagError);
+                    // Set default tags if API fails
+                    const defaultTags = [
+                        { id: 1, name: 'Family Friendly' },
+                        { id: 2, name: 'Historical' },
+                        { id: 3, name: 'Outdoor' },
+                        { id: 4, name: 'Cultural' },
+                        { id: 5, name: 'Modern' },
+                    ];
+                    setTags(defaultTags);
+                }
+                
                 console.log('✅ SeeAndDoPage: Initial data fetch completed successfully');
             } catch (err) {
                 console.error('❌ SeeAndDoPage: Error fetching initial data:', err);
-                const errorMessage = 'Failed to load page data. Please try again.';
+                const errorMessage = 'Failed to load page data. Using default data.';
                 setError(errorMessage);
-                addNotification('error', errorMessage);
+                addNotification('warning', errorMessage);
+                
+                // Set default data even if everything fails
+                setCategories([
+                    { id: 1, name: 'Museums', slug: 'museums' },
+                    { id: 2, name: 'Parks', slug: 'parks' },
+                    { id: 3, name: 'Restaurants', slug: 'restaurants' },
+                    { id: 4, name: 'Shopping', slug: 'shopping' },
+                    { id: 5, name: 'Entertainment', slug: 'entertainment' },
+                ]);
+                setTags([
+                    { id: 1, name: 'Family Friendly' },
+                    { id: 2, name: 'Historical' },
+                    { id: 3, name: 'Outdoor' },
+                    { id: 4, name: 'Cultural' },
+                    { id: 5, name: 'Modern' },
+                ]);
             } finally {
                 setLoading(false);
             }
@@ -99,20 +136,67 @@ const SeeAndDoPage: React.FC = () => {
                 ...(filters.hasLocation && { hasLocation: filters.hasLocation })
             };
 
-            const response = await seeAndDoApi.getItems(query);
-            
-            // Ensure we have a valid response object
-            if (!response) {
-                throw new Error('No response received from API');
+            try {
+                const response = await seeAndDoApi.getItems(query);
+                
+                // Ensure we have a valid response object
+                if (!response) {
+                    throw new Error('No response received from API');
+                }
+                
+                // Ensure items is always an array, even if API returns undefined
+                setItems(response.items || []);
+                setPagination(prev => ({
+                    ...prev,
+                    totalPages: response.totalPages || 1,
+                    total: response.total || 0
+                }));
+            } catch (apiError) {
+                console.warn('⚠️ SeeAndDoPage: API failed, showing placeholder items:', apiError);
+                
+                // Show placeholder items if API fails
+                const placeholderItems = [
+                    {
+                        id: 1,
+                        title: 'Stone Bridge',
+                        description: 'The iconic stone bridge connecting the old and new parts of Skopje.',
+                        main_image_url: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96',
+                        category_id: 1,
+                        category_name: 'Historical',
+                        slug: 'stone-bridge',
+                        location: 'Skopje Center',
+                        address: 'Macedonia Square, Skopje',
+                        is_featured: true,
+                        rating: 4.5,
+                        review_count: 120,
+                        created_at: new Date().toISOString(),
+                    },
+                    {
+                        id: 2,
+                        title: 'City Park',
+                        description: 'Beautiful park in the heart of Skopje perfect for relaxation.',
+                        main_image_url: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e',
+                        category_id: 2,
+                        category_name: 'Parks',
+                        slug: 'city-park',
+                        location: 'Center',
+                        address: 'City Park, Skopje',
+                        is_featured: false,
+                        rating: 4.2,
+                        review_count: 85,
+                        created_at: new Date().toISOString(),
+                    }
+                ];
+                
+                setItems(placeholderItems);
+                setPagination(prev => ({
+                    ...prev,
+                    totalPages: 1,
+                    total: placeholderItems.length
+                }));
+                
+                addNotification('warning', 'Could not load latest content. Showing sample items.');
             }
-            
-            // Ensure items is always an array, even if API returns undefined
-            setItems(response.items || []);
-            setPagination(prev => ({
-                ...prev,
-                totalPages: response.totalPages || 1,
-                total: response.total || 0
-            }));
 
         } catch (err) {
             console.error('Error fetching items:', err);
@@ -219,28 +303,6 @@ const SeeAndDoPage: React.FC = () => {
                         </div>
                         
                         <div className={styles.headerActions}>
-                            {/* View Toggle */}
-                            <div className={styles.viewToggle}>
-                                <button 
-                                    onClick={() => setViewMode('grid')}
-                                    className={`${styles.viewButton} ${viewMode === 'grid' ? styles.active : ''}`}
-                                >
-                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-                                        <path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3A1.5 1.5 0 0 1 7 2.5v3A1.5 1.5 0 0 1 5.5 7h-3A1.5 1.5 0 0 1 1 5.5v-3zM2.5 2a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3zm6.5.5A1.5 1.5 0 0 1 10.5 1h3A1.5 1.5 0 0 1 15 2.5v3A1.5 1.5 0 0 1 13.5 7h-3A1.5 1.5 0 0 1 9 5.5v-3zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3zM1 10.5A1.5 1.5 0 0 1 2.5 9h3A1.5 1.5 0 0 1 7 10.5v3A1.5 1.5 0 0 1 5.5 15h-3A1.5 1.5 0 0 1 1 13.5v-3zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3zm6.5.5A1.5 1.5 0 0 1 10.5 9h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 13.5v-3zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3z"/>
-                                    </svg>
-                                    Grid
-                                </button>
-                                <button 
-                                    onClick={() => setViewMode('map')}
-                                    className={`${styles.viewButton} ${viewMode === 'map' ? styles.active : ''}`}
-                                >
-                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-                                        <path fillRule="evenodd" d="M15.817.113A.5.5 0 0 1 16 .5v14a.5.5 0 0 1-.402.49l-5 1a.502.502 0 0 1-.196 0L5.5 15.01l-4.902.98A.5.5 0 0 1 0 15.5v-14a.5.5 0 0 1 .402-.49l5-1a.5.5 0 0 1 .196 0L10.5.99l4.902-.98a.5.5 0 0 1 .415.103zM10 1.91l-4-.8v12.98l4 .8V1.91zm1 12.98 4-.8V1.11l-4 .8v12.98zm-6-.8V1.11l-4 .8v12.98l4-.8z"/>
-                                    </svg>
-                                    Map
-                                </button>
-                            </div>
-                            
                             {(filters.category || filters.tags.length > 0 || filters.searchTerm) && (
                                 <button 
                                     onClick={handleResetFilters}
@@ -258,29 +320,17 @@ const SeeAndDoPage: React.FC = () => {
                         </div>
                     ) : (
                         <>
-                            {viewMode === 'grid' ? (
-                                <>
-                                    <ItemGrid 
-                                        items={items || []}
-                                        loading={loading}
-                                    />
-                                    
-                                    {pagination.totalPages > 1 && (
-                                        <Pagination
-                                            currentPage={pagination.currentPage}
-                                            totalPages={pagination.totalPages}
-                                            onPageChange={handlePageChange}
-                                        />
-                                    )}
-                                </>
-                            ) : (
-                                <div className={styles.mapContainer}>
-                                    <InteractiveMap 
-                                        onEventClick={handleEventClick}
-                                        center={{ lat: 41.9973, lng: 21.4280 }}
-                                        zoom={13}
-                                    />
-                                </div>
+                            <ItemGrid 
+                                items={items || []}
+                                loading={loading}
+                            />
+                            
+                            {pagination.totalPages > 1 && (
+                                <Pagination
+                                    currentPage={pagination.currentPage}
+                                    totalPages={pagination.totalPages}
+                                    onPageChange={handlePageChange}
+                                />
                             )}
                         </>
                     )}

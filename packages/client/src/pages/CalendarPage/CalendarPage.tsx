@@ -4,23 +4,34 @@ import { useEvents } from '../../hooks/useEvents';
 import LoadingSpinner from '../../components/LoadingSpinner/LoadingSpinner';
 import BigCalendar from '../../components/BigCalendar/BigCalendar';
 
+interface BigCalendarEvent {
+  id: number | string;
+  title: string;
+  start: Date;
+  end: Date;
+  allDay: boolean;
+  resource?: any;
+  description?: string;
+  location?: string;
+}
+
 const CalendarPage: React.FC = () => {
   const { events, loading, error } = useEvents();
   const navigate = useNavigate();
 
   console.log('CalendarPage: events received:', events?.length, events);
 
-  const handleEventClick = (event: any) => {
-    console.log('Event clicked:', event);
+  const handleEventClick = (event: BigCalendarEvent) => {
+    console.log('CalendarPage: Event clicked:', event);
     
     // Get the original event data
     const originalEvent = event.resource || event;
     
     if (originalEvent?.id) {
-      // Navigate to the event details page
-      navigate(`/event/${originalEvent.id}`);
+      // Navigate to the event details page using the enhanced route
+      navigate(`/events/${originalEvent.id}`);
     } else {
-      console.warn('Event clicked but no ID found:', originalEvent);
+      console.warn('CalendarPage: Event clicked but no ID found:', originalEvent);
     }
   };
 

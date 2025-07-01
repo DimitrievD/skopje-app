@@ -1,4 +1,4 @@
-import React, { useMemo, useState, Children } from 'react';
+import React, { useMemo, useState, Children, useCallback } from 'react';
 import { Calendar, momentLocalizer, Views, View, ToolbarProps } from 'react-big-calendar';
 import moment from 'moment';
 import { parseISO, isValid, parse } from 'date-fns';
@@ -276,10 +276,27 @@ const BigCalendar: React.FC<BigCalendarProps> = ({
     return finalEvents;
   }, [events]);
 
-  const handleSelectEvent = (event: BigCalendarEvent) => {
-    if (onEventClick) onEventClick(event);
-    if (onEventSelect) onEventSelect(event);
-  };
+  const handleSelectEvent = useCallback((event: BigCalendarEvent) => {
+    console.log('BigCalendar: Event selected:', event);
+    
+    // Navigate to event detail page
+    if (event.resource?.id || event.id) {
+      const eventId = event.resource?.id || event.id;
+      console.log('BigCalendar: Navigating to event:', eventId);
+      
+      // Call the provided callback
+      if (onEventClick) {
+        onEventClick(event);
+      }
+      
+      // Also call onEventSelect if provided
+      if (onEventSelect) {
+        onEventSelect(event);
+      }
+    } else {
+      console.warn('BigCalendar: No event ID found for navigation:', event);
+    }
+  }, [onEventClick, onEventSelect]);
 
   const handleSelectSlot = (slotInfo: { start: Date; end: Date; slots: Date[] }) => {
     if (onSlotSelect) onSlotSelect(slotInfo);
@@ -300,6 +317,19 @@ const BigCalendar: React.FC<BigCalendarProps> = ({
     month: {
       dateCellWrapper: CustomDateCellWrapper, // <-- THIS ACTIVATES THE FIX
       event: MonthEvent,
+    },
+    agenda: {
+      event: ({ event }: { event: BigCalendarEvent }) => (
+        <div 
+          className="rbc-agenda-event-cell"
+          onClick={() => handleSelectEvent(event)}
+          style={{ cursor: 'pointer' }}
+        >
+          <div className="rbc-agenda-event-title">{event.title}</div>
+          {event.location && <div className="rbc-agenda-event-location text-sm text-gray-600">📍 {event.location}</div>}
+          {event.description && <div className="rbc-agenda-event-description text-sm text-gray-500">{event.description.substring(0, 100)}</div>}
+        </div>
+      )
     },
     toolbar: (props: ToolbarProps<BigCalendarEvent, object>) => {
       const { label, onNavigate, onView, view } = props;
@@ -328,7 +358,7 @@ const BigCalendar: React.FC<BigCalendarProps> = ({
         </div>
       );
     }
-  }), []);
+  }), [handleSelectEvent]);
 
   return (
     <div className={`big-calendar-container ${className}`} style={style}>

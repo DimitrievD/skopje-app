@@ -111,13 +111,13 @@ const WeekendTipsCarouselWorking: React.FC = () => {
   };
 
   return (
-    <section className="weekend-tips-section">
+    <section className="weekend-tips-section content-section">
       <div className="container">
         <div className="section-header">
           <h2 className="section-title">Weekend Tips</h2>
           <span className="weekend-dates">{getCurrentWeekendDates()}</span>
         </div>
-        <div className="weekend-events-horizontal">
+        <div className="weekend-events-horizontal content-grid">
           {eventsToRender.slice(0, 4).map((event) => (
             <EventCard
               key={event.id}

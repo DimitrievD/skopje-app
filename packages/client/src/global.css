@@ -1,6 +1,10 @@
 /* src/global.css */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 :root {
     /* Core colors */
     --color-red: #D72323;
@@ -52,33 +56,59 @@
     box-sizing: border-box;
 }
 
+/* Ensure document can scroll */
+html, body {
+    overflow-x: hidden;
+    overflow-y: auto;
+    height: auto;
+}
+
 html {
     font-size: 16px;
     scroll-behavior: smooth;
     width: 100%;
-    height: 100%;
-    overflow-x: hidden;
+    height: auto; /* Changed from 100% to auto to allow scrolling */
 }
 
 body {
     font-family: var(--font-main);
     font-size: var(--font-base);
     background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-    display: flex;
-    justify-content: center;
+    background-attachment: fixed; /* Ensure background stays fixed while scrolling */
+    display: block; /* Changed from flex to block to allow natural scrolling */
     padding: 0;
+    margin: 0;
     min-height: 100vh;
     line-height: 1.6;
     color: var(--color-dark);
-    overflow-x: hidden;
-    width: 100vw;
+    width: 100%;
+    overflow-x: hidden; /* Prevent horizontal scroll */
+    overflow-y: auto; /* Explicitly allow vertical scroll */
 }
 
 #root {
     width: 100%;
     min-height: 100vh;
     display: flex;
-    justify-content: center;
+    flex-direction: column; /* Changed to column layout */
+    margin: 0 auto;
+    max-width: 100vw;
+}
+
+/* Ensure main content area can scroll */
+main {
+    flex: 1;
+    width: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Ensure all page containers can scroll */
+.page-container,
+.container-fluid,
+.min-h-screen {
+    overflow-y: auto !important;
+    max-height: none !important;
 }
 
 /* Enhanced responsive utilities */
@@ -97,7 +127,9 @@ body {
 @media (max-width: 768px) {
     body { 
         padding: 0; 
-        display: block;
+        width: 100%;
+        overflow-x: hidden; /* Prevent horizontal scroll on mobile */
+        overflow-y: auto; /* Ensure vertical scrolling works */
     }
 }
 

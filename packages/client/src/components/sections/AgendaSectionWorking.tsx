@@ -115,7 +115,7 @@ const AgendaSectionWorking: React.FC = () => {
   const tipsToRender = (tipsContent && tipsContent.length > 0) ? tipsContent : fallbackTips;
   
   return (
-    <section className="agenda-section">
+    <section className="agenda-section content-section">
       <div className="container">
         <div className="agenda-grid">
           {/* Left Column - Agenda */}
@@ -131,7 +131,7 @@ const AgendaSectionWorking: React.FC = () => {
             </div>
 
             {eventsLoading ? (
-              <div className="loading-state">
+              <div className="loading-state content-loading">
                 {[...Array(5)].map((_, i) => (
                   <div key={i} className="loading-item">
                     <div className="loading-badge"></div>
@@ -150,7 +150,7 @@ const AgendaSectionWorking: React.FC = () => {
                   return (
                     <div
                       key={event.id}
-                      className="agenda-event-item"
+                      className="agenda-event-item modern-card animate-on-scroll"
                       onClick={() => handleEventClick(event)}
                     >
                       <div className="agenda-event-date">
@@ -182,13 +182,13 @@ const AgendaSectionWorking: React.FC = () => {
             </div>
 
             {tipsLoading ? (
-              <div className="tips-loading">
+              <div className="tips-loading content-loading">
                 {[...Array(3)].map((_, i) => (
-                  <div key={i} className="loading-skeleton article-card-skeleton"></div>
+                  <div key={i} className="loading-skeleton article-card-skeleton loading-spinner"></div>
                 ))}
               </div>
             ) : (
-              <div className="tips-content">
+              <div className="tips-content content-grid">
                 {tipsToRender.slice(0, 3).map((tip) => (
                   <ArticleCard
                     key={tip.id}

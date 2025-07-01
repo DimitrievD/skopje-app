@@ -4,7 +4,7 @@ import { Calendar, MapPin, Star, ArrowLeft, Share2, Heart, Tag, ExternalLink } f
 import { eventsAPI, userAPI } from '../services/apiService';
 import { Event } from '../hooks/useEvents';
 import LoadingSpinner from '../components/LoadingSpinner/LoadingSpinner';
-import Map from '../components/Map/Map';
+import LeafletMap from '../components/Map/LeafletMap';
 import { useAuth } from '../AuthContext';
 
 const EventDetailPageEnhanced: React.FC = () => {
@@ -257,10 +257,16 @@ const EventDetailPageEnhanced: React.FC = () => {
                             <div className="bg-white rounded-lg p-6">
                                 <h2 className="text-xl font-semibold text-gray-900 mb-4">Location</h2>
                                 <div className="h-64 rounded-lg overflow-hidden">
-                                    <Map
-                                        location={event.location || 'Event Location'}
-                                        address={event.address}
-                                        eventName={event.title}
+                                    <LeafletMap
+                                        center={event.latitude && event.longitude ? [event.latitude, event.longitude] : [41.9973, 21.4280]}
+                                        zoom={15}
+                                        markers={event.latitude && event.longitude ? [{
+                                            id: event.id,
+                                            position: [event.latitude, event.longitude],
+                                            title: event.title,
+                                            description: event.address || event.location || 'Event Location'
+                                        }] : []}
+                                        height="100%"
                                     />
                                 </div>
                             </div>

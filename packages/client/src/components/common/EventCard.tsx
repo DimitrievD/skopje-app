@@ -36,7 +36,7 @@ const EventCard: React.FC<EventCardProps> = ({ event, onClick }) => {
   };
 
   return (
-    <Card onClick={handleClick} hover className="event-card">
+    <Card onClick={handleClick} hover className="event-card modern-card animate-on-scroll">
       <div className="event-image-container">
         <img
           src={event.imageUrl}

@@ -1,0 +1,4 @@
+
+> @yourskopje/server@1.0.0 type-check C:\Users\damja\OneDrive\Desktop\yourskopje-app\packages\server
+> tsc --noEmit
+

@@ -54,9 +54,17 @@ class EventController {
                 query.endDate = endDate;
             }
             const result = await this.eventService.getEvents(query);
+            // Ensure the response matches the expected ItemsResponse format
             res.json({
                 success: true,
-                data: result,
+                data: {
+                    items: result.events || [],
+                    total: result.total || 0,
+                    totalPages: result.totalPages || 1,
+                    currentPage: result.page || 1,
+                    hasNext: (result.page || 1) < (result.totalPages || 1),
+                    hasPrev: (result.page || 1) > 1
+                },
                 filters: query
             });
         }

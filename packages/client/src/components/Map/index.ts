@@ -1,2 +1,2 @@
-import EventMap from './Map';
-export default EventMap;
+export { default } from './LeafletMap';
+export { default as InteractiveMap } from './InteractiveMap';

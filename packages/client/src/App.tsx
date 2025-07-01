@@ -26,6 +26,7 @@ import HelpPage from './pages/HelpPage/HelpPage';
 import TestApiPage from './pages/TestApiPage';
 import EventDetailsPage from './pages/EventDetailsPage/EventDetailsPage';
 import EventDetailPageEnhanced from './pages/EventDetailPageEnhanced';
+import EventsPage from './pages/EventsPage';
 import ProtectedRoute from './components/ProtectedRoute';
 // import ConditionalEventRoute from './components/ConditionalEventRoute'; // No longer needed with role-based routing
 import { AuthProvider } from './AuthContext';
@@ -41,8 +42,8 @@ import OAuthSuccessPage from './pages/auth/OAuthSuccessPage';
 import OAuthErrorPage from './pages/auth/OAuthErrorPage';
 import OAuthTestPage from './pages/OAuthTestPage';
 // New article pages
-import ArticlesPage from './pages/ArticlesPage';
-import ArticlePage from './pages/ArticlePage';
+import ArticlesPage from './pages/ArticlesPage/ArticlesPage';
+import ArticlePage from './pages/ArticlePage/ArticlePage';
 import UnauthorizedPage from './pages/UnauthorizedPage';
 import DebugPage from './pages/DebugPage';
 
@@ -80,6 +81,7 @@ function App() {
                         <Route path="/unauthorized" element={<UnauthorizedPage />} />
                         <Route path="/calendar" element={<CalendarPage />} />
                         <Route path="/calendar-new" element={<CalendarPageNew />} />
+                        <Route path="/events" element={<EventsPage />} />
                         <Route path="/event/:id" element={<EventDetailPageEnhanced />} />
                         <Route path="/event-old/:id" element={<EventDetailsPage />} />
                         <Route path="/events/:id" element={<EventDetailPageEnhanced />} />
