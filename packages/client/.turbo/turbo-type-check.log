@@ -1,0 +1,98 @@
+
+> @yourskopje/client@1.0.0 type-check C:\Users\damja\OneDrive\Desktop\yourskopje-app\packages\client
+> tsc --noEmit
+
+src/App.test.tsx(1,1): error TS6133: 'React' is declared but its value is never read.
+src/App.test.tsx(8,23): error TS2339: Property 'toBeInTheDocument' does not exist on type 'JestMatchers<HTMLElement>'.
+src/components/__tests__/HomePage.debug.test.tsx(77,42): error TS2339: Property 'toBeInTheDocument' does not exist on type 'JestMatchers<HTMLElement>'.
+src/components/__tests__/HomePage.debug.test.tsx(91,50): error TS2339: Property 'toBeInTheDocument' does not exist on type 'Matchers<void, HTMLElement | null>'.
+src/components/__tests__/HomePage.debug.test.tsx(95,55): error TS2339: Property 'toBeInTheDocument' does not exist on type 'JestMatchers<HTMLElement>'.
+src/components/__tests__/HomePage.debug.test.tsx(96,48): error TS2339: Property 'toHaveTextContent' does not exist on type 'JestMatchers<HTMLElement>'.
+src/components/__tests__/HomePage.debug.test.tsx(109,59): error TS2339: Property 'toBeInTheDocument' does not exist on type 'JestMatchers<HTMLElement>'.
+src/components/__tests__/HomePage.debug.test.tsx(139,50): error TS2339: Property 'toHaveTextContent' does not exist on type 'JestMatchers<HTMLElement>'.
+src/components/__tests__/PageComponents.test.tsx(67,61): error TS2339: Property 'toBeInTheDocument' does not exist on type 'JestMatchers<HTMLElement>'.
+src/components/__tests__/PageComponents.test.tsx(113,29): error TS2339: Property 'toBeInTheDocument' does not exist on type 'JestMatchers<HTMLElement>'.
+src/components/__tests__/PageComponents.test.tsx(132,29): error TS2339: Property 'toBeInTheDocument' does not exist on type 'JestMatchers<HTMLElement>'.
+src/components/__tests__/PageComponents.test.tsx(146,29): error TS2339: Property 'toBeInTheDocument' does not exist on type 'JestMatchers<HTMLElement>'.
+src/components/__tests__/PageComponents.test.tsx(160,29): error TS2339: Property 'toBeInTheDocument' does not exist on type 'JestMatchers<HTMLElement>'.
+src/components/__tests__/PageComponents.test.tsx(174,29): error TS2339: Property 'toBeInTheDocument' does not exist on type 'JestMatchers<HTMLElement>'.
+src/components/__tests__/PageComponents.test.tsx(203,29): error TS2339: Property 'toBeInTheDocument' does not exist on type 'JestMatchers<HTMLElement>'.
+src/components/__tests__/PageComponents.test.tsx(221,29): error TS2339: Property 'toBeInTheDocument' does not exist on type 'JestMatchers<HTMLElement>'.
+src/components/__tests__/PageComponents.test.tsx(235,29): error TS2339: Property 'toBeInTheDocument' does not exist on type 'JestMatchers<HTMLElement>'.
+src/components/__tests__/PageComponents.test.tsx(249,29): error TS2339: Property 'toBeInTheDocument' does not exist on type 'JestMatchers<HTMLElement>'.
+src/components/__tests__/PageComponents.test.tsx(263,29): error TS2339: Property 'toBeInTheDocument' does not exist on type 'JestMatchers<HTMLElement>'.
+src/components/auth/GoogleAuth.tsx(17,5): error TS6133: 'onSuccess' is declared but its value is never read.
+src/components/Calendar/DayCell/DayCell.tsx(16,3): error TS6133: 'maxVisibleEvents' is declared but its value is never read.
+src/components/EventCard.tsx(32,14): error TS2339: Property 'imageUrl' does not exist on type 'Event'.
+src/components/EventCard.tsx(35,24): error TS2339: Property 'imageUrl' does not exist on type 'Event'.
+src/components/EventCard.tsx(69,31): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+src/components/EventCard.tsx(80,18): error TS2339: Property 'maxAttendees' does not exist on type 'Event'.
+src/components/EventCard.tsx(84,24): error TS2339: Property 'currentAttendees' does not exist on type 'Event'.
+src/components/EventCard.tsx(84,49): error TS2339: Property 'maxAttendees' does not exist on type 'Event'.
+src/components/EventCard.tsx(125,18): error TS2322: Type 'EventTag' is not assignable to type 'ReactNode'.
+src/components/Map/InteractiveMap.google.backup.tsx(2,25): error TS2307: Cannot find module '@googlemaps/react-wrapper' or its corresponding type declarations.
+src/components/Map/InteractiveMap.google.backup.tsx(31,14): error TS2503: Cannot find namespace 'google'.
+src/components/Map/InteractiveMap.google.backup.tsx(38,13): error TS2503: Cannot find namespace 'google'.
+src/components/Map/InteractiveMap.google.backup.tsx(42,36): error TS2503: Cannot find namespace 'google'.
+src/components/Map/InteractiveMap.google.backup.tsx(43,50): error TS2503: Cannot find namespace 'google'.
+src/components/Map/InteractiveMap.google.backup.tsx(44,44): error TS2503: Cannot find namespace 'google'.
+src/components/Map/InteractiveMap.google.backup.tsx(48,47): error TS2339: Property 'google' does not exist on type 'Window & typeof globalThis'.
+src/components/Map/InteractiveMap.google.backup.tsx(50,50): error TS2339: Property 'google' does not exist on type 'Window & typeof globalThis'.
+src/components/Map/InteractiveMap.google.backup.tsx(50,87): error TS2503: Cannot find namespace 'google'.
+src/components/Map/InteractiveMap.google.backup.tsx(69,47): error TS2304: Cannot find name 'google'.
+src/components/Map/InteractiveMap.google.backup.tsx(87,31): error TS2503: Cannot find namespace 'google'.
+src/components/Map/InteractiveMap.google.backup.tsx(90,36): error TS2304: Cannot find name 'google'.
+src/components/Map/InteractiveMap.google.backup.tsx(101,41): error TS2304: Cannot find name 'google'.
+src/components/Map/InteractiveMap.google.backup.tsx(102,37): error TS2304: Cannot find name 'google'.
+src/components/Map/InteractiveMap.google.backup.tsx(199,17): error TS2339: Property 'googleMapsApiKey' does not exist on type '{ apiUrl: "http://localhost:8000/api"; isDevelopment: boolean; isProduction: boolean; }'.
+src/components/Map/InteractiveMap.google.backup.tsx(224,33): error TS2339: Property 'googleMapsApiKey' does not exist on type '{ apiUrl: "http://localhost:8000/api"; isDevelopment: boolean; isProduction: boolean; }'.
+src/components/Map/Map.google.backup.tsx(2,25): error TS2307: Cannot find module '@googlemaps/react-wrapper' or its corresponding type declarations.
+src/components/Map/Map.google.backup.tsx(8,13): error TS2503: Cannot find namespace 'google'.
+src/components/Map/Map.google.backup.tsx(10,15): error TS2503: Cannot find namespace 'google'.
+src/components/Map/Map.google.backup.tsx(16,36): error TS2503: Cannot find namespace 'google'.
+src/components/Map/Map.google.backup.tsx(21,47): error TS2339: Property 'google' does not exist on type 'Window & typeof globalThis'.
+src/components/Map/Map.google.backup.tsx(24,50): error TS2339: Property 'google' does not exist on type 'Window & typeof globalThis'.
+src/components/Map/Map.google.backup.tsx(24,87): error TS2503: Cannot find namespace 'google'.
+src/components/Map/Map.google.backup.tsx(25,68): error TS2339: Property 'google' does not exist on type 'Window & typeof globalThis'.
+src/components/Map/Map.google.backup.tsx(25,107): error TS2503: Cannot find namespace 'google'.
+src/components/Map/Map.google.backup.tsx(90,52): error TS2503: Cannot find namespace 'google'.
+src/components/Map/Map.google.backup.tsx(98,38): error TS2339: Property 'googleMapsApiKey' does not exist on type '{ apiUrl: "http://localhost:8000/api"; isDevelopment: boolean; isProduction: boolean; }'.
+src/components/Map/Map.google.backup.tsx(99,37): error TS2339: Property 'googleMapsApiKey' does not exist on type '{ apiUrl: "http://localhost:8000/api"; isDevelopment: boolean; isProduction: boolean; }'.
+src/components/Map/Map.google.backup.tsx(111,25): error TS2339: Property 'google' does not exist on type 'Window & typeof globalThis'.
+src/components/Map/Map.google.backup.tsx(118,45): error TS2339: Property 'google' does not exist on type 'Window & typeof globalThis'.
+src/components/Map/Map.google.backup.tsx(121,50): error TS2503: Cannot find namespace 'google'.
+src/components/Map/Map.google.backup.tsx(122,65): error TS7006: Parameter 'results' implicitly has an 'any' type.
+src/components/Map/Map.google.backup.tsx(122,74): error TS7006: Parameter 'status' implicitly has an 'any' type.
+src/components/Map/Map.google.backup.tsx(238,32): error TS2339: Property 'googleMapsApiKey' does not exist on type '{ apiUrl: "http://localhost:8000/api"; isDevelopment: boolean; isProduction: boolean; }'.
+src/components/Map/Map.google.backup.tsx(241,26): error TS7006: Parameter 'status' implicitly has an 'any' type.
+src/components/Map/Map.original.tsx(2,25): error TS2307: Cannot find module '@googlemaps/react-wrapper' or its corresponding type declarations.
+src/components/Map/Map.original.tsx(8,13): error TS2503: Cannot find namespace 'google'.
+src/components/Map/Map.original.tsx(10,15): error TS2503: Cannot find namespace 'google'.
+src/components/Map/Map.original.tsx(16,36): error TS2503: Cannot find namespace 'google'.
+src/components/Map/Map.original.tsx(21,47): error TS2339: Property 'google' does not exist on type 'Window & typeof globalThis'.
+src/components/Map/Map.original.tsx(24,50): error TS2339: Property 'google' does not exist on type 'Window & typeof globalThis'.
+src/components/Map/Map.original.tsx(24,87): error TS2503: Cannot find namespace 'google'.
+src/components/Map/Map.original.tsx(25,68): error TS2339: Property 'google' does not exist on type 'Window & typeof globalThis'.
+src/components/Map/Map.original.tsx(25,107): error TS2503: Cannot find namespace 'google'.
+src/components/Map/Map.original.tsx(90,52): error TS2503: Cannot find namespace 'google'.
+src/components/Map/Map.original.tsx(98,38): error TS2339: Property 'googleMapsApiKey' does not exist on type '{ apiUrl: "http://localhost:8000/api"; isDevelopment: boolean; isProduction: boolean; }'.
+src/components/Map/Map.original.tsx(99,37): error TS2339: Property 'googleMapsApiKey' does not exist on type '{ apiUrl: "http://localhost:8000/api"; isDevelopment: boolean; isProduction: boolean; }'.
+src/components/Map/Map.original.tsx(111,25): error TS2339: Property 'google' does not exist on type 'Window & typeof globalThis'.
+src/components/Map/Map.original.tsx(118,45): error TS2339: Property 'google' does not exist on type 'Window & typeof globalThis'.
+src/components/Map/Map.original.tsx(121,50): error TS2503: Cannot find namespace 'google'.
+src/components/Map/Map.original.tsx(122,65): error TS7006: Parameter 'results' implicitly has an 'any' type.
+src/components/Map/Map.original.tsx(122,74): error TS7006: Parameter 'status' implicitly has an 'any' type.
+src/components/Map/Map.original.tsx(238,32): error TS2339: Property 'googleMapsApiKey' does not exist on type '{ apiUrl: "http://localhost:8000/api"; isDevelopment: boolean; isProduction: boolean; }'.
+src/components/Map/Map.original.tsx(241,26): error TS7006: Parameter 'status' implicitly has an 'any' type.
+src/pages/dashboards/AdminDashboard.tsx(48,11): error TS6196: 'Analytics' is declared but never used.
+src/pages/EventDetailsPage/EventDetailsPage.tsx(261,63): error TS2339: Property 'events' does not exist on type 'Location'.
+src/pages/EventDetailsPage/EventDetailsPage.tsx(262,57): error TS2339: Property 'events' does not exist on type 'Location'.
+src/pages/EventDetailsPage/EventDetailsPage.tsx(262,111): error TS2339: Property 'events' does not exist on type 'Location'.
+src/pages/EventDetailsPage/EventDetailsPage.tsx(262,122): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/pages/EventDetailsPage/EventDetailsPage.tsx(292,98): error TS2339: Property 'events' does not exist on type 'Location'.
+src/pages/EventDetailsPage/EventDetailsPage.tsx(292,112): error TS2339: Property 'events' does not exist on type 'Location'.
+src/pages/EventDetailsPage/EventDetailsPage.tsx(296,59): error TS2339: Property 'events' does not exist on type 'Location'.
+src/pages/EventDetailsPage/EventDetailsPage.tsx(296,90): error TS2339: Property 'events' does not exist on type 'Location'.
+src/pages/MagazineHomePage.tsx(2,10): error TS6133: 'Article' is declared but its value is never read.
+ ELIFECYCLE  Command failed with exit code 2.

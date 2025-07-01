@@ -1,0 +1,274 @@
+import { Request, Response } from 'express';
+import { EventService } from '../services/eventService';
+import { EventQuery } from '@yourskopje/shared/validators';
+
+export class EventController {
+    private eventService: EventService;
+
+    constructor() {
+        this.eventService = new EventService();
+    }
+
+    async getEvents(req: Request, res: Response): Promise<void> {
+        try {
+            const {
+                page = '1',
+                limit = '12',
+                category,
+                tags,
+                q,
+                featured,
+                minRating,
+                maxPrice,
+                hasLocation,
+                startDate,
+                endDate,
+            } = req.query;
+
+            const parsedPage = Math.max(1, parseInt(page as string) || 1);
+            const parsedLimit = Math.min(50, Math.max(1, parseInt(limit as string) || 12));
+
+            const query: EventQuery = {
+                page: parsedPage,
+                limit: parsedLimit,
+            };
+
+            if (category && typeof category === 'string') {
+                query.category = category.toLowerCase().trim();
+            }
+
+            if (tags) {
+                if (typeof tags === 'string') {
+                    query.tags = tags.split(',').map(tag => tag.trim().toLowerCase()).filter(Boolean);
+                } else if (Array.isArray(tags)) {
+                    query.tags = tags.map(tag => String(tag).trim().toLowerCase()).filter(Boolean);
+                }
+            }
+
+            if (q && typeof q === 'string') {
+                query.q = q.trim();
+            }
+
+            if (featured !== undefined) {
+                query.featured = featured === 'true' || featured === '1';
+            }
+
+            if (minRating && typeof minRating === 'string') {
+                const rating = parseFloat(minRating);
+                if (!isNaN(rating) && rating >= 0 && rating <= 5) {
+                    query.minRating = rating;
+                }
+            }
+
+            if (maxPrice && typeof maxPrice === 'string') {
+                const price = parseFloat(maxPrice);
+                if (!isNaN(price) && price >= 0) {
+                    query.maxPrice = price;
+                }
+            }
+
+            if (hasLocation !== undefined) {
+                query.hasLocation = hasLocation === 'true' || hasLocation === '1';
+            }
+
+            if (startDate && typeof startDate === 'string') {
+                query.startDate = startDate;
+            }
+
+            if (endDate && typeof endDate === 'string') {
+                query.endDate = endDate;
+            }
+
+            const result = await this.eventService.getEvents(query);
+
+            // Ensure the response matches the expected ItemsResponse format
+            res.json({
+                success: true,
+                data: {
+                    items: result.events || [],
+                    total: result.total || 0,
+                    totalPages: result.totalPages || 1,
+                    currentPage: result.page || 1,
+                    hasNext: (result.page || 1) < (result.totalPages || 1),
+                    hasPrev: (result.page || 1) > 1
+                },
+                filters: query
+            });
+
+        } catch (error) {
+            console.error('Error fetching events:', error);
+            res.status(500).json({
+                success: false,
+                error: 'Internal server error',
+                message: 'Failed to fetch events'
+            });
+        }
+    }
+
+    async getEventBySlug(req: Request, res: Response): Promise<void> {
+        try {
+            const { slug } = req.params;
+
+            if (!slug || typeof slug !== 'string') {
+                res.status(400).json({
+                    success: false,
+                    error: 'Bad request',
+                    message: 'Event slug is required'
+                });
+                return;
+            }
+
+            const event = await this.eventService.getEventBySlug(slug.toLowerCase());
+
+            if (!event) {
+                res.status(404).json({
+                    success: false,
+                    error: 'Not found',
+                    message: 'Event not found'
+                });
+                return;
+            }
+
+            const relatedEvents = await this.eventService.getRelatedEvents(event.id, 6);
+
+            res.json({
+                success: true,
+                data: {
+                    event,
+                    relatedEvents
+                }
+            });
+
+        } catch (error) {
+            console.error('Error fetching event by slug:', error);
+            res.status(500).json({
+                success: false,
+                error: 'Internal server error',
+                message: 'Failed to fetch event'
+            });
+        }
+    }
+
+    async getCategories(req: Request, res: Response): Promise<void> {
+        try {
+            const categories = await this.eventService.getCategories();
+
+            res.json({
+                success: true,
+                data: categories
+            });
+
+        } catch (error) {
+            console.error('Error fetching categories:', error);
+            res.status(500).json({
+                success: false,
+                error: 'Internal server error',
+                message: 'Failed to fetch categories'
+            });
+        }
+    }
+
+    async getTags(req: Request, res: Response): Promise<void> {
+        try {
+            const { popular } = req.query;
+            let tags;
+
+            if (popular === 'true' || popular === '1') {
+                const limit = Math.min(50, Math.max(1, parseInt(req.query.limit as string) || 20));
+                tags = await this.eventService.getPopularTags(limit);
+            } else {
+                tags = await this.eventService.getTags();
+            }
+
+            res.json({
+                success: true,
+                data: tags
+            });
+
+        } catch (error) {
+            console.error('Error fetching tags:', error);
+            res.status(500).json({
+                success: false,
+                error: 'Internal server error',
+                message: 'Failed to fetch tags'
+            });
+        }
+    }
+
+    async getRelatedEvents(req: Request, res: Response): Promise<void> {
+        try {
+            const { id } = req.params;
+            const limit = Math.min(20, Math.max(1, parseInt(req.query.limit as string) || 6));
+
+            const eventId = parseInt(id);
+            if (isNaN(eventId)) {
+                res.status(400).json({
+                    success: false,
+                    error: 'Bad request',
+                    message: 'Invalid event ID'
+                });
+                return;
+            }
+
+            const relatedEvents = await this.eventService.getRelatedEvents(eventId, limit);
+
+            res.json({
+                success: true,
+                data: relatedEvents
+            });
+
+        } catch (error) {
+            console.error('Error fetching related events:', error);
+            res.status(500).json({
+                success: false,
+                error: 'Internal server error',
+                message: 'Failed to fetch related events'
+            });
+        }
+    }
+
+    async getSearchSuggestions(req: Request, res: Response): Promise<void> {
+        try {
+            const { q, limit = '10' } = req.query;
+
+            if (!q || typeof q !== 'string' || q.trim().length < 2) {
+                res.json({
+                    success: true,
+                    data: []
+                });
+                return;
+            }
+
+            const searchTerm = q.trim();
+            const suggestionLimit = Math.min(20, Math.max(1, parseInt(limit as string) || 10));
+
+            const result = await this.eventService.getEvents({
+                q: searchTerm,
+                limit: suggestionLimit,
+                page: 1
+            });
+
+            const suggestions = result.events.map((event: any) => ({
+                type: 'event',
+                id: event.id,
+                title: event.title,
+                slug: event.slug,
+                category: event.category_name,
+                location: event.location
+            }));
+
+            res.json({
+                success: true,
+                data: suggestions
+            });
+
+        } catch (error) {
+            console.error('Error fetching search suggestions:', error);
+            res.status(500).json({
+                success: false,
+                error: 'Internal server error',
+                message: 'Failed to fetch search suggestions'
+            });
+        }
+    }
+}

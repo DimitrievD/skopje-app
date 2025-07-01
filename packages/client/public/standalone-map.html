@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YourSkopje - Interactive Map with Clustering</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" 
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" 
+          crossorigin=""/>
+    
+    <!-- Leaflet MarkerCluster CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.Default.css" />
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .controls {
+            padding: 20px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #dee2e6;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .control-group label {
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .control-button {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+        }
+
+        .control-button:hover {
+            background: linear-gradient(135deg, #2980b9, #1f5f8b);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+        }
+
+        .category-select {
+            padding: 8px 12px;
+            border: 2px solid #dee2e6;
+            border-radius: 6px;
+            background: white;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+
+        .category-select:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        #map {
+            height: 600px;
+            width: 100%;
+        }
+
+        .info-panel {
+            padding: 20px;
+            background: #f8f9fa;
+            border-top: 1px solid #dee2e6;
+        }
+
+        .legend {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .legend-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .instructions {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .instructions h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .instructions ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .instructions li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+            color: #6c757d;
+        }
+
+        .instructions li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #3498db;
+            font-weight: bold;
+        }
+
+        /* Custom cluster styles */
+        .marker-cluster {
+            background-clip: padding-box;
+            border-radius: 50%;
+            border: 3px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .marker-cluster:hover {
+            transform: scale(1.1);
+        }
+
+        .marker-cluster div {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .marker-cluster span {
+            color: #fff;
+            font-weight: bold;
+            font-size: 12px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .marker-cluster-small {
+            background-color: rgba(241, 196, 15, 0.9);
+        }
+
+        .marker-cluster-small div {
+            background-color: rgba(241, 196, 15, 0.9);
+        }
+
+        .marker-cluster-medium {
+            background-color: rgba(230, 126, 34, 0.9);
+        }
+
+        .marker-cluster-medium div {
+            background-color: rgba(230, 126, 34, 0.9);
+        }
+
+        .marker-cluster-large {
+            background-color: rgba(231, 76, 60, 0.9);
+        }
+
+        .marker-cluster-large div {
+            background-color: rgba(231, 76, 60, 0.9);
+        }
+
+        /* Loading indicator */
+        .loading-indicator {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 14px;
+            z-index: 1000;
+            display: none;
+        }
+
+        .loading {
+            display: block !important;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .control-group {
+                justify-content: space-between;
+            }
+
+            #map {
+                height: 400px;
+            }
+
+            .legend {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🗺️ YourSkopje Interactive Map</h1>
+            <p>Discover amazing places in Skopje with smart marker clustering</p>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <label for="categoryFilter">Filter by Category:</label>
+                <select id="categoryFilter" class="category-select">
+                    <option value="all">All Categories</option>
+                    <option value="landmark">Landmarks</option>
+                    <option value="historic">Historic Sites</option>
+                    <option value="nature">Nature</option>
+                    <option value="culture">Culture</option>
+                    <option value="shopping">Shopping</option>
+                    <option value="religious">Religious</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <button class="control-button" onclick="fitToMarkers()">🔍 Fit All</button>
+                <button class="control-button" onclick="resetView()">🏠 Reset View</button>
+                <button class="control-button" onclick="loadRandomMarkers()">🎲 Random Data</button>
+            </div>
+
+            <div class="control-group">
+                <span id="markerCount">Loading markers...</span>
+            </div>
+        </div>
+
+        <div style="position: relative;">
+            <div id="map"></div>
+            <div id="loadingIndicator" class="loading-indicator">Loading markers...</div>
+        </div>
+
+        <div class="info-panel">
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-icon" style="background: #e74c3c; color: white;">🏛️</div>
+                    <span>Landmarks</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-icon" style="background: #8e44ad; color: white;">🏰</div>
+                    <span>Historic Sites</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-icon" style="background: #27ae60; color: white;">🌲</div>
+                    <span>Nature</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-icon" style="background: #f39c12; color: white;">🎭</div>
+                    <span>Culture</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-icon" style="background: #3498db; color: white;">🛍️</div>
+                    <span>Shopping</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-icon" style="background: #95a5a6; color: white;">⛪</div>
+                    <span>Religious</span>
+                </div>
+            </div>
+
+            <div class="instructions">
+                <h3>💡 How to Use the Map</h3>
+                <ul>
+                    <li><strong>Clustering:</strong> Markers automatically group when zoomed out. Click clusters to zoom in and expand.</li>
+                    <li><strong>Individual Markers:</strong> Click any marker to see detailed information about the location.</li>
+                    <li><strong>Category Filter:</strong> Use the dropdown to show only specific types of locations.</li>
+                    <li><strong>Navigation:</strong> Drag to pan, scroll to zoom, or use the control buttons for quick actions.</li>
+                    <li><strong>Performance:</strong> Markers load in chunks for smooth performance with large datasets.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet JavaScript -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+            crossorigin=""></script>
+    
+    <!-- Leaflet MarkerCluster JavaScript -->
+    <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js"></script>
+
+    <script>
+        // Global variables
+        let map;
+        let clusterGroup;
+        let allEvents = [];
+        let currentFilter = 'all';
+
+        // Sample events data for Skopje
+        const sampleEvents = [
+            { id: 1, lat: 41.9973, lng: 21.4280, title: 'Macedonia Square', description: 'Central square of Skopje with the Alexander the Great statue', category: 'landmark', rating: 4.5, visitors: 1200 },
+            { id: 2, lat: 41.9956, lng: 21.4314, title: 'Stone Bridge', description: 'Historic Ottoman bridge connecting old and new parts of the city', category: 'landmark', rating: 4.3, visitors: 800 },
+            { id: 3, lat: 41.9967, lng: 21.4247, title: 'Old Bazaar', description: 'Traditional Ottoman marketplace with authentic crafts and food', category: 'landmark', rating: 4.4, visitors: 650 },
+            { id: 4, lat: 42.0024, lng: 21.4361, title: 'Kale Fortress', description: 'Medieval fortress offering panoramic views of Skopje', category: 'historic', rating: 4.6, visitors: 450 },
+            { id: 5, lat: 41.9945, lng: 21.4356, title: 'Mother Teresa House', description: 'Memorial house of Nobel Prize winner Mother Teresa', category: 'historic', rating: 4.2, visitors: 320 },
+            { id: 6, lat: 41.9978, lng: 21.4298, title: 'Archaeological Museum', description: 'Museum showcasing Macedonian archaeological treasures', category: 'historic', rating: 4.1, visitors: 280 },
+            { id: 7, lat: 42.0045, lng: 21.4123, title: 'Millennium Cross', description: 'Large cross on Vodno Mountain with cable car access', category: 'nature', rating: 4.7, visitors: 520 },
+            { id: 8, lat: 42.0156, lng: 21.3987, title: 'Matka Canyon', description: 'Beautiful natural canyon with caves and boat trips', category: 'nature', rating: 4.8, visitors: 380 },
+            { id: 9, lat: 41.9845, lng: 21.4567, title: 'City Park', description: 'Large urban park perfect for walking and relaxation', category: 'nature', rating: 4.0, visitors: 200 },
+            { id: 10, lat: 41.9889, lng: 21.4445, title: 'National Theater', description: 'Main theater venue hosting drama and opera performances', category: 'culture', rating: 4.3, visitors: 180 },
+            { id: 11, lat: 41.9934, lng: 21.4267, title: 'National Opera', description: 'Historic opera house with classical performances', category: 'culture', rating: 4.4, visitors: 160 },
+            { id: 12, lat: 41.9912, lng: 21.4234, title: 'Contemporary Art Museum', description: 'Modern art exhibitions and installations', category: 'culture', rating: 3.9, visitors: 140 },
+            { id: 13, lat: 41.9923, lng: 21.4567, title: 'City Mall', description: 'Modern shopping center with international brands', category: 'shopping', rating: 4.1, visitors: 890 },
+            { id: 14, lat: 41.9901, lng: 21.4189, title: 'GTC Shopping Center', description: 'Large mall with restaurants and entertainment', category: 'shopping', rating: 4.0, visitors: 720 },
+            { id: 15, lat: 41.9934, lng: 21.4312, title: 'St. Clement Church', description: 'Beautiful Orthodox church with stunning frescoes', category: 'religious', rating: 4.5, visitors: 250 },
+            { id: 16, lat: 41.9945, lng: 21.4289, title: 'Mustafa Pasha Mosque', description: 'Historic Ottoman mosque in the old bazaar', category: 'religious', rating: 4.3, visitors: 180 },
+            { id: 17, lat: 41.9988, lng: 21.4301, title: 'Government Building', description: 'Neoclassical government building', category: 'landmark', rating: 3.8, visitors: 100 },
+            { id: 18, lat: 41.9961, lng: 21.4287, title: 'National Bank', description: 'Historic national bank building', category: 'landmark', rating: 3.7, visitors: 90 },
+            { id: 19, lat: 41.9952, lng: 21.4278, title: 'City Museum', description: 'Local history and cultural artifacts', category: 'culture', rating: 4.0, visitors: 120 },
+            { id: 20, lat: 41.9969, lng: 21.4292, title: 'Philharmonic Hall', description: 'Concert hall for classical music', category: 'culture', rating: 4.2, visitors: 110 }
+        ];
+
+        // Category configurations
+        const categoryConfig = {
+            landmark: { color: '#e74c3c', icon: '🏛️' },
+            historic: { color: '#8e44ad', icon: '🏰' },
+            shopping: { color: '#3498db', icon: '🛍️' },
+            nature: { color: '#27ae60', icon: '🌲' },
+            culture: { color: '#f39c12', icon: '🎭' },
+            religious: { color: '#95a5a6', icon: '⛪' },
+            default: { color: '#34495e', icon: '📍' }
+        };
+
+        // Custom cluster icon creation function
+        function createClusterIcon(cluster) {
+            const count = cluster.getChildCount();
+            let size = 'small';
+            let className = 'marker-cluster-small';
+
+            if (count < 10) {
+                size = 'small';
+                className = 'marker-cluster-small';
+            } else if (count < 100) {
+                size = 'medium';
+                className = 'marker-cluster-medium';
+            } else {
+                size = 'large';
+                className = 'marker-cluster-large';
+            }
+
+            return new L.DivIcon({
+                html: `<div><span>${count}</span></div>`,
+                className: `marker-cluster ${className}`,
+                iconSize: new L.Point(40, 40)
+            });
+        }
+
+        // Get category-specific marker icon
+        function getCategoryIcon(category) {
+            const config = categoryConfig[category] || categoryConfig.default;
+            
+            return new L.DivIcon({
+                html: `
+                    <div style="
+                        background-color: ${config.color};
+                        width: 25px;
+                        height: 25px;
+                        border-radius: 50%;
+                        border: 3px solid white;
+                        box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        color: white;
+                        font-weight: bold;
+                        font-size: 12px;
+                    ">
+                        ${config.icon}
+                    </div>
+                `,
+                className: 'custom-div-icon',
+                iconSize: [25, 25],
+                iconAnchor: [12, 12]
+            });
+        }
+
+        // Initialize map
+        function initializeMap() {
+            // Create map instance
+            map = L.map('map', {
+                center: [41.9973, 21.4280], // Skopje coordinates
+                zoom: 12,
+                zoomControl: true,
+                preferCanvas: true,
+                maxZoom: 18,
+                minZoom: 3
+            });
+
+            // Add OpenStreetMap tiles
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                maxZoom: 18
+            }).addTo(map);
+
+            // Create marker cluster group
+            clusterGroup = L.markerClusterGroup({
+                chunkedLoading: true,
+                chunkInterval: 200,
+                chunkDelay: 50,
+                maxClusterRadius: 50,
+                spiderfyOnMaxZoom: true,
+                showCoverageOnHover: false,
+                zoomToBoundsOnClick: true,
+                iconCreateFunction: createClusterIcon,
+                removeOutsideVisibleBounds: true,
+                animate: true,
+                animateAddingMarkers: false
+            });
+
+            // Add cluster group to map
+            map.addLayer(clusterGroup);
+
+            // Cluster event listeners
+            clusterGroup.on('clusterclick', function(event) {
+                const cluster = event.layer;
+                console.log('Cluster clicked with', cluster.getChildCount(), 'markers');
+                
+                // Zoom to cluster bounds with padding
+                map.fitBounds(cluster.getBounds(), {
+                    padding: [20, 20],
+                    maxZoom: map.getZoom() + 2
+                });
+            });
+
+            clusterGroup.on('spiderfied', function(event) {
+                console.log('Cluster spiderfied with', event.markers.length, 'markers');
+            });
+
+            // Map event listeners
+            map.on('zoomend', function() {
+                console.log('Current zoom level:', map.getZoom());
+            });
+
+            // Load initial data
+            allEvents = [...sampleEvents];
+            loadMarkersChunked(allEvents);
+        }
+
+        // Load markers with chunked processing for performance
+        async function loadMarkersChunked(events, chunkSize = 10) {
+            showLoading(true);
+            
+            // Clear existing markers
+            clusterGroup.clearLayers();
+
+            // Filter events based on current filter
+            const filteredEvents = currentFilter === 'all' 
+                ? events 
+                : events.filter(event => event.category === currentFilter);
+
+            // Process events in chunks for better performance
+            for (let i = 0; i < filteredEvents.length; i += chunkSize) {
+                const chunk = filteredEvents.slice(i, i + chunkSize);
+                
+                const markers = chunk.map(event => {
+                    // Validate coordinates
+                    if (!event.lat || !event.lng || 
+                        isNaN(event.lat) || isNaN(event.lng) ||
+                        event.lat < -90 || event.lat > 90 ||
+                        event.lng < -180 || event.lng > 180) {
+                        console.warn('Invalid coordinates for event:', event);
+                        return null;
+                    }
+
+                    // Create marker with custom icon
+                    const marker = L.marker([event.lat, event.lng], {
+                        icon: getCategoryIcon(event.category)
+                    });
+
+                    // Create popup content
+                    const popupContent = `
+                        <div style="min-width: 200px;">
+                            <h3 style="margin: 0 0 10px 0; color: #2c3e50; font-size: 16px;">
+                                ${event.title}
+                            </h3>
+                            ${event.description ? `
+                                <p style="margin: 0 0 10px 0; color: #7f8c8d; font-size: 14px;">
+                                    ${event.description}
+                                </p>
+                            ` : ''}
+                            ${event.category ? `
+                                <div style="display: inline-block; background: ${categoryConfig[event.category]?.color || '#34495e'}; color: white; padding: 4px 8px; border-radius: 12px; font-size: 12px; text-transform: capitalize; margin-bottom: 10px;">
+                                    ${event.category}
+                                </div>
+                            ` : ''}
+                            ${event.rating ? `
+                                <div style="margin-bottom: 5px; font-size: 14px;">
+                                    ⭐ Rating: ${event.rating}/5
+                                </div>
+                            ` : ''}
+                            ${event.visitors ? `
+                                <div style="margin-bottom: 10px; font-size: 14px;">
+                                    👥 Monthly Visitors: ${event.visitors.toLocaleString()}
+                                </div>
+                            ` : ''}
+                            <div style="font-size: 12px; color: #95a5a6;">
+                                📍 ${event.lat.toFixed(4)}, ${event.lng.toFixed(4)}
+                            </div>
+                        </div>
+                    `;
+
+                    marker.bindPopup(popupContent, {
+                        maxWidth: 300,
+                        className: 'custom-popup'
+                    });
+
+                    // Marker click event
+                    marker.on('click', function(e) {
+                        console.log('Marker clicked:', event.title);
+                    });
+
+                    // Store event data on marker for reference
+                    marker.eventData = event;
+
+                    return marker;
+                }).filter(Boolean); // Remove null markers
+
+                // Add markers to cluster group
+                markers.forEach(marker => clusterGroup.addLayer(marker));
+
+                // Allow UI to update between chunks
+                await new Promise(resolve => setTimeout(resolve, 10));
+            }
+
+            console.log(`Loaded ${filteredEvents.length} markers successfully`);
+            updateMarkerCount(filteredEvents.length);
+            showLoading(false);
+        }
+
+        // Show/hide loading indicator
+        function showLoading(show) {
+            const indicator = document.getElementById('loadingIndicator');
+            if (show) {
+                indicator.classList.add('loading');
+            } else {
+                indicator.classList.remove('loading');
+            }
+        }
+
+        // Update marker count display
+        function updateMarkerCount(count) {
+            document.getElementById('markerCount').textContent = `${count} locations displayed`;
+        }
+
+        // Control functions
+        function fitToMarkers() {
+            if (clusterGroup.getLayers().length > 0) {
+                map.fitBounds(clusterGroup.getBounds(), { padding: [20, 20] });
+            }
+        }
+
+        function resetView() {
+            map.setView([41.9973, 21.4280], 12);
+        }
+
+        function loadRandomMarkers() {
+            // Generate some random markers around Skopje for demonstration
+            const randomEvents = [];
+            const categories = ['landmark', 'historic', 'nature', 'culture', 'shopping', 'religious'];
+            
+            for (let i = 0; i < 20; i++) {
+                const lat = 41.9973 + (Math.random() - 0.5) * 0.1; // ±0.05 degrees around Skopje
+                const lng = 21.4280 + (Math.random() - 0.5) * 0.1;
+                const category = categories[Math.floor(Math.random() * categories.length)];
+                
+                randomEvents.push({
+                    id: `random_${i}`,
+                    lat: lat,
+                    lng: lng,
+                    title: `Random Location ${i + 1}`,
+                    description: `This is a randomly generated location for demonstration purposes.`,
+                    category: category,
+                    rating: (Math.random() * 2 + 3).toFixed(1), // Random rating between 3.0 and 5.0
+                    visitors: Math.floor(Math.random() * 1000) + 50
+                });
+            }
+            
+            allEvents = [...sampleEvents, ...randomEvents];
+            loadMarkersChunked(allEvents);
+        }
+
+        // Category filter handler
+        function handleCategoryFilter() {
+            const select = document.getElementById('categoryFilter');
+            currentFilter = select.value;
+            loadMarkersChunked(allEvents);
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeMap();
+            
+            // Add category filter event listener
+            document.getElementById('categoryFilter').addEventListener('change', handleCategoryFilter);
+        });
+
+        // Expose functions globally for button onclick handlers
+        window.fitToMarkers = fitToMarkers;
+        window.resetView = resetView;
+        window.loadRandomMarkers = loadRandomMarkers;
+
+        console.log('YourSkopje Interactive Map initialized successfully!');
+    </script>
+</body>
+</html>

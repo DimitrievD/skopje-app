@@ -1,22 +1,24 @@
 {
-  "name": "yourskopje-app",
+  "name": "yourskopje-monorepo",
   "version": "1.0.0",
-  "description": "YourSkopje full-stack application",
+  "private": true,
   "scripts": {
-    "build": "echo 'Building from root - this is handled by individual services'",
-    "start": "echo 'Use docker-compose up or individual service scripts'",
-    "setup:oauth": "scripts/setup/setup-oauth.bat",
-    "setup:render": "scripts/setup/setup-render.bat",
-    "dev:start": "scripts/dev/start-dev-public.bat",
-    "test:auth": "scripts/testing/test-auth.bat",
-    "cleanup": "scripts/cleanup.bat"
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "start": "turbo start",
+    "test": "turbo test",
+    "lint": "turbo lint",
+    "db:migrate": "pnpm --filter @yourskopje/server db:migrate",
+    "db:push": "pnpm --filter @yourskopje/server db:push",
+    "db:seed": "pnpm --filter @yourskopje/server db:seed",
+    "clean": "turbo clean",
+    "type-check": "turbo type-check"
   },
   "devDependencies": {
-    "concurrently": "^9.1.2",
-    "rimraf": "^5.0.10"
+    "turbo": "^1.12.4",
+    "typescript": "^5.3.0",
+    "prettier": "^3.1.0",
+    "eslint": "^8.56.0"
   },
-  "engines": {
-    "node": ">=20.0.0",
-    "npm": ">=10.0.0"
-  }
+  "packageManager": "pnpm@8.15.0"
 }
