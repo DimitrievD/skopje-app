@@ -29,8 +29,15 @@ const ItemDetailPage: React.FC = () => {
                 setError(null);
                 
                 const response = await seeAndDoApi.getItemBySlug(slug);
+                
+                // Check if response and item exist before accessing properties
+                if (!response || !response.item) {
+                    setError('Item not found');
+                    return;
+                }
+                
                 setItem(response.item);
-                setRelatedItems(response.relatedItems);
+                setRelatedItems(response.relatedItems || []);
                 
                 // Update page title
                 document.title = `${response.item.title} | YourSkopje - See & Do`;

@@ -1,1 +1,1 @@
-{"version":3,"file":"auth.routes.d.ts","sourceRoot":"","sources":["../../../../src/api/v1/auth/auth.routes.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,MAAM,EAAY,MAAM,SAAS,CAAC;AAK3C,QAAA,MAAM,MAAM,EAAE,MAAiB,CAAC;AA6QhC,eAAe,MAAM,CAAC"}
+{"version":3,"file":"auth.routes.d.ts","sourceRoot":"","sources":["../../../../src/api/v1/auth/auth.routes.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,MAAM,EAAY,MAAM,SAAS,CAAC;AAK3C,QAAA,MAAM,MAAM,EAAE,MAAiB,CAAC;AAkThC,eAAe,MAAM,CAAC"}

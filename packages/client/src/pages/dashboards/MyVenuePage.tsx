@@ -75,6 +75,45 @@ const MyVenuePage: React.FC = () => {
     website: ''
   });
 
+  const [phoneError, setPhoneError] = useState('');
+
+  // Phone validation function
+  const validatePhone = (phone: string): string => {
+    if (!phone.trim()) return ''; // Phone is optional
+    
+    // Allow North Macedonian phone numbers in various formats
+    const phoneRegex = /^(\+389|389|0)?[0-9]{8,9}$/;
+    const cleanedPhone = phone.replace(/[\s\-()]/g, ''); // Remove spaces, dashes, parentheses
+    
+    if (!phoneRegex.test(cleanedPhone)) {
+      return 'Please enter a valid phone number (e.g., +38970123456, 070123456, or 070-123-456)';
+    }
+    
+    return '';
+  };
+
+  const formatPhoneNumber = (phone: string): string => {
+    if (!phone.trim()) return '';
+    
+    // Remove all non-digits except +
+    let cleaned = phone.replace(/[^\d+]/g, '');
+    
+    // Add +389 prefix if phone starts with 0 and is Macedonian format
+    if (cleaned.startsWith('0') && cleaned.length === 9) {
+      cleaned = '+389' + cleaned.substring(1);
+    }
+    // Add +389 if it starts with 389
+    else if (cleaned.startsWith('389') && cleaned.length === 11) {
+      cleaned = '+' + cleaned;
+    }
+    // Add + if it starts with 389 and doesn't have +
+    else if (!cleaned.startsWith('+') && cleaned.length >= 11) {
+      cleaned = '+' + cleaned;
+    }
+    
+    return cleaned;
+  };
+
   useEffect(() => {
     if (user && ['VENUE_OWNER', 'ADMIN'].includes(user.role)) {
       fetchVenueData();
@@ -130,9 +169,23 @@ const MyVenuePage: React.FC = () => {
   const handleSaveVenue = async (e: React.FormEvent) => {
     e.preventDefault();
     
+    // Validate phone number before submission
+    const phoneValidationError = validatePhone(venueFormData.contact_phone);
+    if (phoneValidationError) {
+      setPhoneError(phoneValidationError);
+      return;
+    }
+    
     try {
       const method = venue ? 'PUT' : 'POST';
       const url = venue ? `/api/locations/${venue.id}` : '/api/locations';
+      
+      // Format phone number before sending
+      const formattedData = {
+        ...venueFormData,
+        contact_phone: formatPhoneNumber(venueFormData.contact_phone),
+        capacity: venueFormData.capacity ? parseInt(venueFormData.capacity) : null
+      };
       
       const response = await fetch(url, {
         method,
@@ -141,10 +194,7 @@ const MyVenuePage: React.FC = () => {
           'Authorization': `Bearer ${localStorage.getItem('token')}`
         },
         credentials: 'include',
-        body: JSON.stringify({
-          ...venueFormData,
-          capacity: venueFormData.capacity ? parseInt(venueFormData.capacity) : null
-        })
+        body: JSON.stringify(formattedData)
       });
 
       if (!response.ok) {
@@ -410,21 +460,36 @@ const MyVenuePage: React.FC = () => {
                   <input
                     type="tel"
                     value={venueFormData.contact_phone}
-                    onChange={(e) => setVenueFormData(prev => ({ ...prev, contact_phone: e.target.value }))}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    onChange={(e) => {
+                      const value = e.target.value;
+                      setVenueFormData(prev => ({ ...prev, contact_phone: value }));
+                      const error = validatePhone(value);
+                      setPhoneError(error);
+                    }}
+                    onBlur={(e) => {
+                      const formatted = formatPhoneNumber(e.target.value);
+                      setVenueFormData(prev => ({ ...prev, contact_phone: formatted }));
+                    }}
+                    className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${
+                      phoneError ? 'border-red-300' : 'border-gray-300'
+                    }`}
+                    placeholder="e.g., +38970123456 or 070-123-456"
                   />
+                  {phoneError && (
+                    <p className="mt-1 text-sm text-red-600">{phoneError}</p>
+                  )}
                 </div>
 
                 <div className="md:col-span-2">
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Website
+                    Website <span className="text-gray-500 text-sm">(optional)</span>
                   </label>
                   <input
                     type="url"
                     value={venueFormData.website}
                     onChange={(e) => setVenueFormData(prev => ({ ...prev, website: e.target.value }))}
                     className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                    placeholder="https://"
+                    placeholder="https://your-website.com (optional)"
                   />
                 </div>
 

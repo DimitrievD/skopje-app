@@ -2,6 +2,7 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import { Calendar, MapPin, Star } from 'lucide-react'
 import { Event } from '../hooks/useEvents'
+import CurrencyDisplay from './CurrencyDisplay/CurrencyDisplay'
 
 interface EventCardProps {
   event: Event
@@ -88,11 +89,20 @@ export const EventCard: React.FC<EventCardProps> = ({ event, className = '' }) =
                 {event.category.name}
               </span>
             )}
-            {event.price && (
+            {event.price && event.price > 0 ? (
+              <div className="px-2 py-1 bg-green-50 border border-green-200 rounded-md">
+                <CurrencyDisplay 
+                  amount={event.price} 
+                  currency={(event.currency as 'EUR' | 'MKD') || 'MKD'}
+                  showConversion={true}
+                  className="text-xs"
+                />
+              </div>
+            ) : event.price === 0 ? (
               <span className="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-md">
-                {event.currency || '$'}{event.price}
+                Free
               </span>
-            )}
+            ) : null}
           </div>
         </div>
 

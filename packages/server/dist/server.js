@@ -23,6 +23,7 @@ emailService_1.EmailService.initialize();
 const corsOptions = {
     origin: [
         'http://localhost:3000', // Local development
+        'http://localhost:5173', // Vite default port
         config_1.config.corsOrigin, // Public frontend URL from environment
         config_1.config.frontendUrl, // Alternative frontend URL
     ].filter(Boolean), // Remove undefined values

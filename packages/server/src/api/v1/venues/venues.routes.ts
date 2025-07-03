@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { checkRole, Role } from '../shared/middleware';
 import * as venueController from './venues.controller';
 
-const router = Router();
+const router: Router = Router();
 
 // GET /api/v1/venues - Get all venues (public)
 router.get('/', venueController.getAllVenues);

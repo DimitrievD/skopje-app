@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../AuthContext';
 import { FileText, Save, Eye, ArrowLeft, ImageIcon, AlertCircle } from 'lucide-react';
+import MarkdownEditor from '../../components/MarkdownEditor/MarkdownEditor';
+import config from '../../config';
 
 interface ArticleFormData {
   title: string;
@@ -55,7 +57,7 @@ const CreateArticlePage: React.FC = () => {
     setError(null);
 
     try {
-      const response = await fetch('/api/articles', {
+      const response = await fetch(`${config.apiUrl}/articles`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -258,13 +260,11 @@ const CreateArticlePage: React.FC = () => {
                     <label className="block text-sm font-medium text-gray-700 mb-2">
                       Content *
                     </label>
-                    <textarea
+                    <MarkdownEditor
                       value={formData.content}
-                      onChange={(e) => setFormData(prev => ({ ...prev, content: e.target.value }))}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                      rows={12}
-                      placeholder="Write your article content here..."
-                      required
+                      onChange={(content) => setFormData(prev => ({ ...prev, content }))}
+                      placeholder="Write your article content here using Markdown..."
+                      height={400}
                     />
                   </div>
 

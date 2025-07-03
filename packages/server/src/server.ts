@@ -6,6 +6,10 @@ import { startServerWithPortCleanup } from './utils/portManager';
 import { EmailService } from './services/emailService';
 import { Pool } from 'pg';
 import apiV1Routes from './api/v1';
+import { exec } from 'child_process';
+import { promisify } from 'util';
+
+const execAsync = promisify(exec);
 
 const app = express();
 
@@ -13,6 +17,24 @@ const app = express();
 const pool = new Pool({
     connectionString: config.databaseUrl,
 });
+
+// Initialize database with seed data
+async function initializeDatabase() {
+    try {
+        console.log('🗃️  Initializing database with user profiles...');
+        await execAsync('npx tsx src/prisma/simple-seed.ts');
+        console.log('✅ Database initialized successfully');
+        
+        // Run dummy data seeding
+        console.log('🌱 Running dummy data seeding...');
+        const { seedDummyData } = await import('./scripts/seedDummyData');
+        await seedDummyData();
+        
+    } catch (error) {
+        console.error('❌ Database initialization failed:', error);
+        // Don't crash the server if seeding fails - might be already seeded
+    }
+}
 
 // Initialize email service
 EmailService.initialize();
@@ -68,12 +90,19 @@ app.use((err: any, req: any, res: any, next: any) => {
 // --- SERVER START WITH AUTO PORT CLEANUP ---
 const portNumber = typeof config.port === 'string' ? parseInt(config.port, 10) : config.port;
 
-startServerWithPortCleanup(app, portNumber, () => {
-    console.log(`Backend server is running on http://localhost:${portNumber}`);
-    if (config.disableAuth) {
-        console.warn('**************************************');
-        console.warn('**  Authentication is DISABLED!     **');
-        console.warn('**  Running in insecure test mode.  **');
-        console.warn('**************************************');
-    }
-});
+// Initialize database and start server
+async function startServer() {
+    await initializeDatabase();
+    
+    startServerWithPortCleanup(app, portNumber, () => {
+        console.log(`Backend server is running on http://localhost:${portNumber}`);
+        if (config.disableAuth) {
+            console.warn('**************************************');
+            console.warn('**  Authentication is DISABLED!     **');
+            console.warn('**  Running in insecure test mode.  **');
+            console.warn('**************************************');
+        }
+    });
+}
+
+startServer().catch(console.error);

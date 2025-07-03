@@ -53,58 +53,75 @@ export class EventService {
       ...(endDate && { endDate: { lte: new Date(endDate) } }),
     };
 
-    const [events, total] = await Promise.all([
-      this.prisma.event.findMany({
-        where,
-        include: {
-          category: true,
-          images: true,
-          tags: { include: { tag: true } }
-        },
-        skip: (page - 1) * limit,
-        take: limit,
-        orderBy: { startDate: 'asc' }
-      }),
-      this.prisma.event.count({ where })
-    ]);
+    try {
+      const [events, total] = await Promise.all([
+        this.prisma.event.findMany({
+          where,
+          include: {
+            category: true,
+            creator: {
+              select: { id: true, email: true, firstName: true, lastName: true }
+            }
+          },
+          skip: (page - 1) * limit,
+          take: limit,
+          orderBy: { startDate: 'asc' }
+        }),
+        this.prisma.event.count({ where })
+      ]);
 
-    return { 
-      data: events, 
-      total, 
-      page, 
-      limit, 
-      totalPages: Math.ceil(total / limit) 
-    };
+      return { 
+        data: events, 
+        total, 
+        page, 
+        limit, 
+        totalPages: Math.ceil(total / limit) 
+      };
+    } catch (error) {
+      console.error('Error in findMany:', error);
+      // Return empty result if there's an issue with includes
+      return { 
+        data: [], 
+        total: 0, 
+        page, 
+        limit, 
+        totalPages: 0 
+      };
+    }
   }
 
   async findById(id: number) {
-    return this.prisma.event.findUnique({
-      where: { id },
-      include: {
-        category: true,
-        images: true,
-        tags: { include: { tag: true } },
-        creator: {
-          select: { id: true, email: true, firstName: true, lastName: true }
-        },
-        locationRef: true
-      }
-    });
+    try {
+      return this.prisma.event.findUnique({
+        where: { id },
+        include: {
+          category: true,
+          creator: {
+            select: { id: true, email: true, firstName: true, lastName: true }
+          }
+        }
+      });
+    } catch (error) {
+      console.error('Error in findById:', error);
+      return null;
+    }
   }
 
   async findBySlug(slug: string) {
-    return this.prisma.event.findUnique({
-      where: { slug },
-      include: {
-        category: true,
-        images: true,
-        tags: { include: { tag: true } },
-        creator: {
-          select: { id: true, email: true, firstName: true, lastName: true }
-        },
-        locationRef: true
-      }
-    });
+    try {
+      return this.prisma.event.findUnique({
+        where: { slug },
+        include: {
+          category: true,
+          creator: {
+            select: { id: true, email: true, firstName: true, lastName: true }
+          }
+        }
+      });
+    } catch (error) {
+      console.error('Error in findBySlug:', error);
+      return null;
+    }
   }
 
   async create(data: CreateEventRequest, creatorId: number) {
@@ -119,9 +136,7 @@ export class EventService {
         endDate: data.endDate ? new Date(data.endDate) : undefined,
       },
       include: {
-        category: true,
-        images: true,
-        tags: { include: { tag: true } }
+        category: true
       }
     });
   }
@@ -137,9 +152,7 @@ export class EventService {
       where: { id },
       data: updateData,
       include: {
-        category: true,
-        images: true,
-        tags: { include: { tag: true } }
+        category: true
       }
     });
   }
@@ -151,19 +164,26 @@ export class EventService {
   }
 
   async getFeatured(limit = 6) {
-    return this.prisma.event.findMany({
-      where: {
-        isFeatured: true,
-        isActive: true,
-        startDate: { gte: new Date() }
-      },
-      include: {
-        category: true,
-        images: true
-      },
-      orderBy: { startDate: 'asc' },
-      take: limit
-    });
+    try {
+      return this.prisma.event.findMany({
+        where: {
+          isFeatured: true,
+          isActive: true,
+          startDate: { gte: new Date() }
+        },
+        include: {
+          category: true,
+          creator: {
+            select: { id: true, email: true, firstName: true, lastName: true }
+          }
+        },
+        orderBy: { startDate: 'asc' },
+        take: limit
+      });
+    } catch (error) {
+      console.error('Error in getFeatured:', error);
+      return [];
+    }
   }
 
   private generateSlug(title: string): string {

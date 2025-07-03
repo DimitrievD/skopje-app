@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = require("express");
 const authService_1 = require("../../../services/authService");
 const zod_1 = require("zod");
+const auth_middleware_1 = require("../../../middleware/auth.middleware");
 const router = (0, express_1.Router)();
 // Login schema - accepts either email or username
 const LoginSchema = zod_1.z.object({
@@ -221,6 +222,38 @@ router.post('/reset-password', async (req, res) => {
                 error: error.message
             });
         }
+        res.status(500).json({
+            success: false,
+            error: 'Internal server error'
+        });
+    }
+});
+/**
+ * GET /api/v1/auth/me
+ * Get current user profile
+ */
+router.get('/me', auth_middleware_1.authenticate, async (req, res) => {
+    try {
+        if (!req.user) {
+            return res.status(401).json({
+                success: false,
+                error: 'Not authenticated'
+            });
+        }
+        const user = await authService_1.AuthService.getUserById(req.user.id);
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                error: 'User not found'
+            });
+        }
+        res.json({
+            success: true,
+            data: user
+        });
+    }
+    catch (error) {
+        console.error('Get profile error:', error);
         res.status(500).json({
             success: false,
             error: 'Internal server error'

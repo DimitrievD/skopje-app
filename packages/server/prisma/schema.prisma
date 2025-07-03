@@ -1,145 +1,119 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "postgresql" // Suggestion: Use PostgreSQL for production for better scalability and features.
+  provider = "sqlite"
   url      = env("DATABASE_URL")
 }
 
-/// ENUMS for type safety and consistency.
-enum Role {
-  USER
-  OWNER // Manages Venues
-  WRITER // Creates Articles
-  ADMIN
-}
-
-enum ArticleStatus {
-  DRAFT
-  PUBLISHED
-  ARCHIVED
-}
-
-/// --- CORE MODELS ---
-
 model User {
-  id              Int      @id @default(autoincrement())
-  email           String   @unique
-  username        String?  @unique
-  password        String?
-  role            Role     @default(USER) /// Use the Role enum for type safety.
-  firstName       String?  @map("first_name")
-  lastName        String?  @map("last_name")
-  avatarUrl       String?  @map("avatar_url")
-  isEmailVerified Boolean  @default(false) @map("is_email_verified")
-  isDeleted       Boolean  @default(false) @map("is_deleted") /// ADDED: For soft deletes.
-  createdAt       DateTime @default(now()) @map("created_at")
-  updatedAt       DateTime @updatedAt @map("updated_at")
-
-  // Relations
-  oauthAccounts OAuthAccount[]
-  ownedVenues   Venue[]
-  venueRatings  VenueRating[]
-  createdEvents Event[]      @relation("EventCreator")
-  authoredArticles Article[] @relation("ArticleAuthor")
-  emailTokens   EmailToken[]
-  userSessions  UserSession[]
+  id               Int            @id @default(autoincrement())
+  email            String         @unique
+  username         String?        @unique
+  password         String?
+  /// Use string instead of enum for SQLite compatibility
+  role             String         @default("USER")
+  firstName        String?        @map("first_name")
+  lastName         String?        @map("last_name")
+  avatarUrl        String?        @map("avatar_url")
+  isEmailVerified  Boolean        @default(false) @map("is_email_verified")
+  /// ADDED: For soft deletes.
+  isDeleted        Boolean        @default(false) @map("is_deleted")
+  createdAt        DateTime       @default(now()) @map("created_at")
+  updatedAt        DateTime       @updatedAt @map("updated_at")
+  authoredArticles Article[]      @relation("ArticleAuthor")
+  emailTokens      EmailToken[]
+  createdEvents    Event[]        @relation("EventCreator")
+  oauthAccounts    OAuthAccount[]
+  savedEvents      SavedEvent[]
+  userSessions     UserSession[]
+  venueRatings     VenueRating[]
+  ownedVenues      Venue[]
 
   @@map("users")
 }
 
 model Venue {
-  id           Int      @id @default(autoincrement())
+  id           Int            @id @default(autoincrement())
   name         String
   description  String?
   phone        String?
   email        String?
-  websiteUrl   String?  @map("website_url")
-  mainImageUrl String?  @map("main_image_url")
-  openingHours String?  @map("opening_hours") // Consider a structured format like JSON
-  isActive     Boolean  @default(true) @map("is_active")
-  isDeleted    Boolean  @default(false) @map("is_deleted") /// ADDED: Venues can be soft-deleted.
-  createdAt    DateTime @default(now()) @map("created_at")
-  updatedAt    DateTime @updatedAt @map("updated_at")
-
-  // Relational Fields
-  ownerId    Int       @map("owner_id")
-  locationId Int       @unique @map("location_id") /// CHANGED: A Venue MUST have one Location. No more redundant address fields.
-  categoryId Int       @map("category_id")
-
-  // Relations
-  owner    User      @relation(fields: [ownerId], references: [id])
-  location Location  @relation(fields: [locationId], references: [id])
-  category Category  @relation(fields: [categoryId], references: [id])
-  events   Event[]
-  ratings  VenueRating[]
-  articles ArticleVenue[] /// A Venue can be mentioned in many Articles.
+  websiteUrl   String?        @map("website_url")
+  mainImageUrl String?        @map("main_image_url")
+  openingHours String?        @map("opening_hours")
+  isActive     Boolean        @default(true) @map("is_active")
+  /// ADDED: Venues can be soft-deleted.
+  isDeleted    Boolean        @default(false) @map("is_deleted")
+  createdAt    DateTime       @default(now()) @map("created_at")
+  updatedAt    DateTime       @updatedAt @map("updated_at")
+  ownerId      Int            @map("owner_id")
+  /// CHANGED: A Venue MUST have one Location. No more redundant address fields.
+  locationId   Int            @unique @map("location_id")
+  categoryId   Int            @map("category_id")
+  articles     ArticleVenue[]
+  events       Event[]
+  ratings      VenueRating[]
+  category     Category       @relation(fields: [categoryId], references: [id])
+  location     Location       @relation(fields: [locationId], references: [id])
+  owner        User           @relation(fields: [ownerId], references: [id])
 
   @@map("venues")
 }
 
 model Event {
-  id           Int      @id @default(autoincrement())
+  id           Int            @id @default(autoincrement())
   title        String
   description  String
-  slug         String   @unique
-  mainImageUrl String?  @map("main_image_url")
+  slug         String         @unique
+  mainImageUrl String?        @map("main_image_url")
   price        Float?
-  currency     String   @default("EUR")
-  websiteUrl   String?  @map("website_url")
-  isFeatured   Boolean  @default(false) @map("is_featured")
-  isActive     Boolean  @default(true) @map("is_active")
-  startDate    DateTime @map("start_date")
-  endDate      DateTime @map("end_date")
-  createdAt    DateTime @default(now()) @map("created_at")
-  updatedAt    DateTime @updatedAt @map("updated_at")
-
-  // Relational Fields
-  creatorId  Int       @map("creator_id")
-  locationId Int       @map("location_id") /// CHANGED: An Event MUST have a Location.
-  categoryId Int       @map("category_id")
-  venueId    Int?      @map("venue_id") /// An Event can optionally be at a Venue. This allows for non-venue events (hiking, etc.).
-
-  // Relations
-  creator   User         @relation("EventCreator", fields: [creatorId], references: [id])
-  location  Location     @relation(fields: [locationId], references: [id])
-  category  Category     @relation(fields: [categoryId], references: [id])
-  venue     Venue?       @relation(fields: [venueId], references: [id])
-  tags      EventTag[]
-  articles  ArticleEvent[] /// An Event can be mentioned in many Articles.
+  currency     String         @default("EUR")
+  websiteUrl   String?        @map("website_url")
+  isFeatured   Boolean        @default(false) @map("is_featured")
+  isActive     Boolean        @default(true) @map("is_active")
+  startDate    DateTime       @map("start_date")
+  endDate      DateTime       @map("end_date")
+  createdAt    DateTime       @default(now()) @map("created_at")
+  updatedAt    DateTime       @updatedAt @map("updated_at")
+  creatorId    Int            @map("creator_id")
+  /// CHANGED: An Event MUST have a Location.
+  locationId   Int            @map("location_id")
+  categoryId   Int            @map("category_id")
+  /// An Event can optionally be at a Venue. This allows for non-venue events (hiking, etc.).
+  venueId      Int?           @map("venue_id")
+  articles     ArticleEvent[]
+  tags         EventTag[]
+  venue        Venue?         @relation(fields: [venueId], references: [id])
+  category     Category       @relation(fields: [categoryId], references: [id])
+  location     Location       @relation(fields: [locationId], references: [id])
+  creator      User           @relation("EventCreator", fields: [creatorId], references: [id])
+  savedByUsers SavedEvent[]
 
   @@map("events")
 }
 
 model Article {
-  id           Int           @id @default(autoincrement())
+  id           Int            @id @default(autoincrement())
   title        String
-  slug         String        @unique
-  content      String        /// Store as Markdown or JSON for flexibility
-  mainImageUrl String?       @map("main_image_url")
-  status       ArticleStatus @default(DRAFT)
-  isDeleted    Boolean       @default(false) @map("is_deleted")
-  publishedAt  DateTime?     @map("published_at")
-  createdAt    DateTime      @default(now()) @map("created_at")
-  updatedAt    DateTime      @updatedAt @map("updated_at")
-
-  // Relational Fields
-  authorId Int @map("author_id")
-
-  // Relations
-  author User           @relation("ArticleAuthor", fields: [authorId], references: [id])
-  venues ArticleVenue[] /// Many-to-many relation with Venue
-  events ArticleEvent[] /// Many-to-many relation with Event
+  slug         String         @unique
+  /// Store as Markdown or JSON for flexibility
+  content      String
+  mainImageUrl String?        @map("main_image_url")
+  /// Use string instead of enum for SQLite compatibility
+  status       String         @default("DRAFT")
+  isDeleted    Boolean        @default(false) @map("is_deleted")
+  publishedAt  DateTime?      @map("published_at")
+  createdAt    DateTime       @default(now()) @map("created_at")
+  updatedAt    DateTime       @updatedAt @map("updated_at")
+  authorId     Int            @map("author_id")
+  events       ArticleEvent[]
+  venues       ArticleVenue[]
+  author       User           @relation("ArticleAuthor", fields: [authorId], references: [id])
 
   @@map("articles")
 }
-
-
-/// --- SUPPORTING & JOIN MODELS ---
 
 model Location {
   id        Int      @id @default(autoincrement())
@@ -149,10 +123,8 @@ model Location {
   longitude Float
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
-
-  // Relations
-  venue Venue? /// A location might be a venue.
-  events Event[]
+  events    Event[]
+  venue     Venue?
 
   @@map("locations")
 }
@@ -161,42 +133,35 @@ model Category {
   id          Int      @id @default(autoincrement())
   name        String   @unique
   description String?
-  type        String   @default("EVENT") // e.g., 'EVENT', 'VENUE', 'ACTIVITY'
+  type        String   @default("EVENT")
   createdAt   DateTime @default(now()) @map("created_at")
-
-  // Relations
-  events Event[]
-  venues Venue[]
+  events      Event[]
+  venues      Venue[]
 
   @@map("categories")
 }
 
 model VenueRating {
   id        Int      @id @default(autoincrement())
-  rating    Int      // 1-5 stars
+  rating    Int
   comment   String?
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
+  venueId   Int      @map("venue_id")
+  userId    Int      @map("user_id")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  venue     Venue    @relation(fields: [venueId], references: [id], onDelete: Cascade)
 
-  // Relational Fields
-  venueId Int @map("venue_id")
-  userId  Int @map("user_id")
-
-  // Relations
-  venue Venue @relation(fields: [venueId], references: [id], onDelete: Cascade)
-  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@unique([venueId, userId]) // One rating per user per venue
+  @@unique([venueId, userId])
   @@map("venue_ratings")
 }
 
 /// Join table for many-to-many between Article and Venue
 model ArticleVenue {
-  articleId Int @map("article_id")
-  venueId   Int @map("venue_id")
-
-  article Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
-  venue   Venue   @relation(fields: [venueId], references: [id], onDelete: Cascade)
+  articleId Int     @map("article_id")
+  venueId   Int     @map("venue_id")
+  venue     Venue   @relation(fields: [venueId], references: [id], onDelete: Cascade)
+  article   Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
 
   @@id([articleId, venueId])
   @@map("article_venues")
@@ -204,34 +169,44 @@ model ArticleVenue {
 
 /// Join table for many-to-many between Article and Event
 model ArticleEvent {
-  articleId Int @map("article_id")
-  eventId   Int @map("event_id")
-
-  article Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
-  event   Event   @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  articleId Int     @map("article_id")
+  eventId   Int     @map("event_id")
+  event     Event   @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  article   Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
 
   @@id([articleId, eventId])
   @@map("article_events")
 }
 
 model Tag {
-  id   Int    @id @default(autoincrement())
-  name String @unique
+  id     Int        @id @default(autoincrement())
+  name   String     @unique
   events EventTag[]
+
   @@map("tags")
 }
 
 model EventTag {
-  eventId Int @map("event_id")
-  tagId   Int @map("tag_id")
-  event   Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  eventId Int   @map("event_id")
+  tagId   Int   @map("tag_id")
   tag     Tag   @relation(fields: [tagId], references: [id], onDelete: Cascade)
+  event   Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
   @@id([eventId, tagId])
   @@map("event_tags")
 }
 
+model SavedEvent {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now()) @map("created_at")
+  userId    Int      @map("user_id")
+  eventId   Int      @map("event_id")
+  event     Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-/// --- AUTH & SESSION MODELS (Largely Unchanged) ---
+  @@unique([userId, eventId])
+  @@map("saved_events")
+}
 
 model OAuthAccount {
   id                String    @id @default(cuid())
@@ -243,6 +218,7 @@ model OAuthAccount {
   expiresAt         DateTime? @map("expires_at")
   createdAt         DateTime  @default(now()) @map("created_at")
   user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
   @@unique([provider, providerAccountId])
   @@map("oauth_accounts")
 }
@@ -251,11 +227,12 @@ model EmailToken {
   id        String   @id @default(cuid())
   userId    Int      @map("user_id")
   token     String   @unique
-  type      String   // 'verification', 'password_reset'
+  type      String
   expiresAt DateTime @map("expires_at")
   used      Boolean  @default(false)
   createdAt DateTime @default(now()) @map("created_at")
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
   @@map("email_tokens")
 }
 
@@ -266,5 +243,6 @@ model UserSession {
   expiresAt DateTime @map("expires_at")
   createdAt DateTime @default(now()) @map("created_at")
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
   @@map("user_sessions")
 }

@@ -1,23 +1,17 @@
-/* BigCalendar.css - Corrected Version */
+/* BigCalendar.css - Simplified Version with Base Settings */
 
+/* Container for the calendar */
 .big-calendar-container {
   background: white;
   border-radius: 16px;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
   overflow: hidden;
-  border: 1px solid rgba(229, 231, 235, 0.3);
+  border: 1px solid #e5e7eb;
   height: 100%;
-  min-height: 900px;
-  display: flex;
-  flex-direction: column;
+  min-height: 600px;
 }
 
-.rbc-calendar {
-  height: 100% !important;
-  display: flex !important;
-  flex-direction: column !important;
-}
-
+/* Only style the toolbar (top section) */
 .rbc-toolbar {
   display: flex;
   justify-content: space-between;
@@ -27,7 +21,6 @@
   color: white;
   border-bottom: none;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-  flex-shrink: 0;
 }
 
 .rbc-toolbar-label h2 {
@@ -41,7 +34,6 @@
 .rbc-btn-group {
   display: flex;
   gap: 8px;
-  flex-wrap: wrap;
 }
 
 .rbc-btn-prev,
@@ -75,282 +67,5 @@
   box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
 }
 
-.rbc-header {
-  border-bottom: 2px solid #e2e8f0;
-  text-align: center;
-  padding: 12px 0;
-  font-weight: 700;
-  color: #374151;
-}
-
-
-.rbc-month-view {
-  border: none;
-  background: white;
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
-  min-height: 0; 
-}
-
-.rbc-month-row {
-  display: flex;
-  position: relative; /* THIS IS THE MOST CRITICAL RULE */
-  flex-grow: 1;
-  min-height: 140px; /* Increased minimum height for better event display */
-  max-height: none; /* Allow rows to expand */
-}
-
-
-.rbc-month-view .rbc-row {
-  display: flex;
-  flex-direction: row;
-  flex-grow: 1; 
-  min-height: 140px; /* Increased to match parent */
-  overflow: visible; 
-}
-
-.rbc-month-view .rbc-row-content {
-  display: flex; 
-  flex-direction: row;
-  width: 100%;
-}
-
-/* 
-  ** THIS IS THE FIRST PART OF THE FIX **
-  You removed `flex-direction: column` here. By default, .rbc-date-cell is a flex
-  container. Leaving it as the default `flex-direction: row` allows the date number
-  and the new events container to sit side-by-side, which is what we want.
-*/
-.rbc-date-cell {
-  padding: 5px;
-  border-right: 1px solid #f1f5f9;
-  border-bottom: 1px solid #f1f5f9;
-  transition: all 0.2s ease;
-  flex: 1 1 0;
-  min-width: 140px; /* Prevent excessive squishing */
-  max-width: none;
-  position: relative;
-  display: flex;
-  flex-direction: column; /* Stack date number and events vertically */
-  z-index: 1;
-  min-height: 120px; /* Ensure minimum height for cells */
-  overflow: hidden; /* Prevent content overflow */
-}
-
-.rbc-date-cell:hover {
-  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-  box-shadow: inset 0 0 0 2px #e2e8f0;
-}
-
-.rbc-off-range-bg {
-  background: #f8f9fa;
-}
-
-.rbc-today {
-  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%) !important;
-  box-shadow: inset 0 0 0 2px #f59e0b;
-}
-
-.rbc-date-cell .rbc-button-link {
-  font-weight: 700;
-  text-decoration: none;
-  transition: all 0.2s ease;
-  position: absolute;
-  top: 5px;
-  right: 5px;
-  z-index: 10;
-  padding: 4px 8px;
-  border-radius: 9999px;
-  flex-shrink: 0; /* Prevent date number from shrinking */
-}
-
-.rbc-date-cell .rbc-button-link:hover {
-  background: rgba(99, 102, 241, 0.1);
-  color: #6366f1;
-}
-
-.rbc-off-range .rbc-button-link {
-  color: #9ca3af;
-}
-
-.rbc-current .rbc-button-link {
-  color: #dc2626;
-  font-weight: 900;
-  background: rgba(220, 38, 38, 0.1);
-}
-
-/*
-  ** THIS IS THE SECOND PART OF THE CSS FIX **
-  You defined a dedicated container for events. It takes up the full width
-  and correctly stacks events vertically using `flex-direction: column`.
-  This rule now controls event layout *without* affecting the date number.
-*/
-
-/* Event container within date cells */
-.rbc-row-content {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  flex-grow: 1;
-  padding-top: 35px; /* Make room for date number */
-  gap: 2px;
-}
-
-/* Ensure proper event stacking */
-.rbc-event-container {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  flex-grow: 1;
-  width: 100%;
-}
-
-
-/* All other styles remain the same... */
-.rbc-event { 
-  border-radius: 6px; 
-  padding: 4px 8px !important; 
-  margin: 1px 0 !important; 
-  font-size: 11px !important; 
-  font-weight: 600; 
-  cursor: pointer; 
-  transition: all 0.3s ease; 
-  border: none; 
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); 
-  position: relative; 
-  overflow: hidden; 
-  display: block; /* Use block instead of flex for better text wrapping */
-  background-color: #3b82f6 !important; 
-  color: white !important; 
-  border: 1px solid #2563eb !important; 
-  z-index: 1; 
-  flex-shrink: 0; 
-  min-height: 20px; /* Minimum height for events */
-  line-height: 1.3; /* Better line height for readability */
-}
-.rbc-month-view {
-  position: relative; /* Establish positioning context */
-  border: none;
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 0; /* Allow view to grow */
-  height: 100%;
-}
-.rbc-event::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 100%); pointer-events: none; }
-.rbc-event:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15); z-index: 100; }
-.rbc-event-content { line-height: 1.4; height: 100%; display: flex; flex-direction: column; justify-content: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.rbc-event-title { font-weight: 700; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; z-index: 2;}
-.rbc-event-location, .rbc-event-price, .rbc-event-description { font-size: 11px; opacity: 0.9; margin-top: 2px; }
-.rbc-show-more { background-color: transparent !important; color: #4f46e5 !important; border: none !important; border-radius: 4px; padding: 2px 6px !important; font-size: 12px !important; font-weight: 600; margin: 2px 0 0 0 !important; cursor: pointer; transition: all 0.2s ease; text-align: left; }
-.rbc-show-more:hover { background-color: #eef2ff !important; color: #312e81 !important; }
-
-.rbc-month-view {
-  position: relative;
-  border: none;
-  display: flex;
-  flex-direction: column;
-  flex: 1 0;
-  width: 100%;
-  height: 100%;
-}
-
-/* 
- * CRITICAL FIX #1: The Row as the Anchor
- * Each week's row is now a positioning anchor for everything inside it.
- * This is the most important change.
-*/
-.rbc-month-row {
-  display: flex;
-  position: relative; /* This is the anchor */
-  flex-grow: 1;
-  min-height: 120px; /* Adjust as needed */
-  border-bottom: 1px solid #f1f5f9;
-}
-.rbc-month-row:last-child {
-  border-bottom: none;
-}
-
-/*
- * CRITICAL FIX #2: Layering the Grid and Events
- * The background grid of cells and the event container are now stacked
- * on top of each other, filling the entire row.
-*/
-
-/* The background grid of static day cells (Layer 1) */
-.rbc-month-view .rbc-row-bg {
-  display: flex;
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 1;
-}
-
-/* The container for absolutely positioned event components (Layer 2) */
-.rbc-month-view .rbc-row-content {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 2; /* Sits above the grid */
-  pointer-events: none; /* Allows clicks to pass through to cells below */
-}
-
-/*
- * STYLING THE LAYERS
- * Now we style the individual components within this new structure.
-*/
-
-/* A day cell is now just a simple box in the background grid. */
-.rbc-month-view .rbc-date-cell {
-  flex: 1 1 0;
-  min-width: 0;
-  padding: 8px;
-  border-right: 1px solid #f1f5f9;
-  position: relative; /* For positioning the date number */
-}
-.rbc-month-view .rbc-date-cell:last-child {
-  border-right: none;
-}
-
-/* The date number link - make sure it's visible and clickable */
-.rbc-month-view .rbc-button-link {
-  position: absolute;
-  top: 5px;
-  right: 5px;
-  z-index: 4; /* Sits above events, but below hovered events */
-  pointer-events: auto; /* It must be clickable */
-  padding: 4px 8px;
-  border-radius: 9999px;
-  transition: all 0.2s ease;
-}
-
-/*
- * The event itself (Layer 3)
- * It is positioned absolutely by the library within .rbc-row-content.
-*/
-.rbc-month-view .rbc-event {
-  position: absolute; /* This is the default, but we reaffirm it */
-  display: block !important;
-  pointer-events: auto; /* Events must be clickable */
-  z-index: 3; /* Sits on top of the grid and content plane */
-  padding: 4px 8px !important;
-  border-radius: 6px !important;
-  font-size: 11px !important;
-  line-height: 1.4;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
-  transition: all 0.2s ease, transform 0.1s ease;
-}
-
-.rbc-month-view .rbc-event:hover {
-  z-index: 5; /* Bring to the very front on hover */
-  transform: scale(1.02);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-}
+/* Let react-big-calendar handle all other styling with its defaults */
 

@@ -4,6 +4,7 @@ import { useEventMutations } from '../../hooks/useEvents';
 import { useLocationMutations } from '../../hooks/useLocations';
 import { useAuth } from '../../AuthContext';
 import { Location } from '../../hooks/useEvents';
+import LocationPicker from '../../components/LocationPicker/LocationPicker';
 import styles from './CreateEventPage.module.css';
 
 const CreateEventPage: React.FC = () => {
@@ -56,6 +57,16 @@ const CreateEventPage: React.FC = () => {
         setLocationSearchResults([]);
     };
 
+    const handleMapLocationSelect = (lat: number, lng: number, address?: string) => {
+        setLatitude(lat.toString());
+        setLongitude(lng.toString());
+        if (address) {
+            setAddress(address);
+        }
+        // Clear selected location since user picked from map
+        setSelectedLocation(null);
+    };
+
     const handleLocationInputChange = (value: string) => {
         setLocation(value);
         setSelectedLocation(null); // Clear selection when manually typing
@@ -98,7 +109,7 @@ const CreateEventPage: React.FC = () => {
             setTimeout(() => {
                 navigate('/my-events');
             }, 2000);
-        } catch (err) {
+        } catch {
             // Error is handled by the hook
         }
     };
@@ -239,13 +250,18 @@ const CreateEventPage: React.FC = () => {
                     </div>
 
                     <div className={styles.coordinatesGroup}>
-                        <h4>📍 Map Coordinates</h4>
+                        <h4>📍 Event Location</h4>
                         <p className={styles.coordinatesNote}>
-                            Add precise coordinates to show your event on the map. 
-                            <a href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">
-                                Use Google Maps to find coordinates
-                            </a>
+                            Click on the map to select the exact location of your event, or use your current location.
                         </p>
+                        
+                        <LocationPicker
+                            initialLat={latitude ? parseFloat(latitude) : 41.9981}
+                            initialLng={longitude ? parseFloat(longitude) : 21.4254}
+                            onLocationSelect={handleMapLocationSelect}
+                            height={350}
+                            className="mb-4"
+                        />
                         
                         <div className={styles.timeGroup}>
                             <div className={styles.formGroup}>

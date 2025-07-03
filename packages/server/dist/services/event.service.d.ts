@@ -112,18 +112,6 @@ export declare class EventService {
             firstName: string | null;
             lastName: string | null;
         } | null;
-        locationRef: {
-            name: string;
-            category: string | null;
-            id: number;
-            createdAt: Date;
-            updatedAt: Date;
-            description: string | null;
-            address: string | null;
-            latitude: number;
-            longitude: number;
-            isPermanent: boolean;
-        } | null;
         images: {
             id: number;
             createdAt: Date;
@@ -142,6 +130,18 @@ export declare class EventService {
             eventId: number;
             tagId: number;
         })[];
+        locationRef: {
+            name: string;
+            category: string | null;
+            id: number;
+            createdAt: Date;
+            updatedAt: Date;
+            description: string | null;
+            address: string | null;
+            latitude: number;
+            longitude: number;
+            isPermanent: boolean;
+        } | null;
     } & {
         location: string | null;
         id: number;
@@ -188,18 +188,6 @@ export declare class EventService {
             firstName: string | null;
             lastName: string | null;
         } | null;
-        locationRef: {
-            name: string;
-            category: string | null;
-            id: number;
-            createdAt: Date;
-            updatedAt: Date;
-            description: string | null;
-            address: string | null;
-            latitude: number;
-            longitude: number;
-            isPermanent: boolean;
-        } | null;
         images: {
             id: number;
             createdAt: Date;
@@ -218,6 +206,18 @@ export declare class EventService {
             eventId: number;
             tagId: number;
         })[];
+        locationRef: {
+            name: string;
+            category: string | null;
+            id: number;
+            createdAt: Date;
+            updatedAt: Date;
+            description: string | null;
+            address: string | null;
+            latitude: number;
+            longitude: number;
+            isPermanent: boolean;
+        } | null;
     } & {
         location: string | null;
         id: number;

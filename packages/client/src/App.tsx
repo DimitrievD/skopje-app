@@ -51,6 +51,8 @@ import DebugPage from './pages/DebugPage';
 import CreateArticlePage from './pages/dashboards/CreateArticlePage';
 import MyVenuePage from './pages/dashboards/MyVenuePage';
 import AdminDashboard from './pages/dashboards/AdminDashboard';
+import UserManagement from './pages/UserManagement/UserManagement';
+import ProfilePage from './pages/ProfilePage/ProfilePage';
 import { NotificationProvider } from './components/notifications/NotificationSystem';
 import VenueRatingsDemoPage from './pages/VenueRatingsDemoPage';
 
@@ -115,6 +117,7 @@ function App() {
                         <Route element={<ProtectedRoute allowedRoles={['user', 'admin', 'creator']} />}>
                             <Route path="/my-events" element={<MyEventsPage />} />
                             <Route path="/my-saved-events" element={<MySavedEventsPage />} />
+                            <Route path="/profile" element={<ProfilePage />} />
                         </Route>
                         
                         {/* Creator/Admin Only Routes */}
@@ -131,6 +134,7 @@ function App() {
                         {/* Admin Only Routes */}
                         <Route element={<ProtectedRoute allowedRoles={['admin', 'ADMIN']} />}>
                             <Route path="/admin/analytics" element={<AnalyticsDashboard />} />
+                            <Route path="/admin/users" element={<UserManagement />} />
                             <Route path="/admin" element={<AdminDashboard />} />
                         </Route>
 

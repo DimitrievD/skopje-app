@@ -3,7 +3,7 @@ import { checkRole, Role, ROLE_COMBINATIONS } from '../middleware/rbac';
 
 // Example route definitions showing how to use the RBAC middleware
 
-const router = Router();
+const router: Router = Router();
 
 // ==========================================
 // EXAMPLES: Using checkRole middleware
