@@ -8,5 +8,6 @@ export declare class EventController {
     getTags(req: Request, res: Response): Promise<void>;
     getRelatedEvents(req: Request, res: Response): Promise<void>;
     getSearchSuggestions(req: Request, res: Response): Promise<void>;
+    getMyEvents(req: any, res: Response): Promise<void>;
 }
 //# sourceMappingURL=eventController.d.ts.map

@@ -2,8 +2,9 @@
   "extends": "../../tsconfig.json",
   "compilerOptions": {
     "outDir": "./dist",
-    "rootDir": "./src",
+    "rootDir": "./",
     "noEmit": false,
+    "types": ["jest", "node"],
     "module": "CommonJS",
     "moduleResolution": "node",
     "allowImportingTsExtensions": false,
@@ -16,7 +17,8 @@
     }
   },
   "include": [
-    "src/**/*"
+    "src/**/*",
+    "tests/**/*"
   ],
   "exclude": [
     "node_modules",

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { eventsAPI } from '../services/apiService';
+import { Event as UnifiedEvent, normalizeEvent } from '../types';
 
 export interface Location {
     id: number;
@@ -44,6 +45,7 @@ export interface EventTag {
     tag: Tag;
 }
 
+// Legacy Event interface for backward compatibility
 export interface Event {
     id: number;
     title: string;
@@ -98,7 +100,7 @@ export interface Event {
 
 // Hook for fetching all events
 export const useEvents = () => {
-    const [events, setEvents] = useState<Event[]>([]);
+    const [events, setEvents] = useState<UnifiedEvent[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);    const fetchEvents = async () => {
         try {
@@ -119,7 +121,9 @@ export const useEvents = () => {
             }
             
             console.log('useEvents: Events data:', eventsData);
-            setEvents(eventsData);
+            // Normalize events to unified format
+            const normalizedEvents = eventsData.map(normalizeEvent);
+            setEvents(normalizedEvents);
         } catch (err: unknown) {
             console.error('useEvents: Error fetching events:', err);
             const errorMessage = (err as {response?: {data?: {message?: string}}})?.response?.data?.message || 'Failed to fetch events';
@@ -139,16 +143,20 @@ export const useEvents = () => {
 
 // Hook for fetching user's events
 export const useMyEvents = () => {
-    const [events, setEvents] = useState<Event[]>([]);
+    const [events, setEvents] = useState<UnifiedEvent[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);    const fetchMyEvents = async () => {
         try {
             setLoading(true);
             setError(null);
             const response = await eventsAPI.getMyEvents();
-            setEvents(Array.isArray(response.data) ? response.data : []);
-        } catch (err: any) {
-            setError(err.response?.data?.message || 'Failed to fetch your events');
+            const eventsData = Array.isArray(response.data) ? response.data : [];
+            // Normalize events to unified format
+            const normalizedEvents = eventsData.map(normalizeEvent);
+            setEvents(normalizedEvents);
+        } catch (err: unknown) {
+            const errorMessage = (err as {response?: {data?: {message?: string}}})?.response?.data?.message || 'Failed to fetch your events';
+            setError(errorMessage);
             setEvents([]); // Ensure events is always an array even on error
             console.error('Error fetching my events:', err);
         } finally {

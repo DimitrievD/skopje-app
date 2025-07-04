@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { Calendar, MapPin, Star, ArrowLeft, Share2, Heart, Tag, ExternalLink } from 'lucide-react';
 import { eventsAPI, userAPI } from '../services/apiService';
-import { Event } from '../hooks/useEvents';
+import { Event, normalizeEvent, formatPrice, formatDateTime } from '../types';
 import LoadingSpinner from '../components/LoadingSpinner/LoadingSpinner';
 import LeafletMap from '../components/Map/LeafletMap';
 import { useAuth } from '../AuthContext';
@@ -36,7 +36,9 @@ const EventDetailPageEnhanced: React.FC = () => {
                 }
                 
                 if (eventData) {
-                    setEvent(eventData);
+                    // Normalize event to unified format
+                    const normalizedEvent = normalizeEvent(eventData);
+                    setEvent(normalizedEvent);
                 } else {
                     throw new Error('Event not found');
                 }
@@ -158,13 +160,13 @@ const EventDetailPageEnhanced: React.FC = () => {
         );
     }
 
-    // Use new camelCase fields first, fall back to legacy snake_case
-    const startDate = event.startDate || event.start_date;
-    const endDate = event.endDate || event.end_date;
-    const startTime = event.startTime || event.start_time;
-    const endTime = event.endTime || event.end_time;
-    const imageUrl = (event as Event & { imageUrl?: string }).imageUrl || event.main_image_url;
-    const websiteUrl = (event as Event & { websiteUrl?: string }).websiteUrl || event.website_url;
+    // Use unified event properties
+    const startDate = event.startDate;
+    const endDate = event.endDate;
+    const startTime = event.startTime;
+    const endTime = event.endTime;
+    const imageUrl = event.mainImageUrl;
+    const websiteUrl = event.websiteUrl;
 
     return (
         <div className="min-h-screen bg-gray-50">
@@ -264,7 +266,7 @@ const EventDetailPageEnhanced: React.FC = () => {
                                             id: event.id,
                                             position: [event.latitude, event.longitude],
                                             title: event.title,
-                                            description: event.address || event.location || 'Event Location'
+                                            description: event.address || event.venue?.name || 'Event Location'
                                         }] : []}
                                         height="100%"
                                     />
@@ -299,11 +301,11 @@ const EventDetailPageEnhanced: React.FC = () => {
                                 </div>
 
                                 {/* Location */}
-                                {event.location && (
+                                {(event.venue?.name || event.address) && (
                                     <div className="flex items-start">
                                         <MapPin className="w-5 h-5 text-gray-400 mt-0.5 mr-3" />
                                         <div>
-                                            <p className="font-medium text-gray-900">{event.location}</p>
+                                            <p className="font-medium text-gray-900">{event.venue?.name || 'Event Location'}</p>
                                             {event.address && (
                                                 <p className="text-sm text-gray-600">{event.address}</p>
                                             )}
@@ -326,7 +328,7 @@ const EventDetailPageEnhanced: React.FC = () => {
 
                             {/* Website Link */}
                             {websiteUrl && (
-                                <div className="mb-6">
+                                <div className="mb-4">
                                     <a
                                         href={websiteUrl}
                                         target="_blank"
@@ -335,6 +337,21 @@ const EventDetailPageEnhanced: React.FC = () => {
                                     >
                                         <ExternalLink className="w-4 h-4 mr-2" />
                                         Visit Website
+                                    </a>
+                                </div>
+                            )}
+
+                            {/* Google Maps Link */}
+                            {(event.latitude && event.longitude) && (
+                                <div className="mb-6">
+                                    <a
+                                        href={`https://www.google.com/maps?q=${event.latitude},${event.longitude}`}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="flex items-center justify-center w-full px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
+                                    >
+                                        <MapPin className="w-4 h-4 mr-2" />
+                                        Open in Google Maps
                                     </a>
                                 </div>
                             )}

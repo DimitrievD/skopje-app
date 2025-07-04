@@ -81,7 +81,7 @@ const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
             fontFamily: '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
           }
         }}
-        toolbarHeight={40}
+        // REMOVED the invalid toolbarHeight prop from here
         previewOptions={{
           rehypePlugins: [],
           remarkPlugins: []

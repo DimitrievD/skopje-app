@@ -7,8 +7,8 @@ import authRoutes from './auth';
 import trackingRoutes from '../../routes/trackingRoutes';
 import locationRoutes from '../../routes/locationRoutes';
 import currencyRoutes from '../../routes/currencyRoutes';
-import { venueRatingsRouter } from '../../routes/venueRatings';
-import { venuesRouter } from '../../routes/venues';
+// import { venueRatingsRouter } from '../../routes/venueRatings'; // Temporarily disabled due to schema mismatch
+// import { venuesRouter } from '../../routes/venues'; // Temporarily disabled due to schema mismatch
 import { EventController } from '../../controllers/eventController';
 
 const router: Router = Router();
@@ -35,8 +35,8 @@ router.use('/admin', adminRoutes);
 router.use('/track', trackingRoutes);
 router.use('/locations', locationRoutes);
 router.use('/currency', currencyRoutes);
-router.use('/', venueRatingsRouter);
-router.use('/', venuesRouter);
+// router.use('/', venueRatingsRouter); // Temporarily disabled due to schema mismatch
+// router.use('/', venuesRouter); // Temporarily disabled due to schema mismatch
 
 // Items endpoint (alias for events for See & Do functionality)
 router.get('/items', eventController.getEvents.bind(eventController));

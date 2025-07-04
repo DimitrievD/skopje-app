@@ -124,11 +124,16 @@ const MyVenuePage: React.FC = () => {
     try {
       setLoading(true);
       
+      const token = localStorage.getItem('auth_token');
+      const headers: Record<string, string> = {};
+      
+      if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+      }
+      
       // Fetch venue information
-      const venueResponse = await fetch('/api/locations/my-venue', {
-        headers: {
-          'Authorization': `Bearer ${localStorage.getItem('token')}`
-        },
+      const venueResponse = await fetch('/api/v1/locations/my-venue', {
+        headers,
         credentials: 'include'
       });
       
@@ -147,10 +152,8 @@ const MyVenuePage: React.FC = () => {
       }
 
       // Fetch venue events
-      const eventsResponse = await fetch('/api/events/my', {
-        headers: {
-          'Authorization': `Bearer ${localStorage.getItem('token')}`
-        },
+      const eventsResponse = await fetch('/api/v1/events/my', {
+        headers,
         credentials: 'include'
       });
       
@@ -178,7 +181,16 @@ const MyVenuePage: React.FC = () => {
     
     try {
       const method = venue ? 'PUT' : 'POST';
-      const url = venue ? `/api/locations/${venue.id}` : '/api/locations';
+      const url = venue ? `/api/v1/locations/${venue.id}` : '/api/v1/locations';
+      
+      const token = localStorage.getItem('auth_token');
+      const headers: Record<string, string> = {
+        'Content-Type': 'application/json'
+      };
+      
+      if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+      }
       
       // Format phone number before sending
       const formattedData = {
@@ -189,10 +201,7 @@ const MyVenuePage: React.FC = () => {
       
       const response = await fetch(url, {
         method,
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${localStorage.getItem('token')}`
-        },
+        headers,
         credentials: 'include',
         body: JSON.stringify(formattedData)
       });
@@ -214,14 +223,20 @@ const MyVenuePage: React.FC = () => {
     
     try {
       const method = editingEvent ? 'PUT' : 'POST';
-      const url = editingEvent ? `/api/events/${editingEvent.id}` : '/api/events';
+      const url = editingEvent ? `/api/v1/events/${editingEvent.id}` : '/api/v1/events';
+      
+      const token = localStorage.getItem('auth_token');
+      const headers: Record<string, string> = {
+        'Content-Type': 'application/json'
+      };
+      
+      if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+      }
       
       const response = await fetch(url, {
         method,
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${localStorage.getItem('token')}`
-        },
+        headers,
         credentials: 'include',
         body: JSON.stringify({
           ...eventFormData,
@@ -258,11 +273,16 @@ const MyVenuePage: React.FC = () => {
     if (!confirm('Are you sure you want to delete this event?')) return;
     
     try {
-      const response = await fetch(`/api/events/${eventId}`, {
+      const token = localStorage.getItem('auth_token');
+      const headers: Record<string, string> = {};
+      
+      if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+      }
+      
+      const response = await fetch(`/api/v1/events/${eventId}`, {
         method: 'DELETE',
-        headers: {
-          'Authorization': `Bearer ${localStorage.getItem('token')}`
-        },
+        headers,
         credentials: 'include'
       });
 

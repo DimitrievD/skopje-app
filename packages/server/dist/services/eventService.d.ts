@@ -38,155 +38,49 @@ export declare class EventService {
     /**
      * Get event by slug
      */
-    getEventBySlug(slug: string): Promise<({
-        category: {
-            name: string;
-            id: number;
-            createdAt: Date;
-            description: string | null;
-            icon: string | null;
-            color: string | null;
-        };
-        creator: {
-            id: number;
-            username: string | null;
-            firstName: string | null;
-            lastName: string | null;
-        } | null;
-        images: {
-            id: number;
-            createdAt: Date;
-            eventId: number;
-            imageUrl: string;
-            altText: string | null;
-            sortOrder: number;
-        }[];
-        tags: ({
-            tag: {
-                name: string;
-                id: number;
-                createdAt: Date;
-            };
-        } & {
-            eventId: number;
-            tagId: number;
-        })[];
-        locationRef: {
-            name: string;
-            category: string | null;
-            id: number;
-            createdAt: Date;
-            updatedAt: Date;
-            description: string | null;
-            address: string | null;
-            latitude: number;
-            longitude: number;
-            isPermanent: boolean;
-        } | null;
-    } & {
-        location: string | null;
+    getEventBySlug(slug: string): Promise<{
         id: number;
-        email: string | null;
         createdAt: Date;
         updatedAt: Date;
         title: string;
         description: string;
         categoryId: number;
-        address: string | null;
-        latitude: number | null;
-        longitude: number | null;
         price: number | null;
         currency: string;
         websiteUrl: string | null;
-        phone: string | null;
-        startDate: Date | null;
-        endDate: Date | null;
-        startTime: string | null;
-        endTime: string | null;
+        startDate: Date;
+        endDate: Date;
         isFeatured: boolean;
         isActive: boolean;
         slug: string;
         mainImageUrl: string | null;
-        openingHours: string | null;
-        rating: number | null;
-        reviewCount: number;
-        creatorId: number | null;
-        locationId: number | null;
+        creatorId: number;
+        locationId: number;
         venueId: number | null;
-    }) | null>;
+    } | null>;
     /**
      * Get related events
      */
-    getRelatedEvents(eventId: number, limit?: number): Promise<({
-        category: {
-            name: string;
-            id: number;
-            createdAt: Date;
-            description: string | null;
-            icon: string | null;
-            color: string | null;
-        };
-        images: {
-            id: number;
-            createdAt: Date;
-            eventId: number;
-            imageUrl: string;
-            altText: string | null;
-            sortOrder: number;
-        }[];
-        tags: ({
-            tag: {
-                name: string;
-                id: number;
-                createdAt: Date;
-            };
-        } & {
-            eventId: number;
-            tagId: number;
-        })[];
-        locationRef: {
-            name: string;
-            category: string | null;
-            id: number;
-            createdAt: Date;
-            updatedAt: Date;
-            description: string | null;
-            address: string | null;
-            latitude: number;
-            longitude: number;
-            isPermanent: boolean;
-        } | null;
-    } & {
-        location: string | null;
+    getRelatedEvents(eventId: number, limit?: number): Promise<{
         id: number;
-        email: string | null;
         createdAt: Date;
         updatedAt: Date;
         title: string;
         description: string;
         categoryId: number;
-        address: string | null;
-        latitude: number | null;
-        longitude: number | null;
         price: number | null;
         currency: string;
         websiteUrl: string | null;
-        phone: string | null;
-        startDate: Date | null;
-        endDate: Date | null;
-        startTime: string | null;
-        endTime: string | null;
+        startDate: Date;
+        endDate: Date;
         isFeatured: boolean;
         isActive: boolean;
         slug: string;
         mainImageUrl: string | null;
-        openingHours: string | null;
-        rating: number | null;
-        reviewCount: number;
-        creatorId: number | null;
-        locationId: number | null;
+        creatorId: number;
+        locationId: number;
         venueId: number | null;
-    })[]>;
+    }[]>;
     /**
      * Get all categories
      */
@@ -194,9 +88,8 @@ export declare class EventService {
         name: string;
         id: number;
         createdAt: Date;
+        type: string;
         description: string | null;
-        icon: string | null;
-        color: string | null;
     }[]>;
     /**
      * Get popular tags
@@ -204,7 +97,6 @@ export declare class EventService {
     getPopularTags(limit?: number): Promise<{
         name: string;
         id: number;
-        createdAt: Date;
     }[]>;
     /**
      * Get all tags
@@ -212,407 +104,168 @@ export declare class EventService {
     getTags(): Promise<{
         name: string;
         id: number;
-        createdAt: Date;
     }[]>;
     /**
      * Find by ID
      */
-    findById(id: number): Promise<({
-        category: {
-            name: string;
-            id: number;
-            createdAt: Date;
-            description: string | null;
-            icon: string | null;
-            color: string | null;
-        };
-        creator: {
-            id: number;
-            username: string | null;
-            firstName: string | null;
-            lastName: string | null;
-        } | null;
-        images: {
-            id: number;
-            createdAt: Date;
-            eventId: number;
-            imageUrl: string;
-            altText: string | null;
-            sortOrder: number;
-        }[];
-        tags: ({
-            tag: {
-                name: string;
-                id: number;
-                createdAt: Date;
-            };
-        } & {
-            eventId: number;
-            tagId: number;
-        })[];
-        locationRef: {
-            name: string;
-            category: string | null;
-            id: number;
-            createdAt: Date;
-            updatedAt: Date;
-            description: string | null;
-            address: string | null;
-            latitude: number;
-            longitude: number;
-            isPermanent: boolean;
-        } | null;
-    } & {
-        location: string | null;
+    findById(id: number): Promise<{
         id: number;
-        email: string | null;
         createdAt: Date;
         updatedAt: Date;
         title: string;
         description: string;
         categoryId: number;
-        address: string | null;
-        latitude: number | null;
-        longitude: number | null;
         price: number | null;
         currency: string;
         websiteUrl: string | null;
-        phone: string | null;
-        startDate: Date | null;
-        endDate: Date | null;
-        startTime: string | null;
-        endTime: string | null;
+        startDate: Date;
+        endDate: Date;
         isFeatured: boolean;
         isActive: boolean;
         slug: string;
         mainImageUrl: string | null;
-        openingHours: string | null;
-        rating: number | null;
-        reviewCount: number;
-        creatorId: number | null;
-        locationId: number | null;
+        creatorId: number;
+        locationId: number;
         venueId: number | null;
-    }) | null>;
+    } | null>;
     /**
      * Find by slug (alias for getEventBySlug)
      */
-    findBySlug(slug: string): Promise<({
-        category: {
-            name: string;
-            id: number;
-            createdAt: Date;
-            description: string | null;
-            icon: string | null;
-            color: string | null;
-        };
-        creator: {
-            id: number;
-            username: string | null;
-            firstName: string | null;
-            lastName: string | null;
-        } | null;
-        images: {
-            id: number;
-            createdAt: Date;
-            eventId: number;
-            imageUrl: string;
-            altText: string | null;
-            sortOrder: number;
-        }[];
-        tags: ({
-            tag: {
-                name: string;
-                id: number;
-                createdAt: Date;
-            };
-        } & {
-            eventId: number;
-            tagId: number;
-        })[];
-        locationRef: {
-            name: string;
-            category: string | null;
-            id: number;
-            createdAt: Date;
-            updatedAt: Date;
-            description: string | null;
-            address: string | null;
-            latitude: number;
-            longitude: number;
-            isPermanent: boolean;
-        } | null;
-    } & {
-        location: string | null;
+    findBySlug(slug: string): Promise<{
         id: number;
-        email: string | null;
         createdAt: Date;
         updatedAt: Date;
         title: string;
         description: string;
         categoryId: number;
-        address: string | null;
-        latitude: number | null;
-        longitude: number | null;
         price: number | null;
         currency: string;
         websiteUrl: string | null;
-        phone: string | null;
-        startDate: Date | null;
-        endDate: Date | null;
-        startTime: string | null;
-        endTime: string | null;
+        startDate: Date;
+        endDate: Date;
         isFeatured: boolean;
         isActive: boolean;
         slug: string;
         mainImageUrl: string | null;
-        openingHours: string | null;
-        rating: number | null;
-        reviewCount: number;
-        creatorId: number | null;
-        locationId: number | null;
+        creatorId: number;
+        locationId: number;
         venueId: number | null;
-    }) | null>;
+    } | null>;
     /**
      * Find many with query (alias for getEvents but returns just events array)
      */
     findMany(query: EventQuery): Promise<{
-        location: string | null;
         id: number;
-        email: string | null;
         createdAt: Date;
         updatedAt: Date;
         title: string;
         description: string;
         categoryId: number;
-        address: string | null;
-        latitude: number | null;
-        longitude: number | null;
         price: number | null;
         currency: string;
         websiteUrl: string | null;
-        phone: string | null;
-        startDate: Date | null;
-        endDate: Date | null;
-        startTime: string | null;
-        endTime: string | null;
+        startDate: Date;
+        endDate: Date;
         isFeatured: boolean;
         isActive: boolean;
         slug: string;
         mainImageUrl: string | null;
-        openingHours: string | null;
-        rating: number | null;
-        reviewCount: number;
-        creatorId: number | null;
-        locationId: number | null;
+        creatorId: number;
+        locationId: number;
         venueId: number | null;
     }[]>;
     /**
      * Create event
      */
     create(data: CreateEventRequest, creatorId: number): Promise<{
-        category: {
-            name: string;
-            id: number;
-            createdAt: Date;
-            description: string | null;
-            icon: string | null;
-            color: string | null;
-        };
-        images: {
-            id: number;
-            createdAt: Date;
-            eventId: number;
-            imageUrl: string;
-            altText: string | null;
-            sortOrder: number;
-        }[];
-        tags: ({
-            tag: {
-                name: string;
-                id: number;
-                createdAt: Date;
-            };
-        } & {
-            eventId: number;
-            tagId: number;
-        })[];
-    } & {
-        location: string | null;
         id: number;
-        email: string | null;
         createdAt: Date;
         updatedAt: Date;
         title: string;
         description: string;
         categoryId: number;
-        address: string | null;
-        latitude: number | null;
-        longitude: number | null;
         price: number | null;
         currency: string;
         websiteUrl: string | null;
-        phone: string | null;
-        startDate: Date | null;
-        endDate: Date | null;
-        startTime: string | null;
-        endTime: string | null;
+        startDate: Date;
+        endDate: Date;
         isFeatured: boolean;
         isActive: boolean;
         slug: string;
         mainImageUrl: string | null;
-        openingHours: string | null;
-        rating: number | null;
-        reviewCount: number;
-        creatorId: number | null;
-        locationId: number | null;
+        creatorId: number;
+        locationId: number;
         venueId: number | null;
     }>;
     /**
      * Update event
      */
     update(id: number, data: UpdateEventRequest): Promise<{
-        category: {
-            name: string;
-            id: number;
-            createdAt: Date;
-            description: string | null;
-            icon: string | null;
-            color: string | null;
-        };
-        images: {
-            id: number;
-            createdAt: Date;
-            eventId: number;
-            imageUrl: string;
-            altText: string | null;
-            sortOrder: number;
-        }[];
-        tags: ({
-            tag: {
-                name: string;
-                id: number;
-                createdAt: Date;
-            };
-        } & {
-            eventId: number;
-            tagId: number;
-        })[];
-    } & {
-        location: string | null;
         id: number;
-        email: string | null;
         createdAt: Date;
         updatedAt: Date;
         title: string;
         description: string;
         categoryId: number;
-        address: string | null;
-        latitude: number | null;
-        longitude: number | null;
         price: number | null;
         currency: string;
         websiteUrl: string | null;
-        phone: string | null;
-        startDate: Date | null;
-        endDate: Date | null;
-        startTime: string | null;
-        endTime: string | null;
+        startDate: Date;
+        endDate: Date;
         isFeatured: boolean;
         isActive: boolean;
         slug: string;
         mainImageUrl: string | null;
-        openingHours: string | null;
-        rating: number | null;
-        reviewCount: number;
-        creatorId: number | null;
-        locationId: number | null;
+        creatorId: number;
+        locationId: number;
         venueId: number | null;
     }>;
     /**
      * Delete event
      */
     delete(id: number): Promise<{
-        location: string | null;
         id: number;
-        email: string | null;
         createdAt: Date;
         updatedAt: Date;
         title: string;
         description: string;
         categoryId: number;
-        address: string | null;
-        latitude: number | null;
-        longitude: number | null;
         price: number | null;
         currency: string;
         websiteUrl: string | null;
-        phone: string | null;
-        startDate: Date | null;
-        endDate: Date | null;
-        startTime: string | null;
-        endTime: string | null;
+        startDate: Date;
+        endDate: Date;
         isFeatured: boolean;
         isActive: boolean;
         slug: string;
         mainImageUrl: string | null;
-        openingHours: string | null;
-        rating: number | null;
-        reviewCount: number;
-        creatorId: number | null;
-        locationId: number | null;
+        creatorId: number;
+        locationId: number;
         venueId: number | null;
     }>;
     /**
      * Get featured events
      */
-    getFeatured(limit?: number): Promise<({
-        category: {
-            name: string;
-            id: number;
-            createdAt: Date;
-            description: string | null;
-            icon: string | null;
-            color: string | null;
-        };
-        images: {
-            id: number;
-            createdAt: Date;
-            eventId: number;
-            imageUrl: string;
-            altText: string | null;
-            sortOrder: number;
-        }[];
-    } & {
-        location: string | null;
+    getFeatured(limit?: number): Promise<{
         id: number;
-        email: string | null;
         createdAt: Date;
         updatedAt: Date;
         title: string;
         description: string;
         categoryId: number;
-        address: string | null;
-        latitude: number | null;
-        longitude: number | null;
         price: number | null;
         currency: string;
         websiteUrl: string | null;
-        phone: string | null;
-        startDate: Date | null;
-        endDate: Date | null;
-        startTime: string | null;
-        endTime: string | null;
+        startDate: Date;
+        endDate: Date;
         isFeatured: boolean;
         isActive: boolean;
         slug: string;
         mainImageUrl: string | null;
-        openingHours: string | null;
-        rating: number | null;
-        reviewCount: number;
-        creatorId: number | null;
-        locationId: number | null;
+        creatorId: number;
+        locationId: number;
         venueId: number | null;
-    })[]>;
+    }[]>;
     /**
      * Generate slug from title
      */

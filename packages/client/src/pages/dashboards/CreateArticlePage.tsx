@@ -57,12 +57,18 @@ const CreateArticlePage: React.FC = () => {
     setError(null);
 
     try {
-      const response = await fetch(`${config.apiUrl}/articles`, {
+      const token = localStorage.getItem('auth_token');
+      const headers: Record<string, string> = {
+        'Content-Type': 'application/json'
+      };
+      
+      if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+      }
+      
+      const response = await fetch(`${config.apiUrl}/v1/articles`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${localStorage.getItem('token')}`
-        },
+        headers,
         credentials: 'include',
         body: JSON.stringify({
           title: formData.title,

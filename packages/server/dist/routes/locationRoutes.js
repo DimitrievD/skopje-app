@@ -9,8 +9,10 @@ const locationController = new locationController_1.LocationController();
 router.get('/', locationController.getAllLocations.bind(locationController));
 router.get('/with-events', locationController.getAllLocationsWithEvents.bind(locationController));
 router.get('/search', locationController.searchLocations.bind(locationController));
+// Protected routes (require authentication) - MUST come before /:id route
+router.get('/my-venue', auth_middleware_1.authenticate, locationController.getMyVenue.bind(locationController));
+// Dynamic routes (must come after specific routes)
 router.get('/:id', locationController.getLocationById.bind(locationController));
-// Protected routes (require authentication)
 router.post('/', auth_middleware_1.authenticate, locationController.createLocation.bind(locationController));
 router.put('/:id', auth_middleware_1.authenticate, locationController.updateLocation.bind(locationController));
 router.delete('/:id', auth_middleware_1.authenticate, locationController.deleteLocation.bind(locationController));

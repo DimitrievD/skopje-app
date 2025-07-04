@@ -185,7 +185,85 @@ export class LocationController {
     }
 
     /**
-     * Get current user's venue
+     * Create a new venue for current user
+     */
+    async createMyVenue(req: any, res: Response) {
+        try {
+            const userId = req.user?.id;
+            if (!userId) {
+                return res.status(401).json({ error: 'User not authenticated' });
+            }
+
+            const { name, description, phone, email, websiteUrl, openingHours, address, latitude, longitude, categoryId } = req.body;
+
+            if (!name || !address || typeof latitude !== 'number' || typeof longitude !== 'number') {
+                return res.status(400).json({ 
+                    error: 'Name, address, latitude, and longitude are required' 
+                });
+            }
+
+            const { prisma } = await import('../config/prisma');
+
+            // First create or find the location
+            const location = await prisma.location.create({
+                data: {
+                    name: address, // Use address as location name for now
+                    address,
+                    latitude,
+                    longitude
+                }
+            });
+
+            // Get default venue category ID (or use provided categoryId)
+            let finalCategoryId = categoryId;
+            if (!finalCategoryId) {
+                let venueCategory = await prisma.category.findFirst({
+                    where: { name: 'General Venue', type: 'VENUE' }
+                });
+                
+                if (!venueCategory) {
+                    venueCategory = await prisma.category.create({
+                        data: {
+                            name: 'General Venue',
+                            description: 'Default category for venues',
+                            type: 'VENUE'
+                        }
+                    });
+                }
+                finalCategoryId = venueCategory.id;
+            }
+
+            // Create venue with location reference
+            const venue = await prisma.venue.create({
+                data: {
+                    name,
+                    description: description || null,
+                    phone: phone || null,
+                    email: email || null,
+                    websiteUrl: websiteUrl || null,
+                    openingHours: openingHours || null,
+                    ownerId: userId,
+                    locationId: location.id,
+                    categoryId: finalCategoryId
+                },
+                include: {
+                    location: true,
+                    category: true
+                }
+            });
+
+            res.status(201).json(venue);
+        } catch (error) {
+            console.error('Error creating venue:', error);
+            res.status(500).json({ 
+                error: 'Failed to create venue',
+                details: error instanceof Error ? error.message : 'Unknown error'
+            });
+        }
+    }
+
+    /**
+     * Get current user's venues (supports multiple venues per owner)
      */
     async getMyVenue(req: any, res: Response) {
         try {
@@ -194,9 +272,9 @@ export class LocationController {
                 return res.status(401).json({ error: 'User not authenticated' });
             }
 
-            // Get user's venue using actual database schema
+            // Get all user's venues using actual database schema
             const { prisma } = await import('../config/prisma');
-            const venue = await prisma.venue.findFirst({
+            const venues = await prisma.venue.findMany({
                 where: { 
                     ownerId: userId,
                     isActive: true
@@ -213,15 +291,66 @@ export class LocationController {
                 }
             });
 
-            if (!venue) {
-                return res.status(404).json({ error: 'No venue found for this user' });
+            if (!venues || venues.length === 0) {
+                return res.status(404).json({ error: 'No venues found for this user' });
             }
 
-            res.json(venue);
+            // Return first venue for backward compatibility, but include all venues in response
+            res.json({
+                ...venues[0], // Main venue for backward compatibility
+                allVenues: venues // All venues for multiple venue support
+            });
         } catch (error) {
-            console.error('Error getting user venue:', error);
+            console.error('Error getting user venues:', error);
             res.status(500).json({ 
-                error: 'Failed to fetch venue',
+                error: 'Failed to fetch venues',
+                details: error instanceof Error ? error.message : 'Unknown error'
+            });
+        }
+    }
+
+    /**
+     * Get all venues with coordinates
+     */
+    async getVenuesWithCoordinates(req: Request, res: Response) {
+        try {
+            const { prisma } = await import('../config/prisma');
+            const venues = await prisma.venue.findMany({
+                where: {
+                    isActive: true
+                },
+                select: {
+                    id: true,
+                    name: true,
+                    description: true,
+                    websiteUrl: true,
+                    phone: true,
+                    email: true,
+                    openingHours: true,
+                    location: {
+                        select: {
+                            id: true,
+                            name: true,
+                            address: true,
+                            latitude: true,
+                            longitude: true
+                        }
+                    },
+                    category: {
+                        select: {
+                            id: true,
+                            name: true,
+                            description: true
+                        }
+                    }
+                }
+            });
+
+            res.json(venues);
+        } catch (error) {
+            console.error('Error getting venues with coordinates:', error);
+            res.status(500).json({ 
+                error: 'Failed to fetch venues',
                 details: error instanceof Error ? error.message : 'Unknown error'
             });
         }

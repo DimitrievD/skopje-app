@@ -84,6 +84,13 @@ export const authorize = (allowedRoles: UserRole[]) => {
     const userRole = req.user.role as UserRole;
     
     if (!allowedRoles.includes(userRole)) {
+      // For admin-only endpoints, return a specific message
+      if (allowedRoles.length === 1 && allowedRoles[0] === 'ADMIN') {
+        return res.status(403).json({ 
+          message: 'Admin access required'
+        });
+      }
+      
       return res.status(403).json({ 
         error: 'Insufficient permissions',
         required: allowedRoles,

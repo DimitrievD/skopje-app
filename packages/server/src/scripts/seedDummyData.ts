@@ -134,23 +134,48 @@ export async function seedDummyData() {
       });
 
       if (!existingVenue && venueOwner) {
-        // Create venue with the actual database schema
-        await prisma.venue.create({
+        console.log('⚠️ Skipping venue creation due to schema compatibility issues:', venue.name);
+        // TODO: Fix venue creation with proper location relationship
+        /*
+        // First create or find the location for this venue
+        const location = await prisma.location.create({
+          data: {
+            name: venue.name,
+            address: venue.address,
+            latitude: venue.latitude,
+            longitude: venue.longitude
+          }
+        });
+
+        // Find or create the category
+        let category = await prisma.category.findFirst({
+          where: { name: venue.category }
+        });
+        
+        if (!category) {
+          category = await prisma.category.create({
+            data: {
+              name: venue.category
+            }
+          });
+        }
+
+        // Create venue with the required fields
+        const newVenue = await prisma.venue.create({
           data: {
             name: venue.name,
             description: venue.description,
-            address: venue.address,
-            latitude: venue.latitude,
-            longitude: venue.longitude,
             phone: venue.phone,
             email: venue.email,
             websiteUrl: venue.websiteUrl,
-            category: venue.category,
             openingHours: venue.openingHours,
-            ownerId: venueOwner.id
+            ownerId: venueOwner.id,
+            location_id: location.id,
+            category_id: category.id
           }
         });
         console.log('✅ Created venue:', venue.name);
+        */
       }
     }
 

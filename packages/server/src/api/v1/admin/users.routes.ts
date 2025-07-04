@@ -88,13 +88,17 @@ router.post('/users', requireAdmin, async (req: AuthenticatedRequest, res: Respo
       return res.status(400).json({
         success: false,
         error: 'Validation error',
-        details: error.errors
+        details: error.errors.map(err => ({
+          field: err.path.join('.'),
+          message: err.message
+        }))
       });
     }
 
     res.status(500).json({
       success: false,
-      error: 'Failed to create user'
+      error: 'Failed to create user',
+      details: error instanceof Error ? error.message : 'Unknown error'
     });
   }
 });

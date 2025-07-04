@@ -1,7 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { Calendar, MapPin, Star } from 'lucide-react'
-import { Event } from '../hooks/useEvents'
+import { Event } from '../types'
 import CurrencyDisplay from './CurrencyDisplay/CurrencyDisplay'
 
 interface EventCardProps {
@@ -32,10 +32,10 @@ export const EventCard: React.FC<EventCardProps> = ({ event, className = '' }) =
   return (
     <div className={`card hover:shadow-lg transition-shadow duration-200 ${className}`}>
       {/* Event Image */}
-      {(event.main_image_url) ? (
+      {event.mainImageUrl ? (
         <div className="aspect-video overflow-hidden">
           <img
-            src={event.main_image_url}
+            src={event.mainImageUrl}
             alt={event.title}
             className="w-full h-full object-cover hover:scale-105 transition-transform duration-200"
           />
@@ -69,15 +69,15 @@ export const EventCard: React.FC<EventCardProps> = ({ event, className = '' }) =
         <div className="space-y-2 mb-4">
           <div className="flex items-center text-sm text-gray-600">
             <Calendar className="w-4 h-4 mr-2 text-blue-500" />
-            <span>{formatDate(event.startDate || event.start_date)}</span>
-            {(event.startDate || event.start_date) && (
-              <span className="ml-2">• {formatTime(event.startDate || event.start_date)}</span>
+            <span>{formatDate(event.startDate)}</span>
+            {event.startDate && (
+              <span className="ml-2">• {formatTime(event.startDate)}</span>
             )}
           </div>
           
           <div className="flex items-center text-sm text-gray-600">
             <MapPin className="w-4 h-4 mr-2 text-red-500" />
-            <span className="truncate">{event.location || event.address || 'Location TBD'}</span>
+            <span className="truncate">{event.venue?.name || event.address || 'Location TBD'}</span>
           </div>
         </div>
 

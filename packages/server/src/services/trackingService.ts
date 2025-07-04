@@ -1,5 +1,9 @@
 import { query } from '../config/database';
 import { v4 as uuidv4 } from 'uuid';
+import { config } from '../config';
+
+// Check if we're using PostgreSQL or SQLite
+const isPostgres = config.databaseUrl?.startsWith('postgres');
 
 export interface TrackingEvent {
     id?: number;
@@ -61,10 +65,14 @@ export class TrackingService {
     static async getOrCreateSession(userId: string, userAgent?: string, ipAddress?: string): Promise<string> {
         try {
             // Try to get existing active session (within last 30 minutes)
+            const timeCondition = isPostgres 
+                ? `last_activity > NOW() - INTERVAL '30 minutes'`
+                : `last_activity > datetime('now', '-30 minutes')`;
+                
             const existingSession = await query(`
                 SELECT session_id FROM user_sessions 
                 WHERE user_id = $1 
-                AND last_activity > datetime('now', '-30 minutes')
+                AND ${timeCondition}
                 ORDER BY last_activity DESC 
                 LIMIT 1
             `, [userId]);
@@ -73,9 +81,10 @@ export class TrackingService {
                 const sessionId = existingSession.rows[0].session_id;
                 
                 // Update last activity
+                const updateTime = isPostgres ? 'NOW()' : `datetime('now')`;
                 await query(`
                     UPDATE user_sessions 
-                    SET last_activity = datetime('now'),
+                    SET last_activity = ${updateTime},
                         page_views = page_views + 1
                     WHERE session_id = $1
                 `, [sessionId]);
@@ -85,10 +94,11 @@ export class TrackingService {
 
             // Create new session
             const sessionId = uuidv4();
+            const insertTime = isPostgres ? 'NOW()' : `datetime('now')`;
             await query(`
                 INSERT INTO user_sessions 
                 (session_id, user_id, started_at, last_activity, page_views, events_count, user_agent, ip_address)
-                VALUES ($1, $2, datetime('now'), datetime('now'), 1, 0, $3, $4)
+                VALUES ($1, $2, ${insertTime}, ${insertTime}, 1, 0, $3, $4)
             `, [sessionId, userId, userAgent, ipAddress]);
 
             return sessionId;
@@ -104,9 +114,10 @@ export class TrackingService {
      */
     static async updateSessionActivity(sessionId: string): Promise<void> {
         try {
+            const updateTime = isPostgres ? 'NOW()' : `datetime('now')`;
             await query(`
                 UPDATE user_sessions 
-                SET last_activity = datetime('now'),
+                SET last_activity = ${updateTime},
                     events_count = events_count + 1
                 WHERE session_id = $1
             `, [sessionId]);
@@ -120,62 +131,110 @@ export class TrackingService {
      */
     static async getAnalytics(startDate?: string, endDate?: string): Promise<any> {
         try {
-            const dateFilter = startDate && endDate 
-                ? `WHERE created_at BETWEEN $1 AND $2`
-                : `WHERE created_at >= datetime('now', '-30 days')`;
+            // Build date filter condition
+            let whereClause: string;
+            let params: any[] = [];
             
-            const params = startDate && endDate ? [startDate, endDate] : [];
+            if (startDate && endDate) {
+                whereClause = isPostgres 
+                    ? `WHERE created_at BETWEEN $1::timestamp AND $2::timestamp`
+                    : `WHERE created_at BETWEEN $1 AND $2`;
+                params = [startDate, endDate];
+            } else {
+                whereClause = isPostgres
+                    ? `WHERE created_at >= NOW() - INTERVAL '30 days'`
+                    : `WHERE created_at >= datetime('now', '-30 days')`;
+            }
 
             // Get event counts by type
             const eventTypes = await query(`
                 SELECT event_type, COUNT(*) as count
                 FROM tracking_events 
-                ${dateFilter}
+                ${whereClause}
                 GROUP BY event_type 
                 ORDER BY count DESC
             `, params);
 
-            // Get page views
-            const pageViews = await query(`
+            // Get page views - handle JSON extraction differently for PostgreSQL vs SQLite
+            const pageViewsQuery = isPostgres ? `
+                SELECT 
+                    event_data->>'currentUrl' as page,
+                    COUNT(*) as views
+                FROM tracking_events 
+                ${whereClause}
+                AND event_type = 'page_view'
+                AND event_data->>'currentUrl' IS NOT NULL
+                GROUP BY event_data->>'currentUrl'
+                ORDER BY views DESC
+                LIMIT 10
+            ` : `
                 SELECT 
                     json_extract(event_data, '$.currentUrl') as page,
                     COUNT(*) as views
                 FROM tracking_events 
-                ${dateFilter}
-                WHERE event_type = 'page_view'
+                ${whereClause}
+                AND event_type = 'page_view'
+                AND json_extract(event_data, '$.currentUrl') IS NOT NULL
                 GROUP BY json_extract(event_data, '$.currentUrl')
                 ORDER BY views DESC
                 LIMIT 10
-            `, params);
+            `;
 
-            // Get user activity
-            const userActivity = await query(`
+            const pageViews = await query(pageViewsQuery, params);
+
+            // Get user activity - handle date functions differently
+            const userActivityQuery = isPostgres ? `
                 SELECT 
                     DATE(created_at) as date,
                     COUNT(DISTINCT user_id) as unique_users,
                     COUNT(*) as total_events
                 FROM tracking_events 
-                ${dateFilter}
+                ${whereClause}
                 GROUP BY DATE(created_at)
                 ORDER BY date DESC
                 LIMIT 30
-            `, params);
+            ` : `
+                SELECT 
+                    DATE(created_at) as date,
+                    COUNT(DISTINCT user_id) as unique_users,
+                    COUNT(*) as total_events
+                FROM tracking_events 
+                ${whereClause}
+                GROUP BY DATE(created_at)
+                ORDER BY date DESC
+                LIMIT 30
+            `;
 
-            // Get session statistics
-            const sessionStats = await query(`
+            const userActivity = await query(userActivityQuery, params);
+
+            // Get session statistics - handle time calculations differently
+            const sessionStatsQuery = isPostgres ? `
+                SELECT 
+                    AVG(page_views) as avg_page_views,
+                    AVG(events_count) as avg_events,
+                    AVG(EXTRACT(EPOCH FROM (last_activity - started_at)) / 60) as avg_session_duration_minutes
+                FROM user_sessions
+                WHERE started_at >= NOW() - INTERVAL '30 days'
+            ` : `
                 SELECT 
                     AVG(page_views) as avg_page_views,
                     AVG(events_count) as avg_events,
                     AVG((julianday(last_activity) - julianday(started_at)) * 24 * 60) as avg_session_duration_minutes
                 FROM user_sessions
                 WHERE started_at >= datetime('now', '-30 days')
-            `, []);
+            `;
+
+            const sessionStats = await query(sessionStatsQuery, []);
 
             return {
                 eventTypes: eventTypes.rows || [],
                 pageViews: pageViews.rows || [],
                 userActivity: userActivity.rows || [],
-                sessionStats: sessionStats.rows?.[0] || {}
+                sessionStats: sessionStats.rows?.[0] || {
+                    avg_page_views: 0,
+                    avg_events: 0,
+                    avg_session_duration_minutes: 0
+                }
             };
         } catch (error) {
             console.error('Error getting analytics:', error);
@@ -207,14 +266,22 @@ export class TrackingService {
      */
     static async cleanOldData(daysToKeep: number = 90): Promise<void> {
         try {
+            const timeCondition = isPostgres
+                ? `created_at < NOW() - INTERVAL '${daysToKeep} days'`
+                : `created_at < datetime('now', '-${daysToKeep} days')`;
+                
             await query(`
                 DELETE FROM tracking_events 
-                WHERE created_at < datetime('now', '-${daysToKeep} days')
+                WHERE ${timeCondition}
             `);
+
+            const sessionTimeCondition = isPostgres
+                ? `started_at < NOW() - INTERVAL '${daysToKeep} days'`
+                : `started_at < datetime('now', '-${daysToKeep} days')`;
 
             await query(`
                 DELETE FROM user_sessions 
-                WHERE started_at < datetime('now', '-${daysToKeep} days')
+                WHERE ${sessionTimeCondition}
             `);
         } catch (error) {
             console.error('Error cleaning old tracking data:', error);

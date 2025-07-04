@@ -58,17 +58,7 @@ interface Venue {
   created_at: string;
 }
 
-interface Analytics {
-  totalUsers: number;
-  totalEvents: number;
-  totalArticles: number;
-  recentActivity: Array<{
-    id: number;
-    type: string;
-    description: string;
-    timestamp: string;
-  }>;
-}
+
 
 type TabType = 'overview' | 'users' | 'events' | 'venues' | 'articles' | 'analytics';
 
@@ -106,22 +96,36 @@ const AdminDashboard: React.FC = () => {
     try {
       setLoading(true);
       
+      const token = localStorage.getItem('auth_token');
+      const headers: Record<string, string> = {
+        'Content-Type': 'application/json'
+      };
+      
+      if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+      }
+      
       // Fetch all dashboard data
       const [usersRes, eventsRes, venuesRes, articlesRes, analyticsRes] = await Promise.all([
-        fetch('/api/admin/users', {
-          credentials: 'include'
+        fetch('/api/v1/admin/users', {
+          credentials: 'include',
+          headers
         }),
-        fetch('/api/admin/events', {
-          credentials: 'include'
+        fetch('/api/v1/admin/events', {
+          credentials: 'include',
+          headers
         }),
-        fetch('/api/admin/venues', {
-          credentials: 'include'
+        fetch('/api/v1/admin/venues', {
+          credentials: 'include',
+          headers
         }),
-        fetch('/api/articles', {
-          credentials: 'include'
+        fetch('/api/v1/articles', {
+          credentials: 'include',
+          headers
         }),
-        fetch('/api/admin/analytics', {
-          credentials: 'include'
+        fetch('/api/v1/admin/analytics', {
+          credentials: 'include',
+          headers
         })
       ]);
 
@@ -164,18 +168,45 @@ const AdminDashboard: React.FC = () => {
   const handleCreateUser = async (e: React.FormEvent) => {
     e.preventDefault();
     
+    // Client-side validation
+    if (!userFormData.email.trim()) {
+      setError('Email is required');
+      return;
+    }
+    
+    if (!userFormData.password || userFormData.password.length < 6) {
+      setError('Password must be at least 6 characters long');
+      return;
+    }
+    
     try {
-      const response = await fetch('/api/admin/users', {
+      const token = localStorage.getItem('auth_token');
+      const headers: Record<string, string> = {
+        'Content-Type': 'application/json'
+      };
+      
+      if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+      }
+      
+      const response = await fetch('/api/v1/admin/users', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
+        headers,
         credentials: 'include',
         body: JSON.stringify(userFormData)
       });
 
       if (!response.ok) {
         const errorData = await response.json();
+        
+        if (errorData.details && Array.isArray(errorData.details)) {
+          // Handle validation errors
+          const errorMessages = errorData.details.map((detail: { field: string; message: string }) => 
+            `${detail.field}: ${detail.message}`
+          ).join('\n');
+          throw new Error(errorMessages);
+        }
+        
         throw new Error(errorData.error || 'Failed to create user');
       }
 
@@ -190,8 +221,10 @@ const AdminDashboard: React.FC = () => {
         role: 'USER',
         isEmailVerified: true
       });
+      setError(null); // Clear any previous errors
       
     } catch (err) {
+      console.error('User creation error:', err);
       setError(err instanceof Error ? err.message : 'Failed to create user');
     }
   };
@@ -465,7 +498,10 @@ const AdminDashboard: React.FC = () => {
                         onChange={(e) => setUserFormData(prev => ({ ...prev, password: e.target.value }))}
                         className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                         required
+                        minLength={6}
+                        placeholder="Minimum 6 characters"
                       />
+                      <p className="text-xs text-gray-500 mt-1">Must be at least 6 characters long</p>
                     </div>
 
                     <div className="grid grid-cols-2 gap-4">
