@@ -39,15 +39,19 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.createRootRouter = void 0;
 const express_1 = require("express");
 const authRoutes_1 = __importDefault(require("./authRoutes"));
+const trackingRoutes_1 = __importDefault(require("./trackingRoutes"));
+const locationRoutes_1 = __importDefault(require("./locationRoutes"));
+const currencyRoutes_1 = __importDefault(require("./currencyRoutes"));
 const createRootRouter = (pool) => {
     const router = (0, express_1.Router)();
     // Mount routes
     router.use('/auth', authRoutes_1.default);
     // router.use('/events', createEventRoutes());
-    // router.use('/locations', locationRoutes);
+    router.use('/locations', locationRoutes_1.default);
     // router.use('/articles', articleRoutes);
     // router.use('/homepage', homePageRoutes);
-    // router.use('/track', trackingRoutes);
+    router.use('/track', trackingRoutes_1.default);
+    router.use('/currency', currencyRoutes_1.default);
     // Health check routes
     // router.use('/', healthRoutes);
     // Add missing frontend API routes that map to existing homepage functionality

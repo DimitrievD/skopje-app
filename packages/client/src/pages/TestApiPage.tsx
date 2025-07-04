@@ -7,10 +7,10 @@ const TestApiPage: React.FC = () => {
 
     useEffect(() => {
         const testAPI = async () => {
-            try {                setStatus('Calling http://localhost:5000/api/categories...');
+            try {                setStatus('Calling http://localhost:8000/api/categories...');
                 console.log('🧪 TestApiPage: Starting API test...');
                 
-                const response = await fetch('http://localhost:5000/api/categories');
+                const response = await fetch('http://localhost:8000/api/categories');
                 console.log('🧪 TestApiPage: Response received:', response);
                 
                 if (!response.ok) {

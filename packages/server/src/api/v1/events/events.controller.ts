@@ -68,15 +68,25 @@ export const getFeaturedEvents = asyncHandler(async (req: Request, res: Response
   });
 });
 
-export const createEvent = asyncHandler(async (req: Request, res: Response) => {
-  // For now, using a default creator ID until auth is implemented
-  const creatorId = 1; // Default for development
-  const event = await eventService.create(req.body, creatorId);
+export const createEvent = asyncHandler(async (req: any, res: Response) => {
+  // Get authenticated user ID
+  const creatorId = req.user?.id || 1; // Fallback to 1 for development
   
-  res.status(201).json({
-    success: true,
-    data: event
-  });
+  try {
+    const event = await eventService.create(req.body, creatorId);
+    
+    res.status(201).json({
+      success: true,
+      data: event
+    });
+  } catch (error) {
+    console.error('Error creating event:', error);
+    res.status(500).json({
+      success: false,
+      error: 'Failed to create event',
+      details: error instanceof Error ? error.message : 'Unknown error'
+    });
+  }
 });
 
 export const updateEvent = asyncHandler(async (req: Request, res: Response) => {

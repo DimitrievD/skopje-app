@@ -1,10 +1,14 @@
 import { Router } from 'express';
 import eventsRoutes from './events/events.routes';
 import categoriesRoutes from './categories/categories.routes';
+import articlesRoutes from './articles/articles.routes';
 import adminRoutes from './admin';
 import authRoutes from './auth';
-import { venueRatingsRouter } from '../../routes/venueRatings';
-import { venuesRouter } from '../../routes/venues';
+import trackingRoutes from '../../routes/trackingRoutes';
+import locationRoutes from '../../routes/locationRoutes';
+import currencyRoutes from '../../routes/currencyRoutes';
+// import { venueRatingsRouter } from '../../routes/venueRatings'; // Temporarily disabled due to schema mismatch
+// import { venuesRouter } from '../../routes/venues'; // Temporarily disabled due to schema mismatch
 import { EventController } from '../../controllers/eventController';
 
 const router: Router = Router();
@@ -26,9 +30,13 @@ router.get('/health', (req, res) => {
 router.use('/auth', authRoutes);
 router.use('/events', eventsRoutes);
 router.use('/categories', categoriesRoutes);
+router.use('/articles', articlesRoutes);
 router.use('/admin', adminRoutes);
-router.use('/', venueRatingsRouter);
-router.use('/', venuesRouter);
+router.use('/track', trackingRoutes);
+router.use('/locations', locationRoutes);
+router.use('/currency', currencyRoutes);
+// router.use('/', venueRatingsRouter); // Temporarily disabled due to schema mismatch
+// router.use('/', venuesRouter); // Temporarily disabled due to schema mismatch
 
 // Items endpoint (alias for events for See & Do functionality)
 router.get('/items', eventController.getEvents.bind(eventController));
@@ -126,6 +134,70 @@ router.get('/hero-content', async (req, res) => {
     res.status(500).json({ 
       success: false, 
       error: 'Failed to fetch hero content' 
+    });
+  }
+});
+
+// Content grid - discover route
+router.get('/content-grid/discover', async (req, res) => {
+  try {
+    const discoverContent = [
+      {
+        id: 1,
+        title: "Old Bazaar Historic Walk",
+        summary: "Explore the largest bazaar in the Balkans with its mix of Ottoman and Byzantine architecture.",
+        imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+        category: "Culture",
+        linkUrl: "/discover/old-bazaar"
+      },
+      {
+        id: 2,
+        title: "Macedonia Square & Statues",
+        summary: "Discover the heart of Skopje with its impressive statues and architectural landmarks.",
+        imageUrl: "https://images.unsplash.com/photo-1571833401031-10cd9c72fbb3?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+        category: "Landmarks",
+        linkUrl: "/discover/macedonia-square"
+      },
+      {
+        id: 3,
+        title: "Kale Fortress Views",
+        summary: "Visit this medieval fortress overlooking the Vardar River for panoramic city views.",
+        imageUrl: "https://images.unsplash.com/photo-1580502304784-85a29ab6b6ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+        category: "History",
+        linkUrl: "/discover/kale-fortress"
+      },
+      {
+        id: 4,
+        title: "Stone Bridge Heritage",
+        summary: "Walk across the iconic 15th-century bridge connecting the old and new parts of the city.",
+        imageUrl: "https://images.unsplash.com/photo-1571833401031-10cd9c72fbb3?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+        category: "Architecture",
+        linkUrl: "/discover/stone-bridge"
+      },
+      {
+        id: 5,
+        title: "Mother Teresa Memorial House",
+        summary: "Visit the memorial dedicated to the Nobel Peace Prize winner born in Skopje.",
+        imageUrl: "https://images.unsplash.com/photo-1548013146-72479768bada?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+        category: "Memorial",
+        linkUrl: "/discover/mother-teresa-house"
+      },
+      {
+        id: 6,
+        title: "Archaeological Museum",
+        summary: "Explore Macedonia's rich history through artifacts from ancient times to today.",
+        imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+        category: "Museum",
+        linkUrl: "/discover/archaeological-museum"
+      }
+    ];
+    
+    res.json(discoverContent);
+  } catch (error) {
+    console.error('Error fetching discover content:', error);
+    res.status(500).json({ 
+      success: false, 
+      error: 'Failed to fetch discover content' 
     });
   }
 });

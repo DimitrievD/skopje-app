@@ -1,6 +1,9 @@
 import { Router } from 'express';
 import { Pool } from 'pg';
 import authRoutes from './authRoutes';
+import trackingRoutes from './trackingRoutes';
+import locationRoutes from './locationRoutes';
+import currencyRoutes from './currencyRoutes';
 
 export const createRootRouter = (pool: Pool): Router => {
     const router = Router();
@@ -8,10 +11,11 @@ export const createRootRouter = (pool: Pool): Router => {
     // Mount routes
     router.use('/auth', authRoutes);
     // router.use('/events', createEventRoutes());
-    // router.use('/locations', locationRoutes);
+    router.use('/locations', locationRoutes);
     // router.use('/articles', articleRoutes);
     // router.use('/homepage', homePageRoutes);
-    // router.use('/track', trackingRoutes);
+    router.use('/track', trackingRoutes);
+    router.use('/currency', currencyRoutes);
 
     // Health check routes
     // router.use('/', healthRoutes);

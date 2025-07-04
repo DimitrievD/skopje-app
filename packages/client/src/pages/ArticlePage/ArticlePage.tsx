@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import MarkdownRenderer from '../../components/MarkdownRenderer/MarkdownRenderer';
 import styles from './ArticlePage.module.css';
 
 interface Article {
@@ -127,7 +128,7 @@ const ArticlePage: React.FC = () => {
 
                     <div className={styles.articleBody}>
                         {article.full_content ? (
-                            <div dangerouslySetInnerHTML={{ __html: article.full_content }} />
+                            <MarkdownRenderer>{article.full_content}</MarkdownRenderer>
                         ) : (
                             <p>This article content is being prepared. Please check back soon!</p>
                         )}

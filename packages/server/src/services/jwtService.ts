@@ -2,7 +2,8 @@ import jwt from 'jsonwebtoken';
 import { config } from '../config';
 import { UserPayload } from '../types';
 
-export class JWTService {    /**
+export class JWTService {
+    /**
      * Generate a JWT token for a user
      */
     static generateToken(payload: UserPayload): string {

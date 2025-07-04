@@ -2,10 +2,14 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = require("express");
 const events_controller_1 = require("./events.controller");
+const auth_middleware_1 = require("../../../middleware/auth.middleware");
+const eventController_1 = require("../../../controllers/eventController");
 const router = (0, express_1.Router)();
+const eventController = new eventController_1.EventController();
 // GET routes
 router.get('/', events_controller_1.getEvents);
 router.get('/featured', events_controller_1.getFeaturedEvents);
+router.get('/my', auth_middleware_1.authenticate, eventController.getMyEvents.bind(eventController));
 router.get('/weekend', async (req, res) => {
     try {
         // Get current date and calculate weekend dates
@@ -64,9 +68,9 @@ router.get('/weekend', async (req, res) => {
 router.get('/slug/:slug', events_controller_1.getEventBySlug);
 router.get('/:id', events_controller_1.getEvent);
 // POST routes
-router.post('/', events_controller_1.createEvent);
+router.post('/', auth_middleware_1.authenticate, events_controller_1.createEvent);
 // PUT routes
-router.put('/:id', events_controller_1.updateEvent);
+router.put('/:id', auth_middleware_1.authenticate, events_controller_1.updateEvent);
 // DELETE routes
-router.delete('/:id', events_controller_1.deleteEvent);
+router.delete('/:id', auth_middleware_1.authenticate, events_controller_1.deleteEvent);
 exports.default = router;

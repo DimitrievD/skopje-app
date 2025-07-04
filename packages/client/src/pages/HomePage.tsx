@@ -15,6 +15,11 @@ import { LoadingPage } from '../components/ui/Loading';
 import { ErrorPage } from '../components/ui/ErrorDisplay';
 import { useNotifications } from '../components/notifications/NotificationSystem';
 
+// Import authentication and role-based components
+import { useAuth } from '../AuthContext';
+import RoleBasedNavigation from '../components/RoleBasedNavigation/RoleBasedNavigation';
+import AdminStatsWidget from '../components/AdminStatsWidget/AdminStatsWidget';
+
 import styles from './HomePage.module.css';
 
 interface MenuItem {
@@ -69,6 +74,9 @@ const HomePage: React.FC = () => {
     
     const navigate = useNavigate();
     const { addNotification } = useNotifications();
+    
+    // Authentication state
+    const { user } = useAuth();
 
     const handleRippleClick = (event: React.MouseEvent<HTMLElement>) => {
         const element = event.currentTarget;
@@ -304,6 +312,18 @@ const HomePage: React.FC = () => {
                     );
                 })}
             </section>
+
+            {/* Role-based Navigation and Admin Stats - Only show to authenticated users */}
+            {user && (
+                <>
+                    {/* Admin Statistics Widget */}
+                    <AdminStatsWidget />
+                    
+                    {/* Role-based Quick Actions */}
+                    <RoleBasedNavigation />
+                </>
+            )}
+
             {/* Weekend Events Section */}
             <section className={styles.events}>
                 <h2>Weekend tips: {formatDate(new Date().toISOString())} – {formatDate(new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString())}</h2>

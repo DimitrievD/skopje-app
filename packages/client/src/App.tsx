@@ -35,6 +35,8 @@ import AnalyticsDashboard from './pages/AnalyticsDashboard/AnalyticsDashboard';
 import PrivacyPage from './pages/PrivacyPage/PrivacyPage';
 import TermsPage from './pages/TermsPage/TermsPage';
 import MapDemo from './pages/MapDemo';
+import MapPage from './pages/MapPage';
+import UnifiedMapPage from './pages/UnifiedMapPage';
 import SeeAndDoPage from './pages/SeeAndDoPage/SeeAndDoPage';
 import ItemDetailPage from './pages/ItemDetailPage/ItemDetailPage';
 // OAuth callback pages
@@ -46,11 +48,15 @@ import ArticlesPage from './pages/ArticlesPage/ArticlesPage';
 import ArticlePage from './pages/ArticlePage/ArticlePage';
 import UnauthorizedPage from './pages/UnauthorizedPage';
 import DebugPage from './pages/DebugPage';
+import DebugAuthPage from './pages/DebugAuthPage';
 
 // Import dashboard components
 import CreateArticlePage from './pages/dashboards/CreateArticlePage';
+import CreateVenuePage from './pages/dashboards/CreateVenuePage';
 import MyVenuePage from './pages/dashboards/MyVenuePage';
 import AdminDashboard from './pages/dashboards/AdminDashboard';
+import UserManagement from './pages/UserManagement/UserManagement';
+import ProfilePage from './pages/ProfilePage/ProfilePage';
 import { NotificationProvider } from './components/notifications/NotificationSystem';
 import VenueRatingsDemoPage from './pages/VenueRatingsDemoPage';
 
@@ -65,6 +71,7 @@ function App() {
                     <Routes>
                         {/* Debug Route */}
                         <Route path="/debug" element={<DebugPage />} />
+                        <Route path="/debug-auth" element={<DebugAuthPage />} />
                         
                         {/* Public Routes */}
                         <Route path="/" element={<NewHomePage />} />
@@ -103,7 +110,9 @@ function App() {
                         <Route path="/articles/:slug" element={<ArticlePage />} />
                         
                         <Route path="/test-api" element={<TestApiPage />} />
-                        <Route path="/map" element={<MapDemo />} />
+                        <Route path="/map" element={<UnifiedMapPage />} />
+                        <Route path="/map-demo" element={<MapDemo />} />
+                        <Route path="/map-old" element={<MapPage />} />
                         <Route path="/venue-ratings-demo" element={<VenueRatingsDemoPage />} />
                         <Route path="/about" element={<AboutPage />} />
                         <Route path="/contact" element={<ContactPage />} />
@@ -115,6 +124,7 @@ function App() {
                         <Route element={<ProtectedRoute allowedRoles={['user', 'admin', 'creator']} />}>
                             <Route path="/my-events" element={<MyEventsPage />} />
                             <Route path="/my-saved-events" element={<MySavedEventsPage />} />
+                            <Route path="/profile" element={<ProfilePage />} />
                         </Route>
                         
                         {/* Creator/Admin Only Routes */}
@@ -131,7 +141,9 @@ function App() {
                         {/* Admin Only Routes */}
                         <Route element={<ProtectedRoute allowedRoles={['admin', 'ADMIN']} />}>
                             <Route path="/admin/analytics" element={<AnalyticsDashboard />} />
+                            <Route path="/admin/users" element={<UserManagement />} />
                             <Route path="/admin" element={<AdminDashboard />} />
+                            <Route path="/venues/create" element={<CreateVenuePage />} />
                         </Route>
 
                         {/* 404 Route */}

@@ -8,12 +8,16 @@ import {
   updateEvent, 
   deleteEvent 
 } from './events.controller';
+import { authenticate } from '../../../middleware/auth.middleware';
+import { EventController } from '../../../controllers/eventController';
 
 const router: Router = Router();
+const eventController = new EventController();
 
 // GET routes
 router.get('/', getEvents);
 router.get('/featured', getFeaturedEvents);
+router.get('/my', authenticate, eventController.getMyEvents.bind(eventController));
 router.get('/weekend', async (req, res) => {
   try {
     // Get current date and calculate weekend dates
@@ -77,12 +81,12 @@ router.get('/slug/:slug', getEventBySlug);
 router.get('/:id', getEvent);
 
 // POST routes
-router.post('/', createEvent);
+router.post('/', authenticate, createEvent);
 
 // PUT routes
-router.put('/:id', updateEvent);
+router.put('/:id', authenticate, updateEvent);
 
 // DELETE routes
-router.delete('/:id', deleteEvent);
+router.delete('/:id', authenticate, deleteEvent);
 
 export default router;

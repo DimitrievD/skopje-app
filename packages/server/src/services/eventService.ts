@@ -6,19 +6,13 @@ export interface CreateEventRequest {
   title: string;
   description: string;
   categoryId: number;
-  location?: string;
-  address?: string;
-  latitude?: number;
-  longitude?: number;
+  locationId: number;
+  venueId?: number;
   price?: number;
   currency: string;
   websiteUrl?: string;
-  phone?: string;
-  email?: string;
   startDate: Date;
-  endDate?: Date;
-  startTime?: string;
-  endTime?: string;
+  endDate: Date;
   isFeatured: boolean;
   isActive: boolean;
 }
@@ -56,7 +50,7 @@ export class EventService {
         OR: [
           { title: { contains: search } },
           { description: { contains: search } },
-          { location: { contains: search } }
+          { venue: { location: { name: { contains: search } } } }
         ]
       })
     };
@@ -66,9 +60,16 @@ export class EventService {
         where,
         include: {
           category: true,
-          images: true,
           tags: { include: { tag: true } },
-          locationRef: true
+          venue: true,
+          creator: {
+            select: {
+              id: true,
+              username: true,
+              firstName: true,
+              lastName: true
+            }
+          }
         },
         orderBy: { startDate: 'asc' },
         skip: (page - 1) * limit,
@@ -97,9 +98,8 @@ export class EventService {
       },
       include: {
         category: true,
-        images: true,
         tags: { include: { tag: true } },
-        locationRef: true,
+        venue: true,
         creator: {
           select: {
             id: true,
@@ -131,9 +131,8 @@ export class EventService {
       },
       include: {
         category: true,
-        images: true,
         tags: { include: { tag: true } },
-        locationRef: true
+        venue: true
       },
       orderBy: { startDate: 'asc' },
       take: limit
@@ -176,9 +175,8 @@ export class EventService {
       where: { id },
       include: {
         category: true,
-        images: true,
         tags: { include: { tag: true } },
-        locationRef: true,
+        venue: true,
         creator: {
           select: {
             id: true,
@@ -217,12 +215,11 @@ export class EventService {
         ...data,
         slug,
         creatorId,
-        startDate: data.startDate ? new Date(data.startDate) : undefined,
-        endDate: data.endDate ? new Date(data.endDate) : undefined,
+        startDate: new Date(data.startDate),
+        endDate: new Date(data.endDate),
       },
       include: {
         category: true,
-        images: true,
         tags: { include: { tag: true } }
       }
     });
@@ -243,7 +240,6 @@ export class EventService {
       data: updateData,
       include: {
         category: true,
-        images: true,
         tags: { include: { tag: true } }
       }
     });
@@ -269,8 +265,7 @@ export class EventService {
         startDate: { gte: new Date() }
       },
       include: {
-        category: true,
-        images: true
+        category: true
       },
       orderBy: { startDate: 'asc' },
       take: limit

@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import LanguageSwitcher from '../LanguageSwitcher/LanguageSwitcher';
+import UserMenu from '../UserMenu/UserMenu';
 import { useAuth } from '../../AuthContext';
 import '../NewHomepage.css';
 
 const NewHeader: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const { user, logout, loading } = useAuth();
-  const navigate = useNavigate();
+  const { user, loading } = useAuth();
   
   const navigation = [
     { name: 'Home', href: '/' },    { name: 'Calendar', href: '/calendar' },
@@ -19,15 +19,6 @@ const NewHeader: React.FC = () => {
 
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
-  };
-
-  const handleLogout = async () => {
-    try {
-      await logout();
-      navigate('/');
-    } catch (error) {
-      console.error('Logout error:', error);
-    }
   };
 
   return (
@@ -68,17 +59,7 @@ const NewHeader: React.FC = () => {
             {/* Login/Logout Button */}
             {!loading && (
               user ? (
-                <div className="auth-section">
-                  <span className="user-greeting">
-                    {user.email.split('@')[0]}
-                  </span>
-                  <button 
-                    onClick={handleLogout}
-                    className="logout-btn"
-                  >
-                    Logout
-                  </button>
-                </div>
+                <UserMenu />
               ) : (
                 <Link 
                   to="/login" 
@@ -130,15 +111,7 @@ const NewHeader: React.FC = () => {
             {!loading && (
               user ? (
                 <div className="mobile-auth-section">
-                  <span className="mobile-user-greeting">
-                    Welcome, {user.email.split('@')[0]}
-                  </span>
-                  <button 
-                    onClick={handleLogout}
-                    className="mobile-logout-btn"
-                  >
-                    Logout
-                  </button>
+                  <UserMenu />
                 </div>
               ) : (
                 <Link 

@@ -45,19 +45,22 @@ interface Article {
   created_at: string;
 }
 
-interface Analytics {
-  totalUsers: number;
-  totalEvents: number;
-  totalArticles: number;
-  recentActivity: Array<{
-    id: number;
-    type: string;
-    description: string;
-    timestamp: string;
-  }>;
+interface Venue {
+  id: number;
+  name: string;
+  description?: string;
+  address?: string;
+  phone?: string;
+  email?: string;
+  website?: string;
+  type: string;
+  status: string;
+  created_at: string;
 }
 
-type TabType = 'overview' | 'users' | 'events' | 'articles' | 'analytics';
+
+
+type TabType = 'overview' | 'users' | 'events' | 'venues' | 'articles' | 'analytics';
 
 const AdminDashboard: React.FC = () => {
   const navigate = useNavigate();
@@ -66,6 +69,7 @@ const AdminDashboard: React.FC = () => {
   const [activeTab, setActiveTab] = useState<TabType>('overview');
   const [users, setUsers] = useState<User[]>([]);
   const [events, setEvents] = useState<Event[]>([]);
+  const [venues, setVenues] = useState<Venue[]>([]);
   const [articles, setArticles] = useState<Article[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -92,39 +96,61 @@ const AdminDashboard: React.FC = () => {
     try {
       setLoading(true);
       
+      const token = localStorage.getItem('auth_token');
+      const headers: Record<string, string> = {
+        'Content-Type': 'application/json'
+      };
+      
+      if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+      }
+      
       // Fetch all dashboard data
-      const [usersRes, eventsRes, articlesRes, analyticsRes] = await Promise.all([
-        fetch('/api/admin/users', {
-          headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` },
-          credentials: 'include'
+      const [usersRes, eventsRes, venuesRes, articlesRes, analyticsRes] = await Promise.all([
+        fetch('/api/v1/admin/users', {
+          credentials: 'include',
+          headers
         }),
-        fetch('/api/events', {
-          headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` },
-          credentials: 'include'
+        fetch('/api/v1/admin/events', {
+          credentials: 'include',
+          headers
         }),
-        fetch('/api/articles', {
-          headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` },
-          credentials: 'include'
+        fetch('/api/v1/admin/venues', {
+          credentials: 'include',
+          headers
         }),
-        fetch('/api/admin/analytics', {
-          headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` },
-          credentials: 'include'
+        fetch('/api/v1/articles', {
+          credentials: 'include',
+          headers
+        }),
+        fetch('/api/v1/admin/analytics', {
+          credentials: 'include',
+          headers
         })
       ]);
 
       if (usersRes.ok) {
         const usersData = await usersRes.json();
-        setUsers(usersData.data || usersData);
+        const users = usersData.data?.users || usersData.data || usersData;
+        setUsers(Array.isArray(users) ? users : []);
       }
 
       if (eventsRes.ok) {
         const eventsData = await eventsRes.json();
-        setEvents(eventsData.data || eventsData.events || eventsData);
+        const events = eventsData.data?.events || eventsData.data || eventsData.events || eventsData;
+        setEvents(Array.isArray(events) ? events : []);
+      }
+
+      if (venuesRes.ok) {
+        const venuesData = await venuesRes.json();
+        const venues = venuesData.data?.venues || venuesData.data || venuesData;
+        setVenues(Array.isArray(venues) ? venues : []);
       }
 
       if (articlesRes.ok) {
         const articlesData = await articlesRes.json();
-        setArticles(articlesData);
+        const articles = articlesData.data || articlesData;
+        setArticles(Array.isArray(articles) ? articles : []);
       }
 
       if (analyticsRes.ok) {
@@ -142,19 +168,45 @@ const AdminDashboard: React.FC = () => {
   const handleCreateUser = async (e: React.FormEvent) => {
     e.preventDefault();
     
+    // Client-side validation
+    if (!userFormData.email.trim()) {
+      setError('Email is required');
+      return;
+    }
+    
+    if (!userFormData.password || userFormData.password.length < 6) {
+      setError('Password must be at least 6 characters long');
+      return;
+    }
+    
     try {
-      const response = await fetch('/api/admin/users', {
+      const token = localStorage.getItem('auth_token');
+      const headers: Record<string, string> = {
+        'Content-Type': 'application/json'
+      };
+      
+      if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+      }
+      
+      const response = await fetch('/api/v1/admin/users', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${localStorage.getItem('token')}`
-        },
+        headers,
         credentials: 'include',
         body: JSON.stringify(userFormData)
       });
 
       if (!response.ok) {
         const errorData = await response.json();
+        
+        if (errorData.details && Array.isArray(errorData.details)) {
+          // Handle validation errors
+          const errorMessages = errorData.details.map((detail: { field: string; message: string }) => 
+            `${detail.field}: ${detail.message}`
+          ).join('\n');
+          throw new Error(errorMessages);
+        }
+        
         throw new Error(errorData.error || 'Failed to create user');
       }
 
@@ -169,8 +221,10 @@ const AdminDashboard: React.FC = () => {
         role: 'USER',
         isEmailVerified: true
       });
+      setError(null); // Clear any previous errors
       
     } catch (err) {
+      console.error('User creation error:', err);
       setError(err instanceof Error ? err.message : 'Failed to create user');
     }
   };
@@ -181,9 +235,6 @@ const AdminDashboard: React.FC = () => {
     try {
       const response = await fetch(`/api/admin/users/${userId}`, {
         method: 'DELETE',
-        headers: {
-          'Authorization': `Bearer ${localStorage.getItem('token')}`
-        },
         credentials: 'include'
       });
 
@@ -202,11 +253,8 @@ const AdminDashboard: React.FC = () => {
     if (!confirm('Are you sure you want to delete this event?')) return;
     
     try {
-      const response = await fetch(`/api/events/${eventId}`, {
+      const response = await fetch(`/api/admin/events/${eventId}`, {
         method: 'DELETE',
-        headers: {
-          'Authorization': `Bearer ${localStorage.getItem('token')}`
-        },
         credentials: 'include'
       });
 
@@ -218,6 +266,26 @@ const AdminDashboard: React.FC = () => {
       
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to delete event');
+    }
+  };
+
+  const handleDeleteVenue = async (venueId: number) => {
+    if (!confirm('Are you sure you want to delete this venue?')) return;
+    
+    try {
+      const response = await fetch(`/api/admin/venues/${venueId}`, {
+        method: 'DELETE',
+        credentials: 'include'
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to delete venue');
+      }
+
+      await fetchDashboardData(); // Refresh data
+      
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to delete venue');
     }
   };
 
@@ -294,6 +362,7 @@ const AdminDashboard: React.FC = () => {
                 { key: 'overview', label: 'Overview', icon: BarChart3 },
                 { key: 'users', label: 'Users', icon: Users },
                 { key: 'events', label: 'Events', icon: Calendar },
+                { key: 'venues', label: 'Venues', icon: MapPin },
                 { key: 'articles', label: 'Articles', icon: FileText },
                 { key: 'analytics', label: 'Analytics', icon: Activity }
               ].map(({ key, label, icon: Icon }) => (
@@ -316,13 +385,14 @@ const AdminDashboard: React.FC = () => {
 
         {/* Overview Tab */}
         {activeTab === 'overview' && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+          <div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
             <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
               <div className="flex items-center">
                 <Users className="w-8 h-8 text-blue-600" />
                 <div className="ml-4">
                   <p className="text-sm font-medium text-gray-600">Total Users</p>
-                  <p className="text-2xl font-bold text-gray-900">{users.length}</p>
+                  <p className="text-2xl font-bold text-gray-900">{Array.isArray(users) ? users.length : 0}</p>
                 </div>
               </div>
             </div>
@@ -332,7 +402,17 @@ const AdminDashboard: React.FC = () => {
                 <Calendar className="w-8 h-8 text-green-600" />
                 <div className="ml-4">
                   <p className="text-sm font-medium text-gray-600">Total Events</p>
-                  <p className="text-2xl font-bold text-gray-900">{events.length}</p>
+                  <p className="text-2xl font-bold text-gray-900">{Array.isArray(events) ? events.length : 0}</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+              <div className="flex items-center">
+                <MapPin className="w-8 h-8 text-indigo-600" />
+                <div className="ml-4">
+                  <p className="text-sm font-medium text-gray-600">Total Venues</p>
+                  <p className="text-2xl font-bold text-gray-900">{Array.isArray(venues) ? venues.length : 0}</p>
                 </div>
               </div>
             </div>
@@ -342,9 +422,10 @@ const AdminDashboard: React.FC = () => {
                 <FileText className="w-8 h-8 text-purple-600" />
                 <div className="ml-4">
                   <p className="text-sm font-medium text-gray-600">Total Articles</p>
-                  <p className="text-2xl font-bold text-gray-900">{articles.length}</p>
+                  <p className="text-2xl font-bold text-gray-900">{Array.isArray(articles) ? articles.length : 0}</p>
                 </div>
               </div>
+            </div>
             </div>
 
             <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
@@ -353,7 +434,7 @@ const AdminDashboard: React.FC = () => {
                 <div className="ml-4">
                   <p className="text-sm font-medium text-gray-600">Active Sessions</p>
                   <p className="text-2xl font-bold text-gray-900">
-                    {users.filter(u => u.isEmailVerified).length}
+                    {Array.isArray(users) ? users.filter(u => u.isEmailVerified).length : 0}
                   </p>
                 </div>
               </div>
@@ -417,7 +498,10 @@ const AdminDashboard: React.FC = () => {
                         onChange={(e) => setUserFormData(prev => ({ ...prev, password: e.target.value }))}
                         className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                         required
+                        minLength={6}
+                        placeholder="Minimum 6 characters"
                       />
+                      <p className="text-xs text-gray-500 mt-1">Must be at least 6 characters long</p>
                     </div>
 
                     <div className="grid grid-cols-2 gap-4">
@@ -515,7 +599,7 @@ const AdminDashboard: React.FC = () => {
                     </tr>
                   </thead>
                   <tbody className="bg-white divide-y divide-gray-200">
-                    {users.map((user) => (
+                    {Array.isArray(users) && users.map((user) => (
                       <tr key={user.id} className="hover:bg-gray-50">
                         <td className="px-6 py-4 whitespace-nowrap">
                           <div>
@@ -581,7 +665,7 @@ const AdminDashboard: React.FC = () => {
             </div>
 
             <div className="grid gap-4">
-              {events.map((event) => (
+              {Array.isArray(events) && events.map((event) => (
                 <div key={event.id} className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
                   <div className="flex justify-between items-start">
                     <div className="flex-1">
@@ -639,6 +723,98 @@ const AdminDashboard: React.FC = () => {
           </div>
         )}
 
+        {/* Venues Tab */}
+        {activeTab === 'venues' && (
+          <div>
+            <div className="flex justify-between items-center mb-6">
+              <h2 className="text-xl font-semibold text-gray-900">Venue Management</h2>
+              <button
+                onClick={() => navigate('/venues/create')}
+                className="flex items-center bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors"
+              >
+                <Plus className="w-4 h-4 mr-2" />
+                Create Venue
+              </button>
+            </div>
+
+            <div className="grid gap-4">
+              {Array.isArray(venues) && venues.map((venue) => (
+                <div key={venue.id} className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                  <div className="flex justify-between items-start">
+                    <div className="flex-1">
+                      <h3 className="text-lg font-semibold text-gray-900 mb-2">{venue.name}</h3>
+                      
+                      <div className="flex flex-wrap gap-4 text-sm text-gray-500 mb-3">
+                        <div className="flex items-center">
+                          <MapPin className="w-4 h-4 mr-1" />
+                          {venue.address || 'No address'}
+                        </div>
+                        {venue.phone && (
+                          <div className="flex items-center">
+                            <span className="w-4 h-4 mr-1">📞</span>
+                            {venue.phone}
+                          </div>
+                        )}
+                        {venue.email && (
+                          <div className="flex items-center">
+                            <span className="w-4 h-4 mr-1">✉️</span>
+                            {venue.email}
+                          </div>
+                        )}
+                      </div>
+
+                      {venue.description && (
+                        <p className="text-sm text-gray-600 mb-3 line-clamp-2">{venue.description}</p>
+                      )}
+                    </div>
+
+                    <div className="flex items-center space-x-2 ml-4">
+                      <span className={`px-2 py-1 text-xs font-medium rounded-full ${
+                        venue.status === 'active' ? 'bg-green-100 text-green-800' :
+                        venue.status === 'pending' ? 'bg-yellow-100 text-yellow-800' :
+                        'bg-red-100 text-red-800'
+                      }`}>
+                        {venue.status}
+                      </span>
+                      
+                      <button
+                        onClick={() => navigate(`/venues/${venue.id}`)}
+                        className="p-2 text-gray-400 hover:text-blue-600 transition-colors"
+                        title="View Venue"
+                      >
+                        <Eye className="w-4 h-4" />
+                      </button>
+                      
+                      <button
+                        onClick={() => navigate(`/venues/${venue.id}/edit`)}
+                        className="p-2 text-gray-400 hover:text-green-600 transition-colors"
+                        title="Edit Venue"
+                      >
+                        <Edit className="w-4 h-4" />
+                      </button>
+                      
+                      <button
+                        onClick={() => handleDeleteVenue(venue.id)}
+                        className="p-2 text-gray-400 hover:text-red-600 transition-colors"
+                        title="Delete Venue"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+              
+              {Array.isArray(venues) && venues.length === 0 && (
+                <div className="text-center py-8">
+                  <MapPin className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+                  <p className="text-gray-500">No venues found. Create your first venue to get started.</p>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
         {/* Articles Tab */}
         {activeTab === 'articles' && (
           <div>
@@ -654,7 +830,7 @@ const AdminDashboard: React.FC = () => {
             </div>
 
             <div className="grid gap-4">
-              {articles.map((article) => (
+              {Array.isArray(articles) && articles.map((article) => (
                 <div key={article.id} className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
                   <div className="flex justify-between items-start">
                     <div className="flex-1">
@@ -703,18 +879,18 @@ const AdminDashboard: React.FC = () => {
           <div className="space-y-6">
             <h2 className="text-xl font-semibold text-gray-900">System Analytics</h2>
             
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm font-medium text-gray-600">User Growth</p>
-                    <p className="text-2xl font-bold text-gray-900">{users.length}</p>
+                    <p className="text-2xl font-bold text-gray-900">{Array.isArray(users) ? users.length : 0}</p>
                   </div>
                   <Users className="w-8 h-8 text-blue-600" />
                 </div>
                 <div className="mt-4">
                   <div className="text-sm text-gray-500">
-                    Verified: {users.filter(u => u.isEmailVerified).length} users
+                    Verified: {Array.isArray(users) ? users.filter(u => u.isEmailVerified).length : 0} users
                   </div>
                 </div>
               </div>
@@ -723,13 +899,28 @@ const AdminDashboard: React.FC = () => {
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm font-medium text-gray-600">Event Activity</p>
-                    <p className="text-2xl font-bold text-gray-900">{events.length}</p>
+                    <p className="text-2xl font-bold text-gray-900">{Array.isArray(events) ? events.length : 0}</p>
                   </div>
                   <Calendar className="w-8 h-8 text-green-600" />
                 </div>
                 <div className="mt-4">
                   <div className="text-sm text-gray-500">
-                    Published: {events.filter(e => e.status === 'published').length} events
+                    Published: {Array.isArray(events) ? events.filter(e => e.status === 'published').length : 0} events
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-sm font-medium text-gray-600">Venues</p>
+                    <p className="text-2xl font-bold text-gray-900">{Array.isArray(venues) ? venues.length : 0}</p>
+                  </div>
+                  <MapPin className="w-8 h-8 text-indigo-600" />
+                </div>
+                <div className="mt-4">
+                  <div className="text-sm text-gray-500">
+                    Active: {Array.isArray(venues) ? venues.filter(v => v.status === 'active').length : 0} venues
                   </div>
                 </div>
               </div>
@@ -738,13 +929,13 @@ const AdminDashboard: React.FC = () => {
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm font-medium text-gray-600">Content</p>
-                    <p className="text-2xl font-bold text-gray-900">{articles.length}</p>
+                    <p className="text-2xl font-bold text-gray-900">{Array.isArray(articles) ? articles.length : 0}</p>
                   </div>
                   <FileText className="w-8 h-8 text-purple-600" />
                 </div>
                 <div className="mt-4">
                   <div className="text-sm text-gray-500">
-                    Published: {articles.filter(a => a.status === 'published').length} articles
+                    Published: {Array.isArray(articles) ? articles.filter(a => a.status === 'published').length : 0} articles
                   </div>
                 </div>
               </div>
@@ -759,7 +950,7 @@ const AdminDashboard: React.FC = () => {
                     {['USER', 'VENUE_OWNER', 'WRITER', 'ADMIN'].map(role => (
                       <div key={role} className="flex justify-between">
                         <span className="text-sm text-gray-600">{role}</span>
-                        <span className="text-sm font-medium">{users.filter(u => u.role === role).length}</span>
+                        <span className="text-sm font-medium">{Array.isArray(users) ? users.filter(u => u.role === role).length : 0}</span>
                       </div>
                     ))}
                   </div>

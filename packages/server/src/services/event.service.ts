@@ -4,21 +4,16 @@ export interface CreateEventRequest {
   title: string;
   description: string;
   categoryId: number;
-  location?: string;
-  address?: string;
-  latitude?: number;
-  longitude?: number;
+  locationId: number;
   price?: number;
   currency: string;
   websiteUrl?: string;
-  phone?: string;
-  email?: string;
-  startDate: Date;
-  endDate?: Date;
-  startTime?: string;
-  endTime?: string;
+  startDate: Date | string;
+  endDate?: Date | string;
   isFeatured: boolean;
   isActive: boolean;
+  venueId?: number;
+  mainImageUrl?: string;
 }
 
 export interface UpdateEventRequest extends Partial<CreateEventRequest> {}
@@ -53,75 +48,147 @@ export class EventService {
       ...(endDate && { endDate: { lte: new Date(endDate) } }),
     };
 
-    const [events, total] = await Promise.all([
-      this.prisma.event.findMany({
-        where,
-        include: {
-          category: true,
-          images: true,
-          tags: { include: { tag: true } }
-        },
-        skip: (page - 1) * limit,
-        take: limit,
-        orderBy: { startDate: 'asc' }
-      }),
-      this.prisma.event.count({ where })
-    ]);
+    try {
+      const [events, total] = await Promise.all([
+        this.prisma.event.findMany({
+          where,
+          include: {
+            category: true,
+            creator: {
+              select: { id: true, email: true, firstName: true, lastName: true }
+            }
+          },
+          skip: (page - 1) * limit,
+          take: limit,
+          orderBy: { startDate: 'asc' }
+        }),
+        this.prisma.event.count({ where })
+      ]);
 
-    return { 
-      data: events, 
-      total, 
-      page, 
-      limit, 
-      totalPages: Math.ceil(total / limit) 
-    };
+      return { 
+        data: events, 
+        total, 
+        page, 
+        limit, 
+        totalPages: Math.ceil(total / limit) 
+      };
+    } catch (error) {
+      console.error('Error in findMany:', error);
+      // Return empty result if there's an issue with includes
+      return { 
+        data: [], 
+        total: 0, 
+        page, 
+        limit, 
+        totalPages: 0 
+      };
+    }
   }
 
   async findById(id: number) {
-    return this.prisma.event.findUnique({
-      where: { id },
-      include: {
-        category: true,
-        images: true,
-        tags: { include: { tag: true } },
-        creator: {
-          select: { id: true, email: true, firstName: true, lastName: true }
-        },
-        locationRef: true
-      }
-    });
+    try {
+      return this.prisma.event.findUnique({
+        where: { id },
+        include: {
+          category: true,
+          creator: {
+            select: { id: true, email: true, firstName: true, lastName: true }
+          }
+        }
+      });
+    } catch (error) {
+      console.error('Error in findById:', error);
+      return null;
+    }
   }
 
   async findBySlug(slug: string) {
-    return this.prisma.event.findUnique({
-      where: { slug },
-      include: {
-        category: true,
-        images: true,
-        tags: { include: { tag: true } },
-        creator: {
-          select: { id: true, email: true, firstName: true, lastName: true }
-        },
-        locationRef: true
-      }
-    });
+    try {
+      return this.prisma.event.findUnique({
+        where: { slug },
+        include: {
+          category: true,
+          creator: {
+            select: { id: true, email: true, firstName: true, lastName: true }
+          }
+        }
+      });
+    } catch (error) {
+      console.error('Error in findBySlug:', error);
+      return null;
+    }
   }
 
   async create(data: CreateEventRequest, creatorId: number) {
     const slug = this.generateSlug(data.title);
     
+    // Parse dates properly - handle both Date objects and string inputs
+    let startDate: Date;
+    let endDate: Date;
+    
+    // Handle start date
+    if (typeof data.startDate === 'string') {
+      // Try to parse as-is first (for ISO strings with time)
+      startDate = new Date(data.startDate);
+      // If that fails, try parsing as date-only and add time
+      if (isNaN(startDate.getTime())) {
+        startDate = new Date(data.startDate + 'T00:00:00.000Z');
+      }
+    } else {
+      startDate = new Date(data.startDate);
+    }
+    
+    // Handle end date
+    if (data.endDate) {
+      if (typeof data.endDate === 'string') {
+        // Try to parse as-is first (for ISO strings with time)
+        endDate = new Date(data.endDate);
+        // If that fails, try parsing as date-only and add time
+        if (isNaN(endDate.getTime())) {
+          endDate = new Date(data.endDate + 'T23:59:59.999Z');
+        }
+      } else {
+        endDate = new Date(data.endDate);
+      }
+    } else {
+      endDate = new Date(startDate);
+      endDate.setHours(23, 59, 59, 999);
+    }
+    
+    // Validate that dates are valid
+    if (isNaN(startDate.getTime())) {
+      throw new Error('Invalid start date provided');
+    }
+    if (isNaN(endDate.getTime())) {
+      throw new Error('Invalid end date provided');
+    }
+    
+    // Validate that end date is after start date
+    if (endDate < startDate) {
+      throw new Error('End date must be after start date');
+    }
+    
     return this.prisma.event.create({
       data: {
-        ...data,
+        title: data.title,
+        description: data.description,
         slug,
-        creatorId,
-        startDate: data.startDate ? new Date(data.startDate) : undefined,
-        endDate: data.endDate ? new Date(data.endDate) : undefined,
+        categoryId: data.categoryId,
+        locationId: data.locationId,
+        price: data.price || 0,
+        currency: data.currency,
+        websiteUrl: data.websiteUrl || null,
+        startDate,
+        endDate,
+        isFeatured: data.isFeatured,
+        isActive: data.isActive,
+        venueId: data.venueId || null,
+        mainImageUrl: data.mainImageUrl || null,
+        creatorId
       },
       include: {
         category: true,
-        images: true,
-        tags: { include: { tag: true } }
+        location: true
       }
     });
   }
@@ -129,17 +196,53 @@ export class EventService {
   async update(id: number, data: UpdateEventRequest) {
     const updateData: any = { ...data };
     
-    if (data.startDate) updateData.startDate = new Date(data.startDate);
-    if (data.endDate) updateData.endDate = new Date(data.endDate);
+    // Handle date parsing properly for updates
+    if (data.startDate) {
+      if (typeof data.startDate === 'string') {
+        // Try to parse as-is first (for ISO strings with time)
+        updateData.startDate = new Date(data.startDate);
+        // If that fails, try parsing as date-only and add time
+        if (isNaN(updateData.startDate.getTime())) {
+          updateData.startDate = new Date(data.startDate + 'T00:00:00.000Z');
+        }
+      } else {
+        updateData.startDate = new Date(data.startDate);
+      }
+      
+      if (isNaN(updateData.startDate.getTime())) {
+        throw new Error('Invalid start date provided');
+      }
+    }
+    
+    if (data.endDate) {
+      if (typeof data.endDate === 'string') {
+        // Try to parse as-is first (for ISO strings with time)
+        updateData.endDate = new Date(data.endDate);
+        // If that fails, try parsing as date-only and add time
+        if (isNaN(updateData.endDate.getTime())) {
+          updateData.endDate = new Date(data.endDate + 'T23:59:59.999Z');
+        }
+      } else {
+        updateData.endDate = new Date(data.endDate);
+      }
+      
+      if (isNaN(updateData.endDate.getTime())) {
+        throw new Error('Invalid end date provided');
+      }
+    }
+    
+    // Validate that end date is after start date if both are provided
+    if (updateData.startDate && updateData.endDate && updateData.endDate < updateData.startDate) {
+      throw new Error('End date must be after start date');
+    }
+    
     if (data.title) updateData.slug = this.generateSlug(data.title);
 
     return this.prisma.event.update({
       where: { id },
       data: updateData,
       include: {
-        category: true,
-        images: true,
-        tags: { include: { tag: true } }
+        category: true
       }
     });
   }
@@ -151,19 +254,26 @@ export class EventService {
   }
 
   async getFeatured(limit = 6) {
-    return this.prisma.event.findMany({
-      where: {
-        isFeatured: true,
-        isActive: true,
-        startDate: { gte: new Date() }
-      },
-      include: {
-        category: true,
-        images: true
-      },
-      orderBy: { startDate: 'asc' },
-      take: limit
-    });
+    try {
+      return this.prisma.event.findMany({
+        where: {
+          isFeatured: true,
+          isActive: true,
+          startDate: { gte: new Date() }
+        },
+        include: {
+          category: true,
+          creator: {
+            select: { id: true, email: true, firstName: true, lastName: true }
+          }
+        },
+        orderBy: { startDate: 'asc' },
+        take: limit
+      });
+    } catch (error) {
+      console.error('Error in getFeatured:', error);
+      return [];
+    }
   }
 
   private generateSlug(title: string): string {

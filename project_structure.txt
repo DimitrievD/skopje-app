@@ -2,6 +2,7 @@ Project Structure:
 ==================
 ├── .env
 ├── .gitignore
+├── admin-test.ps1
 ├── config
 │   ├── cloudflare-config-template.yml
 │   ├── README.md
@@ -39,6 +40,7 @@ Project Structure:
 │   └── TESTING_SUMMARY.md
 ├── IMPLEMENTATION_COMPLETE.md
 ├── IMPLEMENTATION_GUIDE.md
+├── IMPLEMENTATION_SUMMARY.md
 ├── list-files.js
 ├── login-newuser.json
 ├── login-username.json
@@ -95,6 +97,9 @@ Project Structure:
 │   │   │   │   └── YourSkopjeNewLogo.png
 │   │   │   ├── AuthContext.tsx
 │   │   │   ├── components
+│   │   │   │   ├── AdminStatsWidget
+│   │   │   │   │   ├── AdminStatsWidget.module.css
+│   │   │   │   │   └── AdminStatsWidget.tsx
 │   │   │   │   ├── AnimatedButton
 │   │   │   │   │   └── AnimatedButton.tsx
 │   │   │   │   ├── auth
@@ -135,6 +140,8 @@ Project Structure:
 │   │   │   │   ├── CookieConsent
 │   │   │   │   │   ├── CookieConsent.module.css
 │   │   │   │   │   └── CookieConsent.tsx
+│   │   │   │   ├── CurrencyDisplay
+│   │   │   │   │   └── CurrencyDisplay.tsx
 │   │   │   │   ├── ErrorMessage.tsx
 │   │   │   │   ├── EventCard.tsx
 │   │   │   │   ├── EventCardEnhanced.tsx
@@ -177,6 +184,9 @@ Project Structure:
 │   │   │   │   │   ├── LoadingSpinner.module.css
 │   │   │   │   │   └── LoadingSpinner.tsx
 │   │   │   │   ├── LoadingSpinner.tsx
+│   │   │   │   ├── LocationPicker
+│   │   │   │   │   ├── LocationPicker.css
+│   │   │   │   │   └── LocationPicker.tsx
 │   │   │   │   ├── Map
 │   │   │   │   │   ├── index.ts
 │   │   │   │   │   ├── InteractiveMap.tsx
@@ -188,6 +198,12 @@ Project Structure:
 │   │   │   │   ├── MapComponent.css
 │   │   │   │   ├── MapComponent.d.ts
 │   │   │   │   ├── MapComponent.jsx
+│   │   │   │   ├── MarkdownEditor
+│   │   │   │   │   ├── MarkdownEditor.css
+│   │   │   │   │   └── MarkdownEditor.tsx
+│   │   │   │   ├── MarkdownRenderer
+│   │   │   │   │   ├── MarkdownRenderer.css
+│   │   │   │   │   └── MarkdownRenderer.tsx
 │   │   │   │   ├── NewHomepage.css
 │   │   │   │   ├── notifications
 │   │   │   │   │   └── NotificationSystem.tsx
@@ -198,6 +214,9 @@ Project Structure:
 │   │   │   │   │   ├── Pagination.module.css
 │   │   │   │   │   └── Pagination.tsx
 │   │   │   │   ├── ProtectedRoute.tsx
+│   │   │   │   ├── RoleBasedNavigation
+│   │   │   │   │   ├── RoleBasedNavigation.module.css
+│   │   │   │   │   └── RoleBasedNavigation.tsx
 │   │   │   │   ├── RoleGuard.tsx
 │   │   │   │   ├── SearchBar
 │   │   │   │   │   ├── SearchBar.module.css
@@ -231,6 +250,9 @@ Project Structure:
 │   │   │   │   │   ├── HeroSection.tsx
 │   │   │   │   │   ├── Loading.tsx
 │   │   │   │   │   └── Sidebar.tsx
+│   │   │   │   ├── UserMenu
+│   │   │   │   │   ├── UserMenu.module.css
+│   │   │   │   │   └── UserMenu.tsx
 │   │   │   │   ├── VenueRatings.tsx
 │   │   │   │   └── __tests__
 │   │   │   │       ├── ApiIntegration.test.tsx
@@ -385,7 +407,9 @@ Project Structure:
 │   │   │   │   ├── dashboards
 │   │   │   │   │   ├── AdminDashboard.tsx
 │   │   │   │   │   ├── CreateArticlePage.tsx
+│   │   │   │   │   ├── CreateVenuePage.tsx
 │   │   │   │   │   └── MyVenuePage.tsx
+│   │   │   │   ├── DebugAuthPage.tsx
 │   │   │   │   ├── DebugPage.tsx
 │   │   │   │   ├── EmailVerificationPage.tsx
 │   │   │   │   ├── EventDetailPage.tsx
@@ -414,6 +438,7 @@ Project Structure:
 │   │   │   │   ├── MapDemo.css
 │   │   │   │   ├── MapDemo.jsx
 │   │   │   │   ├── MapDemo.tsx
+│   │   │   │   ├── MapPage.tsx
 │   │   │   │   ├── MinimalNewHomePage.tsx
 │   │   │   │   ├── MyEventsPage
 │   │   │   │   │   ├── MyEventsPage.module.css
@@ -426,6 +451,9 @@ Project Structure:
 │   │   │   │   ├── PrivacyPage
 │   │   │   │   │   ├── PrivacyPage.module.css
 │   │   │   │   │   └── PrivacyPage.tsx
+│   │   │   │   ├── ProfilePage
+│   │   │   │   │   ├── ProfilePage.css
+│   │   │   │   │   └── ProfilePage.tsx
 │   │   │   │   ├── RegisterPage.module.css
 │   │   │   │   ├── RegisterPage.tsx
 │   │   │   │   ├── RegisterPageNew.tsx
@@ -442,6 +470,10 @@ Project Structure:
 │   │   │   │   ├── TourismPage
 │   │   │   │   │   └── TourismPage.tsx
 │   │   │   │   ├── UnauthorizedPage.tsx
+│   │   │   │   ├── UnifiedMapPage.tsx
+│   │   │   │   ├── UserManagement
+│   │   │   │   │   ├── UserManagement.css
+│   │   │   │   │   └── UserManagement.tsx
 │   │   │   │   └── VenueRatingsDemoPage.tsx
 │   │   │   ├── react-app-env.d.ts
 │   │   │   ├── reportWebVitals.ts
@@ -449,6 +481,7 @@ Project Structure:
 │   │   │   ├── services
 │   │   │   │   ├── api.ts
 │   │   │   │   ├── apiService.ts
+│   │   │   │   ├── currencyService.ts
 │   │   │   │   ├── homepageApi.ts
 │   │   │   │   ├── mockApiService.ts
 │   │   │   │   ├── seeAndDoApi.ts
@@ -483,11 +516,18 @@ Project Structure:
 │   ├── server
 │   │   ├── .env
 │   │   ├── .env.example
+│   │   ├── add-sample-locations.js
+│   │   ├── ADMIN_IMPLEMENTATION_COMPLETE.md
+│   │   ├── check-db.js
+│   │   ├── create-admin-token.ts
 │   │   ├── data
+│   │   │   └── app.db
+│   │   ├── debug-auth.js
+│   │   ├── IMPLEMENTATION_COMPLETE_ARTICLES.md
+│   │   ├── jest.config.js
 │   │   ├── package.json
 │   │   ├── prisma
 │   │   │   ├── dev.db
-│   │   │   ├── dev.db-journal
 │   │   │   ├── migrations
 │   │   │   │   ├── 20250630110029_initial_unified_schema
 │   │   │   │   │   └── migration.sql
@@ -499,18 +539,41 @@ Project Structure:
 │   │   │   ├── api
 │   │   │   │   └── v1
 │   │   │   │       ├── admin
+│   │   │   │       │   ├── analytics.routes.ts
+│   │   │   │       │   ├── categories.routes.ts
+│   │   │   │       │   ├── events.routes.ts
 │   │   │   │       │   ├── index.ts
-│   │   │   │       │   └── users.routes.ts
+│   │   │   │       │   ├── locations.routes.ts
+│   │   │   │       │   ├── users.routes.ts
+│   │   │   │       │   └── venues.routes.ts
+│   │   │   │       ├── articles
+│   │   │   │       │   ├── articles.controller.ts
+│   │   │   │       │   └── articles.routes.ts
 │   │   │   │       ├── auth
 │   │   │   │       │   ├── auth.routes.ts
 │   │   │   │       │   └── index.ts
 │   │   │   │       ├── categories
 │   │   │   │       │   ├── categories.controller.ts
 │   │   │   │       │   └── categories.routes.ts
+│   │   │   │       ├── DIRECTORY_STRUCTURE.md
 │   │   │   │       ├── events
 │   │   │   │       │   ├── events.controller.ts
 │   │   │   │       │   └── events.routes.ts
-│   │   │   │       └── index.ts
+│   │   │   │       ├── index.ts
+│   │   │   │       ├── shared
+│   │   │   │       │   └── middleware
+│   │   │   │       │       ├── auth.ts
+│   │   │   │       │       ├── index.ts
+│   │   │   │       │       ├── rate-limit.ts
+│   │   │   │       │       ├── rbac.ts
+│   │   │   │       │       └── validation.ts
+│   │   │   │       └── venues
+│   │   │   │           ├── venues.controller.ts
+│   │   │   │           ├── venues.routes.ts
+│   │   │   │           ├── venues.service.ts
+│   │   │   │           ├── venues.types.ts
+│   │   │   │           └── venues.validators.ts
+│   │   │   ├── app.ts
 │   │   │   ├── config
 │   │   │   │   ├── database.ts
 │   │   │   │   ├── index.ts
@@ -522,20 +585,34 @@ Project Structure:
 │   │   │   │   ├── authController.ts
 │   │   │   │   ├── eventController.ts
 │   │   │   │   ├── homePageController.ts
+│   │   │   │   ├── locationController.ts
 │   │   │   │   └── trackingController.ts
 │   │   │   ├── database
+│   │   │   │   ├── prisma-setup.ts
 │   │   │   │   └── see-and-do-schema.sql
+│   │   │   ├── docs
+│   │   │   │   └── CRITICAL_TEST_CASES.md
+│   │   │   ├── examples
+│   │   │   │   └── rbac-usage-examples.ts
 │   │   │   ├── middleware
 │   │   │   │   ├── auth.middleware.ts
 │   │   │   │   ├── error.middleware.ts
 │   │   │   │   ├── logger.middleware.ts
+│   │   │   │   ├── rbac.ts
+│   │   │   │   ├── soft-delete.ts
 │   │   │   │   └── validation.middleware.ts
 │   │   │   ├── middleware.ts
 │   │   │   ├── prisma
-│   │   │   │   └── seed.ts
+│   │   │   │   ├── seed-articles.ts
+│   │   │   │   ├── seed-new.ts
+│   │   │   │   ├── seed.ts
+│   │   │   │   └── simple-seed.ts
 │   │   │   ├── routes
 │   │   │   │   ├── authRoutes.ts
+│   │   │   │   ├── currencyRoutes.ts
 │   │   │   │   ├── index.ts
+│   │   │   │   ├── locationRoutes.ts
+│   │   │   │   ├── trackingRoutes.ts
 │   │   │   │   ├── venueRatings.ts
 │   │   │   │   └── venues.ts
 │   │   │   ├── scripts
@@ -550,8 +627,10 @@ Project Structure:
 │   │   │   │   ├── fix-database-tables.ts
 │   │   │   │   ├── fix-events-schema.ts
 │   │   │   │   ├── migrations
+│   │   │   │   │   ├── add-tracking-tables.ts
 │   │   │   │   │   └── add-username-column.ts
 │   │   │   │   ├── runner.ts
+│   │   │   │   ├── seedDummyData.ts
 │   │   │   │   ├── seedVenues.ts
 │   │   │   │   ├── setup
 │   │   │   │   │   ├── create-test-users.ts
@@ -562,6 +641,9 @@ Project Structure:
 │   │   │   │       └── test-credentials.ts
 │   │   │   ├── server.ts
 │   │   │   ├── services
+│   │   │   │   ├── article.service.new.ts.bak
+│   │   │   │   ├── article.service.placeholder.ts
+│   │   │   │   ├── article.service.ts
 │   │   │   │   ├── articleService.ts
 │   │   │   │   ├── authService.ts
 │   │   │   │   ├── authService_new.ts
@@ -574,13 +656,21 @@ Project Structure:
 │   │   │   │   ├── locationService.ts
 │   │   │   │   ├── oauthService.ts
 │   │   │   │   ├── sampleDataService.ts
-│   │   │   │   └── trackingService.ts
+│   │   │   │   ├── trackingService.ts
+│   │   │   │   ├── venue-service-corrected.ts.bak
+│   │   │   │   └── venue-service-example.ts.bak
 │   │   │   ├── types
 │   │   │   │   └── index.ts
 │   │   │   ├── utils
+│   │   │   │   ├── currencyConverter.ts
 │   │   │   │   ├── logger.ts
 │   │   │   │   └── portManager.ts
 │   │   │   └── validators.ts
+│   │   ├── test-admin-endpoints.ts
+│   │   ├── test-auth-format.js
+│   │   ├── tests
+│   │   │   ├── admin.test.ts
+│   │   │   └── setup.ts
 │   │   └── tsconfig.json
 │   └── shared
 │       ├── package.json
@@ -622,7 +712,14 @@ Project Structure:
 │       ├── test-auth.bat
 │       └── test-auth.sh
 ├── setup_database.bat
+├── test-admin-complete.ps1
+├── test-admin-session.ps1
 ├── test-admin.ps1
+├── test-auth.js
 ├── test-date-parsing.js
+├── test-event-complete.js
+├── test-event-validation.js
+├── test-users.js
+├── test-validation-fixes.js
 ├── tsconfig.json
 └── turbo.json

@@ -271,4 +271,57 @@ export class EventController {
             });
         }
     }
+
+    async getMyEvents(req: any, res: Response): Promise<void> {
+        try {
+            const userId = req.user?.id;
+            if (!userId) {
+                res.status(401).json({ error: 'User not authenticated' });
+                return;
+            }
+
+            const { prisma } = await import('../config/prisma');
+            
+            // Get events created by the user or associated with their venue
+            const events = await prisma.event.findMany({
+                where: {
+                    OR: [
+                        { creatorId: userId },
+                        {
+                            venue: {
+                                ownerId: userId
+                            }
+                        }
+                    ],
+                    isActive: true
+                },
+                include: {
+                    venue: {
+                        select: {
+                            id: true,
+                            name: true,
+                            location: {
+                                select: {
+                                    id: true,
+                                    name: true,
+                                    address: true,
+                                    latitude: true,
+                                    longitude: true
+                                }
+                            }
+                        }
+                    }
+                },
+                orderBy: { startDate: 'asc' }
+            });
+
+            res.json(events);
+        } catch (error) {
+            console.error('Error fetching user events:', error);
+            res.status(500).json({ 
+                error: 'Failed to fetch events',
+                details: error instanceof Error ? error.message : 'Unknown error'
+            });
+        }
+    }
 }

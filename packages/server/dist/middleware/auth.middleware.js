@@ -12,13 +12,18 @@ const prisma_1 = __importDefault(require("../config/prisma"));
  */
 const authenticate = async (req, res, next) => {
     try {
+        let token;
+        // First try to get token from Authorization header
         const authHeader = req.headers.authorization;
-        if (!authHeader || !authHeader.startsWith('Bearer ')) {
-            return res.status(401).json({ error: 'No token provided' });
+        if (authHeader && authHeader.startsWith('Bearer ')) {
+            token = authHeader.substring(7); // Remove 'Bearer ' prefix
         }
-        const token = authHeader.substring(7); // Remove 'Bearer ' prefix
+        // If no Authorization header, try to get token from cookies
+        if (!token && req.cookies && req.cookies.token) {
+            token = req.cookies.token;
+        }
         if (!token) {
-            return res.status(401).json({ error: 'No token provided' });
+            return res.status(401).json({ message: 'Access denied. No token provided.' });
         }
         // Verify JWT token
         const decoded = jsonwebtoken_1.default.verify(token, config_1.config.jwtSecret);

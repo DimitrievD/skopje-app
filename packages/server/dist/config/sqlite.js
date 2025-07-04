@@ -101,6 +101,20 @@ function initializeTables() {
       ip_address TEXT
     );
 
+    -- Locations table for storing venues and places
+    CREATE TABLE IF NOT EXISTS locations (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      name TEXT NOT NULL,
+      address TEXT,
+      latitude REAL NOT NULL,
+      longitude REAL NOT NULL,
+      description TEXT,
+      category TEXT DEFAULT 'venue',
+      is_permanent BOOLEAN DEFAULT true,
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    );
+
     -- Events table with comprehensive schema (only create if doesn't exist)
     CREATE TABLE IF NOT EXISTS events (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
