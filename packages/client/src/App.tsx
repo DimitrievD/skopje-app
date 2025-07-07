@@ -110,9 +110,9 @@ function App() {
                         <Route path="/articles/:slug" element={<ArticlePage />} />
                         
                         <Route path="/test-api" element={<TestApiPage />} />
-                        <Route path="/map" element={<UnifiedMapPage />} />
+                        <Route path="/map" element={<MapPage />} />
                         <Route path="/map-demo" element={<MapDemo />} />
-                        <Route path="/map-old" element={<MapPage />} />
+                        <Route path="/map-old" element={<UnifiedMapPage />} />
                         <Route path="/venue-ratings-demo" element={<VenueRatingsDemoPage />} />
                         <Route path="/about" element={<AboutPage />} />
                         <Route path="/contact" element={<ContactPage />} />

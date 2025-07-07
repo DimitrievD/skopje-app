@@ -1,8 +1,9 @@
 import React, { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import LeafletMap from './LeafletMap';
-import { useLocations } from '../../hooks/useLocations';
-import LoadingSpinner from '../LoadingSpinner/LoadingSpinner';
+// Update the import path below if your useLocations hook is in a different location
+import { useLocations } from './src/hooks/useLocations';
+import LoadingSpinner from '../../LoadingSpinner/LoadingSpinner';
 import styles from './Map.module.css';
 
 interface LocationWithEvents {

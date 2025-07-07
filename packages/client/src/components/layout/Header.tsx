@@ -10,7 +10,7 @@ const Header: React.FC = () => {
   const { user, loading } = useAuth();
   
   const navigation = [
-    { name: 'Home', href: '/' },    { name: 'Calendar', href: '/calendar' },
+    { name: 'Home', href: '/' },    { name: 'Calendar', href: '/calendar-new' },
     { name: 'Map', href: '/map' },
     { name: 'See & Do', href: '/see-and-do' },
     { name: 'Events', href: '/events' },

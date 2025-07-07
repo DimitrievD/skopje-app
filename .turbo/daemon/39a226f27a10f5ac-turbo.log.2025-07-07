@@ -1,3 +1,141 @@
 2025-07-07T11:57:48.476511Z  WARN daemon_server: turborepo_lib::commands::daemon: daemon already running
 2025-07-07T11:57:48.548360Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf(".turbo"), AnchoredSystemPathBuf(".turbo\\daemon"), AnchoredSystemPathBuf(".turbo\\cookies\\.turbo-cookie"), AnchoredSystemPathBuf(".turbo\\cookies"), AnchoredSystemPathBuf(".turbo\\cookies\\1.cookie")}
 2025-07-07T11:57:48.548581Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Root, path: AnchoredSystemPathBuf("") }}))
+2025-07-07T11:57:48.952929Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf(".turbo\\daemon\\39a226f27a10f5ac-turbo.log.2025-07-07")}
+2025-07-07T11:57:48.952944Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Root, path: AnchoredSystemPathBuf("") }}))
+2025-07-07T11:57:49.450134Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf(".turbo\\cookies")}
+2025-07-07T11:57:49.450154Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Root, path: AnchoredSystemPathBuf("") }}))
+2025-07-07T11:57:50.138612Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\vite.config.ts.timestamp-1751889470119-02e5c1f39a0ca.mjs")}
+2025-07-07T11:57:50.138638Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T11:57:50.241345Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client")}
+2025-07-07T11:57:50.241401Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T11:59:29.337920Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\App.tsx")}
+2025-07-07T11:59:29.337935Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T11:59:29.439117Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\App.tsx")}
+2025-07-07T11:59:29.439134Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T11:59:30.947828Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\App.tsx")}
+2025-07-07T11:59:30.947851Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:00:01.342036Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\components\\Header\\Header.tsx")}
+2025-07-07T12:00:01.342054Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:00:28.247936Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\pages\\CalendarPage\\CalendarPageNew.tsx")}
+2025-07-07T12:00:28.247959Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:00:29.846640Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\pages\\CalendarPage\\CalendarPage.tsx")}
+2025-07-07T12:00:29.846660Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:00:42.340124Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\pages\\CalendarPage\\CalendarPage.tsx")}
+2025-07-07T12:00:42.340144Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:00:45.843424Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\pages\\CalendarPage\\CalendarPageNew.tsx")}
+2025-07-07T12:00:45.843444Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:00:46.044844Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\pages\\CalendarPage\\CalendarPageNew.tsx")}
+2025-07-07T12:00:46.044862Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:00:48.848317Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\pages\\CalendarPage\\CalendarPage.tsx")}
+2025-07-07T12:00:48.848333Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:03:06.942562Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf(".turbo\\daemon\\39a226f27a10f5ac-turbo.log.2025-07-07")}
+2025-07-07T12:03:06.942582Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Root, path: AnchoredSystemPathBuf("") }}))
+2025-07-07T12:04:53.453290Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\MapComponent.jsx")}
+2025-07-07T12:04:53.453317Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:05:05.449584Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\MapComponent.jsx")}
+2025-07-07T12:05:05.449606Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:05:14.649340Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\MapComponent.jsx")}
+2025-07-07T12:05:14.649360Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:05:26.651579Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\MapComponent.jsx")}
+2025-07-07T12:05:26.651598Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:05:36.445594Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\MapComponent.jsx")}
+2025-07-07T12:05:36.445614Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:05:43.738852Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\MapComponent.jsx")}
+2025-07-07T12:05:43.738871Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:05:51.646315Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\MapComponent.jsx")}
+2025-07-07T12:05:51.646336Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:06:00.150955Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\MapComponent.jsx")}
+2025-07-07T12:06:00.150980Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:06:30.141764Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\MapComponent.jsx")}
+2025-07-07T12:06:30.141784Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:06:56.539543Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\MapComponent.css")}
+2025-07-07T12:06:56.539562Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:07:48.544298Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\MapComponent.jsx")}
+2025-07-07T12:07:48.544322Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:07:48.643366Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\MapComponent.css"), AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\MapComponent.jsx")}
+2025-07-07T12:07:48.643392Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:14:05.754433Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf(".turbo\\daemon\\39a226f27a10f5ac-turbo.log.2025-07-07")}
+2025-07-07T12:14:05.754491Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Root, path: AnchoredSystemPathBuf("") }}))
+2025-07-07T12:14:06.250123Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf(".turbo\\daemon\\39a226f27a10f5ac-turbo.log.2025-07-07")}
+2025-07-07T12:14:06.250142Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Root, path: AnchoredSystemPathBuf("") }}))
+2025-07-07T12:14:07.145018Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf(".turbo\\daemon\\39a226f27a10f5ac-turbo.log.2025-07-07")}
+2025-07-07T12:14:07.145036Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Root, path: AnchoredSystemPathBuf("") }}))
+2025-07-07T12:14:10.446778Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf(".turbo\\daemon\\39a226f27a10f5ac-turbo.log.2025-07-07")}
+2025-07-07T12:14:10.446797Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Root, path: AnchoredSystemPathBuf("") }}))
+2025-07-07T12:14:30.442835Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\Map\\InteractiveMap.tsx")}
+2025-07-07T12:14:30.442853Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:15:04.940750Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\Map\\InteractiveMap.tsx")}
+2025-07-07T12:15:04.940764Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:15:05.051545Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\Map\\InteractiveMap.tsx")}
+2025-07-07T12:15:05.051559Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:15:26.649423Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\Map\\InteractiveMap.tsx")}
+2025-07-07T12:15:26.649443Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:15:28.452752Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\Map\\InteractiveMap.tsx")}
+2025-07-07T12:15:28.452767Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:16:55.442408Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\Map\\InteractiveMap.tsx")}
+2025-07-07T12:16:55.442428Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:17:00.040432Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\Map\\InteractiveMap.tsx")}
+2025-07-07T12:17:00.040456Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:17:04.340599Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\Map\\InteractiveMap.tsx")}
+2025-07-07T12:17:04.340620Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:17:07.444836Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\Map\\InteractiveMap.tsx")}
+2025-07-07T12:17:07.444926Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:17:10.941365Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\Map\\InteractiveMap.tsx")}
+2025-07-07T12:17:10.941392Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:17:31.748485Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\Map\\InteractiveMap.tsx")}
+2025-07-07T12:17:31.748504Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:17:46.846845Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\Map\\InteractiveMap.tsx")}
+2025-07-07T12:17:46.846862Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:18:08.842541Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\Map\\InteractiveMap.tsx")}
+2025-07-07T12:18:08.842557Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:18:08.942948Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\Map\\InteractiveMap.tsx")}
+2025-07-07T12:18:08.942970Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:18:51.651884Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\Map\\InteractiveMap.tsx")}
+2025-07-07T12:18:51.651915Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:18:53.748405Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\Map\\InteractiveMap.tsx")}
+2025-07-07T12:18:53.748429Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:18:59.250586Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\Map\\InteractiveMap.tsx")}
+2025-07-07T12:18:59.250605Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:19:00.543715Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\Map\\InteractiveMap.tsx")}
+2025-07-07T12:19:00.543733Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:20:02.944925Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\pages\\UnifiedMapPage.tsx")}
+2025-07-07T12:20:02.944957Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:20:04.344128Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\pages\\UnifiedMapPage.tsx")}
+2025-07-07T12:20:04.344161Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:20:54.140691Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\MapComponent.jsx")}
+2025-07-07T12:20:54.140712Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:20:55.244400Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\MapComponent.jsx")}
+2025-07-07T12:20:55.244423Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:20:55.339037Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\MapComponent.jsx")}
+2025-07-07T12:20:55.339060Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:21:36.444930Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\MapComponent.jsx"), AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\MapComponent.tsx"), AnchoredSystemPathBuf("packages\\client\\src\\components\\maps")}
+2025-07-07T12:21:36.444949Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:21:43.648079Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\MapComponent.jsx"), AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\MapComponent.tsx"), AnchoredSystemPathBuf("packages\\client\\src\\components\\maps")}
+2025-07-07T12:21:43.648108Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:22:41.849662Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\MapComponent.d.ts")}
+2025-07-07T12:22:41.849686Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:22:42.050384Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\MapComponent.d.ts")}
+2025-07-07T12:22:42.050407Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:22:54.150781Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\MapComponent.css")}
+2025-07-07T12:22:54.150798Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:23:22.039184Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\MapComponent.css")}
+2025-07-07T12:23:22.039203Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:28:00.644426Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("package.json")}
+2025-07-07T12:28:00.644447Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(All)
+2025-07-07T12:28:00.751403Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("package-lock.json")}
+2025-07-07T12:28:00.751421Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Root, path: AnchoredSystemPathBuf("") }}))
+2025-07-07T12:28:32.440095Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\Map\\ClusteredLeafletMap.jsx"), AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\Map")}
+2025-07-07T12:28:32.440115Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:28:44.352137Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\Map\\ClusteredLeafletMap.jsx")}
+2025-07-07T12:28:44.352153Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:28:52.740891Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\Map"), AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\Map\\ClusteredLeafletMap.css")}
+2025-07-07T12:28:52.740906Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:28:58.442236Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\components\\maps\\Map\\ClusteredLeafletMap.css")}
+2025-07-07T12:28:58.442250Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:29:15.649794Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\pages\\UnifiedMapPage.tsx")}
+2025-07-07T12:29:15.649823Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:29:28.846314Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("packages\\client\\src\\pages\\UnifiedMapPage.tsx")}
+2025-07-07T12:29:28.846333Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yourskopje/client"), path: AnchoredSystemPathBuf("packages\\client") }}))
+2025-07-07T12:33:13.352386Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf(".turbo\\daemon\\39a226f27a10f5ac-turbo.log.2025-07-07")}
+2025-07-07T12:33:13.352402Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Root, path: AnchoredSystemPathBuf("") }}))

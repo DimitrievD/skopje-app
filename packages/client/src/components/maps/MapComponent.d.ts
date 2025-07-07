@@ -1,8 +1,8 @@
 // MapComponent.d.ts
-import React from 'react';
+import L from 'leaflet';
 
-interface MapEvent {
-  id: number;
+export interface MapEvent {
+  id: number | string;
   lat: number;
   lng: number;
   title: string;
@@ -10,16 +10,11 @@ interface MapEvent {
   category: string;
 }
 
-interface MapComponentProps {
+export interface MapComponentProps {
   events?: MapEvent[];
   center?: [number, number];
   zoom?: number;
   height?: string;
-  onMarkerClick?: (event: any, marker: any) => void;
-  onClusterClick?: (event: any, cluster: any) => void;
+  onMarkerClick?: (event: MapEvent, markerEvent: L.LeafletMouseEvent) => void;
+  onClusterClick?: (clusterEvent: L.LeafletMouseEvent, cluster: L.MarkerCluster, markers: L.Marker[]) => void;
 }
-
-declare const MapComponent: React.FC<MapComponentProps>;
-
-export { MapEvent, MapComponentProps };
-export default MapComponent;

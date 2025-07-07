@@ -41,39 +41,51 @@ const MapComponent = ({
   useEffect(() => {
     onClusterClickHandlerRef.current = onClusterClick;
   }, [onClusterClick]);
-
-  // Sample event data for demonstration
-  const sampleEvents = [
-    { id: 1, lat: 41.9973, lng: 21.4280, title: 'Macedonia Square', description: 'Central square of Skopje', category: 'landmark' },
-    { id: 2, lat: 42.0024, lng: 21.4361, title: 'Kale Fortress', description: 'Historic fortress overlooking the city', category: 'historic' },
-    { id: 3, lat: 41.9956, lng: 21.4314, title: 'Stone Bridge', description: 'Iconic Ottoman bridge', category: 'landmark' },
-    { id: 4, lat: 41.9967, lng: 21.4247, title: 'Old Bazaar', description: 'Traditional marketplace', category: 'shopping' },
-    { id: 5, lat: 42.0045, lng: 21.4123, title: 'Millennium Cross', description: 'Large cross on Vodno Mountain', category: 'religious' },
-    { id: 6, lat: 41.9923, lng: 21.4567, title: 'City Mall', description: 'Modern shopping center', category: 'shopping' },
-    { id: 7, lat: 42.0156, lng: 21.3987, title: 'Matka Canyon', description: 'Beautiful natural canyon', category: 'nature' },
-    { id: 8, lat: 41.9889, lng: 21.4445, title: 'National Theater', description: 'Main theater venue', category: 'culture' },
-    { id: 9, lat: 42.0034, lng: 21.4198, title: 'Archaeological Museum', description: 'Museum of Macedonian history', category: 'culture' },
-    { id: 10, lat: 41.9945, lng: 21.4356, title: 'Mother Teresa House', description: 'Memorial house of Mother Teresa', category: 'historic' }
-  ];
-
-  const dataToUse = events.length > 0 ? events : sampleEvents;
-  // Custom cluster icon creation function
+  // Custom cluster icon creation function with improved styling
   const createClusterIcon = (cluster) => {
     const count = cluster.getChildCount();
     let className = 'marker-cluster-small';
+    let size = 40;
+    let fontSize = '12px';
 
     if (count < 10) {
       className = 'marker-cluster-small';
+      size = 40;
+      fontSize = '12px';
     } else if (count < 100) {
       className = 'marker-cluster-medium';
+      size = 50;
+      fontSize = '14px';
     } else {
       className = 'marker-cluster-large';
+      size = 60;
+      fontSize = '16px';
     }
 
     return new L.DivIcon({
-      html: `<div><span>${count}</span></div>`,
+      html: `
+        <div style="
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          width: ${size}px;
+          height: ${size}px;
+          border-radius: 50%;
+          border: 3px solid white;
+          box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: white;
+          font-weight: bold;
+          font-size: ${fontSize};
+          cursor: pointer;
+          transition: all 0.2s ease;
+        " onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+          ${count}
+        </div>
+      `,
       className: `marker-cluster ${className}`,
-      iconSize: new L.Point(40, 40)
+      iconSize: new L.Point(size, size),
+      iconAnchor: [size/2, size/2]
     });
   };
 
@@ -141,9 +153,20 @@ const MapComponent = ({
 
       const clusterGroup = L.markerClusterGroup({
         chunkedLoading: true,
-        maxClusterRadius: 50,
+        maxClusterRadius: (zoom) => {
+          // Dynamic cluster radius based on zoom level
+          if (zoom <= 10) return 80;  // Large radius for far out views
+          if (zoom <= 13) return 60;  // Medium radius for city views
+          if (zoom <= 15) return 40;  // Smaller radius for neighborhood views
+          return 20;                  // Very small radius for close-up views
+        },
         spiderfyOnMaxZoom: true,
         showCoverageOnHover: false,
+        zoomToBoundsOnClick: true,
+        removeOutsideVisibleBounds: true,
+        animate: true,
+        animateAddingMarkers: true,
+        disableClusteringAtZoom: 17, // Disable clustering when very close
         iconCreateFunction: createClusterIcon,
       });
 
@@ -159,17 +182,33 @@ const MapComponent = ({
         }
       });
       
-      // Event listener for cluster clicks
+      // Enhanced event listener for cluster clicks
       clusterGroup.on('clusterclick', (event) => {
         const cluster = event.layer;
-        map.fitBounds(cluster.getBounds(), {
-          padding: [20, 20],
-          maxZoom: map.getZoom() + 2,
-        });
+        const childMarkers = cluster.getAllChildMarkers();
+        
+        console.log(`Cluster clicked with ${childMarkers.length} markers`);
+        
+        // Get current zoom level to determine action
+        const currentZoom = map.getZoom();
+        const maxZoom = map.getMaxZoom();
+        
+        // If we're not at max zoom and cluster has many markers, zoom to bounds
+        if (currentZoom < maxZoom - 2 && childMarkers.length > 3) {
+          map.fitBounds(cluster.getBounds(), {
+            padding: [20, 20],
+            maxZoom: Math.min(currentZoom + 3, maxZoom - 1),
+            animate: true,
+            duration: 0.5
+          });
+        } else {
+          // If we're close to max zoom or few markers, spiderfy
+          cluster.spiderfy();
+        }
 
-        // Use the ref to call the latest handler
+        // Call custom handler if provided
         if (onClusterClickHandlerRef.current) {
-          onClusterClickHandlerRef.current(event, cluster);
+          onClusterClickHandlerRef.current(event, cluster, childMarkers);
         }
       });
 
@@ -190,17 +229,23 @@ const MapComponent = ({
       }
     };
     // The empty dependency array ensures this runs ONLY ONCE.
-  }, []);
+    // center and zoom are only used for initial setup and don't need to trigger re-initialization
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []); // Intentionally empty - map should only initialize once
   // Load markers with chunked processing for performance
   useEffect(() => {
-    if (!mapReady || !clusterGroupRef.current || !dataToUse.length) return;
+    if (!mapReady || !clusterGroupRef.current || !events || !events.length) {
+      console.log('Map not ready or no events provided');
+      return;
+    }
 
     // Check if we need to reload markers
-    const eventsChanged = JSON.stringify(loadedEventsRef.current) !== JSON.stringify(dataToUse);
+    const eventsChanged = JSON.stringify(loadedEventsRef.current) !== JSON.stringify(events);
     if (!eventsChanged && markersLoadedRef.current) {
       return; // Skip reload if events haven't changed
     }
 
+    console.log(`Loading ${events.length} events onto map`);
     setIsLoading(true);
     markersLoadedRef.current = false;
 
@@ -497,9 +542,9 @@ const MapComponent = ({
       // Update the loaded events reference and mark as loaded
       loadedEventsRef.current = [...events];
       markersLoadedRef.current = true;
-    };loadMarkersChunked(dataToUse);
+    };    loadMarkersChunked(events);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dataToUse, mapReady]); // onMarkerClick intentionally excluded to prevent marker reload
+  }, [events, mapReady]); // Only depend on events from backend and map readiness
   return (
     <div style={{ position: 'relative', width: '100%', height: height }}>
       {/* Map container */}
@@ -526,7 +571,32 @@ const MapComponent = ({
           fontSize: '14px',
           zIndex: 1000
         }}>
-          Loading markers...        </div>
+          Loading markers...
+        </div>
+      )}
+
+      {/* No events indicator */}
+      {!isLoading && (!events || events.length === 0) && (
+        <div style={{
+          position: 'absolute',
+          top: '50%',
+          left: '50%',
+          transform: 'translate(-50%, -50%)',
+          background: 'rgba(255,255,255,0.95)',
+          padding: '20px',
+          borderRadius: '8px',
+          fontSize: '16px',
+          boxShadow: '0 4px 12px rgba(0,0,0,0.2)',
+          zIndex: 1000,
+          textAlign: 'center',
+          color: '#666'
+        }}>
+          <div style={{ fontSize: '24px', marginBottom: '8px' }}>📍</div>
+          <div>No events or venues to display</div>
+          <div style={{ fontSize: '14px', marginTop: '4px', color: '#999' }}>
+            Events will appear here when loaded from the backend
+          </div>
+        </div>
       )}
 
       {/* Map info */}
@@ -541,7 +611,7 @@ const MapComponent = ({
         boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
         zIndex: 1000
       }}>
-        📍 {dataToUse.length} locations
+        📍 {events?.length || 0} locations
       </div>
     </div>
   );

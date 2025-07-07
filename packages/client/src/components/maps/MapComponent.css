@@ -70,6 +70,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: all 0.2s ease-in-out;
+}
+
+.marker-cluster:hover div {
+  animation: clusterHover 0.2s ease-in-out forwards;
 }
 
 .marker-cluster span {
@@ -85,7 +90,7 @@
 }
 
 .marker-cluster-small div {
-  background-color: rgba(241, 196, 15, 0.9);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
 }
 
 /* Medium clusters (10-99 items) */
@@ -94,7 +99,7 @@
 }
 
 .marker-cluster-medium div {
-  background-color: rgba(230, 126, 34, 0.9);
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%) !important;
 }
 
 /* Large clusters (100+ items) */
@@ -103,7 +108,7 @@
 }
 
 .marker-cluster-large div {
-  background-color: rgba(231, 76, 60, 0.9);
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%) !important;
 }
 
 /* Custom div icon styles */
@@ -275,4 +280,36 @@
 
 .cluster-exploding {
   animation: clusterExplosion 0.3s ease-out;
+}
+
+/* Enhanced cluster marker animations */
+@keyframes clusterPulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+}
+
+@keyframes clusterHover {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.1);
+  }
+}
+
+/* Improved marker cluster visibility */
+.marker-cluster-small,
+.marker-cluster-medium,
+.marker-cluster-large {
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
 }

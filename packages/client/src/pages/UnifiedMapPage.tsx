@@ -1,9 +1,8 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Calendar, MapPin, Clock, Euro, ExternalLink, Star, Users } from 'lucide-react';
-import LeafletMap from '../components/Map/LeafletMap';
-import { Event, Venue, MapItem, isEvent, isVenue, normalizeEvent, normalizeVenue, formatPrice, formatDateTime } from '../types';
-import config from '../config';
-import './MapDemo.css';
+import ClusteredMap from '../components/maps/ClusteredMap';
+import { useNavigate } from 'react-router-dom';
+import { api } from '../lib/api';
 
 const UnifiedMapPage = () => {
   const [events, setEvents] = useState<Event[]>([]);
