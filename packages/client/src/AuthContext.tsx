@@ -2,6 +2,14 @@ import { createContext, useState, useEffect, useContext, ReactNode } from 'react
 import { authAPI } from './services/apiService';
 import { canCreateEvents } from './utils/environment';
 
+interface ApiError {
+    response?: {
+        data?: {
+            message?: string;
+        };
+    };
+}
+
 interface User {
     id: number;
     email: string;
@@ -10,6 +18,12 @@ interface User {
     lastName?: string;
     role: string;
     created_at?: string;
+}
+
+interface OAuthAccount {
+    id: string;
+    provider: string;
+    // Add other OAuth account properties as needed
 }
 
 interface AuthContextType {
@@ -24,7 +38,7 @@ interface AuthContextType {
     hasRole: (roles: string[]) => boolean;
     // OAuth methods
     googleAuth: (token: string) => Promise<User>;
-    getOAuthAccounts: () => Promise<any[]>;
+    getOAuthAccounts: () => Promise<OAuthAccount[]>;
     removeOAuthAccount: (provider: string) => Promise<void>;
 }
 
@@ -34,16 +48,27 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const [user, setUser] = useState<User | null>(null);
     const [loading, setLoading] = useState(true);
 
-    // Check if user is logged in on app start
+    // Check if user is logged in on app start - only if we have a token
     useEffect(() => {
         checkLoggedIn();
-    }, []);    const checkLoggedIn = async () => {
+    }, []);
+
+    const checkLoggedIn = async () => {
         try {
+            // Only check if we have a token in cookies or localStorage
+            const hasToken = document.cookie.includes('token=') || localStorage.getItem('token');
+            
+            if (!hasToken) {
+                setUser(null);
+                setLoading(false);
+                return;
+            }
+
             const response = await authAPI.getProfile();
-            // API v1 returns { success: true, data: user }
-            setUser(response.data.data);
-        } catch (error) {
-            // User not logged in - this is expected behavior, don't log as error
+            // API v1 returns { success: true, data: { user } }
+            setUser(response.data.data.user);
+        } catch {
+            // User not logged in or token is invalid - this is expected behavior
             setUser(null);
         } finally {
             setLoading(false);
@@ -55,8 +80,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
             const userData = response.data.data.user;
             setUser(userData);
             return userData;
-        } catch (error: any) {
-            const errorMessage = error.response?.data?.message || 'Login failed';
+        } catch (error: unknown) {
+            const apiError = error as ApiError;
+            const errorMessage = apiError?.response?.data?.message || 'Login failed';
             throw new Error(errorMessage);
         }
     };
@@ -68,8 +94,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
             const userData = response.data.data.user;
             // Don't set user automatically since email verification is required
             return userData;
-        } catch (error: any) {
-            const errorMessage = error.response?.data?.message || 'Registration failed';
+        } catch (error: unknown) {
+            const apiError = error as ApiError;
+            const errorMessage = apiError?.response?.data?.message || 'Registration failed';
             throw new Error(errorMessage);
         }
     };
@@ -87,8 +114,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const refreshUser = async (): Promise<void> => {
         try {
             const response = await authAPI.getProfile();
-            // API v1 returns { success: true, data: user }
-            setUser(response.data.data);
+            // API v1 returns { success: true, data: { user } }
+            setUser(response.data.data.user);
         } catch (error) {
             console.error('Failed to refresh user:', error);
             setUser(null);
@@ -101,17 +128,18 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
             const userData = response.data;
             setUser(userData);
             return userData;
-        } catch (error: any) {
-            const errorMessage = error.response?.data?.message || 'Google authentication failed';
+        } catch (error: unknown) {
+            const apiError = error as ApiError;
+            const errorMessage = apiError?.response?.data?.message || 'Google authentication failed';
             throw new Error(errorMessage);
         }
     };
 
-    const getOAuthAccounts = async (): Promise<any[]> => {
+    const getOAuthAccounts = async (): Promise<OAuthAccount[]> => {
         try {
             const response = await authAPI.getOAuthAccounts();
             return response.data;
-        } catch (error: any) {
+        } catch (error: unknown) {
             console.error('Failed to get OAuth accounts:', error);
             throw new Error('Failed to retrieve OAuth accounts');
         }
@@ -120,7 +148,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const removeOAuthAccount = async (provider: string): Promise<void> => {
         try {
             await authAPI.removeOAuthAccount(provider);
-        } catch (error: any) {
+        } catch (error: unknown) {
             console.error('Failed to remove OAuth account:', error);
             throw new Error(`Failed to remove ${provider} account`);
         }

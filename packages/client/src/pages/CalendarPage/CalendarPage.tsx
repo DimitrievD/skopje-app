@@ -1,8 +1,12 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useEvents } from '../../hooks/useEvents';
-import LoadingSpinner from '../../components/LoadingSpinner/LoadingSpinner';
-import BigCalendar from '../../components/BigCalendar/BigCalendar';
+import { useEvents, Event } from '../../hooks/useEvents';
+import LoadingSpinner from '../../components/ui/LoadingSpinner';
+import { Calendar, momentLocalizer } from 'react-big-calendar';
+import moment from 'moment';
+import 'react-big-calendar/lib/css/react-big-calendar.css';
+
+const localizer = momentLocalizer(moment);
 
 interface BigCalendarEvent {
   id: number | string;
@@ -10,7 +14,7 @@ interface BigCalendarEvent {
   start: Date;
   end: Date;
   allDay: boolean;
-  resource?: any;
+  resource?: unknown;
   description?: string;
   location?: string;
 }
@@ -21,11 +25,36 @@ const CalendarPage: React.FC = () => {
 
   console.log('CalendarPage: events received:', events?.length, events);
 
+  // Transform events to BigCalendar format
+  const calendarEvents: BigCalendarEvent[] = React.useMemo(() => {
+    if (!events) return [];
+    
+    return events.map(event => {
+      const startDate = new Date(event.startDate || new Date());
+      if (event.startTime) {
+        const [hours, minutes] = event.startTime.split(':');
+        startDate.setHours(parseInt(hours), parseInt(minutes));
+      }
+      
+      const endDate = new Date(startDate);
+      endDate.setHours(endDate.getHours() + 1); // Default 1 hour duration
+      
+      return {
+        id: event.id,
+        title: event.title,
+        start: startDate,
+        end: endDate,
+        allDay: !event.startTime,
+        resource: event
+      };
+    });
+  }, [events]);
+
   const handleEventClick = (event: BigCalendarEvent) => {
     console.log('CalendarPage: Event clicked:', event);
     
-    // Get the original event data
-    const originalEvent = event.resource || event;
+    // Get the original event data from resource
+    const originalEvent = event.resource as Event;
     
     if (originalEvent?.id) {
       // Navigate to the event details page using the enhanced route
@@ -56,10 +85,13 @@ const CalendarPage: React.FC = () => {
 
   return (
     <div className="w-full h-screen">
-      <BigCalendar 
-        events={events || []}
-        onEventClick={handleEventClick}
+      <Calendar 
+        localizer={localizer}
+        events={calendarEvents}
+        onSelectEvent={handleEventClick}
         style={{ height: '100%', width: '100%' }}
+        startAccessor="start"
+        endAccessor="end"
       />
     </div>
   );

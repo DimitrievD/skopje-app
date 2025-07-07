@@ -1,0 +1,2193 @@
+
+> @yourskopje/server@1.0.0 test C:\Users\damja\OneDrive\Desktop\yourskopje-app\packages\server
+> jest
+
+ts-jest[ts-jest-transformer] (WARN) Define `ts-jest` config under `globals` is deprecated. Please do
+transform: {
+    <transform_regex>: ['ts-jest', { /* ts-jest config goes here in Jest */ }],
+},
+See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/presets#advanced
+  console.log
+    📧 Using real SMTP configuration for email sending
+
+      at Function.initialize (src/services/emailService.ts:17:21)
+
+  console.log
+    📧 Using real SMTP configuration for email sending
+
+      at Function.initialize (src/services/emailService.ts:17:21)
+
+  console.log
+    prisma:query DELETE FROM `main`.`events` WHERE 1=1
+
+      at Object.mc (../../node_modules/.pnpm/@prisma+client@5.22.0_prisma@5.22.0/node_modules/@prisma/client/runtime/library.js:21:432)
+
+  console.log
+    prisma:query DELETE FROM `main`.`venues` WHERE 1=1
+
+      at Object.mc (../../node_modules/.pnpm/@prisma+client@5.22.0_prisma@5.22.0/node_modules/@prisma/client/runtime/library.js:21:432)
+
+  console.log
+    prisma:query DELETE FROM `main`.`locations` WHERE 1=1
+
+      at Object.mc (../../node_modules/.pnpm/@prisma+client@5.22.0_prisma@5.22.0/node_modules/@prisma/client/runtime/library.js:21:432)
+
+  console.log
+    prisma:query DELETE FROM `main`.`categories` WHERE 1=1
+
+      at Object.mc (../../node_modules/.pnpm/@prisma+client@5.22.0_prisma@5.22.0/node_modules/@prisma/client/runtime/library.js:21:432)
+
+  console.log
+    prisma:query DELETE FROM `main`.`users` WHERE `main`.`users`.`email` IN (?,?,?)
+
+      at Object.mc (../../node_modules/.pnpm/@prisma+client@5.22.0_prisma@5.22.0/node_modules/@prisma/client/runtime/library.js:21:432)
+
+  console.log
+    prisma:query INSERT INTO `main`.`users` (`email`, `password`, `role`, `first_name`, `last_name`, `is_email_verified`, `is_deleted`, `created_at`, `updated_at`) VALUES (?,?,?,?,?,?,?,?,?) RETURNING `id` AS `id`, `email` AS `email`, `username` AS `username`, `password` AS `password`, `role` AS `role`, `first_name` AS `first_name`, `last_name` AS `last_name`, `avatar_url` AS `avatar_url`, `is_email_verified` AS `is_email_verified`, `is_deleted` AS `is_deleted`, `created_at` AS `created_at`, `updated_at` AS `updated_at`
+
+      at Object.mc (../../node_modules/.pnpm/@prisma+client@5.22.0_prisma@5.22.0/node_modules/@prisma/client/runtime/library.js:21:432)
+
+  console.log
+    prisma:query SELECT `main`.`users`.`id`, `main`.`users`.`email`, `main`.`users`.`username`, `main`.`users`.`password`, `main`.`users`.`role`, `main`.`users`.`first_name`, `main`.`users`.`last_name`, `main`.`users`.`avatar_url`, `main`.`users`.`is_email_verified`, `main`.`users`.`is_deleted`, `main`.`users`.`created_at`, `main`.`users`.`updated_at` FROM `main`.`users` WHERE (`main`.`users`.`email` = ? AND 1=1) LIMIT ? OFFSET ?
+
+      at Object.mc (../../node_modules/.pnpm/@prisma+client@5.22.0_prisma@5.22.0/node_modules/@prisma/client/runtime/library.js:21:432)
+
+  console.log
+    prisma:query INSERT INTO `main`.`locations` (`name`, `address`, `latitude`, `longitude`, `created_at`, `updated_at`) VALUES (?,?,?,?,?,?) RETURNING `id` AS `id`, `name` AS `name`, `address` AS `address`, `latitude` AS `latitude`, `longitude` AS `longitude`, `created_at` AS `created_at`, `updated_at` AS `updated_at`
+
+      at Object.mc (../../node_modules/.pnpm/@prisma+client@5.22.0_prisma@5.22.0/node_modules/@prisma/client/runtime/library.js:21:432)
+
+  console.log
+    prisma:query INSERT INTO `main`.`categories` (`name`, `description`, `type`, `created_at`) VALUES (?,?,?,?) RETURNING `id` AS `id`, `name` AS `name`, `description` AS `description`, `type` AS `type`, `created_at` AS `created_at`
+
+      at Object.mc (../../node_modules/.pnpm/@prisma+client@5.22.0_prisma@5.22.0/node_modules/@prisma/client/runtime/library.js:21:432)
+
+  console.error
+    Authentication error: JsonWebTokenError {
+      name: 'JsonWebTokenError',
+      message: 'jwt malformed'
+    }
+
+    [0m [90m 67 |[39m     next()[33m;[39m
+     [90m 68 |[39m   } [36mcatch[39m (error) {
+    [31m[1m>[22m[39m[90m 69 |[39m     console[33m.[39merror([32m'Authentication error:'[39m[33m,[39m error)[33m;[39m
+     [90m    |[39m             [31m[1m^[22m[39m
+     [90m 70 |[39m     [36mreturn[39m res[33m.[39mstatus([35m401[39m)[33m.[39mjson({ error[33m:[39m [32m'Invalid token'[39m })[33m;[39m
+     [90m 71 |[39m   }
+     [90m 72 |[39m }[33m;[39m[0m
+
+      at authenticate (src/middleware/auth.middleware.ts:69:13)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/route.js:149:13)
+      at Route.dispatch (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/route.js:119:3)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:284:15
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at cookieParser (../../node_modules/.pnpm/cookie-parser@1.4.7/node_modules/cookie-parser/index.js:57:14)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/body-parser@1.20.3/node_modules/body-parser/lib/read.js:137:5
+      at invokeCallback (../../node_modules/.pnpm/raw-body@2.5.2/node_modules/raw-body/index.js:238:16)
+      at done (../../node_modules/.pnpm/raw-body@2.5.2/node_modules/raw-body/index.js:227:7)
+      at IncomingMessage.onEnd (../../node_modules/.pnpm/raw-body@2.5.2/node_modules/raw-body/index.js:287:7)
+
+  console.error
+    Authentication error: JsonWebTokenError {
+      name: 'JsonWebTokenError',
+      message: 'jwt malformed'
+    }
+
+    [0m [90m 67 |[39m     next()[33m;[39m
+     [90m 68 |[39m   } [36mcatch[39m (error) {
+    [31m[1m>[22m[39m[90m 69 |[39m     console[33m.[39merror([32m'Authentication error:'[39m[33m,[39m error)[33m;[39m
+     [90m    |[39m             [31m[1m^[22m[39m
+     [90m 70 |[39m     [36mreturn[39m res[33m.[39mstatus([35m401[39m)[33m.[39mjson({ error[33m:[39m [32m'Invalid token'[39m })[33m;[39m
+     [90m 71 |[39m   }
+     [90m 72 |[39m }[33m;[39m[0m
+
+      at authenticate (src/middleware/auth.middleware.ts:69:13)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/route.js:149:13)
+      at Route.dispatch (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/route.js:119:3)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:284:15
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at cookieParser (../../node_modules/.pnpm/cookie-parser@1.4.7/node_modules/cookie-parser/index.js:57:14)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/body-parser@1.20.3/node_modules/body-parser/lib/read.js:137:5
+      at invokeCallback (../../node_modules/.pnpm/raw-body@2.5.2/node_modules/raw-body/index.js:238:16)
+      at done (../../node_modules/.pnpm/raw-body@2.5.2/node_modules/raw-body/index.js:227:7)
+      at IncomingMessage.onEnd (../../node_modules/.pnpm/raw-body@2.5.2/node_modules/raw-body/index.js:287:7)
+
+  console.error
+    Authentication error: JsonWebTokenError {
+      name: 'JsonWebTokenError',
+      message: 'jwt malformed'
+    }
+
+    [0m [90m 67 |[39m     next()[33m;[39m
+     [90m 68 |[39m   } [36mcatch[39m (error) {
+    [31m[1m>[22m[39m[90m 69 |[39m     console[33m.[39merror([32m'Authentication error:'[39m[33m,[39m error)[33m;[39m
+     [90m    |[39m             [31m[1m^[22m[39m
+     [90m 70 |[39m     [36mreturn[39m res[33m.[39mstatus([35m401[39m)[33m.[39mjson({ error[33m:[39m [32m'Invalid token'[39m })[33m;[39m
+     [90m 71 |[39m   }
+     [90m 72 |[39m }[33m;[39m[0m
+
+      at authenticate (src/middleware/auth.middleware.ts:69:13)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/route.js:149:13)
+      at Route.dispatch (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/route.js:119:3)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:284:15
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at cookieParser (../../node_modules/.pnpm/cookie-parser@1.4.7/node_modules/cookie-parser/index.js:57:14)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at jsonParser (../../node_modules/.pnpm/body-parser@1.20.3/node_modules/body-parser/lib/types/json.js:113:7)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at cors (../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:188:7)
+      at ../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:224:17
+      at originCallback (../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:214:15)
+      at ../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:219:13
+      at optionsCallback (../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:199:9)
+      at corsMiddleware (../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:204:7)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at expressInit (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/middleware/init.js:40:5)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at query (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/middleware/query.js:45:5)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/application.js:181:10)
+      at Server.app (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/express.js:39:9)
+
+  console.error
+    Authentication error: JsonWebTokenError {
+      name: 'JsonWebTokenError',
+      message: 'jwt malformed'
+    }
+
+    [0m [90m 67 |[39m     next()[33m;[39m
+     [90m 68 |[39m   } [36mcatch[39m (error) {
+    [31m[1m>[22m[39m[90m 69 |[39m     console[33m.[39merror([32m'Authentication error:'[39m[33m,[39m error)[33m;[39m
+     [90m    |[39m             [31m[1m^[22m[39m
+     [90m 70 |[39m     [36mreturn[39m res[33m.[39mstatus([35m401[39m)[33m.[39mjson({ error[33m:[39m [32m'Invalid token'[39m })[33m;[39m
+     [90m 71 |[39m   }
+     [90m 72 |[39m }[33m;[39m[0m
+
+      at authenticate (src/middleware/auth.middleware.ts:69:13)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/route.js:149:13)
+      at Route.dispatch (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/route.js:119:3)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:284:15
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:646:15
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:265:14)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:646:15
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:265:14)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:646:15
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:265:14)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at cookieParser (../../node_modules/.pnpm/cookie-parser@1.4.7/node_modules/cookie-parser/index.js:57:14)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/body-parser@1.20.3/node_modules/body-parser/lib/read.js:137:5
+      at invokeCallback (../../node_modules/.pnpm/raw-body@2.5.2/node_modules/raw-body/index.js:238:16)
+      at done (../../node_modules/.pnpm/raw-body@2.5.2/node_modules/raw-body/index.js:227:7)
+      at IncomingMessage.onEnd (../../node_modules/.pnpm/raw-body@2.5.2/node_modules/raw-body/index.js:287:7)
+
+  console.error
+    Authentication error: JsonWebTokenError {
+      name: 'JsonWebTokenError',
+      message: 'jwt malformed'
+    }
+
+    [0m [90m 67 |[39m     next()[33m;[39m
+     [90m 68 |[39m   } [36mcatch[39m (error) {
+    [31m[1m>[22m[39m[90m 69 |[39m     console[33m.[39merror([32m'Authentication error:'[39m[33m,[39m error)[33m;[39m
+     [90m    |[39m             [31m[1m^[22m[39m
+     [90m 70 |[39m     [36mreturn[39m res[33m.[39mstatus([35m401[39m)[33m.[39mjson({ error[33m:[39m [32m'Invalid token'[39m })[33m;[39m
+     [90m 71 |[39m   }
+     [90m 72 |[39m }[33m;[39m[0m
+
+      at authenticate (src/middleware/auth.middleware.ts:69:13)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/route.js:149:13)
+      at Route.dispatch (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/route.js:119:3)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:284:15
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:646:15
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:265:14)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:646:15
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:265:14)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:646:15
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:265:14)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at cookieParser (../../node_modules/.pnpm/cookie-parser@1.4.7/node_modules/cookie-parser/index.js:57:14)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at jsonParser (../../node_modules/.pnpm/body-parser@1.20.3/node_modules/body-parser/lib/types/json.js:113:7)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at cors (../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:188:7)
+      at ../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:224:17
+      at originCallback (../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:214:15)
+      at ../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:219:13
+      at optionsCallback (../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:199:9)
+      at corsMiddleware (../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:204:7)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at expressInit (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/middleware/init.js:40:5)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at query (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/middleware/query.js:45:5)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/application.js:181:10)
+      at Server.app (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/express.js:39:9)
+
+  console.error
+    Authentication error: JsonWebTokenError {
+      name: 'JsonWebTokenError',
+      message: 'jwt malformed'
+    }
+
+    [0m [90m 67 |[39m     next()[33m;[39m
+     [90m 68 |[39m   } [36mcatch[39m (error) {
+    [31m[1m>[22m[39m[90m 69 |[39m     console[33m.[39merror([32m'Authentication error:'[39m[33m,[39m error)[33m;[39m
+     [90m    |[39m             [31m[1m^[22m[39m
+     [90m 70 |[39m     [36mreturn[39m res[33m.[39mstatus([35m401[39m)[33m.[39mjson({ error[33m:[39m [32m'Invalid token'[39m })[33m;[39m
+     [90m 71 |[39m   }
+     [90m 72 |[39m }[33m;[39m[0m
+
+      at authenticate (src/middleware/auth.middleware.ts:69:13)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/route.js:149:13)
+      at Route.dispatch (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/route.js:119:3)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:284:15
+      at param (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:365:14)
+      at param (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:376:14)
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:421:3)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:646:15
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:265:14)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:646:15
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:265:14)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:646:15
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:265:14)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at cookieParser (../../node_modules/.pnpm/cookie-parser@1.4.7/node_modules/cookie-parser/index.js:57:14)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/body-parser@1.20.3/node_modules/body-parser/lib/read.js:137:5
+      at invokeCallback (../../node_modules/.pnpm/raw-body@2.5.2/node_modules/raw-body/index.js:238:16)
+      at done (../../node_modules/.pnpm/raw-body@2.5.2/node_modules/raw-body/index.js:227:7)
+      at IncomingMessage.onEnd (../../node_modules/.pnpm/raw-body@2.5.2/node_modules/raw-body/index.js:287:7)
+
+  console.error
+    Authentication error: JsonWebTokenError {
+      name: 'JsonWebTokenError',
+      message: 'jwt malformed'
+    }
+
+    [0m [90m 67 |[39m     next()[33m;[39m
+     [90m 68 |[39m   } [36mcatch[39m (error) {
+    [31m[1m>[22m[39m[90m 69 |[39m     console[33m.[39merror([32m'Authentication error:'[39m[33m,[39m error)[33m;[39m
+     [90m    |[39m             [31m[1m^[22m[39m
+     [90m 70 |[39m     [36mreturn[39m res[33m.[39mstatus([35m401[39m)[33m.[39mjson({ error[33m:[39m [32m'Invalid token'[39m })[33m;[39m
+     [90m 71 |[39m   }
+     [90m 72 |[39m }[33m;[39m[0m
+
+      at authenticate (src/middleware/auth.middleware.ts:69:13)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/route.js:149:13)
+      at Route.dispatch (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/route.js:119:3)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:284:15
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:646:15
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:265:14)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:646:15
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:265:14)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:646:15
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:265:14)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:646:15
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:265:14)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at cookieParser (../../node_modules/.pnpm/cookie-parser@1.4.7/node_modules/cookie-parser/index.js:57:14)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/body-parser@1.20.3/node_modules/body-parser/lib/read.js:137:5
+      at invokeCallback (../../node_modules/.pnpm/raw-body@2.5.2/node_modules/raw-body/index.js:238:16)
+      at done (../../node_modules/.pnpm/raw-body@2.5.2/node_modules/raw-body/index.js:227:7)
+      at IncomingMessage.onEnd (../../node_modules/.pnpm/raw-body@2.5.2/node_modules/raw-body/index.js:287:7)
+
+  console.error
+    Authentication error: JsonWebTokenError {
+      name: 'JsonWebTokenError',
+      message: 'jwt malformed'
+    }
+
+    [0m [90m 67 |[39m     next()[33m;[39m
+     [90m 68 |[39m   } [36mcatch[39m (error) {
+    [31m[1m>[22m[39m[90m 69 |[39m     console[33m.[39merror([32m'Authentication error:'[39m[33m,[39m error)[33m;[39m
+     [90m    |[39m             [31m[1m^[22m[39m
+     [90m 70 |[39m     [36mreturn[39m res[33m.[39mstatus([35m401[39m)[33m.[39mjson({ error[33m:[39m [32m'Invalid token'[39m })[33m;[39m
+     [90m 71 |[39m   }
+     [90m 72 |[39m }[33m;[39m[0m
+
+      at authenticate (src/middleware/auth.middleware.ts:69:13)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/route.js:149:13)
+      at Route.dispatch (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/route.js:119:3)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:284:15
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:646:15
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:265:14)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:646:15
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:265:14)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:646:15
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:265:14)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:646:15
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:265:14)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at cookieParser (../../node_modules/.pnpm/cookie-parser@1.4.7/node_modules/cookie-parser/index.js:57:14)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at jsonParser (../../node_modules/.pnpm/body-parser@1.20.3/node_modules/body-parser/lib/types/json.js:113:7)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at cors (../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:188:7)
+      at ../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:224:17
+      at originCallback (../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:214:15)
+      at ../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:219:13
+      at optionsCallback (../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:199:9)
+      at corsMiddleware (../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:204:7)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at expressInit (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/middleware/init.js:40:5)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at query (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/middleware/query.js:45:5)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+
+  console.error
+    Authentication error: JsonWebTokenError {
+      name: 'JsonWebTokenError',
+      message: 'jwt malformed'
+    }
+
+    [0m [90m 67 |[39m     next()[33m;[39m
+     [90m 68 |[39m   } [36mcatch[39m (error) {
+    [31m[1m>[22m[39m[90m 69 |[39m     console[33m.[39merror([32m'Authentication error:'[39m[33m,[39m error)[33m;[39m
+     [90m    |[39m             [31m[1m^[22m[39m
+     [90m 70 |[39m     [36mreturn[39m res[33m.[39mstatus([35m401[39m)[33m.[39mjson({ error[33m:[39m [32m'Invalid token'[39m })[33m;[39m
+     [90m 71 |[39m   }
+     [90m 72 |[39m }[33m;[39m[0m
+
+      at authenticate (src/middleware/auth.middleware.ts:69:13)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/route.js:149:13)
+      at Route.dispatch (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/route.js:119:3)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:284:15
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:646:15
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:265:14)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:646:15
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:265:14)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:646:15
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:265:14)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:646:15
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:265:14)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at cookieParser (../../node_modules/.pnpm/cookie-parser@1.4.7/node_modules/cookie-parser/index.js:57:14)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/body-parser@1.20.3/node_modules/body-parser/lib/read.js:137:5
+      at invokeCallback (../../node_modules/.pnpm/raw-body@2.5.2/node_modules/raw-body/index.js:238:16)
+      at done (../../node_modules/.pnpm/raw-body@2.5.2/node_modules/raw-body/index.js:227:7)
+      at IncomingMessage.onEnd (../../node_modules/.pnpm/raw-body@2.5.2/node_modules/raw-body/index.js:287:7)
+
+  console.log
+    prisma:query INSERT INTO `main`.`categories` (`name`, `type`, `created_at`) VALUES (?,?,?) RETURNING `id` AS `id`, `name` AS `name`, `description` AS `description`, `type` AS `type`, `created_at` AS `created_at`
+
+      at Object.mc (../../node_modules/.pnpm/@prisma+client@5.22.0_prisma@5.22.0/node_modules/@prisma/client/runtime/library.js:21:432)
+
+  console.log
+    prisma:query INSERT INTO `main`.`users` (`email`, `password`, `role`, `first_name`, `last_name`, `is_email_verified`, `is_deleted`, `created_at`, `updated_at`) VALUES (?,?,?,?,?,?,?,?,?) RETURNING `id` AS `id`, `email` AS `email`, `username` AS `username`, `password` AS `password`, `role` AS `role`, `first_name` AS `first_name`, `last_name` AS `last_name`, `avatar_url` AS `avatar_url`, `is_email_verified` AS `is_email_verified`, `is_deleted` AS `is_deleted`, `created_at` AS `created_at`, `updated_at` AS `updated_at`
+
+      at Object.mc (../../node_modules/.pnpm/@prisma+client@5.22.0_prisma@5.22.0/node_modules/@prisma/client/runtime/library.js:21:432)
+
+  console.log
+    prisma:query SELECT `main`.`users`.`id`, `main`.`users`.`email`, `main`.`users`.`username`, `main`.`users`.`password`, `main`.`users`.`role`, `main`.`users`.`first_name`, `main`.`users`.`last_name`, `main`.`users`.`avatar_url`, `main`.`users`.`is_email_verified`, `main`.`users`.`is_deleted`, `main`.`users`.`created_at`, `main`.`users`.`updated_at` FROM `main`.`users` WHERE (`main`.`users`.`email` = ? AND 1=1) LIMIT ? OFFSET ?
+
+      at Object.mc (../../node_modules/.pnpm/@prisma+client@5.22.0_prisma@5.22.0/node_modules/@prisma/client/runtime/library.js:21:432)
+
+  console.log
+    prisma:query SELECT `main`.`categories`.`id`, `main`.`categories`.`name`, `main`.`categories`.`description`, `main`.`categories`.`type`, `main`.`categories`.`created_at` FROM `main`.`categories` WHERE `main`.`categories`.`type` = ? LIMIT ? OFFSET ?
+
+      at Object.mc (../../node_modules/.pnpm/@prisma+client@5.22.0_prisma@5.22.0/node_modules/@prisma/client/runtime/library.js:21:432)
+
+  console.error
+    Authentication error: JsonWebTokenError {
+      name: 'JsonWebTokenError',
+      message: 'jwt malformed'
+    }
+
+    [0m [90m 67 |[39m     next()[33m;[39m
+     [90m 68 |[39m   } [36mcatch[39m (error) {
+    [31m[1m>[22m[39m[90m 69 |[39m     console[33m.[39merror([32m'Authentication error:'[39m[33m,[39m error)[33m;[39m
+     [90m    |[39m             [31m[1m^[22m[39m
+     [90m 70 |[39m     [36mreturn[39m res[33m.[39mstatus([35m401[39m)[33m.[39mjson({ error[33m:[39m [32m'Invalid token'[39m })[33m;[39m
+     [90m 71 |[39m   }
+     [90m 72 |[39m }[33m;[39m[0m
+
+      at authenticate (src/middleware/auth.middleware.ts:69:13)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/route.js:149:13)
+      at Route.dispatch (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/route.js:119:3)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:284:15
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:646:15
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:265:14)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at cookieParser (../../node_modules/.pnpm/cookie-parser@1.4.7/node_modules/cookie-parser/index.js:57:14)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/body-parser@1.20.3/node_modules/body-parser/lib/read.js:137:5
+      at invokeCallback (../../node_modules/.pnpm/raw-body@2.5.2/node_modules/raw-body/index.js:238:16)
+      at done (../../node_modules/.pnpm/raw-body@2.5.2/node_modules/raw-body/index.js:227:7)
+      at IncomingMessage.onEnd (../../node_modules/.pnpm/raw-body@2.5.2/node_modules/raw-body/index.js:287:7)
+
+  console.error
+    Authentication error: JsonWebTokenError {
+      name: 'JsonWebTokenError',
+      message: 'jwt malformed'
+    }
+
+    [0m [90m 67 |[39m     next()[33m;[39m
+     [90m 68 |[39m   } [36mcatch[39m (error) {
+    [31m[1m>[22m[39m[90m 69 |[39m     console[33m.[39merror([32m'Authentication error:'[39m[33m,[39m error)[33m;[39m
+     [90m    |[39m             [31m[1m^[22m[39m
+     [90m 70 |[39m     [36mreturn[39m res[33m.[39mstatus([35m401[39m)[33m.[39mjson({ error[33m:[39m [32m'Invalid token'[39m })[33m;[39m
+     [90m 71 |[39m   }
+     [90m 72 |[39m }[33m;[39m[0m
+
+      at authenticate (src/middleware/auth.middleware.ts:69:13)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/route.js:149:13)
+      at Route.dispatch (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/route.js:119:3)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:284:15
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:646:15
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:265:14)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at cookieParser (../../node_modules/.pnpm/cookie-parser@1.4.7/node_modules/cookie-parser/index.js:57:14)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at jsonParser (../../node_modules/.pnpm/body-parser@1.20.3/node_modules/body-parser/lib/types/json.js:113:7)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at cors (../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:188:7)
+      at ../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:224:17
+      at originCallback (../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:214:15)
+      at ../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:219:13
+      at optionsCallback (../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:199:9)
+      at corsMiddleware (../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:204:7)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at expressInit (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/middleware/init.js:40:5)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at query (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/middleware/query.js:45:5)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/application.js:181:10)
+      at Server.app (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/express.js:39:9)
+
+  console.error
+    Authentication error: JsonWebTokenError {
+      name: 'JsonWebTokenError',
+      message: 'jwt malformed'
+    }
+
+    [0m [90m 67 |[39m     next()[33m;[39m
+     [90m 68 |[39m   } [36mcatch[39m (error) {
+    [31m[1m>[22m[39m[90m 69 |[39m     console[33m.[39merror([32m'Authentication error:'[39m[33m,[39m error)[33m;[39m
+     [90m    |[39m             [31m[1m^[22m[39m
+     [90m 70 |[39m     [36mreturn[39m res[33m.[39mstatus([35m401[39m)[33m.[39mjson({ error[33m:[39m [32m'Invalid token'[39m })[33m;[39m
+     [90m 71 |[39m   }
+     [90m 72 |[39m }[33m;[39m[0m
+
+      at authenticate (src/middleware/auth.middleware.ts:69:13)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/route.js:149:13)
+      at Route.dispatch (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/route.js:119:3)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:284:15
+      at param (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:365:14)
+      at param (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:376:14)
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:421:3)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:646:15
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:265:14)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at cookieParser (../../node_modules/.pnpm/cookie-parser@1.4.7/node_modules/cookie-parser/index.js:57:14)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/body-parser@1.20.3/node_modules/body-parser/lib/read.js:137:5
+      at invokeCallback (../../node_modules/.pnpm/raw-body@2.5.2/node_modules/raw-body/index.js:238:16)
+      at done (../../node_modules/.pnpm/raw-body@2.5.2/node_modules/raw-body/index.js:227:7)
+      at IncomingMessage.onEnd (../../node_modules/.pnpm/raw-body@2.5.2/node_modules/raw-body/index.js:287:7)
+
+  console.error
+    Authentication error: JsonWebTokenError {
+      name: 'JsonWebTokenError',
+      message: 'jwt malformed'
+    }
+
+    [0m [90m 67 |[39m     next()[33m;[39m
+     [90m 68 |[39m   } [36mcatch[39m (error) {
+    [31m[1m>[22m[39m[90m 69 |[39m     console[33m.[39merror([32m'Authentication error:'[39m[33m,[39m error)[33m;[39m
+     [90m    |[39m             [31m[1m^[22m[39m
+     [90m 70 |[39m     [36mreturn[39m res[33m.[39mstatus([35m401[39m)[33m.[39mjson({ error[33m:[39m [32m'Invalid token'[39m })[33m;[39m
+     [90m 71 |[39m   }
+     [90m 72 |[39m }[33m;[39m[0m
+
+      at authenticate (src/middleware/auth.middleware.ts:69:13)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/route.js:149:13)
+      at Route.dispatch (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/route.js:119:3)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:284:15
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:646:15
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:265:14)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:646:15
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:265:14)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at cookieParser (../../node_modules/.pnpm/cookie-parser@1.4.7/node_modules/cookie-parser/index.js:57:14)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/body-parser@1.20.3/node_modules/body-parser/lib/read.js:137:5
+      at invokeCallback (../../node_modules/.pnpm/raw-body@2.5.2/node_modules/raw-body/index.js:238:16)
+      at done (../../node_modules/.pnpm/raw-body@2.5.2/node_modules/raw-body/index.js:227:7)
+      at IncomingMessage.onEnd (../../node_modules/.pnpm/raw-body@2.5.2/node_modules/raw-body/index.js:287:7)
+
+  console.error
+    Authentication error: JsonWebTokenError {
+      name: 'JsonWebTokenError',
+      message: 'jwt malformed'
+    }
+
+    [0m [90m 67 |[39m     next()[33m;[39m
+     [90m 68 |[39m   } [36mcatch[39m (error) {
+    [31m[1m>[22m[39m[90m 69 |[39m     console[33m.[39merror([32m'Authentication error:'[39m[33m,[39m error)[33m;[39m
+     [90m    |[39m             [31m[1m^[22m[39m
+     [90m 70 |[39m     [36mreturn[39m res[33m.[39mstatus([35m401[39m)[33m.[39mjson({ error[33m:[39m [32m'Invalid token'[39m })[33m;[39m
+     [90m 71 |[39m   }
+     [90m 72 |[39m }[33m;[39m[0m
+
+      at authenticate (src/middleware/auth.middleware.ts:69:13)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/route.js:149:13)
+      at Route.dispatch (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/route.js:119:3)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:284:15
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:646:15
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:265:14)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:646:15
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:265:14)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at cookieParser (../../node_modules/.pnpm/cookie-parser@1.4.7/node_modules/cookie-parser/index.js:57:14)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at jsonParser (../../node_modules/.pnpm/body-parser@1.20.3/node_modules/body-parser/lib/types/json.js:113:7)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at cors (../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:188:7)
+      at ../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:224:17
+      at originCallback (../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:214:15)
+      at ../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:219:13
+      at optionsCallback (../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:199:9)
+      at corsMiddleware (../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:204:7)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at expressInit (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/middleware/init.js:40:5)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at query (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/middleware/query.js:45:5)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/application.js:181:10)
+      at Server.app (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/express.js:39:9)
+
+  console.error
+    Authentication error: JsonWebTokenError {
+      name: 'JsonWebTokenError',
+      message: 'jwt malformed'
+    }
+
+    [0m [90m 67 |[39m     next()[33m;[39m
+     [90m 68 |[39m   } [36mcatch[39m (error) {
+    [31m[1m>[22m[39m[90m 69 |[39m     console[33m.[39merror([32m'Authentication error:'[39m[33m,[39m error)[33m;[39m
+     [90m    |[39m             [31m[1m^[22m[39m
+     [90m 70 |[39m     [36mreturn[39m res[33m.[39mstatus([35m401[39m)[33m.[39mjson({ error[33m:[39m [32m'Invalid token'[39m })[33m;[39m
+     [90m 71 |[39m   }
+     [90m 72 |[39m }[33m;[39m[0m
+
+      at authenticate (src/middleware/auth.middleware.ts:69:13)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/route.js:149:13)
+      at Route.dispatch (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/route.js:119:3)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:284:15
+      at param (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:365:14)
+      at param (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:376:14)
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:421:3)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:646:15
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:265:14)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:646:15
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:265:14)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at cookieParser (../../node_modules/.pnpm/cookie-parser@1.4.7/node_modules/cookie-parser/index.js:57:14)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/body-parser@1.20.3/node_modules/body-parser/lib/read.js:137:5
+      at invokeCallback (../../node_modules/.pnpm/raw-body@2.5.2/node_modules/raw-body/index.js:238:16)
+      at done (../../node_modules/.pnpm/raw-body@2.5.2/node_modules/raw-body/index.js:227:7)
+      at IncomingMessage.onEnd (../../node_modules/.pnpm/raw-body@2.5.2/node_modules/raw-body/index.js:287:7)
+
+  console.error
+    Authentication error: JsonWebTokenError {
+      name: 'JsonWebTokenError',
+      message: 'jwt malformed'
+    }
+
+    [0m [90m 67 |[39m     next()[33m;[39m
+     [90m 68 |[39m   } [36mcatch[39m (error) {
+    [31m[1m>[22m[39m[90m 69 |[39m     console[33m.[39merror([32m'Authentication error:'[39m[33m,[39m error)[33m;[39m
+     [90m    |[39m             [31m[1m^[22m[39m
+     [90m 70 |[39m     [36mreturn[39m res[33m.[39mstatus([35m401[39m)[33m.[39mjson({ error[33m:[39m [32m'Invalid token'[39m })[33m;[39m
+     [90m 71 |[39m   }
+     [90m 72 |[39m }[33m;[39m[0m
+
+      at authenticate (src/middleware/auth.middleware.ts:69:13)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/route.js:149:13)
+      at Route.dispatch (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/route.js:119:3)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:284:15
+      at param (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:365:14)
+      at param (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:376:14)
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:421:3)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:646:15
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:265:14)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:646:15
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:265:14)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at cookieParser (../../node_modules/.pnpm/cookie-parser@1.4.7/node_modules/cookie-parser/index.js:57:14)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at jsonParser (../../node_modules/.pnpm/body-parser@1.20.3/node_modules/body-parser/lib/types/json.js:113:7)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at cors (../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:188:7)
+      at ../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:224:17
+      at originCallback (../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:214:15)
+      at ../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:219:13
+      at optionsCallback (../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:199:9)
+      at corsMiddleware (../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:204:7)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at expressInit (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/middleware/init.js:40:5)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at query (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/middleware/query.js:45:5)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/application.js:181:10)
+      at Server.app (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/express.js:39:9)
+
+  console.error
+    Authentication error: JsonWebTokenError {
+      name: 'JsonWebTokenError',
+      message: 'jwt malformed'
+    }
+
+    [0m [90m 67 |[39m     next()[33m;[39m
+     [90m 68 |[39m   } [36mcatch[39m (error) {
+    [31m[1m>[22m[39m[90m 69 |[39m     console[33m.[39merror([32m'Authentication error:'[39m[33m,[39m error)[33m;[39m
+     [90m    |[39m             [31m[1m^[22m[39m
+     [90m 70 |[39m     [36mreturn[39m res[33m.[39mstatus([35m401[39m)[33m.[39mjson({ error[33m:[39m [32m'Invalid token'[39m })[33m;[39m
+     [90m 71 |[39m   }
+     [90m 72 |[39m }[33m;[39m[0m
+
+      at authenticate (src/middleware/auth.middleware.ts:69:13)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/route.js:149:13)
+      at Route.dispatch (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/route.js:119:3)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:284:15
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:646:15
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:265:14)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:646:15
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:265:14)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at cookieParser (../../node_modules/.pnpm/cookie-parser@1.4.7/node_modules/cookie-parser/index.js:57:14)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/body-parser@1.20.3/node_modules/body-parser/lib/read.js:137:5
+      at invokeCallback (../../node_modules/.pnpm/raw-body@2.5.2/node_modules/raw-body/index.js:238:16)
+      at done (../../node_modules/.pnpm/raw-body@2.5.2/node_modules/raw-body/index.js:227:7)
+      at IncomingMessage.onEnd (../../node_modules/.pnpm/raw-body@2.5.2/node_modules/raw-body/index.js:287:7)
+
+  console.error
+    Authentication error: JsonWebTokenError {
+      name: 'JsonWebTokenError',
+      message: 'jwt malformed'
+    }
+
+    [0m [90m 67 |[39m     next()[33m;[39m
+     [90m 68 |[39m   } [36mcatch[39m (error) {
+    [31m[1m>[22m[39m[90m 69 |[39m     console[33m.[39merror([32m'Authentication error:'[39m[33m,[39m error)[33m;[39m
+     [90m    |[39m             [31m[1m^[22m[39m
+     [90m 70 |[39m     [36mreturn[39m res[33m.[39mstatus([35m401[39m)[33m.[39mjson({ error[33m:[39m [32m'Invalid token'[39m })[33m;[39m
+     [90m 71 |[39m   }
+     [90m 72 |[39m }[33m;[39m[0m
+
+      at authenticate (src/middleware/auth.middleware.ts:69:13)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/route.js:149:13)
+      at Route.dispatch (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/route.js:119:3)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:284:15
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at cookieParser (../../node_modules/.pnpm/cookie-parser@1.4.7/node_modules/cookie-parser/index.js:57:14)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/body-parser@1.20.3/node_modules/body-parser/lib/read.js:137:5
+      at invokeCallback (../../node_modules/.pnpm/raw-body@2.5.2/node_modules/raw-body/index.js:238:16)
+      at done (../../node_modules/.pnpm/raw-body@2.5.2/node_modules/raw-body/index.js:227:7)
+      at IncomingMessage.onEnd (../../node_modules/.pnpm/raw-body@2.5.2/node_modules/raw-body/index.js:287:7)
+
+  console.log
+    prisma:query SELECT `main`.`users`.`id`, `main`.`users`.`email`, `main`.`users`.`username`, `main`.`users`.`password`, `main`.`users`.`role`, `main`.`users`.`first_name`, `main`.`users`.`last_name`, `main`.`users`.`avatar_url`, `main`.`users`.`is_email_verified`, `main`.`users`.`is_deleted`, `main`.`users`.`created_at`, `main`.`users`.`updated_at` FROM `main`.`users` WHERE (`main`.`users`.`email` = ? AND 1=1) LIMIT ? OFFSET ?
+
+      at Object.mc (../../node_modules/.pnpm/@prisma+client@5.22.0_prisma@5.22.0/node_modules/@prisma/client/runtime/library.js:21:432)
+
+  console.error
+    Login error: Error: Invalid email or password
+        at AuthService.login (C:\Users\damja\OneDrive\Desktop\yourskopje-app\packages\server\src\api\v1\auth\auth.service.ts:97:19)
+        at login (C:\Users\damja\OneDrive\Desktop\yourskopje-app\packages\server\src\api\v1\auth\auth.controller.ts:81:24)
+
+    [0m [90m 100 |[39m         })[33m;[39m
+     [90m 101 |[39m     } [36mcatch[39m (error) {
+    [31m[1m>[22m[39m[90m 102 |[39m         console[33m.[39merror([32m'Login error:'[39m[33m,[39m error)[33m;[39m
+     [90m     |[39m                 [31m[1m^[22m[39m
+     [90m 103 |[39m         [36mif[39m (error [36minstanceof[39m [33mError[39m) {
+     [90m 104 |[39m             res[33m.[39mstatus([35m401[39m)[33m.[39mjson({
+     [90m 105 |[39m                 success[33m:[39m [36mfalse[39m[33m,[39m[0m
+
+      at login (src/api/v1/auth/auth.controller.ts:102:17)
+
+  console.log
+    prisma:query INSERT INTO `main`.`events` (`title`, `description`, `slug`, `currency`, `is_featured`, `is_active`, `start_date`, `end_date`, `created_at`, `updated_at`, `creator_id`, `location_id`, `category_id`) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?) RETURNING `id` AS `id`, `title` AS `title`, `description` AS `description`, `slug` AS `slug`, `main_image_url` AS `main_image_url`, `price` AS `price`, `currency` AS `currency`, `website_url` AS `website_url`, `is_featured` AS `is_featured`, `is_active` AS `is_active`, `start_date` AS `start_date`, `end_date` AS `end_date`, `created_at` AS `created_at`, `updated_at` AS `updated_at`, `creator_id` AS `creator_id`, `location_id` AS `location_id`, `category_id` AS `category_id`, `venue_id` AS `venue_id`
+
+      at Object.mc (../../node_modules/.pnpm/@prisma+client@5.22.0_prisma@5.22.0/node_modules/@prisma/client/runtime/library.js:21:432)
+
+  console.error
+    Authentication error: JsonWebTokenError {
+      name: 'JsonWebTokenError',
+      message: 'jwt malformed'
+    }
+
+    [0m [90m 67 |[39m     next()[33m;[39m
+     [90m 68 |[39m   } [36mcatch[39m (error) {
+    [31m[1m>[22m[39m[90m 69 |[39m     console[33m.[39merror([32m'Authentication error:'[39m[33m,[39m error)[33m;[39m
+     [90m    |[39m             [31m[1m^[22m[39m
+     [90m 70 |[39m     [36mreturn[39m res[33m.[39mstatus([35m401[39m)[33m.[39mjson({ error[33m:[39m [32m'Invalid token'[39m })[33m;[39m
+     [90m 71 |[39m   }
+     [90m 72 |[39m }[33m;[39m[0m
+
+      at authenticate (src/middleware/auth.middleware.ts:69:13)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/route.js:149:13)
+      at Route.dispatch (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/route.js:119:3)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:284:15
+      at param (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:365:14)
+      at param (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:376:14)
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:421:3)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:646:15
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:265:14)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:646:15
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:265:14)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:646:15
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:265:14)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:646:15
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:265:14)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at cookieParser (../../node_modules/.pnpm/cookie-parser@1.4.7/node_modules/cookie-parser/index.js:57:14)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at jsonParser (../../node_modules/.pnpm/body-parser@1.20.3/node_modules/body-parser/lib/types/json.js:113:7)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at cors (../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:188:7)
+      at ../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:224:17
+      at originCallback (../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:214:15)
+      at ../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:219:13
+      at optionsCallback (../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:199:9)
+      at corsMiddleware (../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:204:7)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at expressInit (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/middleware/init.js:40:5)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at query (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/middleware/query.js:45:5)
+
+  console.error
+    Authentication error: JsonWebTokenError {
+      name: 'JsonWebTokenError',
+      message: 'jwt malformed'
+    }
+
+    [0m [90m 67 |[39m     next()[33m;[39m
+     [90m 68 |[39m   } [36mcatch[39m (error) {
+    [31m[1m>[22m[39m[90m 69 |[39m     console[33m.[39merror([32m'Authentication error:'[39m[33m,[39m error)[33m;[39m
+     [90m    |[39m             [31m[1m^[22m[39m
+     [90m 70 |[39m     [36mreturn[39m res[33m.[39mstatus([35m401[39m)[33m.[39mjson({ error[33m:[39m [32m'Invalid token'[39m })[33m;[39m
+     [90m 71 |[39m   }
+     [90m 72 |[39m }[33m;[39m[0m
+
+      at authenticate (src/middleware/auth.middleware.ts:69:13)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/route.js:149:13)
+      at Route.dispatch (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/route.js:119:3)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:284:15
+      at param (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:365:14)
+      at param (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:376:14)
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:421:3)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:646:15
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:265:14)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:646:15
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:265:14)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:646:15
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:265:14)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at router (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:47:12)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at cookieParser (../../node_modules/.pnpm/cookie-parser@1.4.7/node_modules/cookie-parser/index.js:57:14)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at jsonParser (../../node_modules/.pnpm/body-parser@1.20.3/node_modules/body-parser/lib/types/json.js:113:7)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at cors (../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:188:7)
+      at ../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:224:17
+      at originCallback (../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:214:15)
+      at ../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:219:13
+      at optionsCallback (../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:199:9)
+      at corsMiddleware (../../node_modules/.pnpm/cors@2.8.5/node_modules/cors/lib/index.js:204:7)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at expressInit (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/middleware/init.js:40:5)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at query (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/middleware/query.js:45:5)
+      at Layer.handle [as handle_request] (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:328:13)
+      at ../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:346:12)
+      at next (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:280:10)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/router/index.js:175:3)
+      at Function.handle (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/application.js:181:10)
+      at Server.app (../../node_modules/.pnpm/express@4.21.2/node_modules/express/lib/express.js:39:9)
+
+  console.log
+    prisma:query DELETE FROM `main`.`events` WHERE 1=1
+
+      at Object.mc (../../node_modules/.pnpm/@prisma+client@5.22.0_prisma@5.22.0/node_modules/@prisma/client/runtime/library.js:21:432)
+
+  console.log
+    prisma:query DELETE FROM `main`.`venues` WHERE 1=1
+
+      at Object.mc (../../node_modules/.pnpm/@prisma+client@5.22.0_prisma@5.22.0/node_modules/@prisma/client/runtime/library.js:21:432)
+
+  console.log
+    prisma:query DELETE FROM `main`.`locations` WHERE 1=1
+
+      at Object.mc (../../node_modules/.pnpm/@prisma+client@5.22.0_prisma@5.22.0/node_modules/@prisma/client/runtime/library.js:21:432)
+
+  console.log
+    prisma:query DELETE FROM `main`.`categories` WHERE 1=1
+
+      at Object.mc (../../node_modules/.pnpm/@prisma+client@5.22.0_prisma@5.22.0/node_modules/@prisma/client/runtime/library.js:21:432)
+
+  console.log
+    prisma:query DELETE FROM `main`.`users` WHERE `main`.`users`.`email` IN (?,?,?)
+
+      at Object.mc (../../node_modules/.pnpm/@prisma+client@5.22.0_prisma@5.22.0/node_modules/@prisma/client/runtime/library.js:21:432)
+
+FAIL tests/admin.test.ts (6.842 s)
+  Admin API Tests
+    Admin Users Management
+      × should create a new user as admin (18 ms)
+      × should fail to create user with short password (11 ms)
+      × should get all users as admin (19 ms)
+    Admin Locations Management
+      × should create a new location as admin (13 ms)
+      × should get all locations as admin (12 ms)
+      × should update a location as admin (13 ms)
+    Admin Categories Management
+      × should create a new category as admin (13 ms)
+      × should get all categories as admin (13 ms)
+      × should fail to create duplicate category (13 ms)
+    Admin Venues Management
+      × should create a new venue as admin (14 ms)
+      × should get all venues as admin (10 ms)
+      × should update a venue as admin (9 ms)
+    Admin Events Management
+      × should create a new event as admin (15 ms)
+      × should get all events as admin (13 ms)
+      × should update an event as admin (10 ms)
+      × should soft delete an event as admin (13 ms)
+      × should fail to create event with invalid location (13 ms)
+    Admin Authorization
+      × should deny access to admin endpoints for non-admin users
+      × should deny access to admin endpoints without token
+    Admin Data Integrity
+      × should prevent deletion of categories in use (17 ms)
+      × should prevent deletion of locations in use (15 ms)
+
+  ● Admin API Tests › Admin Users Management › should create a new user as admin
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 401
+
+    [0m [90m 105 |[39m         })[33m;[39m
+     [90m 106 |[39m
+    [31m[1m>[22m[39m[90m 107 |[39m       expect(response[33m.[39mstatus)[33m.[39mtoBe([35m201[39m)[33m;[39m
+     [90m     |[39m                               [31m[1m^[22m[39m
+     [90m 108 |[39m       expect(response[33m.[39mbody[33m.[39msuccess)[33m.[39mtoBe([36mtrue[39m)[33m;[39m
+     [90m 109 |[39m       expect(response[33m.[39mbody[33m.[39mdata[33m.[39muser[33m.[39memail)[33m.[39mtoBe([32m'testuser@test.com'[39m)[33m;[39m
+     [90m 110 |[39m       expect(response[33m.[39mbody[33m.[39mdata[33m.[39muser[33m.[39mrole)[33m.[39mtoBe([32m'USER'[39m)[33m;[39m[0m
+
+      at Object.<anonymous> (tests/admin.test.ts:107:31)
+
+  ● Admin API Tests › Admin Users Management › should fail to create user with short password
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 401
+
+    [0m [90m 124 |[39m         })[33m;[39m
+     [90m 125 |[39m
+    [31m[1m>[22m[39m[90m 126 |[39m       expect(response[33m.[39mstatus)[33m.[39mtoBe([35m400[39m)[33m;[39m
+     [90m     |[39m                               [31m[1m^[22m[39m
+     [90m 127 |[39m       expect(response[33m.[39mbody[33m.[39msuccess)[33m.[39mtoBe([36mfalse[39m)[33m;[39m
+     [90m 128 |[39m       expect(response[33m.[39mbody[33m.[39merror)[33m.[39mtoBe([32m'Validation error'[39m)[33m;[39m
+     [90m 129 |[39m     })[33m;[39m[0m
+
+      at Object.<anonymous> (tests/admin.test.ts:126:31)
+
+  ● Admin API Tests › Admin Users Management › should get all users as admin
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 401
+
+    [0m [90m 134 |[39m         [33m.[39m[36mset[39m([32m'Authorization'[39m[33m,[39m [32m`Bearer ${adminToken}`[39m)[33m;[39m
+     [90m 135 |[39m
+    [31m[1m>[22m[39m[90m 136 |[39m       expect(response[33m.[39mstatus)[33m.[39mtoBe([35m200[39m)[33m;[39m
+     [90m     |[39m                               [31m[1m^[22m[39m
+     [90m 137 |[39m       expect(response[33m.[39mbody[33m.[39msuccess)[33m.[39mtoBe([36mtrue[39m)[33m;[39m
+     [90m 138 |[39m       expect([33mArray[39m[33m.[39misArray(response[33m.[39mbody[33m.[39mdata[33m.[39musers))[33m.[39mtoBe([36mtrue[39m)[33m;[39m
+     [90m 139 |[39m     })[33m;[39m[0m
+
+      at Object.<anonymous> (tests/admin.test.ts:136:31)
+
+  ● Admin API Tests › Admin Locations Management › should create a new location as admin
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 401
+
+    [0m [90m 152 |[39m         })[33m;[39m
+     [90m 153 |[39m
+    [31m[1m>[22m[39m[90m 154 |[39m       expect(response[33m.[39mstatus)[33m.[39mtoBe([35m201[39m)[33m;[39m
+     [90m     |[39m                               [31m[1m^[22m[39m
+     [90m 155 |[39m       expect(response[33m.[39mbody[33m.[39msuccess)[33m.[39mtoBe([36mtrue[39m)[33m;[39m
+     [90m 156 |[39m       expect(response[33m.[39mbody[33m.[39mdata[33m.[39mname)[33m.[39mtoBe([32m'New Test Location'[39m)[33m;[39m
+     [90m 157 |[39m     })[33m;[39m[0m
+
+      at Object.<anonymous> (tests/admin.test.ts:154:31)
+
+  ● Admin API Tests › Admin Locations Management › should get all locations as admin
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 401
+
+    [0m [90m 162 |[39m         [33m.[39m[36mset[39m([32m'Authorization'[39m[33m,[39m [32m`Bearer ${adminToken}`[39m)[33m;[39m
+     [90m 163 |[39m
+    [31m[1m>[22m[39m[90m 164 |[39m       expect(response[33m.[39mstatus)[33m.[39mtoBe([35m200[39m)[33m;[39m
+     [90m     |[39m                               [31m[1m^[22m[39m
+     [90m 165 |[39m       expect(response[33m.[39mbody[33m.[39msuccess)[33m.[39mtoBe([36mtrue[39m)[33m;[39m
+     [90m 166 |[39m       expect([33mArray[39m[33m.[39misArray(response[33m.[39mbody[33m.[39mdata[33m.[39mlocations))[33m.[39mtoBe([36mtrue[39m)[33m;[39m
+     [90m 167 |[39m     })[33m;[39m[0m
+
+      at Object.<anonymous> (tests/admin.test.ts:164:31)
+
+  ● Admin API Tests › Admin Locations Management › should update a location as admin
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 401
+
+    [0m [90m 175 |[39m         })[33m;[39m
+     [90m 176 |[39m
+    [31m[1m>[22m[39m[90m 177 |[39m       expect(response[33m.[39mstatus)[33m.[39mtoBe([35m200[39m)[33m;[39m
+     [90m     |[39m                               [31m[1m^[22m[39m
+     [90m 178 |[39m       expect(response[33m.[39mbody[33m.[39msuccess)[33m.[39mtoBe([36mtrue[39m)[33m;[39m
+     [90m 179 |[39m       expect(response[33m.[39mbody[33m.[39mdata[33m.[39mname)[33m.[39mtoBe([32m'Updated Test Location'[39m)[33m;[39m
+     [90m 180 |[39m     })[33m;[39m[0m
+
+      at Object.<anonymous> (tests/admin.test.ts:177:31)
+
+  ● Admin API Tests › Admin Categories Management › should create a new category as admin
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 401
+
+    [0m [90m 192 |[39m         })[33m;[39m
+     [90m 193 |[39m
+    [31m[1m>[22m[39m[90m 194 |[39m       expect(response[33m.[39mstatus)[33m.[39mtoBe([35m201[39m)[33m;[39m
+     [90m     |[39m                               [31m[1m^[22m[39m
+     [90m 195 |[39m       expect(response[33m.[39mbody[33m.[39msuccess)[33m.[39mtoBe([36mtrue[39m)[33m;[39m
+     [90m 196 |[39m       expect(response[33m.[39mbody[33m.[39mdata[33m.[39mname)[33m.[39mtoBe([32m'Music Events'[39m)[33m;[39m
+     [90m 197 |[39m     })[33m;[39m[0m
+
+      at Object.<anonymous> (tests/admin.test.ts:194:31)
+
+  ● Admin API Tests › Admin Categories Management › should get all categories as admin
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 401
+
+    [0m [90m 202 |[39m         [33m.[39m[36mset[39m([32m'Authorization'[39m[33m,[39m [32m`Bearer ${adminToken}`[39m)[33m;[39m
+     [90m 203 |[39m
+    [31m[1m>[22m[39m[90m 204 |[39m       expect(response[33m.[39mstatus)[33m.[39mtoBe([35m200[39m)[33m;[39m
+     [90m     |[39m                               [31m[1m^[22m[39m
+     [90m 205 |[39m       expect(response[33m.[39mbody[33m.[39msuccess)[33m.[39mtoBe([36mtrue[39m)[33m;[39m
+     [90m 206 |[39m       expect([33mArray[39m[33m.[39misArray(response[33m.[39mbody[33m.[39mdata[33m.[39mcategories))[33m.[39mtoBe([36mtrue[39m)[33m;[39m
+     [90m 207 |[39m     })[33m;[39m[0m
+
+      at Object.<anonymous> (tests/admin.test.ts:204:31)
+
+  ● Admin API Tests › Admin Categories Management › should fail to create duplicate category
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 401
+
+    [0m [90m 216 |[39m         })[33m;[39m
+     [90m 217 |[39m
+    [31m[1m>[22m[39m[90m 218 |[39m       expect(response[33m.[39mstatus)[33m.[39mtoBe([35m400[39m)[33m;[39m
+     [90m     |[39m                               [31m[1m^[22m[39m
+     [90m 219 |[39m       expect(response[33m.[39mbody[33m.[39msuccess)[33m.[39mtoBe([36mfalse[39m)[33m;[39m
+     [90m 220 |[39m       expect(response[33m.[39mbody[33m.[39merror)[33m.[39mtoBe([32m'Category with this name already exists'[39m)[33m;[39m
+     [90m 221 |[39m     })[33m;[39m[0m
+
+      at Object.<anonymous> (tests/admin.test.ts:218:31)
+
+  ● Admin API Tests › Admin Venues Management › should create a new venue as admin
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 401
+
+    [0m [90m 269 |[39m         })[33m;[39m
+     [90m 270 |[39m
+    [31m[1m>[22m[39m[90m 271 |[39m       expect(response[33m.[39mstatus)[33m.[39mtoBe([35m201[39m)[33m;[39m
+     [90m     |[39m                               [31m[1m^[22m[39m
+     [90m 272 |[39m       expect(response[33m.[39mbody[33m.[39msuccess)[33m.[39mtoBe([36mtrue[39m)[33m;[39m
+     [90m 273 |[39m       expect(response[33m.[39mbody[33m.[39mdata[33m.[39mname)[33m.[39mtoBe([32m'Test Venue'[39m)[33m;[39m
+     [90m 274 |[39m       testVenueId [33m=[39m response[33m.[39mbody[33m.[39mdata[33m.[39mid[33m;[39m[0m
+
+      at Object.<anonymous> (tests/admin.test.ts:271:31)
+
+  ● Admin API Tests › Admin Venues Management › should get all venues as admin
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 401
+
+    [0m [90m 280 |[39m         [33m.[39m[36mset[39m([32m'Authorization'[39m[33m,[39m [32m`Bearer ${adminToken}`[39m)[33m;[39m
+     [90m 281 |[39m
+    [31m[1m>[22m[39m[90m 282 |[39m       expect(response[33m.[39mstatus)[33m.[39mtoBe([35m200[39m)[33m;[39m
+     [90m     |[39m                               [31m[1m^[22m[39m
+     [90m 283 |[39m       expect(response[33m.[39mbody[33m.[39msuccess)[33m.[39mtoBe([36mtrue[39m)[33m;[39m
+     [90m 284 |[39m       expect([33mArray[39m[33m.[39misArray(response[33m.[39mbody[33m.[39mdata[33m.[39mvenues))[33m.[39mtoBe([36mtrue[39m)[33m;[39m
+     [90m 285 |[39m     })[33m;[39m[0m
+
+      at Object.<anonymous> (tests/admin.test.ts:282:31)
+
+  ● Admin API Tests › Admin Venues Management › should update a venue as admin
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 401
+
+    [0m [90m 293 |[39m         })[33m;[39m
+     [90m 294 |[39m
+    [31m[1m>[22m[39m[90m 295 |[39m       expect(response[33m.[39mstatus)[33m.[39mtoBe([35m200[39m)[33m;[39m
+     [90m     |[39m                               [31m[1m^[22m[39m
+     [90m 296 |[39m       expect(response[33m.[39mbody[33m.[39msuccess)[33m.[39mtoBe([36mtrue[39m)[33m;[39m
+     [90m 297 |[39m       expect(response[33m.[39mbody[33m.[39mdata[33m.[39mname)[33m.[39mtoBe([32m'Updated Test Venue'[39m)[33m;[39m
+     [90m 298 |[39m     })[33m;[39m[0m
+
+      at Object.<anonymous> (tests/admin.test.ts:295:31)
+
+  ● Admin API Tests › Admin Events Management › should create a new event as admin
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 401
+
+    [0m [90m 320 |[39m         })[33m;[39m
+     [90m 321 |[39m
+    [31m[1m>[22m[39m[90m 322 |[39m       expect(response[33m.[39mstatus)[33m.[39mtoBe([35m201[39m)[33m;[39m
+     [90m     |[39m                               [31m[1m^[22m[39m
+     [90m 323 |[39m       expect(response[33m.[39mbody[33m.[39msuccess)[33m.[39mtoBe([36mtrue[39m)[33m;[39m
+     [90m 324 |[39m       expect(response[33m.[39mbody[33m.[39mdata[33m.[39mtitle)[33m.[39mtoBe([32m'Admin Created Event'[39m)[33m;[39m
+     [90m 325 |[39m       expect(response[33m.[39mbody[33m.[39mdata[33m.[39misFeatured)[33m.[39mtoBe([36mtrue[39m)[33m;[39m[0m
+
+      at Object.<anonymous> (tests/admin.test.ts:322:31)
+
+  ● Admin API Tests › Admin Events Management › should get all events as admin
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 401
+
+    [0m [90m 332 |[39m         [33m.[39m[36mset[39m([32m'Authorization'[39m[33m,[39m [32m`Bearer ${adminToken}`[39m)[33m;[39m
+     [90m 333 |[39m
+    [31m[1m>[22m[39m[90m 334 |[39m       expect(response[33m.[39mstatus)[33m.[39mtoBe([35m200[39m)[33m;[39m
+     [90m     |[39m                               [31m[1m^[22m[39m
+     [90m 335 |[39m       expect(response[33m.[39mbody[33m.[39msuccess)[33m.[39mtoBe([36mtrue[39m)[33m;[39m
+     [90m 336 |[39m       expect([33mArray[39m[33m.[39misArray(response[33m.[39mbody[33m.[39mdata[33m.[39mevents))[33m.[39mtoBe([36mtrue[39m)[33m;[39m
+     [90m 337 |[39m     })[33m;[39m[0m
+
+      at Object.<anonymous> (tests/admin.test.ts:334:31)
+
+  ● Admin API Tests › Admin Events Management › should update an event as admin
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 401
+
+    [0m [90m 347 |[39m         })[33m;[39m
+     [90m 348 |[39m
+    [31m[1m>[22m[39m[90m 349 |[39m       expect(response[33m.[39mstatus)[33m.[39mtoBe([35m200[39m)[33m;[39m
+     [90m     |[39m                               [31m[1m^[22m[39m
+     [90m 350 |[39m       expect(response[33m.[39mbody[33m.[39msuccess)[33m.[39mtoBe([36mtrue[39m)[33m;[39m
+     [90m 351 |[39m       expect(response[33m.[39mbody[33m.[39mdata[33m.[39mtitle)[33m.[39mtoBe([32m'Updated Admin Event'[39m)[33m;[39m
+     [90m 352 |[39m       expect(response[33m.[39mbody[33m.[39mdata[33m.[39mprice)[33m.[39mtoBe([35m25.99[39m)[33m;[39m[0m
+
+      at Object.<anonymous> (tests/admin.test.ts:349:31)
+
+  ● Admin API Tests › Admin Events Management › should soft delete an event as admin
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 401
+
+    [0m [90m 359 |[39m         [33m.[39m[36mset[39m([32m'Authorization'[39m[33m,[39m [32m`Bearer ${adminToken}`[39m)[33m;[39m
+     [90m 360 |[39m
+    [31m[1m>[22m[39m[90m 361 |[39m       expect(response[33m.[39mstatus)[33m.[39mtoBe([35m200[39m)[33m;[39m
+     [90m     |[39m                               [31m[1m^[22m[39m
+     [90m 362 |[39m       expect(response[33m.[39mbody[33m.[39msuccess)[33m.[39mtoBe([36mtrue[39m)[33m;[39m
+     [90m 363 |[39m       expect(response[33m.[39mbody[33m.[39mdata[33m.[39mmessage)[33m.[39mtoBe([32m'Event deleted successfully'[39m)[33m;[39m
+     [90m 364 |[39m[0m
+
+      at Object.<anonymous> (tests/admin.test.ts:361:31)
+
+  ● Admin API Tests › Admin Events Management › should fail to create event with invalid location
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 401
+
+    [0m [90m 383 |[39m         })[33m;[39m
+     [90m 384 |[39m
+    [31m[1m>[22m[39m[90m 385 |[39m       expect(response[33m.[39mstatus)[33m.[39mtoBe([35m400[39m)[33m;[39m
+     [90m     |[39m                               [31m[1m^[22m[39m
+     [90m 386 |[39m       expect(response[33m.[39mbody[33m.[39msuccess)[33m.[39mtoBe([36mfalse[39m)[33m;[39m
+     [90m 387 |[39m       expect(response[33m.[39mbody[33m.[39merror)[33m.[39mtoBe([32m'Location not found'[39m)[33m;[39m
+     [90m 388 |[39m     })[33m;[39m[0m
+
+      at Object.<anonymous> (tests/admin.test.ts:385:31)
+
+  ● Admin API Tests › Admin Authorization › should deny access to admin endpoints for non-admin users
+
+    TypeError: Cannot read properties of undefined (reading 'token')
+
+    [0m [90m 415 |[39m         })[33m;[39m
+     [90m 416 |[39m
+    [31m[1m>[22m[39m[90m 417 |[39m       userToken [33m=[39m loginResponse[33m.[39mbody[33m.[39mdata[33m.[39mtoken[33m;[39m
+     [90m     |[39m                                           [31m[1m^[22m[39m
+     [90m 418 |[39m     })[33m;[39m
+     [90m 419 |[39m
+     [90m 420 |[39m     it([32m'should deny access to admin endpoints for non-admin users'[39m[33m,[39m [36masync[39m () [33m=>[39m {[0m
+
+      at Object.<anonymous> (tests/admin.test.ts:417:43)
+
+  ● Admin API Tests › Admin Authorization › should deny access to admin endpoints without token
+
+    TypeError: Cannot read properties of undefined (reading 'token')
+
+    [0m [90m 415 |[39m         })[33m;[39m
+     [90m 416 |[39m
+    [31m[1m>[22m[39m[90m 417 |[39m       userToken [33m=[39m loginResponse[33m.[39mbody[33m.[39mdata[33m.[39mtoken[33m;[39m
+     [90m     |[39m                                           [31m[1m^[22m[39m
+     [90m 418 |[39m     })[33m;[39m
+     [90m 419 |[39m
+     [90m 420 |[39m     it([32m'should deny access to admin endpoints for non-admin users'[39m[33m,[39m [36masync[39m () [33m=>[39m {[0m
+
+      at Object.<anonymous> (tests/admin.test.ts:417:43)
+
+  ● Admin API Tests › Admin Data Integrity › should prevent deletion of categories in use
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 401
+
+    [0m [90m 479 |[39m         [33m.[39m[36mset[39m([32m'Authorization'[39m[33m,[39m [32m`Bearer ${adminToken}`[39m)[33m;[39m
+     [90m 480 |[39m
+    [31m[1m>[22m[39m[90m 481 |[39m       expect(response[33m.[39mstatus)[33m.[39mtoBe([35m400[39m)[33m;[39m
+     [90m     |[39m                               [31m[1m^[22m[39m
+     [90m 482 |[39m       expect(response[33m.[39mbody[33m.[39msuccess)[33m.[39mtoBe([36mfalse[39m)[33m;[39m
+     [90m 483 |[39m       expect(response[33m.[39mbody[33m.[39merror)[33m.[39mtoBe([32m'Cannot delete category that is being used by events or venues'[39m)[33m;[39m
+     [90m 484 |[39m[0m
+
+      at Object.<anonymous> (tests/admin.test.ts:481:31)
+
+  ● Admin API Tests › Admin Data Integrity › should prevent deletion of locations in use
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 401
+
+    [0m [90m 492 |[39m         [33m.[39m[36mset[39m([32m'Authorization'[39m[33m,[39m [32m`Bearer ${adminToken}`[39m)[33m;[39m
+     [90m 493 |[39m
+    [31m[1m>[22m[39m[90m 494 |[39m       expect(response[33m.[39mstatus)[33m.[39mtoBe([35m400[39m)[33m;[39m
+     [90m     |[39m                               [31m[1m^[22m[39m
+     [90m 495 |[39m       expect(response[33m.[39mbody[33m.[39msuccess)[33m.[39mtoBe([36mfalse[39m)[33m;[39m
+     [90m 496 |[39m       expect(response[33m.[39mbody[33m.[39merror)[33m.[39mtoBe([32m'Cannot delete location that is being used by events or venues'[39m)[33m;[39m
+     [90m 497 |[39m     })[33m;[39m[0m
+
+      at Object.<anonymous> (tests/admin.test.ts:494:31)
+
+Test Suites: 1 failed, 1 total
+Tests:       21 failed, 21 total
+Snapshots:   0 total
+Time:        7.233 s
+Ran all test suites.
+ ELIFECYCLE  Test failed. See above for more details.

@@ -5,7 +5,7 @@ import Card from '../common/Card';
 import '../NewHomepage.css';
 
 const HeroSection: React.FC = () => {
-  const { data: heroContent, isLoading, error } = useFetch<HeroContentResponse>('/api/hero-content');
+  const { data: heroContent, isLoading, error } = useFetch<HeroContentResponse>('/homepage/hero-content');
 
   if (isLoading) {
     return (

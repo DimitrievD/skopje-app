@@ -1,122 +1,55 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { Item } from '../../types/seeAndDo';
-import styles from './ItemCard.module.css';
 
-interface ItemCardProps {
-    item: Item;
-    animationDelay?: number;
+interface Item {
+  id: number;
+  title: string;
+  description?: string;
+  image?: string;
+  category?: string;
+  location?: string;
+  price?: string;
 }
 
-const ItemCard: React.FC<ItemCardProps> = ({ item, animationDelay = 0 }) => {
-    const formatPrice = (price?: number, currency?: string) => {
-        if (!price || price === 0) return 'Free';
-        return `${price} ${currency || 'MKD'}`;
-    };
+interface ItemCardProps {
+  item: Item;
+  onClick?: (item: Item) => void;
+  className?: string;
+}
 
-    const formatRating = (rating?: number, reviewCount?: number) => {
-        if (!rating) return null;
-        return (
-            <div className={styles.rating}>
-                <span className={styles.stars}>
-                    {'★'.repeat(Math.floor(rating))}
-                    {'☆'.repeat(5 - Math.floor(rating))}
-                </span>
-                <span className={styles.ratingText}>
-                    {rating.toFixed(1)}
-                    {reviewCount && reviewCount > 0 && (
-                        <span className={styles.reviewCount}>({reviewCount})</span>
-                    )}
-                </span>
-            </div>
-        );
-    };
-
-    const getImageUrl = (item: Item) => {
-        return item.main_image_url || 
-               `https://placehold.co/400x250/667eea/ffffff?text=${encodeURIComponent(item.title)}`;
-    };
-
-    return (
-        <Link 
-            to={`/see-and-do/${item.slug}`}
-            className={styles.card}
-            style={{ animationDelay: `${animationDelay}s` }}
-        >
-            <div className={styles.imageContainer}>
-                <img
-                    src={getImageUrl(item)}
-                    alt={item.title}
-                    className={styles.image}
-                    loading="lazy"
-                />
-                {item.is_featured && (
-                    <div className={styles.featuredBadge}>
-                        ⭐ Featured
-                    </div>
-                )}
-                {item.price === 0 && (
-                    <div className={styles.freeBadge}>
-                        Free
-                    </div>
-                )}
-            </div>
-
-            <div className={styles.content}>
-                <div className={styles.header}>
-                    <h3 className={styles.title}>{item.title}</h3>
-                    {item.category_name && (
-                        <span className={styles.category}>{item.category_name}</span>
-                    )}
-                </div>
-
-                <p className={styles.description}>
-                    {item.description.length > 120 
-                        ? `${item.description.substring(0, 120)}...` 
-                        : item.description
-                    }
-                </p>
-
-                {item.location && (
-                    <div className={styles.location}>
-                        📍 {item.location}
-                    </div>
-                )}
-
-                <div className={styles.footer}>
-                    <div className={styles.leftSection}>
-                        {formatRating(item.rating, item.review_count)}
-                        {item.tags && item.tags.length > 0 && (
-                            <div className={styles.tags}>
-                                {item.tags.slice(0, 3).map(tag => (
-                                    <span key={tag.id} className={styles.tag}>
-                                        {tag.name}
-                                    </span>
-                                ))}
-                                {item.tags.length > 3 && (
-                                    <span className={styles.moreTagsIndicator}>
-                                        +{item.tags.length - 3}
-                                    </span>
-                                )}
-                            </div>
-                        )}
-                    </div>
-                    
-                    <div className={styles.rightSection}>
-                        <div className={styles.price}>
-                            {formatPrice(item.price, item.currency)}
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div className={styles.hoverOverlay}>
-                <div className={styles.hoverContent}>
-                    <span className={styles.viewMore}>View Details →</span>
-                </div>
-            </div>
-        </Link>
-    );
+const ItemCard: React.FC<ItemCardProps> = ({ item, onClick, className = '' }) => {
+  return (
+    <div
+      className={`bg-white rounded-lg shadow-md overflow-hidden cursor-pointer hover:shadow-lg transition-shadow ${className}`}
+      onClick={() => onClick?.(item)}
+    >
+      {item.image && (
+        <img
+          src={item.image}
+          alt={item.title}
+          className="w-full h-48 object-cover"
+        />
+      )}
+      <div className="p-4">
+        <h3 className="text-lg font-semibold text-gray-800 mb-2">{item.title}</h3>
+        {item.description && (
+          <p className="text-gray-600 text-sm mb-2 line-clamp-3">{item.description}</p>
+        )}
+        {item.location && (
+          <p className="text-gray-500 text-sm mb-2">📍 {item.location}</p>
+        )}
+        <div className="flex justify-between items-center">
+          {item.category && (
+            <span className="inline-block bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">
+              {item.category}
+            </span>
+          )}
+          {item.price && (
+            <span className="text-green-600 font-semibold">{item.price}</span>
+          )}
+        </div>
+      </div>
+    </div>
+  );
 };
 
 export default ItemCard;

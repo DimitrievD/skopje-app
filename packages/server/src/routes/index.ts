@@ -1,15 +1,14 @@
 import { Router } from 'express';
 import { Pool } from 'pg';
-import authRoutes from './authRoutes';
-import trackingRoutes from './trackingRoutes';
-import locationRoutes from './locationRoutes';
-import currencyRoutes from './currencyRoutes';
+import trackingRoutes from '../api/v1/tracking/tracking.routes';
+import locationRoutes from '../api/v1/locations/locations.routes';
+import currencyRoutes from '../api/v1/currency/currency.routes';
 
 export const createRootRouter = (pool: Pool): Router => {
     const router = Router();
 
     // Mount routes
-    router.use('/auth', authRoutes);
+    // Note: Auth routes are now handled by the v1 API structure
     // router.use('/events', createEventRoutes());
     router.use('/locations', locationRoutes);
     // router.use('/articles', articleRoutes);
@@ -74,8 +73,8 @@ export const createRootRouter = (pool: Pool): Router => {
     // Weekend events route
     router.get('/events/weekend', async (req, res) => {
         try {
-            const { HomePageController } = await import('../controllers/homePageController');
-            return HomePageController.getWeekendEvents(req, res);
+            const { homepageController } = await import('../api/v1/homepage/homepage.controller');
+            return homepageController.getWeekendEvents(req, res);
         } catch (error) {
             console.error('Error in weekend events route:', error);
             return res.status(500).json({ message: 'Server error' });

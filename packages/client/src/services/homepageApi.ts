@@ -61,7 +61,7 @@ export interface FeaturedArticlesResponse {
 
 export const homepageApi = {
     /**
-     * Get main homepage data (menu items, hero cards, events)
+     * Get main homepage data (featured events, articles, categories)
      */
     async getHomepageData(): Promise<any> {
         try {
@@ -78,8 +78,8 @@ export const homepageApi = {
      */
     async getFeaturedEvents(limit: number = 4): Promise<Event[]> {
         try {
-            const response = await api.get<FeaturedEventsResponse>(`/events/featured?limit=${limit}`);
-            return response.data.events;
+            const response = await api.get(`/events/featured?limit=${limit}`);
+            return response.data.data; // v1 API returns { success: true, data: [...] }
         } catch (error) {
             console.error('Error fetching featured events:', error);
             // Return empty array on error for better UX
@@ -92,8 +92,8 @@ export const homepageApi = {
      */
     async getFeaturedArticles(limit: number = 3): Promise<Article[]> {
         try {
-            const response = await api.get<FeaturedArticlesResponse>(`/articles/featured?limit=${limit}`);
-            return response.data.articles;
+            const response = await api.get(`/articles?limit=${limit}`);
+            return response.data.data; // v1 API returns { success: true, data: [...] }
         } catch (error) {
             console.error('Error fetching featured articles:', error);
             // Return empty array on error for better UX

@@ -7,7 +7,7 @@ import '../NewHomepage.css';
 
 const AgendaSection: React.FC = () => {
   const { events: featuredEvents, loading: eventsLoading, error: eventsError } = useFeaturedEvents(5);
-  const { data: tipsContent, isLoading: tipsLoading, error: tipsError } = useFetch<ContentGridResponse>('/api/content-grid/tips');
+  const { data: tipsContent, isLoading: tipsLoading, error: tipsError } = useFetch<ContentGridResponse>('/homepage/content-grid/tips');
 
   const formatEventDate = (dateString: string) => {
     const date = new Date(dateString);

@@ -72,10 +72,55 @@ async function seedVenues() {
   console.log('🌱 Seeding venues...');
   
   try {
-    // Create sample venues
+    // First ensure we have a default category and user
+    const defaultCategory = await prisma.category.upsert({
+      where: { name: 'General' },
+      update: {},
+      create: {
+        name: 'General',
+        description: 'General venues',
+        type: 'VENUE'
+      }
+    });
+
+    const defaultOwner = await prisma.user.upsert({
+      where: { email: 'default@yourskopje.com' },
+      update: {},
+      create: {
+        email: 'default@yourskopje.com',
+        username: 'default_owner',
+        password: '$2b$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewoBxo71l5yNZC',
+        role: 'OWNER',
+        isEmailVerified: true
+      }
+    });
+
+    // Create sample venues with proper relationships
     for (const venueData of sampleVenues) {
+      // First create the location
+      const location = await prisma.location.create({
+        data: {
+          name: `Location for ${venueData.name}`,
+          address: venueData.address,
+          latitude: venueData.latitude,
+          longitude: venueData.longitude
+        }
+      });
+
+      // Then create the venue
       const venue = await prisma.venue.create({
-        data: venueData
+        data: {
+          name: venueData.name,
+          description: venueData.description,
+          phone: venueData.phone,
+          email: venueData.email,
+          websiteUrl: venueData.websiteUrl,
+          mainImageUrl: venueData.mainImageUrl,
+          openingHours: venueData.openingHours,
+          ownerId: defaultOwner.id,
+          locationId: location.id,
+          categoryId: defaultCategory.id
+        }
       });
       console.log(`✅ Created venue: ${venue.name}`);
     }

@@ -1,88 +1,66 @@
 import React from 'react';
-import { IEvent } from '../../interfaces/data-types';
-import Card from '../common/Card';
-import '../NewHomepage.css';
 
-interface EventCardProps {
-  event: IEvent;
-  onClick?: () => void;
+interface Event {
+  id: number;
+  title: string;
+  description?: string;
+  date?: string;
+  time?: string;
+  location?: string | { name: string };
+  image?: string;
+  price?: string;
 }
 
-const EventCard: React.FC<EventCardProps> = ({ event, onClick }) => {
-  const handleClick = () => {
-    if (onClick) {
-      onClick();
-    } else {
-      window.location.href = event.linkUrl;
-    }
-  };
+interface EventCardProps {
+  event: Event;
+  onClick?: (event: Event) => void;
+  className?: string;
+}
 
-  const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
-    return {
-      day: date.getDate().toString().padStart(2, '0'),
-      month: date.toLocaleDateString('en', { month: 'short' }),
-      year: date.getFullYear(),
-    };
-  };
+// Helper function to safely render location
+const renderLocation = (location: Event['location']): string => {
+  if (!location) return '';
+  if (typeof location === 'string') return location;
+  if (typeof location === 'object' && location !== null && 'name' in location) {
+    return location.name;
+  }
+  return '';
+};
 
-  const getDateRange = () => {
-    const startDate = formatDate(event.startDate);
-    if (event.endDate && event.endDate !== event.startDate) {
-      const endDate = formatDate(event.endDate);
-      return `${startDate.day} ${startDate.month} - ${endDate.day} ${endDate.month}`;
-    }
-    return `${startDate.day} ${startDate.month}`;
-  };
-
+const EventCard: React.FC<EventCardProps> = ({ event, onClick, className = '' }) => {
   return (
-    <Card onClick={handleClick} hover className="event-card modern-card animate-on-scroll">
-      <div className="event-image-container">
+    <div
+      className={`bg-white rounded-lg shadow-md overflow-hidden cursor-pointer hover:shadow-lg transition-shadow ${className}`}
+      onClick={() => onClick?.(event)}
+    >
+      {event.image && (
         <img
-          src={event.imageUrl}
+          src={event.image}
           alt={event.title}
-          className="event-image"
-          onError={(e) => {
-            const target = e.target as HTMLImageElement;
-            target.src = 'https://placehold.co/400x300/3b82f6/ffffff?text=Event';
-          }}
+          className="w-full h-48 object-cover"
         />
-        <div className="event-category-badge">
-          <span className="category-text">
-            {event.category.toUpperCase()}
-          </span>
-        </div>
-        {event.isFree && (
-          <div className="event-free-badge">
-            <span className="free-text">
-              FREE
-            </span>
+      )}
+      <div className="p-4">
+        <h3 className="text-lg font-semibold text-gray-800 mb-2">{event.title}</h3>
+        {event.description && (
+          <p className="text-gray-600 text-sm mb-2 line-clamp-2">{event.description}</p>
+        )}
+        {event.date && (
+          <p className="text-gray-500 text-sm mb-1">📅 {event.date}</p>
+        )}
+        {event.time && (
+          <p className="text-gray-500 text-sm mb-1">🕒 {event.time}</p>
+        )}
+        {event.location && (
+          <p className="text-gray-500 text-sm mb-2">📍 {renderLocation(event.location)}</p>
+        )}
+        {event.price && (
+          <div className="flex justify-between items-center">
+            <span className="text-green-600 font-semibold">{event.price}</span>
           </div>
         )}
       </div>
-      <div className="event-content">
-        <div className="event-header">
-          <h3 className="event-title">
-            {event.title}
-          </h3>
-          <div className="event-date">
-            <div className="date-text">
-              {getDateRange()}
-            </div>
-          </div>
-        </div>
-        <div className="event-footer">
-          <span className="view-details-link">
-            View Details →
-          </span>
-          {!event.isFree && (
-            <span className="paid-event-text">
-              Paid Event
-            </span>
-          )}
-        </div>
-      </div>
-    </Card>
+    </div>
   );
 };
 

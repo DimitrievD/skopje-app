@@ -5,7 +5,7 @@ import FilterSidebar from '../../components/FilterSidebar/FilterSidebar';
 import SearchBar from '../../components/SearchBar/SearchBar';
 import ItemGrid from '../../components/ItemGrid/ItemGrid';
 import Pagination from '../../components/Pagination/Pagination';
-import LoadingSpinner from '../../components/LoadingSpinner/LoadingSpinner';
+import LoadingSpinner from '../../components/ui/LoadingSpinner';
 
 // Import new UX components
 import { LoadingPage } from '../../components/ui/Loading';
@@ -53,7 +53,13 @@ const SeeAndDoPage: React.FC = () => {
                 try {
                     const categoriesData = await seeAndDoApi.getCategories();
                     console.log('✅ SeeAndDoPage: Categories received:', categoriesData);
-                    setCategories(categoriesData);
+                    
+                    // Ensure we have a valid array of categories
+                    const normalizedCategories = Array.isArray(categoriesData) 
+                        ? categoriesData 
+                        : [];
+                    
+                    setCategories(normalizedCategories);
                 } catch (categoryError) {
                     console.warn('⚠️ SeeAndDoPage: Failed to fetch categories, using fallback:', categoryError);
                     // Set default categories if API fails
@@ -73,7 +79,13 @@ const SeeAndDoPage: React.FC = () => {
                 try {
                     const tagsData = await seeAndDoApi.getTags(true, 20); // Get popular tags
                     console.log('✅ SeeAndDoPage: Tags received:', tagsData);
-                    setTags(tagsData);
+                    
+                    // Ensure we have a valid array of tags
+                    const normalizedTags = Array.isArray(tagsData) 
+                        ? tagsData 
+                        : [];
+                    
+                    setTags(normalizedTags);
                 } catch (tagError) {
                     console.warn('⚠️ SeeAndDoPage: Failed to fetch tags, using fallback:', tagError);
                     // Set default tags if API fails
@@ -322,7 +334,6 @@ const SeeAndDoPage: React.FC = () => {
                         <>
                             <ItemGrid 
                                 items={items || []}
-                                loading={loading}
                             />
                             
                             {pagination.totalPages > 1 && (

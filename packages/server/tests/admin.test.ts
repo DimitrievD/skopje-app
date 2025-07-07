@@ -42,13 +42,14 @@ describe('Admin API Tests', () => {
 
     // Login as admin to get token
     const loginResponse = await request(app)
-      .post('/api/auth/login')
+      .post('/api/v1/auth/login')
       .send({
         email: 'admin@test.com',
         password: 'adminpassword123'
       });
 
     expect(loginResponse.status).toBe(200);
+    expect(loginResponse.body.success).toBe(true);
     adminToken = loginResponse.body.data.token;
     
     // Create test location

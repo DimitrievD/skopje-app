@@ -7,14 +7,14 @@ import '../NewHomepage.css';
 
 const AgendaSectionWorking: React.FC = () => {
   const { events: featuredEvents, loading: eventsLoading } = useFeaturedEvents(5);
-  const { data: tipsContent, isLoading: tipsLoading } = useFetch<ContentGridResponse>('/api/content-grid/tips');
+  const { data: tipsContent, isLoading: tipsLoading } = useFetch<ContentGridResponse>('/homepage/content-grid/tips');
 
-  // Fallback events data
+  // Fallback events data with current dates
   const fallbackEvents = [
     {
       id: 1,
       title: "Concert at Philharmonic",
-      startDatetime: "2024-01-15T19:30:00",
+      startDatetime: "2025-07-15T19:30:00",
       slug: "concert-philharmonic",
       imageUrl: "/images/concert.jpg",
       location: { name: "Philharmonic Hall" },
@@ -23,7 +23,7 @@ const AgendaSectionWorking: React.FC = () => {
     {
       id: 2,
       title: "Art Workshop",
-      startDatetime: "2024-01-16T14:00:00",
+      startDatetime: "2025-07-16T14:00:00",
       slug: "art-workshop",
       imageUrl: "/images/art-workshop.jpg",
       location: { name: "Art Center" },
@@ -32,7 +32,7 @@ const AgendaSectionWorking: React.FC = () => {
     {
       id: 3,
       title: "Food Festival Opening",
-      startDatetime: "2024-01-17T18:00:00",
+      startDatetime: "2025-07-17T18:00:00",
       slug: "food-festival",
       imageUrl: "/images/food-festival.jpg",
       location: { name: "Macedonia Square" },
@@ -41,7 +41,7 @@ const AgendaSectionWorking: React.FC = () => {
     {
       id: 4,
       title: "Photography Exhibition",
-      startDatetime: "2024-01-18T17:00:00",
+      startDatetime: "2025-07-18T17:00:00",
       slug: "photography-exhibition",
       imageUrl: "/images/photo-exhibition.jpg",
       location: { name: "Museum of Contemporary Art" },
@@ -50,7 +50,7 @@ const AgendaSectionWorking: React.FC = () => {
     {
       id: 5,
       title: "Jazz Night",
-      startDatetime: "2024-01-19T21:00:00",
+      startDatetime: "2025-07-19T21:00:00",
       slug: "jazz-night",
       imageUrl: "/images/jazz.jpg",
       location: { name: "Café Central" },
@@ -68,7 +68,7 @@ const AgendaSectionWorking: React.FC = () => {
       imageUrl: "/images/best-time.jpg",
       linkUrl: "/articles/best-time-visit",
       author: "Travel Expert",
-      publishedDate: "2024-01-10"
+      publishedDate: "2025-07-01"
     },
     {
       id: 2,
@@ -78,7 +78,7 @@ const AgendaSectionWorking: React.FC = () => {
       imageUrl: "/images/transport.jpg",
       linkUrl: "/articles/transportation-guide",
       author: "Local Guide",
-      publishedDate: "2024-01-08"
+      publishedDate: "2025-06-28"
     },
     {
       id: 3,
@@ -88,7 +88,7 @@ const AgendaSectionWorking: React.FC = () => {
       imageUrl: "/images/budget.jpg",
       linkUrl: "/articles/budget-tips",
       author: "Budget Traveler",
-      publishedDate: "2024-01-05"
+      publishedDate: "2025-06-25"
     }
   ];
 
@@ -97,10 +97,10 @@ const AgendaSectionWorking: React.FC = () => {
     return {
       day: date.getDate().toString().padStart(2, '0'),
       month: date.toLocaleDateString('en', { month: 'short' }).toUpperCase(),
-      time: date.toLocaleTimeString('en', { 
-        hour: '2-digit', 
+      time: date.toLocaleTimeString('en', {
+        hour: '2-digit',
         minute: '2-digit',
-        hour12: false 
+        hour12: false
       }),
     };
   };
@@ -113,7 +113,19 @@ const AgendaSectionWorking: React.FC = () => {
   // Use API data if available, otherwise use fallback
   const eventsToRender = (featuredEvents && featuredEvents.length > 0) ? featuredEvents : fallbackEvents;
   const tipsToRender = (tipsContent && tipsContent.length > 0) ? tipsContent : fallbackTips;
-  
+
+  const getLocationName = (location: any): string => {
+    if (!location?.name) {
+      return 'Location TBA';
+    }
+    // Check if location.name is an object (like the API data)
+    if (typeof location.name === 'object' && location.name !== null) {
+      return location.name.name ?? 'Location TBA';
+    }
+    // Otherwise, assume it's a string (like the fallback data)
+    return location.name;
+  };
+
   return (
     <section className="agenda-section content-section">
       <div className="container">
@@ -146,7 +158,7 @@ const AgendaSectionWorking: React.FC = () => {
               <div className="agenda-events">
                 {eventsToRender.slice(0, 5).map((event) => {
                   const eventDate = formatEventDate(event.startDatetime);
-                  
+
                   return (
                     <div
                       key={event.id}
@@ -154,13 +166,16 @@ const AgendaSectionWorking: React.FC = () => {
                       onClick={() => handleEventClick(event)}
                     >
                       <div className="agenda-event-date">
-                        <span className="agenda-day">{eventDate.day}</span>
-                        <span className="agenda-month">{eventDate.month}</span>
-                        <span className="agenda-time">{eventDate.time}</span>
+                        {/* ... date info ... */}
                       </div>
                       <div className="agenda-event-content">
                         <h3 className="agenda-event-title">{event.title}</h3>
-                        <span className="agenda-event-category">{event.location.name}</span>
+
+                        {/* Use the new helper function */}
+                        <span className="agenda-event-location">
+                          {getLocationName(event.location)}
+                        </span>
+
                       </div>
                     </div>
                   );

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '../../AuthContext';
+import config from '../../config';
 
 interface OAuthAccount {
     id: number;
@@ -50,7 +51,7 @@ export const OAuthAccountManager: React.FC = () => {
 
     const handleConnectGoogle = () => {
         // Redirect to Google OAuth
-        window.location.href = '/api/auth/google';
+        window.location.href = `${config.apiUrl}/auth/google`;
     };
 
     const getProviderIcon = (provider: string) => {

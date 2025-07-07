@@ -1,17 +1,17 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import NewHeader from './components/layout/NewHeader';
-import NewFooter from './components/layout/NewFooter';
+import Header from './components/layout/Header';
+import Footer from './components/layout/Footer';
 import CookieConsent from './components/CookieConsent/CookieConsent';
 import HomePage from './pages/HomePage';
 import NewHomePage from './pages/NewHomePage';
-import LoginPage from './pages/LoginPage';
-import LoginPageEnhanced from './pages/LoginPageEnhanced';
+import LoginPage from './pages/auth/LoginPage';
+import LoginPageEnhanced from './pages/_archive/LoginPageEnhanced';
 import RegisterPage from './pages/RegisterPage';
 import EmailVerificationPage from './pages/EmailVerificationPage';
 import ForgotPasswordPage from './pages/ForgotPasswordPage';
-import ForgotPasswordPageEnhanced from './pages/ForgotPasswordPageEnhanced';
+import ForgotPasswordPageEnhanced from './pages/_archive/ForgotPasswordPageEnhanced';
 import ResetPasswordPage from './pages/ResetPasswordPage';
-import ResetPasswordPageEnhanced from './pages/ResetPasswordPageEnhanced';
+import ResetPasswordPageEnhanced from './pages/_archive/ResetPasswordPageEnhanced';
 import CreateEventPage from './pages/CreateEventPage/CreateEventPage';
 import MyEventsPage from './pages/MyEventsPage/MyEventsPage';
 import MySavedEventsPage from './pages/MySavedEventsPage';
@@ -23,9 +23,9 @@ import FoodPage from './pages/FoodPage/FoodPage';
 import AboutPage from './pages/AboutPage/AboutPage';
 import ContactPage from './pages/ContactPage/ContactPage';
 import HelpPage from './pages/HelpPage/HelpPage';
-import TestApiPage from './pages/TestApiPage';
+import TestApiPage from './pages/_archive/TestApiPage';
 import EventDetailsPage from './pages/EventDetailsPage/EventDetailsPage';
-import EventDetailPageEnhanced from './pages/EventDetailPageEnhanced';
+import EventDetailPageEnhanced from './pages/_archive/EventDetailPageEnhanced';
 import EventsPage from './pages/EventsPage';
 import ProtectedRoute from './components/ProtectedRoute';
 // import ConditionalEventRoute from './components/ConditionalEventRoute'; // No longer needed with role-based routing
@@ -34,7 +34,7 @@ import styles from './App.module.css';
 import AnalyticsDashboard from './pages/AnalyticsDashboard/AnalyticsDashboard';
 import PrivacyPage from './pages/PrivacyPage/PrivacyPage';
 import TermsPage from './pages/TermsPage/TermsPage';
-import MapDemo from './pages/MapDemo';
+import MapDemo from './pages/_archive/MapDemo';
 import MapPage from './pages/MapPage';
 import UnifiedMapPage from './pages/UnifiedMapPage';
 import SeeAndDoPage from './pages/SeeAndDoPage/SeeAndDoPage';
@@ -42,13 +42,13 @@ import ItemDetailPage from './pages/ItemDetailPage/ItemDetailPage';
 // OAuth callback pages
 import OAuthSuccessPage from './pages/auth/OAuthSuccessPage';
 import OAuthErrorPage from './pages/auth/OAuthErrorPage';
-import OAuthTestPage from './pages/OAuthTestPage';
+import OAuthTestPage from './pages/_archive/OAuthTestPage';
 // New article pages
 import ArticlesPage from './pages/ArticlesPage/ArticlesPage';
 import ArticlePage from './pages/ArticlePage/ArticlePage';
 import UnauthorizedPage from './pages/UnauthorizedPage';
-import DebugPage from './pages/DebugPage';
-import DebugAuthPage from './pages/DebugAuthPage';
+import DebugPage from './pages/_archive/DebugPage';
+import DebugAuthPage from './pages/_archive/DebugAuthPage';
 
 // Import dashboard components
 import CreateArticlePage from './pages/dashboards/CreateArticlePage';
@@ -58,7 +58,7 @@ import AdminDashboard from './pages/dashboards/AdminDashboard';
 import UserManagement from './pages/UserManagement/UserManagement';
 import ProfilePage from './pages/ProfilePage/ProfilePage';
 import { NotificationProvider } from './components/notifications/NotificationSystem';
-import VenueRatingsDemoPage from './pages/VenueRatingsDemoPage';
+import VenueRatingsDemoPage from './pages/_archive/VenueRatingsDemoPage';
 
 function App() {
   return (
@@ -66,7 +66,7 @@ function App() {
       <NotificationProvider>
         <Router>
             <div className={`${styles.container} gpu-accelerated`}>
-                <NewHeader />
+                <Header />
                 <main className="fade-in-up animate-breathe">
                     <Routes>
                         {/* Debug Route */}
@@ -161,7 +161,7 @@ function App() {
                         } />
                     </Routes>
                 </main>
-                <NewFooter />
+                <Footer />
                 <CookieConsent />
             </div>
         </Router>

@@ -1,32 +1,43 @@
 import React from 'react';
-import '../NewHomepage.css';
 
 interface CardProps {
-  children: React.ReactNode;
+  title: string;
+  description?: string;
+  image?: string;
   className?: string;
   onClick?: () => void;
-  hover?: boolean;
+  children?: React.ReactNode;
 }
 
 const Card: React.FC<CardProps> = ({
-  children,
+  title,
+  description,
+  image,
   className = '',
   onClick,
-  hover = false,
+  children
 }) => {
-  const baseClasses = 'card-base';
-  const hoverClasses = hover ? 'card-hover' : '';
-  const classes = `${baseClasses} ${hoverClasses} ${className}`.trim();
-
-  if (onClick) {
-    return (
-      <div className={classes} onClick={onClick} role="button" tabIndex={0}>
+  return (
+    <div
+      className={`bg-white rounded-lg shadow-md overflow-hidden ${onClick ? 'cursor-pointer hover:shadow-lg' : ''} transition-shadow ${className}`}
+      onClick={onClick}
+    >
+      {image && (
+        <img
+          src={image}
+          alt={title}
+          className="w-full h-48 object-cover"
+        />
+      )}
+      <div className="p-6">
+        <h3 className="text-xl font-semibold text-gray-800 mb-2">{title}</h3>
+        {description && (
+          <p className="text-gray-600 mb-4">{description}</p>
+        )}
         {children}
       </div>
-    );
-  }
-
-  return <div className={classes}>{children}</div>;
+    </div>
+  );
 };
 
 export default Card;

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { MapPin, Calendar, ExternalLink, Navigation } from 'lucide-react';
+import { api } from '../lib/api';
 
 interface Event {
   id: number;
@@ -114,19 +115,15 @@ export default function MapPage() {
       setLoading(true);
       
       const [eventsRes, venuesRes] = await Promise.all([
-        fetch('/api/events'),
-        fetch('/api/locations/venues') // Get venues with coordinates
+        api.get('/events'),
+        api.get('/venues') // Get venues with coordinates
       ]);
 
-      if (eventsRes.ok) {
-        const eventsData = await eventsRes.json();
-        setEvents(eventsData.events || eventsData.data || eventsData || []);
-      }
+      const eventsData = eventsRes.data;
+      setEvents(eventsData.events || eventsData.data || eventsData || []);
 
-      if (venuesRes.ok) {
-        const venuesData = await venuesRes.json();
-        setVenues(venuesData || []);
-      }
+      const venuesData = venuesRes.data;
+      setVenues(venuesData || []);
 
     } catch (error) {
       console.error('Error fetching map data:', error);

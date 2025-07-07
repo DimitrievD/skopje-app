@@ -1,5 +1,5 @@
-import { Router, Response } from 'express';
-import { requireAdmin, AuthenticatedRequest } from '../../../middleware/auth.middleware';
+import { Router, Response, Request } from 'express';
+import { requireAdmin, AuthenticatedRequest } from '../shared/middleware';
 import prisma from '../../../config/prisma';
 import { z } from 'zod';
 
@@ -27,7 +27,7 @@ const UpdateVenueSchema = CreateVenueSchema.partial();
  * POST /api/admin/venues
  * Create new venue (Admin only)
  */
-router.post('/venues', requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+router.post('/venues', requireAdmin, async (req: Request, res: Response) => {
   try {
     const validatedData = CreateVenueSchema.parse(req.body);
 
@@ -123,7 +123,7 @@ router.post('/venues', requireAdmin, async (req: AuthenticatedRequest, res: Resp
  * PUT /api/admin/venues/:id
  * Update venue (Admin only)
  */
-router.put('/venues/:id', requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+router.put('/venues/:id', requireAdmin, async (req: Request, res: Response) => {
   try {
     const venueId = parseInt(req.params.id);
     
@@ -250,7 +250,7 @@ router.put('/venues/:id', requireAdmin, async (req: AuthenticatedRequest, res: R
  * GET /api/admin/venues
  * Get all venues (Admin only)
  */
-router.get('/venues', requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+router.get('/venues', requireAdmin, async (req: Request, res: Response) => {
   try {
     const page = parseInt(req.query.page as string) || 1;
     const limit = parseInt(req.query.limit as string) || 10;
@@ -331,7 +331,7 @@ router.get('/venues', requireAdmin, async (req: AuthenticatedRequest, res: Respo
  * DELETE /api/admin/venues/:id
  * Delete venue (Admin only)
  */
-router.delete('/venues/:id', requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+router.delete('/venues/:id', requireAdmin, async (req: Request, res: Response) => {
   try {
     const venueId = parseInt(req.params.id);
     

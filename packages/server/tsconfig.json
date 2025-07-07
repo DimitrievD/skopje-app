@@ -8,6 +8,7 @@
     "module": "CommonJS",
     "moduleResolution": "node",
     "allowImportingTsExtensions": false,
+    "resolveJsonModule": true,
     "baseUrl": ".",
     "paths": {
       "@yourskopje/shared": ["../shared/src/index.ts"],

@@ -1,9 +1,15 @@
 import { useState } from 'react'
 import { Search, Filter, Grid, List } from 'lucide-react'
 import { useEvents, useCategories } from '../hooks/useApi'
-import EventCard from '../components/EventCard'
-import LoadingSpinner from '../components/LoadingSpinner'
-import ErrorMessage from '../components/ErrorMessage'
+import EventCard from '../components/events/EventCard'
+import LoadingSpinner from '../components/ui/LoadingSpinner'
+import ErrorMessage from '../components/ui/ErrorMessage'
+import { Event } from '../types'
+
+interface Category {
+  id: string
+  name: string
+}
 
 export default function EventsPage() {
   const [searchTerm, setSearchTerm] = useState('')
@@ -25,7 +31,7 @@ export default function EventsPage() {
     search: searchTerm || undefined
   })
 
-  const categories = categoriesData?.data || []
+  const categories = categoriesData?.data?.categories || []
   const events = eventsData?.data || []
   const pagination = eventsData?.pagination
 
@@ -110,7 +116,7 @@ export default function EventsPage() {
                       />
                       <span className="text-sm text-gray-700">All Categories</span>
                     </label>
-                    {categories.map((category: any) => (
+                    {Array.isArray(categories) && categories.map((category: Category) => (
                       <label key={category.id} className="flex items-center">
                         <input
                           type="radio"
@@ -193,7 +199,7 @@ export default function EventsPage() {
                     : 'space-y-4'
                 }
               >
-                {events.map((event: any) => (
+                {events.map((event: Event) => (
                   <EventCard 
                     key={event.id} 
                     event={event}

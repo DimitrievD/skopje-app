@@ -6,6 +6,16 @@ import 'react-big-calendar/lib/css/react-big-calendar.css';
 import './BigCalendar.css'; // Your custom CSS
 import { Event } from '../../types';
 
+// Helper function to safely render location
+const renderLocation = (location: unknown): string => {
+  if (!location) return '';
+  if (typeof location === 'string') return location;
+  if (typeof location === 'object' && location !== null && 'name' in location) {
+    return (location as { name: string }).name;
+  }
+  return '';
+};
+
 const localizer = momentLocalizer(moment);
 
 const parseDate = (dateString: string | undefined, timeString?: string): Date | null => {
@@ -85,16 +95,34 @@ const mapApiEventToCalendarEvent = (apiEvent: Event): BigCalendarEvent | null =>
     allDay: isAllDay,
     resource: apiEvent,
     description,
-    location: venue?.name || address || 'Location TBD',
+    location: renderLocation(venue) || renderLocation(address) || 'Location TBD',
   };
 };
 
 // A clean component for rendering month events.
-const MonthEvent = ({ event }: { event: BigCalendarEvent }) => (
-  <div title={event.title}>
-    {event.title}
-  </div>
-);
+const MonthEvent = ({ event }: { event: BigCalendarEvent }) => {
+  const eventData = event.resource as Event;
+  const isFeatured = eventData?.isFeatured;
+  const description = event.description || '';
+  const truncatedDescription = description.length > 100 ? `${description.substring(0, 100)}...` : description;
+  
+  return (
+    <div 
+      title={`${event.title}\n${renderLocation(event.location)}\n${truncatedDescription}`}
+      className={`event-content ${isFeatured ? 'featured' : ''}`}
+    >
+      <div className="flex items-center">
+        {isFeatured && <span className="mr-1">⭐</span>}
+        <span className="truncate">{event.title}</span>
+      </div>
+      {event.location && (
+        <div className="text-xs opacity-75 truncate">
+          📍 {renderLocation(event.location)}
+        </div>
+      )}
+    </div>
+  );
+};
 
 const BigCalendar: React.FC<BigCalendarProps> = ({
   events,

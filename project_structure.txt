@@ -2,13 +2,7 @@ Project Structure:
 ==================
 ├── .env
 ├── .gitignore
-├── admin-test.ps1
-├── config
-│   ├── cloudflare-config-template.yml
-│   ├── README.md
-│   └── simple-config-template.yml
-├── data
-├── database_setup.sql
+├── BACKEND_CONSOLIDATION_COMPLETE.md
 ├── docker-compose.yml
 ├── docs
 │   ├── CALENDAR_MULTIDAY_EVENTS.md
@@ -29,6 +23,13 @@ Project Structure:
 │   │   ├── MAPS_SUCCESS.md
 │   │   ├── SECURITY_IMPLEMENTATION.md
 │   │   └── SEE_AND_DO_IMPLEMENTATION_COMPLETE.md
+│   ├── project
+│   │   ├── IMPLEMENTATION_COMPLETE.md
+│   │   ├── IMPLEMENTATION_GUIDE.md
+│   │   ├── IMPLEMENTATION_SUMMARY.md
+│   │   ├── MIGRATION_COMPLETE.md
+│   │   ├── MIGRATION_PLAN.md
+│   │   └── PROJECT_STRUCTURE.md
 │   ├── README.md
 │   ├── REGISTRATION_DUPLICATE_CHECK_STATUS.md
 │   ├── setup
@@ -38,18 +39,10 @@ Project Structure:
 │   │   └── SETUP_STATUS.md
 │   ├── STRUCTURE.md
 │   └── TESTING_SUMMARY.md
-├── IMPLEMENTATION_COMPLETE.md
-├── IMPLEMENTATION_GUIDE.md
-├── IMPLEMENTATION_SUMMARY.md
-├── list-files.js
-├── login-newuser.json
-├── login-username.json
-├── login.json
-├── migrate.js
-├── MIGRATION_COMPLETE.md
-├── MIGRATION_PLAN.md
-├── newuser.json
-├── newuser2.json
+├── FINAL_CONSOLIDATION_REPORT.md
+├── FIXES_AND_DATA_TYPES_SUMMARY.md
+├── items_response.json
+├── list.js
 ├── package-lock.json
 ├── package.json
 ├── packages
@@ -58,7 +51,6 @@ Project Structure:
 │   │   ├── .env.cloudflare
 │   │   ├── .env.example
 │   │   ├── .env.production
-│   │   ├── CLIENT_SETUP_COMPLETE.md
 │   │   ├── eslint.config.js
 │   │   ├── index.html
 │   │   ├── package.json
@@ -71,13 +63,13 @@ Project Structure:
 │   │   │   ├── images
 │   │   │   │   ├── YourSkopjeLogo.png
 │   │   │   │   └── YourSkopjeNewLogo.png
-│   │   │   ├── index.html
 │   │   │   ├── logo192.png
 │   │   │   ├── logo512.png
 │   │   │   ├── manifest.json
 │   │   │   ├── robots.txt
 │   │   │   ├── standalone-map.html
-│   │   │   └── test-api.js
+│   │   │   ├── test-api.js
+│   │   │   └── test-homepage-api.js
 │   │   ├── scripts
 │   │   │   ├── comprehensive-test.js
 │   │   │   ├── debug-client.js
@@ -86,8 +78,6 @@ Project Structure:
 │   │   │   ├── start-with-cleanup.bat
 │   │   │   └── start-with-cleanup.js
 │   │   ├── src
-│   │   │   ├── api
-│   │   │   │   └── homePageApi.ts
 │   │   │   ├── App.css
 │   │   │   ├── App.module.css
 │   │   │   ├── App.test.tsx
@@ -107,34 +97,14 @@ Project Structure:
 │   │   │   │   │   └── OAuthAccountManager.tsx
 │   │   │   │   ├── BigCalendar
 │   │   │   │   │   ├── BigCalendar.css
-│   │   │   │   │   ├── BigCalendar.original.tsx
-│   │   │   │   │   ├── BigCalendar.stub.tsx
-│   │   │   │   │   ├── BigCalendar.tsx
-│   │   │   │   │   └── index.ts
-│   │   │   │   ├── Calendar
-│   │   │   │   │   ├── Calendar.css
-│   │   │   │   │   ├── Calendar.tsx
-│   │   │   │   │   ├── DayCell
-│   │   │   │   │   │   └── DayCell.tsx
-│   │   │   │   │   ├── EventBar
-│   │   │   │   │   │   └── EventBar.tsx
-│   │   │   │   │   ├── EventModal
-│   │   │   │   │   │   └── EventModal.tsx
-│   │   │   │   │   ├── MonthView
-│   │   │   │   │   │   └── MonthView.tsx
-│   │   │   │   │   ├── README.md
-│   │   │   │   │   └── ShowMoreModal
-│   │   │   │   │       └── ShowMoreModal.tsx
+│   │   │   │   │   └── BigCalendar.tsx
+│   │   │   │   ├── calendar
 │   │   │   │   ├── cards
-│   │   │   │   │   ├── ArticleCard.module.css
-│   │   │   │   │   ├── ArticleCard.tsx
-│   │   │   │   │   ├── EventCard.module.css
-│   │   │   │   │   └── EventCard.tsx
+│   │   │   │   │   └── ArticleCard.tsx
 │   │   │   │   ├── common
 │   │   │   │   │   ├── ArticleCard.tsx
 │   │   │   │   │   ├── Button.tsx
 │   │   │   │   │   ├── Card.tsx
-│   │   │   │   │   ├── Carousel.tsx
 │   │   │   │   │   └── EventCard.tsx
 │   │   │   │   ├── ConditionalEventRoute.tsx
 │   │   │   │   ├── CookieConsent
@@ -142,15 +112,15 @@ Project Structure:
 │   │   │   │   │   └── CookieConsent.tsx
 │   │   │   │   ├── CurrencyDisplay
 │   │   │   │   │   └── CurrencyDisplay.tsx
-│   │   │   │   ├── ErrorMessage.tsx
-│   │   │   │   ├── EventCard.tsx
-│   │   │   │   ├── EventCardEnhanced.tsx
-│   │   │   │   ├── EventDetailModal
-│   │   │   │   │   ├── EventDetailModal.original.tsx
-│   │   │   │   │   └── EventDetailModal.tsx
-│   │   │   │   ├── EventsSection
-│   │   │   │   │   ├── EventsSection.module.css
-│   │   │   │   │   └── EventsSection.tsx
+│   │   │   │   ├── events
+│   │   │   │   │   ├── EventCard.tsx
+│   │   │   │   │   ├── EventCardEnhanced.tsx
+│   │   │   │   │   ├── EventDetailModal
+│   │   │   │   │   │   ├── EventDetailModal.original.tsx
+│   │   │   │   │   │   └── EventDetailModal.tsx
+│   │   │   │   │   └── EventsSection
+│   │   │   │   │       ├── EventsSection.module.css
+│   │   │   │   │       └── EventsSection.tsx
 │   │   │   │   ├── features
 │   │   │   │   ├── FilterSidebar
 │   │   │   │   │   ├── FilterSidebar.module.css
@@ -158,17 +128,13 @@ Project Structure:
 │   │   │   │   ├── Footer
 │   │   │   │   │   ├── Footer.module.css
 │   │   │   │   │   └── Footer.tsx
-│   │   │   │   ├── Footer.tsx
 │   │   │   │   ├── Header
 │   │   │   │   │   ├── Header.module.css
 │   │   │   │   │   └── Header.tsx
-│   │   │   │   ├── Header.tsx
 │   │   │   │   ├── index.ts
 │   │   │   │   ├── ItemCard
-│   │   │   │   │   ├── ItemCard.module.css
 │   │   │   │   │   └── ItemCard.tsx
 │   │   │   │   ├── ItemGrid
-│   │   │   │   │   ├── ItemGrid.module.css
 │   │   │   │   │   └── ItemGrid.tsx
 │   │   │   │   ├── LanguageSwitcher
 │   │   │   │   │   ├── index.ts
@@ -177,27 +143,31 @@ Project Structure:
 │   │   │   │   ├── layout
 │   │   │   │   │   ├── ContentGrid.module.css
 │   │   │   │   │   ├── ContentGrid.tsx
-│   │   │   │   │   ├── NewFooter.tsx
-│   │   │   │   │   └── NewHeader.tsx
+│   │   │   │   │   ├── Footer.tsx
+│   │   │   │   │   └── Header.tsx
 │   │   │   │   ├── Layout.tsx
 │   │   │   │   ├── LoadingSpinner
-│   │   │   │   │   ├── LoadingSpinner.module.css
 │   │   │   │   │   └── LoadingSpinner.tsx
-│   │   │   │   ├── LoadingSpinner.tsx
 │   │   │   │   ├── LocationPicker
-│   │   │   │   │   ├── LocationPicker.css
 │   │   │   │   │   └── LocationPicker.tsx
 │   │   │   │   ├── Map
-│   │   │   │   │   ├── index.ts
-│   │   │   │   │   ├── InteractiveMap.tsx
-│   │   │   │   │   ├── InteractiveMapLeaflet.tsx
-│   │   │   │   │   ├── LeafletMap.css
-│   │   │   │   │   ├── LeafletMap.tsx
-│   │   │   │   │   ├── Map.module.css
-│   │   │   │   │   └── Map.tsx
-│   │   │   │   ├── MapComponent.css
-│   │   │   │   ├── MapComponent.d.ts
-│   │   │   │   ├── MapComponent.jsx
+│   │   │   │   │   └── LeafletMap.tsx
+│   │   │   │   ├── MapComponent.tsx
+│   │   │   │   ├── maps
+│   │   │   │   │   ├── LocationPicker
+│   │   │   │   │   │   ├── LocationPicker.css
+│   │   │   │   │   │   └── LocationPicker.tsx
+│   │   │   │   │   ├── Map
+│   │   │   │   │   │   ├── index.ts
+│   │   │   │   │   │   ├── InteractiveMap.tsx
+│   │   │   │   │   │   ├── InteractiveMapLeaflet.tsx
+│   │   │   │   │   │   ├── LeafletMap.css
+│   │   │   │   │   │   ├── LeafletMap.tsx
+│   │   │   │   │   │   ├── Map.module.css
+│   │   │   │   │   │   └── Map.tsx
+│   │   │   │   │   ├── MapComponent.css
+│   │   │   │   │   ├── MapComponent.d.ts
+│   │   │   │   │   └── MapComponent.jsx
 │   │   │   │   ├── MarkdownEditor
 │   │   │   │   │   ├── MarkdownEditor.css
 │   │   │   │   │   └── MarkdownEditor.tsx
@@ -243,12 +213,26 @@ Project Structure:
 │   │   │   │   ├── ui
 │   │   │   │   │   ├── ArticleCard.tsx
 │   │   │   │   │   ├── ArticleList.tsx
+│   │   │   │   │   ├── Button.tsx
+│   │   │   │   │   ├── Card.tsx
+│   │   │   │   │   ├── Carousel.tsx
 │   │   │   │   │   ├── ErrorDisplay.tsx
+│   │   │   │   │   ├── ErrorMessage.tsx
+│   │   │   │   │   ├── EventCard.module.css
+│   │   │   │   │   ├── EventCard.tsx
 │   │   │   │   │   ├── FeaturedArticlesGrid.tsx
 │   │   │   │   │   ├── Hero.module.css
 │   │   │   │   │   ├── Hero.tsx
 │   │   │   │   │   ├── HeroSection.tsx
+│   │   │   │   │   ├── ItemCard
+│   │   │   │   │   │   ├── ItemCard.module.css
+│   │   │   │   │   │   └── ItemCard.tsx
+│   │   │   │   │   ├── ItemGrid
+│   │   │   │   │   │   ├── ItemGrid.module.css
+│   │   │   │   │   │   └── ItemGrid.tsx
 │   │   │   │   │   ├── Loading.tsx
+│   │   │   │   │   ├── LoadingSpinner.module.css
+│   │   │   │   │   ├── LoadingSpinner.tsx
 │   │   │   │   │   └── Sidebar.tsx
 │   │   │   │   ├── UserMenu
 │   │   │   │   │   ├── UserMenu.module.css
@@ -261,6 +245,7 @@ Project Structure:
 │   │   │   │       └── PageComponents.test.tsx
 │   │   │   ├── config
 │   │   │   │   └── index.ts
+│   │   │   ├── config.ts
 │   │   │   ├── global.css
 │   │   │   ├── hooks
 │   │   │   │   ├── useAnimations.ts
@@ -286,91 +271,6 @@ Project Structure:
 │   │   │   ├── lib
 │   │   │   │   ├── api.ts
 │   │   │   │   ├── axios.ts
-│   │   │   │   ├── react-big-calendar
-│   │   │   │   │   ├── addons
-│   │   │   │   │   │   ├── dragAndDrop
-│   │   │   │   │   │   │   ├── common.js
-│   │   │   │   │   │   │   ├── DnDContext.js
-│   │   │   │   │   │   │   ├── EventContainerWrapper.js
-│   │   │   │   │   │   │   ├── EventWrapper.js
-│   │   │   │   │   │   │   ├── index.js
-│   │   │   │   │   │   │   ├── README.md
-│   │   │   │   │   │   │   ├── styles.less
-│   │   │   │   │   │   │   ├── styles.scss
-│   │   │   │   │   │   │   ├── WeekWrapper.js
-│   │   │   │   │   │   │   └── withDragAndDrop.js
-│   │   │   │   │   │   └── README.md
-│   │   │   │   │   ├── Agenda.js
-│   │   │   │   │   ├── BackgroundCells.js
-│   │   │   │   │   ├── BackgroundWrapper.js
-│   │   │   │   │   ├── Calendar.js
-│   │   │   │   │   ├── CalendarContext.js
-│   │   │   │   │   ├── DateContentRow.js
-│   │   │   │   │   ├── DateHeader.js
-│   │   │   │   │   ├── Day.js
-│   │   │   │   │   ├── DayColumn.js
-│   │   │   │   │   ├── DayColumnWrapper.js
-│   │   │   │   │   ├── EventCell.js
-│   │   │   │   │   ├── EventEndingRow.js
-│   │   │   │   │   ├── EventRow.js
-│   │   │   │   │   ├── EventRowMixin.js
-│   │   │   │   │   ├── EventWrapper.js
-│   │   │   │   │   ├── Header.js
-│   │   │   │   │   ├── hooks
-│   │   │   │   │   │   └── useClickOutside.js
-│   │   │   │   │   ├── index.js
-│   │   │   │   │   ├── localizer.js
-│   │   │   │   │   ├── localizers
-│   │   │   │   │   │   ├── date-fns.js
-│   │   │   │   │   │   ├── dayjs.js
-│   │   │   │   │   │   ├── globalize.js
-│   │   │   │   │   │   ├── luxon.js
-│   │   │   │   │   │   ├── moment.js
-│   │   │   │   │   │   └── oldGlobalize.js
-│   │   │   │   │   ├── Month.js
-│   │   │   │   │   ├── NoopWrapper.js
-│   │   │   │   │   ├── PopOverlay.js
-│   │   │   │   │   ├── Popup.js
-│   │   │   │   │   ├── ResourceHeader.js
-│   │   │   │   │   ├── sass
-│   │   │   │   │   │   ├── agenda.scss
-│   │   │   │   │   │   ├── event.scss
-│   │   │   │   │   │   ├── month.scss
-│   │   │   │   │   │   ├── reset.scss
-│   │   │   │   │   │   ├── styles.scss
-│   │   │   │   │   │   ├── time-column.scss
-│   │   │   │   │   │   ├── time-grid.scss
-│   │   │   │   │   │   ├── toolbar.scss
-│   │   │   │   │   │   └── variables.scss
-│   │   │   │   │   ├── ScrollableWeekWrapper.js
-│   │   │   │   │   ├── Selection.js
-│   │   │   │   │   ├── TimeGrid.js
-│   │   │   │   │   ├── TimeGridEvent.js
-│   │   │   │   │   ├── TimeGridHeader.js
-│   │   │   │   │   ├── TimeGridHeaderResources.js
-│   │   │   │   │   ├── TimeGutter.js
-│   │   │   │   │   ├── TimeSlotGroup.js
-│   │   │   │   │   ├── Toolbar.js
-│   │   │   │   │   ├── utils
-│   │   │   │   │   │   ├── accessors.js
-│   │   │   │   │   │   ├── constants.js
-│   │   │   │   │   │   ├── dates.js
-│   │   │   │   │   │   ├── DateSlotMetrics.js
-│   │   │   │   │   │   ├── DayEventLayout.js
-│   │   │   │   │   │   ├── eventLevels.js
-│   │   │   │   │   │   ├── helpers.js
-│   │   │   │   │   │   ├── layout-algorithms
-│   │   │   │   │   │   │   ├── no-overlap.js
-│   │   │   │   │   │   │   └── overlap.js
-│   │   │   │   │   │   ├── messages.js
-│   │   │   │   │   │   ├── move.js
-│   │   │   │   │   │   ├── propTypes.js
-│   │   │   │   │   │   ├── Resources.js
-│   │   │   │   │   │   ├── selection.js
-│   │   │   │   │   │   └── TimeSlots.js
-│   │   │   │   │   ├── Views.js
-│   │   │   │   │   ├── Week.js
-│   │   │   │   │   └── WorkWeek.js
 │   │   │   │   └── utils.ts
 │   │   │   ├── logo.svg
 │   │   │   ├── main.tsx
@@ -409,11 +309,7 @@ Project Structure:
 │   │   │   │   │   ├── CreateArticlePage.tsx
 │   │   │   │   │   ├── CreateVenuePage.tsx
 │   │   │   │   │   └── MyVenuePage.tsx
-│   │   │   │   ├── DebugAuthPage.tsx
-│   │   │   │   ├── DebugPage.tsx
 │   │   │   │   ├── EmailVerificationPage.tsx
-│   │   │   │   ├── EventDetailPage.tsx
-│   │   │   │   ├── EventDetailPageEnhanced.tsx
 │   │   │   │   ├── EventDetailsPage
 │   │   │   │   │   ├── EventDetailsPage.module.css
 │   │   │   │   │   └── EventDetailsPage.tsx
@@ -421,33 +317,21 @@ Project Structure:
 │   │   │   │   ├── FoodPage
 │   │   │   │   │   └── FoodPage.tsx
 │   │   │   │   ├── ForgotPasswordPage.tsx
-│   │   │   │   ├── ForgotPasswordPageEnhanced.tsx
 │   │   │   │   ├── HelpPage
 │   │   │   │   │   └── HelpPage.tsx
 │   │   │   │   ├── HomePage.module.css
 │   │   │   │   ├── HomePage.tsx
-│   │   │   │   ├── HomePageModern.tsx
 │   │   │   │   ├── InfoPage.module.css
 │   │   │   │   ├── ItemDetailPage
 │   │   │   │   │   ├── ItemDetailPage.module.css
 │   │   │   │   │   └── ItemDetailPage.tsx
-│   │   │   │   ├── LoginPage.module.css
-│   │   │   │   ├── LoginPage.tsx
-│   │   │   │   ├── LoginPageEnhanced.tsx
-│   │   │   │   ├── MagazineHomePage.tsx
 │   │   │   │   ├── MapDemo.css
-│   │   │   │   ├── MapDemo.jsx
-│   │   │   │   ├── MapDemo.tsx
 │   │   │   │   ├── MapPage.tsx
-│   │   │   │   ├── MinimalNewHomePage.tsx
 │   │   │   │   ├── MyEventsPage
 │   │   │   │   │   ├── MyEventsPage.module.css
 │   │   │   │   │   └── MyEventsPage.tsx
 │   │   │   │   ├── MySavedEventsPage.tsx
 │   │   │   │   ├── NewHomePage.tsx
-│   │   │   │   ├── NewHomePageWithCSS.tsx
-│   │   │   │   ├── NewHomePageWorking.tsx
-│   │   │   │   ├── OAuthTestPage.tsx
 │   │   │   │   ├── PrivacyPage
 │   │   │   │   │   ├── PrivacyPage.module.css
 │   │   │   │   │   └── PrivacyPage.tsx
@@ -456,17 +340,12 @@ Project Structure:
 │   │   │   │   │   └── ProfilePage.tsx
 │   │   │   │   ├── RegisterPage.module.css
 │   │   │   │   ├── RegisterPage.tsx
-│   │   │   │   ├── RegisterPageNew.tsx
-│   │   │   │   ├── RegisterPageOld.tsx
 │   │   │   │   ├── ResetPasswordPage.tsx
-│   │   │   │   ├── ResetPasswordPageEnhanced.tsx
 │   │   │   │   ├── SeeAndDoPage
 │   │   │   │   │   ├── SeeAndDoPage.module.css
 │   │   │   │   │   └── SeeAndDoPage.tsx
-│   │   │   │   ├── SimpleHomePage.tsx
 │   │   │   │   ├── TermsPage
 │   │   │   │   │   └── TermsPage.tsx
-│   │   │   │   ├── TestApiPage.tsx
 │   │   │   │   ├── TourismPage
 │   │   │   │   │   └── TourismPage.tsx
 │   │   │   │   ├── UnauthorizedPage.tsx
@@ -474,7 +353,31 @@ Project Structure:
 │   │   │   │   ├── UserManagement
 │   │   │   │   │   ├── UserManagement.css
 │   │   │   │   │   └── UserManagement.tsx
-│   │   │   │   └── VenueRatingsDemoPage.tsx
+│   │   │   │   └── _archive
+│   │   │   │       ├── DebugAuthPage.tsx
+│   │   │   │       ├── DebugPage.tsx
+│   │   │   │       ├── EventDetailPage.tsx
+│   │   │   │       ├── EventDetailPageEnhanced.tsx
+│   │   │   │       ├── ForgotPasswordPageEnhanced.tsx
+│   │   │   │       ├── HomePageModern.tsx
+│   │   │   │       ├── LoginPage.module.css
+│   │   │   │       ├── LoginPage.tsx
+│   │   │   │       ├── LoginPageEnhanced.tsx
+│   │   │   │       ├── MagazineHomePage.tsx
+│   │   │   │       ├── MapDemo.css
+│   │   │   │       ├── MapDemo.jsx
+│   │   │   │       ├── MapDemo.tsx
+│   │   │   │       ├── MinimalNewHomePage.tsx
+│   │   │   │       ├── NewHomePage.tsx
+│   │   │   │       ├── NewHomePageWithCSS.tsx
+│   │   │   │       ├── NewHomePageWorking.tsx
+│   │   │   │       ├── OAuthTestPage.tsx
+│   │   │   │       ├── RegisterPageNew.tsx
+│   │   │   │       ├── RegisterPageOld.tsx
+│   │   │   │       ├── ResetPasswordPageEnhanced.tsx
+│   │   │   │       ├── SimpleHomePage.tsx
+│   │   │   │       ├── TestApiPage.tsx
+│   │   │   │       └── VenueRatingsDemoPage.tsx
 │   │   │   ├── react-app-env.d.ts
 │   │   │   ├── reportWebVitals.ts
 │   │   │   ├── responsive.css
@@ -504,6 +407,7 @@ Project Structure:
 │   │   │   │   ├── eventAdapter.ts
 │   │   │   │   ├── mockData.ts
 │   │   │   │   ├── notifications.ts
+│   │   │   │   ├── renderHelpers.ts
 │   │   │   │   ├── testUtils.ts
 │   │   │   │   └── timeUtils.ts
 │   │   │   └── vite-env.d.ts
@@ -516,14 +420,8 @@ Project Structure:
 │   ├── server
 │   │   ├── .env
 │   │   ├── .env.example
-│   │   ├── add-sample-locations.js
-│   │   ├── ADMIN_IMPLEMENTATION_COMPLETE.md
-│   │   ├── check-db.js
-│   │   ├── create-admin-token.ts
 │   │   ├── data
 │   │   │   └── app.db
-│   │   ├── debug-auth.js
-│   │   ├── IMPLEMENTATION_COMPLETE_ARTICLES.md
 │   │   ├── jest.config.js
 │   │   ├── package.json
 │   │   ├── prisma
@@ -532,6 +430,8 @@ Project Structure:
 │   │   │   │   ├── 20250630110029_initial_unified_schema
 │   │   │   │   │   └── migration.sql
 │   │   │   │   ├── 20250630125650_add_venue_ratings
+│   │   │   │   │   └── migration.sql
+│   │   │   │   ├── 20250704201443_init
 │   │   │   │   │   └── migration.sql
 │   │   │   │   └── migration_lock.toml
 │   │   │   └── schema.prisma
@@ -548,27 +448,67 @@ Project Structure:
 │   │   │   │       │   └── venues.routes.ts
 │   │   │   │       ├── articles
 │   │   │   │       │   ├── articles.controller.ts
-│   │   │   │       │   └── articles.routes.ts
+│   │   │   │       │   ├── articles.dto.ts
+│   │   │   │       │   ├── articles.mapper.ts
+│   │   │   │       │   ├── articles.repository.ts
+│   │   │   │       │   ├── articles.routes.ts
+│   │   │   │       │   ├── articles.service.ts
+│   │   │   │       │   └── index.ts
 │   │   │   │       ├── auth
+│   │   │   │       │   ├── auth.controller.ts
+│   │   │   │       │   ├── auth.dto.ts
+│   │   │   │       │   ├── auth.mapper.ts
+│   │   │   │       │   ├── auth.repository.ts
 │   │   │   │       │   ├── auth.routes.ts
+│   │   │   │       │   ├── auth.service.ts
 │   │   │   │       │   └── index.ts
 │   │   │   │       ├── categories
 │   │   │   │       │   ├── categories.controller.ts
-│   │   │   │       │   └── categories.routes.ts
+│   │   │   │       │   ├── categories.dto.ts
+│   │   │   │       │   ├── categories.mapper.ts
+│   │   │   │       │   ├── categories.repository.ts
+│   │   │   │       │   ├── categories.routes.ts
+│   │   │   │       │   └── categories.service.ts
+│   │   │   │       ├── currency
+│   │   │   │       │   └── currency.routes.ts
 │   │   │   │       ├── DIRECTORY_STRUCTURE.md
 │   │   │   │       ├── events
 │   │   │   │       │   ├── events.controller.ts
-│   │   │   │       │   └── events.routes.ts
+│   │   │   │       │   ├── events.dto.ts
+│   │   │   │       │   ├── events.mapper.ts
+│   │   │   │       │   ├── events.repository.ts
+│   │   │   │       │   ├── events.routes.ts
+│   │   │   │       │   ├── events.service.ts
+│   │   │   │       │   └── index.ts
+│   │   │   │       ├── homepage
+│   │   │   │       │   ├── homepage.controller.ts
+│   │   │   │       │   └── homepage.routes.ts
 │   │   │   │       ├── index.ts
+│   │   │   │       ├── items
+│   │   │   │       │   ├── items.controller.ts
+│   │   │   │       │   └── items.routes.ts
+│   │   │   │       ├── locations
+│   │   │   │       │   ├── locations.controller.ts
+│   │   │   │       │   ├── locations.dto.ts
+│   │   │   │       │   ├── locations.mapper.ts
+│   │   │   │       │   ├── locations.repository.ts
+│   │   │   │       │   └── locations.routes.ts
 │   │   │   │       ├── shared
-│   │   │   │       │   └── middleware
-│   │   │   │       │       ├── auth.ts
-│   │   │   │       │       ├── index.ts
-│   │   │   │       │       ├── rate-limit.ts
-│   │   │   │       │       ├── rbac.ts
-│   │   │   │       │       └── validation.ts
+│   │   │   │       │   ├── middleware
+│   │   │   │       │   │   ├── auth.ts
+│   │   │   │       │   │   ├── index.ts
+│   │   │   │       │   │   ├── rate-limit.ts
+│   │   │   │       │   │   ├── rbac.ts
+│   │   │   │       │   │   └── validation.ts
+│   │   │   │       │   └── validation.middleware.ts
+│   │   │   │       ├── tracking
+│   │   │   │       │   ├── tracking.controller.ts
+│   │   │   │       │   └── tracking.routes.ts
 │   │   │   │       └── venues
 │   │   │   │           ├── venues.controller.ts
+│   │   │   │           ├── venues.dto.ts
+│   │   │   │           ├── venues.mapper.ts
+│   │   │   │           ├── venues.repository.ts
 │   │   │   │           ├── venues.routes.ts
 │   │   │   │           ├── venues.service.ts
 │   │   │   │           ├── venues.types.ts
@@ -579,14 +519,9 @@ Project Structure:
 │   │   │   │   ├── index.ts
 │   │   │   │   ├── passport.ts
 │   │   │   │   ├── prisma.ts
-│   │   │   │   └── sqlite.ts
-│   │   │   ├── controllers
-│   │   │   │   ├── articleController.ts
-│   │   │   │   ├── authController.ts
-│   │   │   │   ├── eventController.ts
-│   │   │   │   ├── homePageController.ts
-│   │   │   │   ├── locationController.ts
-│   │   │   │   └── trackingController.ts
+│   │   │   │   ├── sqlite.ts
+│   │   │   │   └── swagger.ts
+│   │   │   ├── CONSOLIDATION_STATUS.ts
 │   │   │   ├── database
 │   │   │   │   ├── prisma-setup.ts
 │   │   │   │   └── see-and-do-schema.sql
@@ -594,27 +529,13 @@ Project Structure:
 │   │   │   │   └── CRITICAL_TEST_CASES.md
 │   │   │   ├── examples
 │   │   │   │   └── rbac-usage-examples.ts
-│   │   │   ├── middleware
-│   │   │   │   ├── auth.middleware.ts
-│   │   │   │   ├── error.middleware.ts
-│   │   │   │   ├── logger.middleware.ts
-│   │   │   │   ├── rbac.ts
-│   │   │   │   ├── soft-delete.ts
-│   │   │   │   └── validation.middleware.ts
-│   │   │   ├── middleware.ts
 │   │   │   ├── prisma
 │   │   │   │   ├── seed-articles.ts
 │   │   │   │   ├── seed-new.ts
 │   │   │   │   ├── seed.ts
 │   │   │   │   └── simple-seed.ts
 │   │   │   ├── routes
-│   │   │   │   ├── authRoutes.ts
-│   │   │   │   ├── currencyRoutes.ts
-│   │   │   │   ├── index.ts
-│   │   │   │   ├── locationRoutes.ts
-│   │   │   │   ├── trackingRoutes.ts
-│   │   │   │   ├── venueRatings.ts
-│   │   │   │   └── venues.ts
+│   │   │   │   └── index.ts
 │   │   │   ├── scripts
 │   │   │   │   ├── add-sample-events.ts
 │   │   │   │   ├── check-schema.ts
@@ -641,8 +562,6 @@ Project Structure:
 │   │   │   │       └── test-credentials.ts
 │   │   │   ├── server.ts
 │   │   │   ├── services
-│   │   │   │   ├── article.service.new.ts.bak
-│   │   │   │   ├── article.service.placeholder.ts
 │   │   │   │   ├── article.service.ts
 │   │   │   │   ├── articleService.ts
 │   │   │   │   ├── authService.ts
@@ -656,20 +575,18 @@ Project Structure:
 │   │   │   │   ├── locationService.ts
 │   │   │   │   ├── oauthService.ts
 │   │   │   │   ├── sampleDataService.ts
-│   │   │   │   ├── trackingService.ts
-│   │   │   │   ├── venue-service-corrected.ts.bak
-│   │   │   │   └── venue-service-example.ts.bak
+│   │   │   │   └── trackingService.ts
 │   │   │   ├── types
+│   │   │   │   ├── express.d.ts
 │   │   │   │   └── index.ts
-│   │   │   ├── utils
-│   │   │   │   ├── currencyConverter.ts
-│   │   │   │   ├── logger.ts
-│   │   │   │   └── portManager.ts
-│   │   │   └── validators.ts
-│   │   ├── test-admin-endpoints.ts
-│   │   ├── test-auth-format.js
+│   │   │   └── utils
+│   │   │       ├── currencyConverter.ts
+│   │   │       ├── logger.ts
+│   │   │       ├── portManager.ts
+│   │   │       └── soft-delete-placeholder.ts
 │   │   ├── tests
 │   │   │   ├── admin.test.ts
+│   │   │   ├── auth.test.ts
 │   │   │   └── setup.ts
 │   │   └── tsconfig.json
 │   └── shared
@@ -685,7 +602,6 @@ Project Structure:
 │       └── tsconfig.tsbuildinfo
 ├── pnpm-lock.yaml
 ├── pnpm-workspace.yaml
-├── PROJECT_STRUCTURE.md
 ├── README.md
 ├── scripts
 │   ├── cleanup.bat
@@ -701,25 +617,12 @@ Project Structure:
 │   ├── migrate_unified_events.bat
 │   ├── migrate_unified_events.sh
 │   ├── README.md
-│   ├── setup
-│   │   ├── setup-cloudflare.ps1
-│   │   ├── setup-homepage-features.bat
-│   │   ├── setup-oauth.bat
-│   │   ├── setup-oauth.sh
-│   │   ├── setup-render.bat
-│   │   └── setup-render.sh
-│   └── testing
-│       ├── test-auth.bat
-│       └── test-auth.sh
-├── setup_database.bat
-├── test-admin-complete.ps1
-├── test-admin-session.ps1
-├── test-admin.ps1
-├── test-auth.js
-├── test-date-parsing.js
-├── test-event-complete.js
-├── test-event-validation.js
-├── test-users.js
-├── test-validation-fixes.js
+│   └── setup
+│       ├── setup-cloudflare.ps1
+│       ├── setup-homepage-features.bat
+│       ├── setup-oauth.bat
+│       ├── setup-oauth.sh
+│       ├── setup-render.bat
+│       └── setup-render.sh
 ├── tsconfig.json
 └── turbo.json

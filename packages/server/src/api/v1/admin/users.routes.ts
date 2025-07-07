@@ -1,5 +1,5 @@
-import { Router, Response } from 'express';
-import { requireAdmin, AuthenticatedRequest } from '../../../middleware/auth.middleware';
+import { Router, Response, Request } from 'express';
+import { requireAdmin, AuthenticatedRequest } from '../shared/middleware';
 import { AuthService } from '../../../services/authService';
 import prisma from '../../../config/prisma';
 import { z } from 'zod';
@@ -21,7 +21,7 @@ const CreateUserSchema = z.object({
  * POST /api/admin/users
  * Create a new user account (Admin only)
  */
-router.post('/users', requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+router.post('/users', requireAdmin, async (req: Request, res: Response) => {
   try {
     // Validate request body
     const validatedData = CreateUserSchema.parse(req.body);
@@ -107,7 +107,7 @@ router.post('/users', requireAdmin, async (req: AuthenticatedRequest, res: Respo
  * GET /api/admin/users
  * Get all users (Admin only)
  */
-router.get('/users', requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+router.get('/users', requireAdmin, async (req: Request, res: Response) => {
   try {
     const page = parseInt(req.query.page as string) || 1;
     const limit = parseInt(req.query.limit as string) || 10;
@@ -180,7 +180,7 @@ router.get('/users', requireAdmin, async (req: AuthenticatedRequest, res: Respon
  * PUT /api/admin/users/:id
  * Update user (Admin only)
  */
-router.put('/users/:id', requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+router.put('/users/:id', requireAdmin, async (req: Request, res: Response) => {
   try {
     const userId = parseInt(req.params.id);
     
@@ -285,7 +285,7 @@ router.put('/users/:id', requireAdmin, async (req: AuthenticatedRequest, res: Re
  * DELETE /api/admin/users/:id
  * Delete user (Admin only)
  */
-router.delete('/users/:id', requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+router.delete('/users/:id', requireAdmin, async (req: Request, res: Response) => {
   try {
     const userId = parseInt(req.params.id);
     

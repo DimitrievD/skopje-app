@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import config from '../../config';
 import styles from './AnalyticsDashboard.module.css';
 
 interface AnalyticsData {
@@ -35,7 +36,7 @@ const AnalyticsDashboard: React.FC = () => {
     setError(null);
     
     try {
-      const response = await axios.get('/api/track/analytics', {
+      const response = await axios.get(`${config.apiUrl}/track/analytics`, {
         params: { startDate, endDate },
         withCredentials: true
       });
@@ -54,7 +55,7 @@ const AnalyticsDashboard: React.FC = () => {
       setError(null);
       
       try {
-        const response = await axios.get('/api/track/analytics', {
+        const response = await axios.get(`${config.apiUrl}/track/analytics`, {
           params: { startDate, endDate },
           withCredentials: true
         });

@@ -1,11 +1,12 @@
 import { PrismaClient } from '@prisma/client';
-import { createSoftDeleteMiddleware } from '../middleware/soft-delete';
+import { createSoftDeleteMiddleware } from '../utils/soft-delete-placeholder';
 
 // Create Prisma client instance
 const prisma = new PrismaClient();
 
 // Apply soft delete middleware
-prisma.$use(createSoftDeleteMiddleware());
+// Soft delete middleware disabled during consolidation
+// prisma.$use(createSoftDeleteMiddleware());
 
 // Export configured Prisma instance
 export { prisma };
@@ -15,7 +16,8 @@ export function initializePrismaWithMiddleware(): PrismaClient {
   const client = new PrismaClient();
   
   // Apply soft delete middleware
-  client.$use(createSoftDeleteMiddleware());
+  // Soft delete middleware disabled during consolidation
+  // client.$use(createSoftDeleteMiddleware());
   
   // You can add other middleware here as needed
   
@@ -31,13 +33,13 @@ const users = await prisma.user.findMany(); // Only returns non-deleted users
 await prisma.user.delete({ where: { id: 1 } }); // Sets isDeleted = true instead of hard delete
 
 // To include deleted records explicitly:
-import { includeDeleted } from '../middleware/soft-delete';
+// import { includeDeleted } from '../utils/soft-delete-placeholder';
 const allUsersIncludingDeleted = await prisma.user.findMany({
   where: includeDeleted({}) // This removes the isDeleted filter
 });
 
 // To find only deleted records:
-import { onlyDeleted } from '../middleware/soft-delete';
+// import { onlyDeleted } from '../utils/soft-delete-placeholder';
 const deletedUsers = await prisma.user.findMany({
   where: onlyDeleted({}) // This adds isDeleted: true filter
 });
