@@ -1,5 +1,5 @@
-import { Router, Response } from 'express';
-import { requireAdmin, AuthenticatedRequest } from '../../../middleware/auth.middleware';
+import { Router, Response, Request } from 'express';
+import { requireAdmin, AuthenticatedRequest } from '../shared/middleware/auth';
 import prisma from '../../../config/prisma';
 import { z } from 'zod';
 
@@ -20,7 +20,7 @@ const UpdateLocationSchema = CreateLocationSchema.partial();
  * GET /api/admin/locations
  * Get all locations (Admin only)
  */
-router.get('/locations', requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+router.get('/locations', requireAdmin, async (req: Request, res: Response) => {
   try {
     const page = parseInt(req.query.page as string) || 1;
     const limit = parseInt(req.query.limit as string) || 10;
@@ -82,7 +82,7 @@ router.get('/locations', requireAdmin, async (req: AuthenticatedRequest, res: Re
  * POST /api/admin/locations
  * Create new location (Admin only)
  */
-router.post('/locations', requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+router.post('/locations', requireAdmin, async (req: Request, res: Response) => {
   try {
     const validatedData = CreateLocationSchema.parse(req.body);
 
@@ -123,7 +123,7 @@ router.post('/locations', requireAdmin, async (req: AuthenticatedRequest, res: R
  * PUT /api/admin/locations/:id
  * Update location (Admin only)
  */
-router.put('/locations/:id', requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+router.put('/locations/:id', requireAdmin, async (req: Request, res: Response) => {
   try {
     const locationId = parseInt(req.params.id);
     
@@ -181,7 +181,7 @@ router.put('/locations/:id', requireAdmin, async (req: AuthenticatedRequest, res
  * DELETE /api/admin/locations/:id
  * Delete location (Admin only)
  */
-router.delete('/locations/:id', requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+router.delete('/locations/:id', requireAdmin, async (req: Request, res: Response) => {
   try {
     const locationId = parseInt(req.params.id);
     

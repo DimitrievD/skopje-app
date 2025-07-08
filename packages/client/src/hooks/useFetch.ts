@@ -22,7 +22,7 @@ export function useFetch<T>(url: string): UseFetchResult<T> {
         setError(null);
         
         // Try to fetch from API first
-        const fullUrl = url.startsWith('http') ? url : `${config.apiUrl.replace('/api', '')}${url}`;
+        const fullUrl = url.startsWith('http') ? url : `${config.apiUrl}${url}`;
         
         const response = await fetch(fullUrl);
         

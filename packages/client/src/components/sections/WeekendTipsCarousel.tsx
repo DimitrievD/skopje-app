@@ -5,7 +5,7 @@ import EventCard from '../common/EventCard';
 import '../NewHomepage.css';
 
 const WeekendTipsCarousel: React.FC = () => {
-  const { data: weekendEvents, isLoading, error } = useFetch<EventsResponse>('/api/events/weekend');
+  const { data: weekendEvents, isLoading, error } = useFetch<EventsResponse>('/homepage/events/weekend');
   if (isLoading) {
     return (
       <section className="weekend-tips-section">

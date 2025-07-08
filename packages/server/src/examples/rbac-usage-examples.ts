@@ -1,5 +1,14 @@
 import { Router, Request, Response } from 'express';
-import { checkRole, Role, ROLE_COMBINATIONS } from '../middleware/rbac';
+import { checkRole, Role } from '../api/v1/shared/middleware/rbac';
+
+// ROLE_COMBINATIONS placeholder
+export const ROLE_COMBINATIONS = {
+  CONTENT_CREATORS: [Role.WRITER, Role.ADMIN],
+  VENUE_MANAGERS: [Role.VENUE_OWNER, Role.ADMIN],
+  ALL_AUTHENTICATED: [Role.USER, Role.VENUE_OWNER, Role.WRITER, Role.ADMIN],
+  ADMIN_ONLY: [Role.ADMIN],
+  ADMIN_AND_OWNER: [Role.VENUE_OWNER, Role.ADMIN]
+};
 
 // Example route definitions showing how to use the RBAC middleware
 
@@ -61,7 +70,7 @@ router.get('/profile',
  * Only OWNER and ADMIN can create venues
  */
 router.post('/venues', 
-  checkRole([Role.OWNER, Role.ADMIN]), 
+  checkRole([Role.VENUE_OWNER, Role.ADMIN]), 
   (req, res) => {
     res.json({ message: 'Create new venue' });
   }
@@ -72,7 +81,7 @@ router.post('/venues',
  * Only OWNER role can update their venues
  */
 router.put('/venues/:venueId', 
-  checkRole([Role.OWNER]), 
+  checkRole([Role.VENUE_OWNER]), 
   (req, res) => {
     res.json({ 
       message: `Update venue ${req.params.venueId}`,
@@ -171,7 +180,7 @@ router.get('/admin/users',
 );
 
 router.post('/venues', 
-  checkRole([Role.OWNER, Role.ADMIN]), 
+  checkRole([Role.VENUE_OWNER, Role.ADMIN]), 
   createVenueController
 );
 

@@ -1,5 +1,5 @@
 import { PrismaClient, Event, Prisma, Category, Tag } from '@prisma/client';
-import { EventQuery } from '@yourskopje/shared/validators';
+import { EventQuery } from '@yourskopje/shared';
 import prisma from '../config/prisma';
 
 export interface CreateEventRequest {
@@ -61,7 +61,12 @@ export class EventService {
         include: {
           category: true,
           tags: { include: { tag: true } },
-          venue: true,
+          venue: {
+            include: {
+              location: true
+            }
+          },
+          location: true, // Include direct event location
           creator: {
             select: {
               id: true,
@@ -132,7 +137,12 @@ export class EventService {
       include: {
         category: true,
         tags: { include: { tag: true } },
-        venue: true
+        venue: {
+          include: {
+            location: true
+          }
+        },
+        location: true // Include direct event location
       },
       orderBy: { startDate: 'asc' },
       take: limit
@@ -176,7 +186,12 @@ export class EventService {
       include: {
         category: true,
         tags: { include: { tag: true } },
-        venue: true,
+        venue: {
+          include: {
+            location: true
+          }
+        },
+        location: true, // Include direct event location
         creator: {
           select: {
             id: true,
@@ -265,7 +280,13 @@ export class EventService {
         startDate: { gte: new Date() }
       },
       include: {
-        category: true
+        category: true,
+        venue: {
+          include: {
+            location: true
+          }
+        },
+        location: true // Include direct event location
       },
       orderBy: { startDate: 'asc' },
       take: limit

@@ -48,48 +48,48 @@ api.interceptors.response.use(
 // API service methods
 export const authAPI = {
     login: (emailOrUsername: string, password: string) => 
-        api.post('/v1/auth/login', { email: emailOrUsername, password }),
+        api.post('/auth/login', { email: emailOrUsername, password }),
     
     register: (email: string, password: string, firstName?: string, lastName?: string, username?: string) => 
-        api.post('/v1/auth/register', { email, password, firstName, lastName, username }),
+        api.post('/auth/register', { email, password, firstName, lastName, username }),
     
     logout: () => 
-        api.post('/v1/auth/logout'),
+        api.post('/auth/logout'),
     
     getProfile: () => 
-        api.get('/v1/auth/me'),
+        api.get('/auth/me'),
     
     verifyEmail: (token: string) =>
-        api.get(`/v1/auth/verify-email?token=${token}`),
+        api.get(`/auth/verify-email?token=${token}`),
     
     resendVerification: (email: string) =>
-        api.post('/v1/auth/resend-verification', { email }),
+        api.post('/auth/resend-verification', { email }),
     
     forgotPassword: (email: string) =>
-        api.post('/v1/auth/forgot-password', { email }),
+        api.post('/auth/forgot-password', { email }),
     
     resetPassword: (token: string, password: string) =>
-        api.post('/v1/auth/reset-password', { token, password }),
+        api.post('/auth/reset-password', { token, password }),
     
     // Google OAuth methods
     getGoogleAuthUrl: () =>
-        api.get('/v1/auth/google/url'),
+        api.get('/auth/google/url'),
     
     googleAuth: (token: string) =>
-        api.post('/v1/auth/google', { token }),
+        api.post('/auth/google', { token }),
     
     exchangeGoogleCode: (code: string, state?: string) =>
-        api.post('/v1/auth/google/exchange', { code, state }),
+        api.post('/auth/google/exchange', { code, state }),
     
     // OAuth account management
     getOAuthAccounts: () =>
-        api.get('/v1/auth/oauth-accounts'),
+        api.get('/auth/oauth-accounts'),
     
     removeOAuthAccount: (provider: string) =>
-        api.delete(`/v1/auth/oauth-accounts/${provider}`),
+        api.delete(`/auth/oauth-accounts/${provider}`),
     
     revokeOAuthTokens: (provider: string) =>
-        api.post(`/v1/auth/oauth-accounts/${provider}/revoke`),
+        api.post(`/auth/oauth-accounts/${provider}/revoke`),
 };
 
 export const eventsAPI = {
@@ -107,31 +107,31 @@ export const eventsAPI = {
         startDate?: string;
         endDate?: string;
     }) => 
-        api.get('/v1/events', { params }),
+        api.get('/events', { params }),
     
     getById: (id: number) => 
-        api.get(`/v1/events/${id}`),
+        api.get(`/events/${id}`),
 
     getBySlug: (slug: string) => 
-        api.get(`/v1/events/slug/${slug}`),
+        api.get(`/events/slug/${slug}`),
     
     getMyEvents: () => 
-        api.get('/v1/events/my'),
+        api.get('/events/my'),
 
     getFeatured: (limit?: number) =>
-        api.get('/v1/events', { params: { featured: true, limit } }),
+        api.get('/events', { params: { featured: true, limit } }),
 
     getCategories: () =>
-        api.get('/v1/categories'),
+        api.get('/categories'),
 
     getTags: (popular?: boolean, limit?: number) =>
-        api.get('/v1/events/tags', { params: { popular, limit } }),
+        api.get('/events/tags', { params: { popular, limit } }),
 
     getRelated: (id: number, limit?: number) =>
-        api.get(`/v1/events/${id}/related`, { params: { limit } }),
+        api.get(`/events/${id}/related`, { params: { limit } }),
 
     getSearchSuggestions: (q: string, limit?: number) =>
-        api.get('/v1/events/search/suggestions', { params: { q, limit } }),
+        api.get('/events/search/suggestions', { params: { q, limit } }),
 
     create: (eventData: { 
         title: string; 
@@ -145,7 +145,7 @@ export const eventsAPI = {
         price?: number;
         category_id?: number;
     }) => 
-        api.post('/v1/events', eventData),
+        api.post('/events', eventData),
     
     update: (id: number, eventData: { 
         title?: string; 
@@ -158,32 +158,32 @@ export const eventsAPI = {
         address?: string;
         price?: number;
     }) => 
-        api.put(`/v1/events/${id}`, eventData),
+        api.put(`/events/${id}`, eventData),
     
     delete: (id: number) => 
-        api.delete(`/v1/events/${id}`),
+        api.delete(`/events/${id}`),
 };
 
 export const locationsAPI = {
     // Get all locations
     getAll: () => 
-        api.get('/v1/locations'),
+        api.get('/locations'),
     
     // Get all locations with their events
     getAllWithEvents: () => 
-        api.get('/v1/locations/with-events'),
+        api.get('/locations/with-events'),
     
     // Search locations
     search: (params?: { q?: string; hasEvents?: boolean }) =>
-        api.get('/v1/locations/search', { params }),
+        api.get('/locations/search', { params }),
     
     // Get location by ID
     getById: (id: number) =>
-        api.get(`/v1/locations/${id}`),
+        api.get(`/locations/${id}`),
     
     // Get events for a specific location
     getLocationEvents: (id: number, params?: { limit?: number; upcoming?: boolean }) =>
-        api.get(`/v1/locations/${id}/events`, { params }),
+        api.get(`/locations/${id}/events`, { params }),
 };
 
 // Venues API (alias for locations for backward compatibility)
@@ -193,15 +193,15 @@ export const venuesAPI = locationsAPI;
 export const userAPI = {
     // Get saved events for the current user
     getSavedEvents: () =>
-        api.get('/v1/auth/me/saved-events'),
+        api.get('/auth/me/saved-events'),
     
     // Save an event
     saveEvent: (eventId: number) =>
-        api.post('/v1/auth/me/saved-events', { eventId }),
+        api.post('/auth/me/saved-events', { eventId }),
     
     // Remove a saved event
     removeSavedEvent: (eventId: number) =>
-        api.delete(`/v1/auth/me/saved-events/${eventId}`),
+        api.delete(`/auth/me/saved-events/${eventId}`),
 };
 
 export const healthAPI = {
@@ -217,7 +217,7 @@ export const homepageAPI = {
 export const adminAPI = {
     // User management
     getUsers: () => 
-        api.get('/v1/admin/users'),
+        api.get('/admin/users'),
     
     createUser: (userData: {
         email: string;
@@ -227,17 +227,17 @@ export const adminAPI = {
         lastName?: string;
         role: string;
     }) => 
-        api.post('/v1/admin/users', userData),
+        api.post('/admin/users', userData),
     
     updateUserRole: (userId: number, role: string) =>
-        api.put(`/v1/admin/users/${userId}/role`, { role }),
+        api.put(`/admin/users/${userId}/role`, { role }),
     
     deleteUser: (userId: number) =>
-        api.delete(`/v1/admin/users/${userId}`),
+        api.delete(`/admin/users/${userId}`),
     
     // Venue management
     getVenues: () => 
-        api.get('/v1/admin/venues'),
+        api.get('/admin/venues'),
     
     createVenue: (venueData: {
         name: string;
@@ -252,7 +252,7 @@ export const adminAPI = {
         category?: string;
         ownerId?: number;
     }) =>
-        api.post('/v1/admin/venues', venueData),
+        api.post('/admin/venues', venueData),
     
     updateVenue: (venueId: number, venueData: Partial<{
         name: string;
@@ -267,14 +267,14 @@ export const adminAPI = {
         category?: string;
         ownerId?: number;
     }>) =>
-        api.put(`/v1/admin/venues/${venueId}`, venueData),
+        api.put(`/admin/venues/${venueId}`, venueData),
     
     deleteVenue: (venueId: number) =>
-        api.delete(`/v1/admin/venues/${venueId}`),
+        api.delete(`/admin/venues/${venueId}`),
     
     // Event management
     getEvents: () => 
-        api.get('/v1/admin/events'),
+        api.get('/admin/events'),
     
     createEvent: (eventData: {
         title: string;
@@ -289,7 +289,7 @@ export const adminAPI = {
         category_id?: number;
         venueId?: number;
     }) =>
-        api.post('/v1/admin/events', eventData),
+        api.post('/admin/events', eventData),
     
     updateEvent: (eventId: number, eventData: Partial<{
         title: string;
@@ -304,14 +304,14 @@ export const adminAPI = {
         category_id?: number;
         venueId?: number;
     }>) =>
-        api.put(`/v1/admin/events/${eventId}`, eventData),
+        api.put(`/admin/events/${eventId}`, eventData),
     
     deleteEvent: (eventId: number) =>
-        api.delete(`/v1/admin/events/${eventId}`),
+        api.delete(`/admin/events/${eventId}`),
     
     // Analytics
     getAnalytics: () => 
-        api.get('/v1/admin/analytics'),
+        api.get('/admin/analytics'),
 };
 
 export default api;

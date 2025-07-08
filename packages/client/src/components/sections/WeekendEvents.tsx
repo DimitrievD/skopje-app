@@ -1,7 +1,19 @@
 // src/components/sections/WeekendEvents.tsx
 
 import React from 'react';
+import { useFetch } from '../../hooks/useFetch';
+import { formatPrice, formatDate, formatTimeToHHMM } from '../../utils/dateHelpers';
 import styles from './WeekendEvents.module.css';
+
+// Helper function to safely render location
+const renderLocation = (location: unknown): string => {
+    if (!location) return '';
+    if (typeof location === 'string') return location;
+    if (typeof location === 'object' && location !== null && 'name' in location) {
+        return (location as { name: string }).name;
+    }
+    return '';
+};
 
 // It's good practice to have shared type definitions.
 // This defines the shape of the event object the component expects.
@@ -74,7 +86,7 @@ const WeekendEvents: React.FC<WeekendEventsProps> = ({ events, onEventClick }) =
                             </span>
                             {event.location && (
                                 <span className={styles.eventLocation}>
-                                    @ {event.location}
+                                    @ {renderLocation(event.location)}
                                 </span>
                             )}
                         </div>

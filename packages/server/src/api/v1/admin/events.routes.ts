@@ -1,5 +1,5 @@
-import { Router, Response } from 'express';
-import { requireAdmin, AuthenticatedRequest } from '../../../middleware/auth.middleware';
+import { Router, Response, Request } from 'express';
+import { requireAdmin, AuthenticatedRequest } from '../shared/middleware/auth';
 import prisma from '../../../config/prisma';
 import { EventService } from '../../../services/event.service';
 import { z } from 'zod';
@@ -31,12 +31,12 @@ const UpdateEventSchema = CreateEventSchema.partial();
  * POST /api/admin/events
  * Create a new event (Admin only)
  */
-router.post('/events', requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+router.post('/events', requireAdmin, async (req: Request, res: Response) => {
   try {
     const validatedData = CreateEventSchema.parse(req.body);
     
     // Use specified creator or default to admin user
-    const creatorId = validatedData.creatorId || req.user!.id;
+    const creatorId = validatedData.creatorId || (req as any).user!.id;
     
     // Verify category exists
     const category = await prisma.category.findUnique({
@@ -95,7 +95,7 @@ router.post('/events', requireAdmin, async (req: AuthenticatedRequest, res: Resp
 
     // Create event service instance
     const eventService = new EventService(prisma);
-    const event = await eventService.create(eventData, req.user!.id);
+    const event = await eventService.create(eventData, (req as any).user!.id);
     
     res.status(201).json({
       success: true,
@@ -124,7 +124,7 @@ router.post('/events', requireAdmin, async (req: AuthenticatedRequest, res: Resp
  * PUT /api/admin/events/:id
  * Update event (Admin only)
  */
-router.put('/events/:id', requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+router.put('/events/:id', requireAdmin, async (req: Request, res: Response) => {
   try {
     const eventId = parseInt(req.params.id);
     
@@ -262,7 +262,7 @@ router.put('/events/:id', requireAdmin, async (req: AuthenticatedRequest, res: R
  * GET /api/admin/events
  * Get all events (Admin only)
  */
-router.get('/events', requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+router.get('/events', requireAdmin, async (req: Request, res: Response) => {
   try {
     const page = parseInt(req.query.page as string) || 1;
     const limit = parseInt(req.query.limit as string) || 10;
@@ -346,7 +346,7 @@ router.get('/events', requireAdmin, async (req: AuthenticatedRequest, res: Respo
  * DELETE /api/admin/events/:id
  * Delete event (Admin only)
  */
-router.delete('/events/:id', requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+router.delete('/events/:id', requireAdmin, async (req: Request, res: Response) => {
   try {
     const eventId = parseInt(req.params.id);
     

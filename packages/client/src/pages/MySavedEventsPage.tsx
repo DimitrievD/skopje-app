@@ -6,6 +6,16 @@ import { Event } from '../hooks/useEvents';
 import LoadingSpinner from '../components/LoadingSpinner/LoadingSpinner';
 import { useAuth } from '../AuthContext';
 
+// Helper function to safely render location
+const renderLocation = (location: unknown): string => {
+    if (!location) return '';
+    if (typeof location === 'string') return location;
+    if (typeof location === 'object' && location !== null && 'name' in location) {
+        return (location as { name: string }).name;
+    }
+    return '';
+};
+
 const MySavedEventsPage: React.FC = () => {
     const navigate = useNavigate();
     const { user, loading: authLoading } = useAuth();
@@ -207,7 +217,7 @@ const MySavedEventsPage: React.FC = () => {
                                             {event.location && (
                                                 <div className="flex items-center text-sm text-gray-600">
                                                     <MapPin className="w-4 h-4 mr-2" />
-                                                    <span className="truncate">{event.location}</span>
+                                                    <span className="truncate">{renderLocation(event.location)}</span>
                                                 </div>
                                             )}
 

@@ -127,6 +127,10 @@ export async function seedDummyData() {
       }
     ];
 
+    console.log('🏢 Creating venues...');
+    console.log('Venue owner found:', venueOwner ? venueOwner.email : 'No venue owner');
+    console.log('Number of venues to create:', venueData.length);
+
     for (const venue of venueData) {
       // Check if venue already exists
       const existingVenue = await prisma.venue.findFirst({
@@ -134,48 +138,49 @@ export async function seedDummyData() {
       });
 
       if (!existingVenue && venueOwner) {
-        console.log('⚠️ Skipping venue creation due to schema compatibility issues:', venue.name);
-        // TODO: Fix venue creation with proper location relationship
-        /*
-        // First create or find the location for this venue
-        const location = await prisma.location.create({
-          data: {
-            name: venue.name,
-            address: venue.address,
-            latitude: venue.latitude,
-            longitude: venue.longitude
-          }
-        });
-
-        // Find or create the category
-        let category = await prisma.category.findFirst({
-          where: { name: venue.category }
-        });
-        
-        if (!category) {
-          category = await prisma.category.create({
+        try {
+          console.log('🏗️ Creating venue:', venue.name);
+          
+          // First create the location for this venue
+          const location = await prisma.location.create({
             data: {
-              name: venue.category
+              name: venue.name,
+              address: venue.address,
+              latitude: venue.latitude,
+              longitude: venue.longitude
             }
           });
-        }
 
-        // Create venue with the required fields
-        const newVenue = await prisma.venue.create({
-          data: {
-            name: venue.name,
-            description: venue.description,
-            phone: venue.phone,
-            email: venue.email,
-            websiteUrl: venue.websiteUrl,
-            openingHours: venue.openingHours,
-            ownerId: venueOwner.id,
-            location_id: location.id,
-            category_id: category.id
+          // Find the category by name
+          const category = await prisma.category.findFirst({
+            where: { name: venue.category }
+          });
+
+          if (!category) {
+            console.warn(`⚠️ Category "${venue.category}" not found, skipping venue: ${venue.name}`);
+            continue;
           }
-        });
-        console.log('✅ Created venue:', venue.name);
-        */
+
+          // Create the venue with the location and category
+          await prisma.venue.create({
+            data: {
+              name: venue.name,
+              description: venue.description,
+              phone: venue.phone,
+              email: venue.email,
+              websiteUrl: venue.websiteUrl,
+              openingHours: venue.openingHours,
+              ownerId: venueOwner.id,
+              locationId: location.id,
+              categoryId: category.id,
+              isActive: true
+            }
+          });
+
+          console.log('✅ Successfully created venue:', venue.name);
+        } catch (error) {
+          console.error(`❌ Error creating venue ${venue.name}:`, error);
+        }
       }
     }
 

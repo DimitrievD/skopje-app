@@ -1,4 +1,5 @@
 import axios from 'axios';
+import config from '../config';
 
 interface EventData {
   [key: string]: any;
@@ -115,7 +116,7 @@ class TrackingService {
         referrer: document.referrer,
       };
       
-      const response = await axios.post('/api/track', payload, { 
+      const response = await axios.post(`${config.apiUrl}/track`, payload, { 
         withCredentials: true,
         timeout: 5000
       });
@@ -233,7 +234,7 @@ class TrackingService {
    */
   async setPreferences(preferences: Partial<TrackingPreferences>): Promise<void> {
     try {
-      const response = await axios.post('/api/track/preferences', preferences, {
+      const response = await axios.post(`${config.apiUrl}/track/preferences`, preferences, {
         withCredentials: true
       });
       
@@ -250,7 +251,7 @@ class TrackingService {
    */
   async getPreferences(): Promise<TrackingPreferences> {
     try {
-      const response = await axios.get('/api/track/preferences', {
+      const response = await axios.get(`${config.apiUrl}/track/preferences`, {
         withCredentials: true
       });
       

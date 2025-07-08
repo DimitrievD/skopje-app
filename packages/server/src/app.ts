@@ -1,3 +1,5 @@
+// packages/server/src/app.ts
+
 import express, { Express } from 'express';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
@@ -5,6 +7,10 @@ import { config } from './config';
 import { EmailService } from './services/emailService';
 import { Pool } from 'pg';
 import apiV1Routes from './api/v1';
+
+// --- SWAGGER IMPORTS ---
+import swaggerUi from 'swagger-ui-express';
+import { swaggerSpec } from './config/swagger';
 
 const app: Express = express();
 
@@ -16,15 +22,15 @@ const pool = new Pool({
 // Initialize email service
 EmailService.initialize();
 
-// --- MIDDLEWARE SETUP ---
-// CORS Configuration for Testing
+// --- CORE MIDDLEWARE SETUP ---
+// This must come before any routes.
 const corsOptions = {
   origin: [
-    'http://localhost:3000', // Local development
-    'http://localhost:5173', // Vite default port
-    config.corsOrigin, // Public frontend URL from environment
-    config.frontendUrl, // Alternative frontend URL
-  ].filter(Boolean), // Remove undefined values
+    'http://localhost:3000',
+    'http://localhost:5173',
+    config.corsOrigin,
+    config.frontendUrl,
+  ].filter(Boolean),
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: [
@@ -36,14 +42,14 @@ const corsOptions = {
     'Cache-Control',
   ],
   exposedHeaders: ['set-cookie'],
-  maxAge: 86400, // 24 hours
+  maxAge: 86400,
 };
 
 app.use(cors(corsOptions));
 app.use(express.json());
 app.use(cookieParser());
 
-// Request logging middleware (disabled in test mode)
+// Request logging middleware
 if (process.env.NODE_ENV !== 'test') {
   app.use((req, res, next) => {
       console.log(`📨 ${req.method} ${req.url} - ${new Date().toISOString()}`);
@@ -54,16 +60,24 @@ if (process.env.NODE_ENV !== 'test') {
   });
 }
 
-// --- ROUTES ---
+// --- SWAGGER UI ROUTE ---
+// This is the crucial part. It must be defined here, after core middleware
+// but BEFORE your main API routes and error handlers.
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+
+// --- API ROUTES ---
+// Your application's routes are defined after the swagger route.
 app.use('/api/v1', apiV1Routes);
+app.use('/api', apiV1Routes); // Backward compatibility
 
-// Backward compatibility - expose v1 routes directly under /api
-app.use('/api', apiV1Routes);
-
-// --- ERROR HANDLING ---
+// --- FINAL ERROR HANDLING ---
+// This must be the LAST middleware added.
 app.use((err: any, req: any, res: any, next: any) => {
     console.error('Error:', err);
-    res.status(500).json({ message: 'Internal server error' });
+    // Avoid sending a response if one has already been sent
+    if (!res.headersSent) {
+        res.status(500).json({ message: 'Internal server error' });
+    }
 });
 
 export default app;

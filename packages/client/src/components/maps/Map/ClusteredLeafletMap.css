@@ -1,0 +1,45 @@
+.marker-cluster-small,
+.marker-cluster-medium,
+.marker-cluster-large {
+  background-clip: padding-box;
+  border-radius: 50%;
+}
+
+.marker-cluster-small div,
+.marker-cluster-medium div,
+.marker-cluster-large div {
+  width: 30px;
+  height: 30px;
+  margin-left: 5px;
+  margin-top: 5px;
+  color: #fff;
+  text-align: center;
+  border-radius: 50%;
+  font-size: 12px;
+  line-height: 30px;
+}
+
+.marker-cluster-small {
+  background-color: rgba(24, 167, 121, 0.6);
+}
+.marker-cluster-small div {
+  background-color: rgba(30, 209, 151, 0.6);
+}
+
+.marker-cluster-medium {
+  background-color: rgba(41, 128, 185, 0.6);
+}
+.marker-cluster-medium div {
+  background-color: rgba(52, 152, 219, 0.6);
+}
+
+.marker-cluster-large {
+  background-color: rgba(192, 57, 43, 0.6);
+}
+.marker-cluster-large div {
+  background-color: rgba(231, 76, 60, 0.6);
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 8px;
+}

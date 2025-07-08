@@ -1,5 +1,5 @@
-import { Router, Response } from 'express';
-import { requireAdmin, AuthenticatedRequest } from '../../../middleware/auth.middleware';
+import { Router, Response, Request } from 'express';
+import { requireAdmin, AuthenticatedRequest } from '../shared/middleware/auth';
 import prisma from '../../../config/prisma';
 import { z } from 'zod';
 
@@ -19,7 +19,7 @@ const UpdateCategorySchema = CreateCategorySchema.partial();
  * GET /api/admin/categories
  * Get all categories (Admin only)
  */
-router.get('/categories', requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+router.get('/categories', requireAdmin, async (req: Request, res: Response) => {
   try {
     const page = parseInt(req.query.page as string) || 1;
     const limit = parseInt(req.query.limit as string) || 10;
@@ -87,7 +87,7 @@ router.get('/categories', requireAdmin, async (req: AuthenticatedRequest, res: R
  * POST /api/admin/categories
  * Create new category (Admin only)
  */
-router.post('/categories', requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+router.post('/categories', requireAdmin, async (req: Request, res: Response) => {
   try {
     const validatedData = CreateCategorySchema.parse(req.body);
 
@@ -139,7 +139,7 @@ router.post('/categories', requireAdmin, async (req: AuthenticatedRequest, res: 
  * PUT /api/admin/categories/:id
  * Update category (Admin only)
  */
-router.put('/categories/:id', requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+router.put('/categories/:id', requireAdmin, async (req: Request, res: Response) => {
   try {
     const categoryId = parseInt(req.params.id);
     
@@ -211,7 +211,7 @@ router.put('/categories/:id', requireAdmin, async (req: AuthenticatedRequest, re
  * DELETE /api/admin/categories/:id
  * Delete category (Admin only)
  */
-router.delete('/categories/:id', requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+router.delete('/categories/:id', requireAdmin, async (req: Request, res: Response) => {
   try {
     const categoryId = parseInt(req.params.id);
     

@@ -1,6 +1,6 @@
-import { Router, Response } from 'express';
+import { Router, Response, Request } from 'express';
 import { PrismaClient } from '@prisma/client';
-import { AuthenticatedRequest, authenticate } from '../../../middleware/auth.middleware';
+import { AuthenticatedRequest, authenticate, requireAdmin } from '../shared/middleware/auth';
 
 const router: Router = Router();
 const prisma = new PrismaClient();
@@ -9,15 +9,10 @@ const prisma = new PrismaClient();
  * GET /api/v1/admin/analytics
  * Get admin analytics data
  */
-router.get('/', authenticate, async (req: AuthenticatedRequest, res: Response) => {
+router.get('/', requireAdmin, async (req: Request, res: Response) => {
+  const authReq = req as any; // Use any to bypass TypeScript issues
   try {
-    // Check if user is admin
-    if (!req.user || (req.user.role !== 'ADMIN' && req.user.role !== 'admin')) {
-      return res.status(403).json({
-        success: false,
-        error: 'Forbidden - Admin access required'
-      });
-    }
+    // requireAdmin middleware already handles auth check
 
     // Get basic analytics data
     const [

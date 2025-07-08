@@ -5,7 +5,7 @@ import Card from '../common/Card';
 import '../NewHomepage.css';
 
 const HeroSectionWorking: React.FC = () => {
-  const { data: heroContent, isLoading } = useFetch<HeroContentResponse>('/api/hero-content');
+  const { data: heroContent, isLoading } = useFetch<HeroContentResponse>('/homepage/hero-content');
 
   // Fallback data when API fails
   const fallbackData: HeroContentResponse = {

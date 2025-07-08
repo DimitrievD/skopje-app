@@ -1,581 +1,249 @@
-import { Router, Response } from 'express';
-import { PrismaClient } from '@prisma/client';
-import { AuthService } from '../../../services/authService';
-import { z } from 'zod';
-import { AuthenticatedRequest, authenticate } from '../../../middleware/auth.middleware';
+// packages/server/src/api/v1/auth/auth.routes.ts
+
+import { Router, Request, Response } from 'express';
+import { authenticate } from '../shared/middleware/auth';
+import * as authController from './auth.controller';
+import { AuthenticatedRequest } from '../../../types';
 
 const router: Router = Router();
-const prisma = new PrismaClient();
 
-// Login schema - accepts either email or username
-const LoginSchema = z.object({
-  email: z.string().min(1, 'Email or username is required'),
-  password: z.string().min(1, 'Password is required')
-});
-
-// Register schema
-const RegisterSchema = z.object({
-  email: z.string().email('Invalid email format'),
-  username: z.string().min(3, 'Username must be at least 3 characters').optional(),
-  password: z.string().min(6, 'Password must be at least 6 characters'),
-  firstName: z.string().optional(),
-  lastName: z.string().optional()
-});
+// Helper function to wrap authenticated route handlers
+const authenticatedHandler = (handler: (req: AuthenticatedRequest, res: Response) => Promise<Response | undefined>) => {
+  return (req: Request, res: Response) => {
+    return handler(req as AuthenticatedRequest, res);
+  };
+};
 
 /**
- * POST /api/v1/auth/login
- * Login with email or username
+ * @swagger
+ * tags:
+ *   name: Authentication
+ *   description: User authentication, registration, and profile management.
  */
-router.post('/login', async (req: any, res: Response) => {
-  try {
-    const validatedData = LoginSchema.parse(req.body);
-    const { email, password } = validatedData;
-
-    // The login method now supports both email and username
-    const { user, token } = await AuthService.login(email, password);
-
-    // Set the JWT token as an HTTP-only cookie
-    res.cookie('token', token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
-      sameSite: 'strict'
-    });
-
-    res.json({
-      success: true,
-      data: { user, token },
-      message: 'Login successful'
-    });
-
-  } catch (error) {
-    console.error('Login error:', error);
-    
-    if (error instanceof z.ZodError) {
-      return res.status(400).json({
-        success: false,
-        error: 'Validation error',
-        details: error.errors
-      });
-    }
-
-    if (error instanceof Error) {
-      if (error.message === 'Invalid credentials' || 
-          error.message === 'Please verify your email before logging in') {
-        return res.status(400).json({
-          success: false,
-          error: error.message
-        });
-      }
-    }
-
-    res.status(500).json({
-      success: false,
-      error: 'Internal server error'
-    });
-  }
-});
 
 /**
- * POST /api/v1/auth/logout
- * Logout user by clearing the JWT cookie
+ * @swagger
+ * /auth/register:
+ *   post:
+ *     summary: Register a new user
+ *     tags: [Authentication]
+ *     security: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/RegisterDto'
+ *     responses:
+ *       201:
+ *         description: User registered successfully. An email has been sent for verification.
+ *       400:
+ *         description: Invalid input data (e.g., invalid email, short password).
+ *       409:
+ *         description: Email or username already exists.
  */
-router.post('/logout', async (req: any, res: Response) => {
-  try {
-    // Clear the JWT cookie
-    res.clearCookie('token', {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'strict'
-    });
-
-    res.json({
-      success: true,
-      message: 'Logged out successfully'
-    });
-
-  } catch (error) {
-    console.error('Logout error:', error);
-    
-    res.status(500).json({
-      success: false,
-      error: 'Internal server error'
-    });
-  }
-});
+router.post('/register', authController.register);
 
 /**
- * POST /api/v1/auth/register
- * Register a new user
+ * @swagger
+ * /auth/login:
+ *   post:
+ *     summary: Log in with email and password
+ *     tags: [Authentication]
+ *     security: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/LoginDto'
+ *     responses:
+ *       200:
+ *         description: Login successful, returns user object and JWT token.
+ *       401:
+ *         description: Invalid credentials or email not verified.
  */
-router.post('/register', async (req: any, res: Response) => {
-  try {
-    const validatedData = RegisterSchema.parse(req.body);
-    const { email, username, password, firstName, lastName } = validatedData;
-
-    const { user, message } = await AuthService.registerWithEmailVerification(
-      email,
-      password,
-      firstName,
-      lastName,
-      username
-    );
-
-    res.status(201).json({
-      success: true,
-      data: { user, message }
-    });
-
-  } catch (error) {
-    console.error('Registration error:', error);
-    
-    if (error instanceof z.ZodError) {
-      return res.status(400).json({
-        success: false,
-        error: 'Validation error',
-        details: error.errors
-      });
-    }
-
-    if (error instanceof Error) {
-      if (error.message.includes('already in use') || 
-          error.message.includes('already exists')) {
-        return res.status(400).json({
-          success: false,
-          error: error.message
-        });
-      }
-    }
-
-    res.status(500).json({
-      success: false,
-      error: 'Internal server error'
-    });
-  }
-});
+router.post('/login', authController.login);
 
 /**
- * GET /api/v1/auth/verify-email
- * Verify email with token
+ * @swagger
+ * /auth/login-username:
+ *   post:
+ *     summary: Log in with username and password
+ *     tags: [Authentication]
+ *     security: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/LoginUsernameDto'
+ *     responses:
+ *       200:
+ *         description: Login successful, returns user object and JWT token.
+ *       401:
+ *         description: Invalid credentials or email not verified.
  */
-router.get('/verify-email', async (req: any, res: Response) => {
-  try {
-    const { token } = req.query;
-
-    if (!token || typeof token !== 'string') {
-      return res.status(400).json({
-        success: false,
-        error: 'Invalid verification token'
-      });
-    }
-
-    const { user, message } = await AuthService.verifyEmail(token);
-
-    res.json({
-      success: true,
-      data: { user, message }
-    });
-
-  } catch (error) {
-    console.error('Email verification error:', error);
-    
-    if (error instanceof Error) {
-      return res.status(400).json({
-        success: false,
-        error: error.message
-      });
-    }
-
-    res.status(500).json({
-      success: false,
-      error: 'Internal server error'
-    });
-  }
-});
+router.post('/login-username', authController.loginWithUsername);
 
 /**
- * POST /api/v1/auth/resend-verification
- * Resend email verification
+ * @swagger
+ * /auth/verify-email:
+ *   post:
+ *     summary: Verify a user's email address
+ *     tags: [Authentication]
+ *     security: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/VerifyEmailDto'
+ *     responses:
+ *       200:
+ *         description: Email verified successfully.
+ *       400:
+ *         description: Invalid or expired token.
  */
-router.post('/resend-verification', async (req: any, res: Response) => {
-  try {
-    const { email } = req.body;
-
-    if (!email) {
-      return res.status(400).json({
-        success: false,
-        error: 'Email is required'
-      });
-    }
-
-    const { message } = await AuthService.resendEmailVerification(email);
-
-    res.json({
-      success: true,
-      data: { message }
-    });
-
-  } catch (error) {
-    console.error('Resend verification error:', error);
-    
-    if (error instanceof Error) {
-      return res.status(400).json({
-        success: false,
-        error: error.message
-      });
-    }
-
-    res.status(500).json({
-      success: false,
-      error: 'Internal server error'
-    });
-  }
-});
+router.post('/verify-email', authController.verifyEmail);
 
 /**
- * POST /api/v1/auth/forgot-password
- * Request password reset
+ * @swagger
+ * /auth/resend-verification:
+ *   post:
+ *     summary: Resend the email verification link
+ *     tags: [Authentication]
+ *     security: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/ResendVerificationDto'
+ *     responses:
+ *       200:
+ *         description: Verification email sent.
+ *       404:
+ *         description: User not found.
  */
-router.post('/forgot-password', async (req: any, res: Response) => {
-  try {
-    const { email } = req.body;
-
-    if (!email) {
-      return res.status(400).json({
-        success: false,
-        error: 'Email is required'
-      });
-    }
-
-    const { message } = await AuthService.requestPasswordReset(email);
-
-    res.json({
-      success: true,
-      data: { message }
-    });
-
-  } catch (error) {
-    console.error('Password reset request error:', error);
-    
-    res.status(500).json({
-      success: false,
-      error: 'Internal server error'
-    });
-  }
-});
+router.post('/resend-verification', authController.resendVerification);
 
 /**
- * POST /api/v1/auth/reset-password
- * Reset password with token
+ * @swagger
+ * /auth/forgot-password:
+ *   post:
+ *     summary: Request a password reset link
+ *     tags: [Authentication]
+ *     security: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/ForgotPasswordDto'
+ *     responses:
+ *       200:
+ *         description: If a user with that email exists, a password reset link has been sent.
  */
-router.post('/reset-password', async (req: any, res: Response) => {
-  try {
-    const { token, password } = req.body;
-
-    if (!token || !password) {
-      return res.status(400).json({
-        success: false,
-        error: 'Token and password are required'
-      });
-    }
-
-    if (password.length < 6) {
-      return res.status(400).json({
-        success: false,
-        error: 'Password must be at least 6 characters'
-      });
-    }
-
-    const { message } = await AuthService.resetPassword(token, password);
-
-    res.json({
-      success: true,
-      data: { message }
-    });
-
-  } catch (error) {
-    console.error('Password reset error:', error);
-    
-    if (error instanceof Error) {
-      return res.status(400).json({
-        success: false,
-        error: error.message
-      });
-    }
-
-    res.status(500).json({
-      success: false,
-      error: 'Internal server error'
-    });
-  }
-});
+router.post('/forgot-password', authController.forgotPassword);
 
 /**
- * GET /api/v1/auth/me
- * Get current user profile
+ * @swagger
+ * /auth/reset-password:
+ *   post:
+ *     summary: Reset password using a token
+ *     tags: [Authentication]
+ *     security: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/ResetPasswordDto'
+ *     responses:
+ *       200:
+ *         description: Password has been reset successfully.
+ *       400:
+ *         description: Invalid or expired token.
  */
-router.get('/me', authenticate, async (req: AuthenticatedRequest, res: Response) => {
-  try {
-    if (!req.user) {
-      return res.status(401).json({
-        success: false,
-        error: 'Not authenticated'
-      });
-    }
-
-    const user = await AuthService.getUserById(req.user.id);
-    
-    if (!user) {
-      return res.status(404).json({
-        success: false,
-        error: 'User not found'
-      });
-    }
-
-    res.json({
-      success: true,
-      data: user
-    });
-
-  } catch (error) {
-    console.error('Get profile error:', error);
-    
-    res.status(500).json({
-      success: false,
-      error: 'Internal server error'
-    });
-  }
-});
+router.post('/reset-password', authController.resetPassword);
 
 /**
- * PUT /api/v1/auth/me
- * Update current user profile
+ * @swagger
+ * /auth/logout:
+ *   post:
+ *     summary: Log out the user
+ *     tags: [Authentication]
+ *     security: []
+ *     responses:
+ *       200:
+ *         description: Logout successful, cookie cleared.
  */
-router.put('/me', authenticate, async (req: AuthenticatedRequest, res: Response) => {
-  try {
-    if (!req.user) {
-      return res.status(401).json({
-        success: false,
-        error: 'Not authenticated'
-      });
-    }
-
-    const { firstName, lastName, username } = req.body;
-
-    // Update user profile
-    const updatedUser = await AuthService.updateProfile(req.user.id, {
-      firstName,
-      lastName,
-      username
-    });
-
-    if (!updatedUser) {
-      return res.status(404).json({
-        success: false,
-        error: 'User not found'
-      });
-    }
-
-    res.json({
-      success: true,
-      data: updatedUser,
-      message: 'Profile updated successfully'
-    });
-
-  } catch (error) {
-    console.error('Update profile error:', error);
-    
-    res.status(500).json({
-      success: false,
-      error: 'Internal server error'
-    });
-  }
-});
+router.post('/logout', authController.logout);
 
 /**
- * GET /api/v1/auth/me/saved-events
- * Get current user's saved events
+ * @swagger
+ * /auth/profile:
+ *   get:
+ *     summary: Get the current user's profile
+ *     tags: [Authentication]
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       200:
+ *         description: User profile data.
+ *       401:
+ *         description: Unauthorized.
  */
-router.get('/me/saved-events', authenticate, async (req: AuthenticatedRequest, res: Response) => {
-  try {
-    if (!req.user) {
-      return res.status(401).json({
-        success: false,
-        error: 'Not authenticated'
-      });
-    }
-
-    const savedEvents = await prisma.savedEvent.findMany({
-      where: {
-        userId: req.user.id
-      },
-      include: {
-        event: {
-          include: {
-            location: true,
-            category: true,
-            venue: true
-          }
-        }
-      },
-      orderBy: {
-        createdAt: 'desc'
-      }
-    });
-
-    const events = savedEvents.map((saved: any) => saved.event);
-
-    res.json({
-      success: true,
-      data: events
-    });
-
-  } catch (error) {
-    console.error('Get saved events error:', error);
-    
-    res.status(500).json({
-      success: false,
-      error: 'Internal server error'
-    });
-  }
-});
+router.get('/profile', authenticate, authenticatedHandler(authController.getProfile));
+router.get('/me', authenticate, authenticatedHandler(authController.getProfile)); // Alias
 
 /**
- * POST /api/v1/auth/me/saved-events
- * Save an event for the current user
+ * @swagger
+ * /auth/profile:
+ *   put:
+ *     summary: Update the current user's profile
+ *     tags: [Authentication]
+ *     security:
+ *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/UpdateProfileDto'
+ *     responses:
+ *       200:
+ *         description: Profile updated successfully.
+ *       400:
+ *         description: Invalid input data.
+ *       401:
+ *         description: Unauthorized.
  */
-router.post('/me/saved-events', authenticate, async (req: AuthenticatedRequest, res: Response) => {
-  try {
-    if (!req.user) {
-      return res.status(401).json({
-        success: false,
-        error: 'Not authenticated'
-      });
-    }
-
-    const { eventId } = req.body;
-
-    if (!eventId) {
-      return res.status(400).json({
-        success: false,
-        error: 'Event ID is required'
-      });
-    }
-
-    // Check if event exists
-    const event = await prisma.event.findUnique({
-      where: { id: eventId }
-    });
-
-    if (!event) {
-      return res.status(404).json({
-        success: false,
-        error: 'Event not found'
-      });
-    }
-
-    // Check if already saved
-    const existingSaved = await prisma.savedEvent.findUnique({
-      where: {
-        userId_eventId: {
-          userId: req.user.id,
-          eventId: eventId
-        }
-      }
-    });
-
-    if (existingSaved) {
-      return res.status(400).json({
-        success: false,
-        error: 'Event already saved'
-      });
-    }
-
-    // Save the event
-    await prisma.savedEvent.create({
-      data: {
-        userId: req.user.id,
-        eventId: eventId
-      }
-    });
-
-    res.json({
-      success: true,
-      message: 'Event saved successfully'
-    });
-
-  } catch (error) {
-    console.error('Save event error:', error);
-    
-    res.status(500).json({
-      success: false,
-      error: 'Internal server error'
-    });
-  }
-});
+router.put('/profile', authenticate, authenticatedHandler(authController.updateProfile));
 
 /**
- * DELETE /api/v1/auth/me/saved-events/:eventId
- * Remove a saved event for the current user
+ * @swagger
+ * /auth/change-password:
+ *   post:
+ *     summary: Change the current user's password
+ *     tags: [Authentication]
+ *     security:
+ *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/ChangePasswordDto'
+ *     responses:
+ *       200:
+ *         description: Password changed successfully.
+ *       400:
+ *         description: New password cannot be the same as the old one.
+ *       401:
+ *         description: Unauthorized or incorrect current password.
  */
-router.delete('/me/saved-events/:eventId', authenticate, async (req: AuthenticatedRequest, res: Response) => {
-  try {
-    if (!req.user) {
-      return res.status(401).json({
-        success: false,
-        error: 'Not authenticated'
-      });
-    }
-
-    const eventId = parseInt(req.params.eventId);
-
-    if (isNaN(eventId)) {
-      return res.status(400).json({
-        success: false,
-        error: 'Invalid event ID'
-      });
-    }
-
-    // Check if saved event exists
-    const savedEvent = await prisma.savedEvent.findUnique({
-      where: {
-        userId_eventId: {
-          userId: req.user.id,
-          eventId: eventId
-        }
-      }
-    });
-
-    if (!savedEvent) {
-      return res.status(404).json({
-        success: false,
-        error: 'Saved event not found'
-      });
-    }
-
-    // Remove the saved event
-    await prisma.savedEvent.delete({
-      where: {
-        userId_eventId: {
-          userId: req.user.id,
-          eventId: eventId
-        }
-      }
-    });
-
-    res.json({
-      success: true,
-      message: 'Event removed from saved successfully'
-    });
-
-  } catch (error) {
-    console.error('Remove saved event error:', error);
-    
-    res.status(500).json({
-      success: false,
-      error: 'Internal server error'
-    });
-  }
-});
+router.post('/change-password', authenticate, authenticatedHandler(authController.changePassword));
 
 export default router;

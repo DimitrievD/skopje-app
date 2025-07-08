@@ -15,7 +15,7 @@ const ContentGridSection: React.FC<ContentGridSectionProps> = ({
   type, 
   viewAllLink 
 }) => {
-  const { data: articles, isLoading, error } = useFetch<ContentGridResponse>(`/api/content-grid/${type}`);
+  const { data: articles, isLoading, error } = useFetch<ContentGridResponse>(`/homepage/content-grid/${type}`);
 
   if (isLoading) {
     return (

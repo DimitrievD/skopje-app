@@ -1,19 +1,28 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, useLocation } from 'react-router-dom';
+import { eventAPI, userAPI } from '../../services/apiService';
+import { useAuth } from '../../AuthContext';
+import EventDetailModal from '../../components/events/EventDetailModal/EventDetailModal';
 import { useAnimation, useRippleEffect } from '../../hooks/useAnimations';
 import { useLocationsWithEvents } from '../../hooks/useLocations';
 import apiService from '../../services/apiService';
 import MapComponent from '../../components/MapComponent';
 import styles from './EventDetailsPage.module.css';
 
+// Helper function to safely render location
+const renderLocation = (location: unknown): string => {
+    if (!location) return 'Location TBA';
+    if (typeof location === 'string') return location;
+    if (typeof location === 'object' && location !== null && 'name' in location) {
+        return (location as { name: string }).name;
+    }
+    return 'Location TBA';
+};
+
 // Try to import the logo image, with fallback handling
-let logoImage: string;
-try {
-    logoImage = require('../../assets/YourSkopjeNewLogo.png').default || require('../../assets/YourSkopjeNewLogo.png');
-} catch (error) {
-    console.warn('Logo image not found, will use fallback');
-    logoImage = '/images/YourSkopjeNewLogo.png'; // Fallback to public path
-}
+import logoImageSrc from '../../assets/YourSkopjeNewLogo.png';
+
+const logoImage = logoImageSrc || '/images/YourSkopjeNewLogo.png';
 
 interface Location {
     id: number;
@@ -214,12 +223,12 @@ const EventDetailsPage: React.FC = () => {
             <section id="info" className={styles.info}>
                 <div>
                     <h2>{event.title}</h2>
-                    <p>— {event.location}</p>
+                    <p>— {renderLocation(event.location)}</p>
                 </div>
                 <div>
                     <p><strong>Date:</strong> {formatDate(event.start_date, event.end_date)}</p>
                     <p><strong>Time:</strong> {formatTime(event)}</p>
-                    <p><strong>Venue:</strong> {event.location}</p>
+                    <p><strong>Venue:</strong> {renderLocation(event.location)}</p>
                     {event.address && <p><strong>Address:</strong> {event.address}</p>}
                     <p><strong>Price:</strong> {event.price > 0 ? `${event.price} ${event.currency}` : 'Free'}</p>
                     {event.website_url ? (

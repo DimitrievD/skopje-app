@@ -1,25 +1,29 @@
 import { Router } from 'express';
-import { 
-  getCategories, 
-  getCategory, 
-  createCategory, 
-  updateCategory, 
-  deleteCategory 
-} from './categories.controller';
+import { checkRole, Role } from '../shared/middleware';
+import * as categoriesController from './categories.controller';
 
 const router: Router = Router();
 
-// GET routes
-router.get('/', getCategories);
-router.get('/:id', getCategory);
+// Public routes
+router.get('/', categoriesController.getAllCategories);
+router.get('/with-counts', categoriesController.getCategoriesWithCounts);
+router.get('/stats', categoriesController.getCategoryStats);
+router.get('/:id', categoriesController.getCategoryById);
 
-// POST routes
-router.post('/', createCategory);
+// Admin-only routes
+router.post('/', 
+    checkRole([Role.ADMIN]), 
+    categoriesController.createCategory
+);
 
-// PUT routes
-router.put('/:id', updateCategory);
+router.put('/:id', 
+    checkRole([Role.ADMIN]), 
+    categoriesController.updateCategory
+);
 
-// DELETE routes
-router.delete('/:id', deleteCategory);
+router.delete('/:id', 
+    checkRole([Role.ADMIN]), 
+    categoriesController.deleteCategory
+);
 
 export default router;

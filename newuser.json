@@ -1,9 +1,0 @@
-{
-  "email": "testuser@yourskopje.com",
-  "username": "testuser",
-  "password": "password123",
-  "firstName": "Test",
-  "lastName": "User",
-  "role": "VENUE_OWNER",
-  "isEmailVerified": true
-}

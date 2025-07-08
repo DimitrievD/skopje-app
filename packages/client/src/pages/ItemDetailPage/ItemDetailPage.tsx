@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { Item } from '../../types/seeAndDo';
 import { seeAndDoApi } from '../../services/seeAndDoApi';
-import LoadingSpinner from '../../components/LoadingSpinner/LoadingSpinner';
+import LoadingSpinner from '../../components/ui/LoadingSpinner';
 import ItemCard from '../../components/ItemCard/ItemCard';
 // @ts-ignore
 import MapComponent from '../../components/MapComponent';

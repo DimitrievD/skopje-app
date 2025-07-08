@@ -1,6 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { formatTimeToHHMM } from '../utils/timeUtils';
+import { formatPrice } from '../utils/renderHelpers';
+//import '../components/HomePage.css';
+import styles from './HomePage.module.css';
+
 import { getHeroCardColorScheme } from '../utils/colorUtils';
 import { trackInteraction, trackEventAction } from '../services/trackingService';
 import useTracking from '../hooks/useTracking';
@@ -20,8 +24,6 @@ import { useAuth } from '../AuthContext';
 import RoleBasedNavigation from '../components/RoleBasedNavigation/RoleBasedNavigation';
 import AdminStatsWidget from '../components/AdminStatsWidget/AdminStatsWidget';
 
-import styles from './HomePage.module.css';
-
 interface MenuItem {
     id: number;
     label: string;
@@ -40,12 +42,16 @@ interface HeroCard {
 interface Event {
     id: number;
     title: string;
+    description: string; // Make sure this is included
     start_date: string;
-    start_time?: string;
+    end_date: string; // Add this field
     price?: number;
     currency?: string;
-    location?: string;
+    location?: {
+        name: string;
+    };
 }
+
 
 interface HomePageData {
     menuItems: MenuItem[];
@@ -66,15 +72,15 @@ const HomePage: React.FC = () => {
     const [data, setData] = useState<HomePageData | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
-    
+
     // New state for enhanced homepage features
     const [featuredEvents, setFeaturedEvents] = useState<FeaturedEvent[]>([]);
     const [featuredArticles, setFeaturedArticles] = useState<FeaturedArticle[]>([]);
     const [newDataLoading, setNewDataLoading] = useState(true);
-    
+
     const navigate = useNavigate();
     const { addNotification } = useNotifications();
-    
+
     // Authentication state
     const { user } = useAuth();
 
@@ -105,7 +111,7 @@ const HomePage: React.FC = () => {
         setTimeout(() => {
             ripple.remove();
         }, 600);
-    };    useEffect(() => {
+    }; useEffect(() => {
         const fetchHomePageData = async () => {
             try {
                 const homePageData = await homepageApi.getHomepageData();
@@ -122,13 +128,13 @@ const HomePage: React.FC = () => {
         const fetchNewHomePageData = async () => {
             try {
                 setNewDataLoading(true);
-                
+
                 // Fetch featured events and articles in parallel
                 const [eventsData, articlesData] = await Promise.all([
                     homepageApi.getFeaturedEvents(4),
                     homepageApi.getFeaturedArticles(3)
                 ]);
-                
+
                 setFeaturedEvents(eventsData);
                 setFeaturedArticles(articlesData);
             } catch (err) {
@@ -143,29 +149,55 @@ const HomePage: React.FC = () => {
             await fetchHomePageData();
             await fetchNewHomePageData();
         };
-        
+
         initializeHomePage();
     }, [addNotification]);
 
-    const formatPrice = (price?: number, currency?: string) => {
-        if (!price || price === 0) return 'Free';
-        return `${currency === 'EUR' ? '€' : currency === 'USD' ? '$' : ''}${price}`;
-    };
+    // Helper function to safely render location
+    const safeRenderLocation = (location: unknown): string => {
+    // Guard against null or undefined input
+    if (!location) return 'Location TBA';
+
+    // Case 1: The location is already a simple string
+    if (typeof location === 'string') return location;
+
+    // Case 2: The location is an object
+    if (typeof location === 'object' && location !== null) {
+        // Check for the new nested structure: location.name.name
+        // This is the most specific check, so it should come first.
+        if ('name' in location && 
+            typeof (location as any).name === 'object' && 
+            (location as any).name !== null && 
+            'name' in (location as any).name &&
+            typeof (location as any).name.name === 'string') 
+        {
+            return (location as any).name.name;
+        }
+
+        // Fallback for the old structure: location.name
+        if ('name' in location && typeof (location as any).name === 'string') {
+            return (location as any).name;
+        }
+    }
+
+    // Fallback if no valid name can be extracted
+    return 'Location TBA';
+};
 
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
-        return date.toLocaleDateString('en-GB', { 
-            day: 'numeric', 
-            month: 'short' 
+        return date.toLocaleDateString('en-GB', {
+            day: 'numeric',
+            month: 'short'
         });
-    };    const handleHeroCardClick = (card: HeroCard) => {
+    }; const handleHeroCardClick = (card: HeroCard) => {
         // Track hero card interaction
         trackInteraction('hero_card', 'click', {
             card_id: card.id,
             card_title: card.title,
             destination: card.link
         });
-        
+
         if (card.link) {
             // Map hero card links to actual routes
             const routeMapping: { [key: string]: string } = {
@@ -178,17 +210,17 @@ const HomePage: React.FC = () => {
                 '/events?category=business': '/calendar',
                 '/events?category=food-drink': '/food'
             };
-            
+
             const targetRoute = routeMapping[card.link] || card.link;
-            
+
             // Check if the route exists
             const existingRoutes = [
-                '/', '/login', '/register', '/verify-email', '/forgot-password', 
-                '/reset-password', '/calendar', '/tourism', '/culture', '/food', 
-                '/about', '/contact', '/privacy', '/terms', '/help', '/my-events', 
+                '/', '/login', '/register', '/verify-email', '/forgot-password',
+                '/reset-password', '/calendar', '/tourism', '/culture', '/food',
+                '/about', '/contact', '/privacy', '/terms', '/help', '/my-events',
                 '/create-event', '/admin/analytics'
             ];
-            
+
             if (existingRoutes.includes(targetRoute) || targetRoute.startsWith('/event/')) {
                 navigate(targetRoute);
             } else {
@@ -196,7 +228,7 @@ const HomePage: React.FC = () => {
                 navigate('/calendar');
             }
         }
-    };const handleEventClick = (event: Event) => {
+    }; const handleEventClick = (event: Event) => {
         // Track event interaction
         trackEventAction('view_details', event.id, event.title);
         navigate(`/event/${event.id}`);
@@ -209,13 +241,13 @@ const HomePage: React.FC = () => {
             menu_label: menuItem.label,
             has_submenu: !!menuItem.submenu?.length
         });
-    };    if (loading) {
+    }; if (loading) {
         return <LoadingPage message="Loading homepage..." />;
     }
 
     if (error) {
         return (
-            <ErrorPage 
+            <ErrorPage
                 message={error}
                 onRetry={() => window.location.reload()}
                 showRetry={true}
@@ -225,10 +257,10 @@ const HomePage: React.FC = () => {
 
     if (!data) {
         return <div className={styles.error}>No data available</div>;
-    }    return (
+    } return (
         <div className={`${styles.homePage} fade-in-up`}>
             {/* Enhanced Hero Section */}
-            <Hero 
+            <Hero
                 title="Welcome to Skopje"
                 subtitle="Discover the heart of Macedonia - where history meets modern life"
                 imageUrl="https://placehold.co/1200x400/667eea/ffffff?text=Beautiful+Skopje+Skyline"
@@ -243,7 +275,7 @@ const HomePage: React.FC = () => {
                         {data.menuItems.map((item, index) => (
                             <li key={item.id} className={`${styles.menuItem} micro-interaction hover-bounce stagger-${Math.min(index + 1, 6)}`}>
                                 {item.url ? (
-                                    <Link 
+                                    <Link
                                         to={item.url}
                                         onClick={(e) => {
                                             handleRippleClick(e);
@@ -253,7 +285,7 @@ const HomePage: React.FC = () => {
                                         {item.label}
                                     </Link>
                                 ) : (
-                                    <span 
+                                    <span
                                         onClick={(e) => {
                                             handleRippleClick(e);
                                             handleMenuClick(item);
@@ -267,14 +299,14 @@ const HomePage: React.FC = () => {
                                         {item.submenu.map(subItem => (
                                             <li key={subItem.id}>
                                                 {subItem.url ? (
-                                                    <Link 
+                                                    <Link
                                                         to={subItem.url}
                                                         onClick={() => handleMenuClick(subItem)}
                                                     >
                                                         {subItem.label}
                                                     </Link>
                                                 ) : (
-                                                    <span 
+                                                    <span
                                                         onClick={() => handleMenuClick(subItem)}
                                                     >
                                                         {subItem.label}
@@ -292,12 +324,12 @@ const HomePage: React.FC = () => {
                 {data.heroCards.map((card, index) => {
                     const backgroundColor = card.background_color || '#3B82F6';
                     const colorScheme = getHeroCardColorScheme(backgroundColor);
-                    
+
                     return (
                         <div
-                            key={card.id} 
+                            key={card.id}
                             className={`${styles.heroCard} card-emotional micro-interaction hover-lift stagger-${Math.min(index + 1, 6)}`}
-                            style={{ 
+                            style={{
                                 backgroundColor,
                                 ...colorScheme
                             }}
@@ -318,7 +350,7 @@ const HomePage: React.FC = () => {
                 <>
                     {/* Admin Statistics Widget */}
                     <AdminStatsWidget />
-                    
+
                     {/* Role-based Quick Actions */}
                     <RoleBasedNavigation />
                 </>
@@ -329,8 +361,8 @@ const HomePage: React.FC = () => {
                 <h2>Weekend tips: {formatDate(new Date().toISOString())} – {formatDate(new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString())}</h2>
                 <ul className={styles.eventList}>
                     {data.weekendEvents.map((event, index) => (
-                        <li 
-                            key={event.id} 
+                        <li
+                            key={event.id}
                             className={`${styles.eventItem} interactive hover-pulse`}
                             style={{ animationDelay: `${index * 0.1}s` }}
                             onClick={() => handleEventClick(event)}
@@ -345,35 +377,40 @@ const HomePage: React.FC = () => {
                                 </span>
                                 {event.location && (
                                     <span className={styles.eventLocation}>
-                                        @ {event.location}
+                                        @ {safeRenderLocation(event.location)}
                                     </span>
                                 )}
                             </div>
                         </li>
                     ))}
                 </ul>
-            </section>            {data.featuredEvents && data.featuredEvents.length > 0 && (
+            </section>
+            {data.featuredEvents && data.featuredEvents.length > 0 && (
                 <section className={styles.featured}>
                     <h2>Featured Events</h2>
                     <div className={styles.featuredGrid}>
-                        {data.featuredEvents.slice(0, 6).map((event, index) => (                            <div 
-                                key={event.id} 
+                        {data.featuredEvents.slice(0, 6).map((event, index) => (
+                            <div
+                                key={event.id}
                                 className={`${styles.featuredCard} interactive`}
                                 style={{ animationDelay: `${index * 0.1}s` }}
                             >
                                 <h3>{event.title}</h3>
                                 <p className={styles.featuredDate}>
-                                    {formatDate(event.start_date)}
-                                    {event.start_time && ` at ${formatTimeToHHMM(event.start_time)}`}
+                                    {formatDate(event.start_date)} - {formatDate(event.end_date)}
+                                </p>
+                                <p className={styles.featuredDescription}>
+                                    {event.description}
                                 </p>
                                 <p className={styles.featuredPrice}>
                                     {formatPrice(event.price, event.currency)}
                                 </p>
                                 {event.location && (
                                     <p className={styles.featuredLocation}>
-                                        {event.location}
+                                        {safeRenderLocation(event.location)}
                                     </p>
-                                )}                                <button 
+                                )}
+                                <button
                                     className={`${styles.moreInfoBtn} hover-heartbeat`}
                                     onClick={() => {
                                         track.interaction('featured_event', 'click', { event_id: event.id, event_name: event.title });
@@ -389,7 +426,7 @@ const HomePage: React.FC = () => {
             )}
 
             {/* New Enhanced Sections */}
-            
+
             {/* Happening This Week Section */}
             {!newDataLoading && featuredEvents.length > 0 && (
                 <section className={`${styles.happeningSection} fade-in-up`}>
@@ -401,14 +438,14 @@ const HomePage: React.FC = () => {
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {featuredEvents.slice(0, 3).map((event, index) => (
-                            <div 
+                            <div
                                 key={event.id}
                                 className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow duration-300"
                                 style={{ animationDelay: `${index * 0.1}s` }}
                             >
                                 {event.imageUrl && (
-                                    <img 
-                                        src={event.imageUrl} 
+                                    <img
+                                        src={event.imageUrl}
                                         alt={event.title}
                                         className="w-full h-48 object-cover"
                                     />
@@ -421,7 +458,7 @@ const HomePage: React.FC = () => {
                                         </p>
                                     )}
                                     {event.location && (
-                                        <p className="text-sm text-gray-500 mt-1">📍 {event.location.name}</p>
+                                        <p className="text-sm text-gray-500 mt-1">📍 @ {safeRenderLocation(event.location.name)}</p>
                                     )}
                                 </div>
                             </div>
@@ -441,14 +478,14 @@ const HomePage: React.FC = () => {
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {featuredArticles.map((article, index) => (
-                            <div 
+                            <div
                                 key={article.id}
                                 className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow duration-300"
                                 style={{ animationDelay: `${index * 0.1}s` }}
                             >
                                 {article.imageUrl && (
-                                    <img 
-                                        src={article.imageUrl} 
+                                    <img
+                                        src={article.imageUrl}
                                         alt={article.title}
                                         className="w-full h-48 object-cover"
                                     />

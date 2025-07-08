@@ -5,7 +5,7 @@ import EventCard from '../common/EventCard';
 import '../NewHomepage.css';
 
 const WeekendTipsCarouselWorking: React.FC = () => {
-  const { data: weekendEvents, isLoading } = useFetch<EventsResponse>('/api/events/weekend');
+  const { data: weekendEvents, isLoading } = useFetch<EventsResponse>('/homepage/events/weekend');
 
   // Fallback data when API fails
   const fallbackEvents = [
@@ -13,7 +13,7 @@ const WeekendTipsCarouselWorking: React.FC = () => {
       id: 1,
       title: "Jazz Night at Café Central",
       description: "Enjoy live jazz music with local and international artists",
-      startDate: "2024-01-13T20:00:00",
+      startDate: "2025-07-13T20:00:00",
       time: "20:00",
       location: "Café Central, Skopje",
       categoryId: 1,
@@ -28,7 +28,7 @@ const WeekendTipsCarouselWorking: React.FC = () => {
       id: 2,
       title: "Weekend Market at Čaršija",
       description: "Traditional market with local crafts and food",
-      startDate: "2024-01-14T09:00:00",
+      startDate: "2025-07-14T09:00:00",
       time: "09:00",
       location: "Old Bazaar, Skopje",
       categoryId: 2,
@@ -43,7 +43,7 @@ const WeekendTipsCarouselWorking: React.FC = () => {
       id: 3,
       title: "Art Exhibition Opening",
       description: "Contemporary art exhibition featuring local artists",
-      startDate: "2024-01-14T18:00:00",
+      startDate: "2025-07-14T18:00:00",
       time: "18:00",
       location: "Museum of Contemporary Art",
       categoryId: 3,
@@ -58,7 +58,7 @@ const WeekendTipsCarouselWorking: React.FC = () => {
       id: 4,
       title: "Food Festival",
       description: "Taste traditional Macedonian cuisine",
-      startDate: "2024-01-14T12:00:00",
+      startDate: "2025-07-14T12:00:00",
       time: "12:00",
       location: "Macedonia Square",
       categoryId: 4,

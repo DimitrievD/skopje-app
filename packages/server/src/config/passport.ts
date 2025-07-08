@@ -2,7 +2,7 @@ import passport from 'passport';
 import { Strategy as GoogleStrategy } from 'passport-google-oauth20';
 import { Strategy as JwtStrategy, ExtractJwt } from 'passport-jwt';
 import { query } from './database';
-import { User, UserPayload } from '../types';
+import { User, UserPayload } from '@yourskopje/shared';
 import { config } from './index';
 
 /**

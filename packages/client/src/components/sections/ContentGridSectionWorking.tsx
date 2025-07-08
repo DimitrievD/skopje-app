@@ -15,7 +15,7 @@ const ContentGridSectionWorking: React.FC<ContentGridSectionProps> = ({
   type, 
   viewAllLink 
 }) => {
-  const { data: articles, isLoading } = useFetch<ContentGridResponse>(`/api/content-grid/${type}`);
+  const { data: articles, isLoading } = useFetch<ContentGridResponse>(`/homepage/content-grid/${type}`);
 
   // Fallback data when API fails
   const getFallbackData = (contentType: string) => {
@@ -29,7 +29,7 @@ const ContentGridSectionWorking: React.FC<ContentGridSectionProps> = ({
           imageUrl: "/images/hidden-gems.jpg",
           linkUrl: "/articles/hidden-gems-skopje",
           author: "Local Guide",
-          publishedDate: "2024-01-10"
+          publishedDate: "2025-07-10"
         },
         {
           id: 2,
@@ -39,7 +39,7 @@ const ContentGridSectionWorking: React.FC<ContentGridSectionProps> = ({
           imageUrl: "/images/photo-spots.jpg",
           linkUrl: "/articles/best-photo-spots",
           author: "Photography Pro",
-          publishedDate: "2024-01-08"
+          publishedDate: "2025-07-08"
         },
         {
           id: 3,
@@ -49,7 +49,7 @@ const ContentGridSectionWorking: React.FC<ContentGridSectionProps> = ({
           imageUrl: "/images/walking-routes.jpg",
           linkUrl: "/articles/walking-routes",
           author: "City Explorer",
-          publishedDate: "2024-01-05"
+          publishedDate: "2025-07-05"
         },
         {
           id: 4,
@@ -59,7 +59,7 @@ const ContentGridSectionWorking: React.FC<ContentGridSectionProps> = ({
           imageUrl: "/images/markets.jpg",
           linkUrl: "/articles/local-markets",
           author: "Market Insider",
-          publishedDate: "2024-01-03"
+          publishedDate: "2025-07-03"
         }
       ];
     } else if (contentType === 'recreation') {
@@ -72,7 +72,7 @@ const ContentGridSectionWorking: React.FC<ContentGridSectionProps> = ({
           imageUrl: "/images/outdoor.jpg",
           linkUrl: "/articles/outdoor-adventures",
           author: "Adventure Guide",
-          publishedDate: "2024-01-12"
+          publishedDate: "2025-07-12"
         },
         {
           id: 6,
@@ -82,7 +82,7 @@ const ContentGridSectionWorking: React.FC<ContentGridSectionProps> = ({
           imageUrl: "/images/sports.jpg",
           linkUrl: "/articles/sports-fitness",
           author: "Fitness Expert",
-          publishedDate: "2024-01-10"
+          publishedDate: "2025-07-10"
         },
         {
           id: 7,
@@ -92,7 +92,7 @@ const ContentGridSectionWorking: React.FC<ContentGridSectionProps> = ({
           imageUrl: "/images/parks.jpg",
           linkUrl: "/articles/parks-green-spaces",
           author: "Nature Lover",
-          publishedDate: "2024-01-07"
+          publishedDate: "2025-07-07"
         },
         {
           id: 8,
@@ -102,7 +102,7 @@ const ContentGridSectionWorking: React.FC<ContentGridSectionProps> = ({
           imageUrl: "/images/family-fun.jpg",
           linkUrl: "/articles/family-fun",
           author: "Family Guide",
-          publishedDate: "2024-01-05"
+          publishedDate: "2025-07-05"
         }
       ];
     }

@@ -1,0 +1,1 @@
+{"version":3,"file":"rbac.d.ts","sourceRoot":"","sources":["../../../../../../src/api/v1/shared/middleware/rbac.ts"],"names":[],"mappings":"AACA,OAAO,EAAW,QAAQ,EAAE,YAAY,EAAE,MAAM,SAAS,CAAC;AAE1D,oBAAY,IAAI;IACd,IAAI,SAAS;IACb,WAAW,gBAAgB;IAC3B,MAAM,WAAW;IACjB,KAAK,UAAU;CAChB;AAED,eAAO,MAAM,SAAS,GAAI,cAAc,IAAI,EAAE,MACpC,KAAK,GAAG,EAAE,KAAK,QAAQ,EAAE,MAAM,YAAY,mDAoBpD,CAAC"}

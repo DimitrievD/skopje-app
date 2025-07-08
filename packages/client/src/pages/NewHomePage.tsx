@@ -27,7 +27,9 @@ const NewHomePage: React.FC = () => {
           title="Recreation & Fun"
           type="recreation"
           viewAllLink="/recreation"
-        />        {/* Agenda & Tips Section */}
+        />        
+        
+        {/* Agenda & Tips Section */}
         <AgendaSectionWorking />
       </main>
     </div>

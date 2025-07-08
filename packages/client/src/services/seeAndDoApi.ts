@@ -118,7 +118,7 @@ export const seeAndDoApi = {
             if (popular) params.append('popular', 'true');
             if (limit) params.append('limit', limit.toString());
 
-            const response = await api.get<ApiResponse<Tag[]>>(`/tags?${params.toString()}`);
+            const response = await api.get<ApiResponse<Tag[]>>(`/items/tags?${params.toString()}`);
             
             if (!response.data.success) {
                 throw new Error(response.data.message || 'Failed to fetch tags');

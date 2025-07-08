@@ -1,34 +1,68 @@
 import { useState, useEffect } from 'react';
-import { MapPin, Calendar, ExternalLink, Navigation } from 'lucide-react';
+import { MapPin, Calendar, ExternalLink, Navigation, Euro, Clock, Users, Phone, Mail } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { api } from '../lib/api';
+import ClusteredMap from '../components/maps/ClusteredMap';
 
-interface Event {
+// Types for the map page
+interface RawEventData {
   id: number;
   title: string;
-  description: string;
+  description?: string;
   latitude?: number;
   longitude?: number;
   address?: string;
   startDate?: string;
   endDate?: string;
+  startTime?: string;
+  endTime?: string;
   websiteUrl?: string;
+  price?: number;
+  currency?: string;
   venue?: {
-    id: number;
-    name: string;
+    latitude?: number;
+    longitude?: number;
+  };
+  location?: {
+    latitude?: number;
+    longitude?: number;
+    address?: string;
+    name?: string;
+  };
+}
+
+interface MapEvent {
+  id: number;
+  title: string;
+  description?: string;
+  latitude?: number;
+  longitude?: number;
+  address?: string;
+  start_date?: string;
+  end_date?: string;
+  start_time?: string;
+  end_time?: string;
+  website_url?: string;
+  price?: number;
+  currency?: string;
+  location?: string;
+  venue?: {
     latitude?: number;
     longitude?: number;
   };
 }
 
-interface Venue {
+interface MapVenue {
   id: number;
   name: string;
   description?: string;
   latitude?: number;
   longitude?: number;
   address?: string;
-  websiteUrl?: string;
+  website_url?: string;
   phone?: string;
   email?: string;
+  events?: MapEvent[];
 }
 
 interface MapItem {
@@ -42,13 +76,20 @@ interface MapItem {
   websiteUrl?: string;
   startDate?: string;
   endDate?: string;
+  startTime?: string;
+  endTime?: string;
+  price?: number;
+  currency?: string;
+  location?: string;
   phone?: string;
   email?: string;
+  events?: MapEvent[];
 }
 
 export default function MapPage() {
-  const [events, setEvents] = useState<Event[]>([]);
-  const [venues, setVenues] = useState<Venue[]>([]);
+  const navigate = useNavigate();
+  const [events, setEvents] = useState<MapEvent[]>([]);
+  const [venues, setVenues] = useState<MapVenue[]>([]);
   const [mapItems, setMapItems] = useState<MapItem[]>([]);
   const [selectedItem, setSelectedItem] = useState<MapItem | null>(null);
   const [loading, setLoading] = useState(true);
@@ -64,7 +105,7 @@ export default function MapPage() {
     // Combine events and venues into map items
     const items: MapItem[] = [];
 
-    if (showEvents) {
+    if (showEvents && Array.isArray(events)) {
       events.forEach(event => {
         // Use event coordinates or venue coordinates
         const lat = event.latitude || event.venue?.latitude;
@@ -79,15 +120,20 @@ export default function MapPage() {
             latitude: lat,
             longitude: lng,
             address: event.address,
-            websiteUrl: event.websiteUrl,
-            startDate: event.startDate,
-            endDate: event.endDate
+            websiteUrl: event.website_url,
+            startDate: event.start_date,
+            endDate: event.end_date,
+            startTime: event.start_time,
+            endTime: event.end_time,
+            price: event.price,
+            currency: event.currency,
+            location: event.location
           });
         }
       });
     }
 
-    if (showVenues) {
+    if (showVenues && Array.isArray(venues)) {
       venues.forEach(venue => {
         if (venue.latitude && venue.longitude) {
           items.push({
@@ -98,9 +144,10 @@ export default function MapPage() {
             latitude: venue.latitude,
             longitude: venue.longitude,
             address: venue.address,
-            websiteUrl: venue.websiteUrl,
+            websiteUrl: venue.website_url,
             phone: venue.phone,
-            email: venue.email
+            email: venue.email,
+            events: venue.events
           });
         }
       });
@@ -114,23 +161,51 @@ export default function MapPage() {
       setLoading(true);
       
       const [eventsRes, venuesRes] = await Promise.all([
-        fetch('/api/events'),
-        fetch('/api/locations/venues') // Get venues with coordinates
+        api.get('/events'),
+        api.get('/venues')
       ]);
 
-      if (eventsRes.ok) {
-        const eventsData = await eventsRes.json();
-        setEvents(eventsData.events || eventsData.data || eventsData || []);
-      }
+      // Process events data
+      const eventsData = eventsRes.data;
+      const processedEvents = Array.isArray(eventsData?.data) ? eventsData.data : 
+                            Array.isArray(eventsData?.events) ? eventsData.events :
+                            Array.isArray(eventsData) ? eventsData : [];
+      
+      // Transform events to expected format
+      const transformedEvents: MapEvent[] = processedEvents.map((event: RawEventData) => ({
+        id: event.id,
+        title: event.title,
+        description: event.description,
+        latitude: event.location?.latitude || event.latitude,
+        longitude: event.location?.longitude || event.longitude,
+        address: event.location?.address || event.address,
+        start_date: event.startDate,
+        end_date: event.endDate,
+        start_time: event.startTime,
+        end_time: event.endTime,
+        website_url: event.websiteUrl,
+        price: event.price,
+        currency: event.currency,
+        location: event.location?.name,
+        venue: event.venue
+      }));
+      
+      setEvents(transformedEvents);
 
-      if (venuesRes.ok) {
-        const venuesData = await venuesRes.json();
-        setVenues(venuesData || []);
-      }
+      // Process venues data
+      const venuesData = venuesRes.data;
+      const processedVenues = Array.isArray(venuesData?.data?.venues) ? venuesData.data.venues :
+                            Array.isArray(venuesData?.venues) ? venuesData.venues :
+                            Array.isArray(venuesData?.data) ? venuesData.data :
+                            Array.isArray(venuesData) ? venuesData : [];
+      
+      setVenues(processedVenues);
 
     } catch (error) {
       console.error('Error fetching map data:', error);
       setError('Failed to load map data');
+      setEvents([]);
+      setVenues([]);
     } finally {
       setLoading(false);
     }
@@ -145,6 +220,40 @@ export default function MapPage() {
     if (!dateString) return '';
     return new Date(dateString).toLocaleDateString();
   };
+
+  const formatTime = (timeString?: string) => {
+    if (!timeString) return '';
+    return timeString;
+  };
+
+  const formatPrice = (price?: number, currency?: string) => {
+    if (!price || price === 0) return 'Free';
+    const symbol = currency === 'EUR' ? '€' : currency === 'MKD' ? 'МКД' : '';
+    return `${price}${symbol}`;
+  };
+
+  const handleEventClick = (eventId: number) => {
+    navigate(`/events/${eventId}`);
+  };
+
+  // Convert map items to markers for ClusteredMap
+  const markers = mapItems.map(item => ({
+    id: `${item.type}-${item.id}`,
+    position: [item.latitude, item.longitude] as [number, number],
+    title: item.title,
+    description: item.description,
+    type: item.type,
+    startDate: item.startDate,
+    endDate: item.endDate,
+    startTime: item.startTime,
+    endTime: item.endTime,
+    price: item.price,
+    currency: item.currency,
+    websiteUrl: item.websiteUrl,
+    address: item.address,
+    onClick: () => setSelectedItem(item),
+    onEventClick: (eventId: number) => handleEventClick(eventId)
+  }));
 
   if (loading) {
     return (
@@ -193,7 +302,7 @@ export default function MapPage() {
                 className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
               />
               <label htmlFor="showEvents" className="ml-2 text-sm font-medium text-gray-700">
-                Show Events ({events.filter(e => e.latitude || e.venue?.latitude).length})
+                Show Events ({Array.isArray(events) ? events.filter(e => e.latitude || e.venue?.latitude).length : 0})
               </label>
             </div>
             <div className="flex items-center">
@@ -205,27 +314,23 @@ export default function MapPage() {
                 className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
               />
               <label htmlFor="showVenues" className="ml-2 text-sm font-medium text-gray-700">
-                Show Venues ({venues.filter(v => v.latitude && v.longitude).length})
+                Show Venues ({Array.isArray(venues) ? venues.filter(v => v.latitude && v.longitude).length : 0})
               </label>
             </div>
           </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Map placeholder - in a real implementation, this would be an actual map */}
+          {/* Map Component */}
           <div className="lg:col-span-2">
-            <div className="bg-white rounded-lg shadow-sm border border-gray-200 h-96 lg:h-[600px] flex items-center justify-center">
-              <div className="text-center">
-                <MapPin className="w-16 h-16 text-gray-400 mx-auto mb-4" />
-                <h3 className="text-lg font-medium text-gray-900 mb-2">Interactive Map</h3>
-                <p className="text-gray-600 mb-4">
-                  Map component would be integrated here<br />
-                  (Google Maps, Leaflet, etc.)
-                </p>
-                <p className="text-sm text-gray-500">
-                  Found {mapItems.length} items with coordinates
-                </p>
-              </div>
+            <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+              <ClusteredMap
+                center={[41.9973, 21.4280]} // Skopje coordinates
+                zoom={12}
+                markers={markers}
+                height="600px"
+                className="w-full"
+              />
             </div>
           </div>
 
@@ -277,29 +382,102 @@ export default function MapPage() {
                       )}
                       
                       {item.address && (
-                        <p className="text-sm text-gray-500 mb-2">
-                          📍 {item.address}
+                        <p className="text-sm text-gray-500 mb-2 flex items-center">
+                          <MapPin className="w-3 h-3 mr-1" />
+                          {item.address}
                         </p>
                       )}
                       
-                      {item.type === 'event' && (item.startDate || item.endDate) && (
-                        <p className="text-sm text-gray-500 mb-2">
-                          🗓️ {formatDate(item.startDate)}
-                          {item.endDate && item.endDate !== item.startDate && 
-                            ` - ${formatDate(item.endDate)}`}
-                        </p>
+                      {item.type === 'event' && (
+                        <>
+                          {(item.startDate || item.endDate) && (
+                            <p className="text-sm text-gray-500 mb-2 flex items-center">
+                              <Calendar className="w-3 h-3 mr-1" />
+                              {formatDate(item.startDate)}
+                              {item.endDate && item.endDate !== item.startDate && 
+                                ` - ${formatDate(item.endDate)}`}
+                            </p>
+                          )}
+                          
+                          {(item.startTime || item.endTime) && (
+                            <p className="text-sm text-gray-500 mb-2 flex items-center">
+                              <Clock className="w-3 h-3 mr-1" />
+                              {formatTime(item.startTime)}
+                              {item.endTime && item.endTime !== item.startTime && 
+                                ` - ${formatTime(item.endTime)}`}
+                            </p>
+                          )}
+                          
+                          <p className="text-sm font-medium text-green-600 mb-2 flex items-center">
+                            <Euro className="w-3 h-3 mr-1" />
+                            {formatPrice(item.price, item.currency)}
+                          </p>
+                        </>
                       )}
                       
-                      {item.phone && (
-                        <p className="text-sm text-gray-500 mb-2">
-                          📞 {item.phone}
-                        </p>
-                      )}
-                      
-                      {item.email && (
-                        <p className="text-sm text-gray-500 mb-2">
-                          ✉️ {item.email}
-                        </p>
+                      {item.type === 'venue' && (
+                        <>
+                          {item.phone && (
+                            <p className="text-sm text-gray-500 mb-2 flex items-center">
+                              <Phone className="w-3 h-3 mr-1" />
+                              {item.phone}
+                            </p>
+                          )}
+                          
+                          {item.email && (
+                            <p className="text-sm text-gray-500 mb-2 flex items-center">
+                              <Mail className="w-3 h-3 mr-1" />
+                              {item.email}
+                            </p>
+                          )}
+                          
+                          {item.events && item.events.length > 0 && (
+                            <div className="mt-3">
+                              <p className="text-sm font-medium text-gray-700 mb-3 flex items-center">
+                                <Users className="w-3 h-3 mr-1" />
+                                Events at this venue ({item.events.length})
+                              </p>
+                              <div className="space-y-2">
+                                {item.events.slice(0, 3).map((event: MapEvent) => (
+                                  <div
+                                    key={event.id}
+                                    className="border border-gray-200 rounded-lg p-3 hover:bg-gray-50 transition-colors"
+                                  >
+                                    <button
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        handleEventClick(event.id);
+                                      }}
+                                      className="block w-full text-left"
+                                    >
+                                      <h4 className="text-sm font-medium text-gray-900 mb-1 hover:text-blue-600">
+                                        {event.title}
+                                      </h4>
+                                      
+                                      {event.start_date && (
+                                        <p className="text-xs text-gray-500 mb-1 flex items-center">
+                                          <Calendar className="w-3 h-3 mr-1" />
+                                          {formatDate(event.start_date)}
+                                          {event.start_time && ` at ${formatTime(event.start_time)}`}
+                                        </p>
+                                      )}
+                                      
+                                      <p className="text-xs font-medium text-green-600 flex items-center">
+                                        <Euro className="w-3 h-3 mr-1" />
+                                        {formatPrice(event.price, event.currency)}
+                                      </p>
+                                    </button>
+                                  </div>
+                                ))}
+                                {item.events.length > 3 && (
+                                  <p className="text-xs text-gray-500 mt-2 text-center">
+                                    +{item.events.length - 3} more events
+                                  </p>
+                                )}
+                              </div>
+                            </div>
+                          )}
+                        </>
                       )}
                     </div>
                   </div>
@@ -332,13 +510,15 @@ export default function MapPage() {
                   
                   {item.type === 'event' && (
                     <div className="mt-2">
-                      <a
-                        href={`/events/${item.id}`}
-                        onClick={(e) => e.stopPropagation()}
-                        className="text-sm text-blue-600 hover:text-blue-700 hover:underline"
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleEventClick(item.id);
+                        }}
+                        className="text-sm text-blue-600 hover:text-blue-700 hover:underline font-medium"
                       >
                         View Event Details →
-                      </a>
+                      </button>
                     </div>
                   )}
                 </div>

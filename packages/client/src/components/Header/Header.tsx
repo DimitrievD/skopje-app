@@ -7,13 +7,9 @@ import { RoleGuard } from '../RoleGuard';
 import styles from './Header.module.css';
 
 // Try to import the logo image, with fallback handling
-let logoImage: string;
-try {
-    logoImage = require('../../assets/YourSkopjeNewLogo.png').default || require('../../assets/YourSkopjeNewLogo.png');
-} catch (error) {
-    console.warn('Logo image not found, will use fallback');
-    logoImage = '/images/YourSkopjeNewLogo.png'; // Fallback to public path
-}
+import logoImageSrc from '../../assets/YourSkopjeNewLogo.png';
+
+const logoImage = logoImageSrc || '/images/YourSkopjeNewLogo.png';
 
 const Header: React.FC = () => {
     const { user, logout, loading } = useAuth();

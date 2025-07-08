@@ -4,6 +4,16 @@ import { useEvents } from '../../hooks/useEventsWithMock';
 import { useAnimation } from '../../hooks/useAnimations';
 import styles from './ImprovedAgendaSection.module.css';
 
+// Helper function to safely render location
+const renderLocation = (location: unknown): string => {
+  if (!location) return '';
+  if (typeof location === 'string') return location;
+  if (typeof location === 'object' && location !== null && 'name' in location) {
+    return (location as { name: string }).name;
+  }
+  return '';
+};
+
 interface AgendaSectionProps {
   maxEvents?: number;
   showViewAll?: boolean;
@@ -221,7 +231,7 @@ const ImprovedAgendaSection: React.FC<AgendaSectionProps> = ({
                       </span>
                       {event.location && (
                         <span className={`${styles.eventLocation} fade-in-up`}>
-                          📍 {event.location}
+                          📍 {renderLocation(event.location)}
                         </span>
                       )}
                     </div>

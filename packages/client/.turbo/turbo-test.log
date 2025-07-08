@@ -1,0 +1,513 @@
+
+> @yourskopje/client@1.0.0 test C:\Users\damja\OneDrive\Desktop\yourskopje-app\packages\client
+> vitest
+
+
+[7m[1m[34m DEV [39m[22m[27m [34mv1.6.1[39m [90mC:/Users/damja/OneDrive/Desktop/yourskopje-app/packages/client[39m
+
+ [33m❯[39m src/components/__tests__/EndToEnd.test.tsx [2m ([22m[2m7 tests[22m [2m|[22m [31m7 failed[39m[2m)[22m[90m 17[2mms[22m[39m
+[31m   [33m❯[31m src/components/__tests__/EndToEnd.test.tsx[2m > [22mEnd-to-End User Flows[2m > [22mHomepage User Flow[2m > [22mshould load all required data for homepage[39m
+[31m     → jest is not defined[39m
+[31m     → jest is not defined[39m
+[31m   [33m❯[31m src/components/__tests__/EndToEnd.test.tsx[2m > [22mEnd-to-End User Flows[2m > [22mEvent Discovery Flow[2m > [22mshould support full event discovery workflow[39m
+[31m     → jest is not defined[39m
+[31m     → jest is not defined[39m
+[31m   [33m❯[31m src/components/__tests__/EndToEnd.test.tsx[2m > [22mEnd-to-End User Flows[2m > [22mLocation Discovery Flow[2m > [22mshould support location search and details[39m
+[31m     → jest is not defined[39m
+[31m     → jest is not defined[39m
+[31m   [33m❯[31m src/components/__tests__/EndToEnd.test.tsx[2m > [22mEnd-to-End User Flows[2m > [22mSee and Do Flow[2m > [22mshould support browsing attractions and activities[39m
+[31m     → jest is not defined[39m
+[31m     → jest is not defined[39m
+[31m   [33m❯[31m src/components/__tests__/EndToEnd.test.tsx[2m > [22mEnd-to-End User Flows[2m > [22mAuthentication Flow[2m > [22mshould support complete authentication workflow[39m
+[31m     → jest is not defined[39m
+[31m     → jest is not defined[39m
+[31m   [33m❯[31m src/components/__tests__/EndToEnd.test.tsx[2m > [22mEnd-to-End User Flows[2m > [22mHealth and Monitoring[2m > [22mshould provide health check endpoints[39m
+[31m     → jest is not defined[39m
+[31m     → jest is not defined[39m
+[31m   [33m❯[31m src/components/__tests__/EndToEnd.test.tsx[2m > [22mEnd-to-End User Flows[2m > [22mError Scenarios[2m > [22mshould handle various error conditions gracefully[39m
+[31m     → jest is not defined[39m
+[31m     → jest is not defined[39m
+ [33m❯[39m src/components/__tests__/ApiIntegration.test.tsx [2m ([22m[2m0 test[22m[2m)[22m
+ [33m❯[39m src/components/__tests__/HomePage.debug.test.tsx [2m ([22m[2m0 test[22m[2m)[22m
+ [33m❯[39m src/components/__tests__/PageComponents.test.tsx [2m ([22m[2m0 test[22m[2m)[22m
+[90mstderr[2m | src\pages\EventDetailsPage\EventDetailsPage.tsx:14:13[22m[39m
+Logo image not found, will use fallback
+
+ [33m❯[39m src/App.test.tsx [2m ([22m[2m1 test[22m [2m|[22m [31m1 failed[39m[2m)[22m[90m 158[2mms[22m[39m
+[31m   [33m❯[31m src/App.test.tsx[2m > [22mrenders learn react link[39m
+[31m     → Unable to find an element with the text: /learn react/i. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body[31m
+  [33mclass[31m=[32m"cookie-consent-visible"[31m
+[90mstderr[2m | src/App.test.tsx[2m > [22m[2mrenders learn react link[22m[39m
+Warning: `ReactDOMTestUtils.act` is deprecated in favor of `React.act`. Import `act` from `react` instead of `react-dom/test-utils`. See https://react.dev/warnings/react-dom-test-utils for more info.
+[36m>[31m
+
+  [36m<div>[31m
+    [36m<div[31m
+      [33mclass[31m=[32m"_container_6dc87e gpu-accelerated"[31m
+    [36m>[31m
+      [36m<header[31m
+        [33mclass[31m=[32m"new-header"[31m
+      [36m>[31m
+        [36m<div[31m
+          [33mclass[31m=[32m"container"[31m
+        [36m>[31m
+          [36m<div[31m
+            [33mclass[31m=[32m"header-content"[31m
+          [36m>[31m
+            [36m<div[31m
+              [33mclass[31m=[32m"logo"[31m
+            [36m>[31m
+              [36m<a[31m
+                [33mdata-discover[31m=[32m"true"[31m
+                [33mhref[31m=[32m"/"[31m
+              [36m>[31m
+                [36m<img[31m
+                  [33malt[31m=[32m"YourSkopje"[31m
+                  [33msrc[31m=[32m"/images/YourSkopjeNewLogo.png"[31m
+                [36m/>[31m
+              [36m</a>[31m
+            [36m</div>[31m
+            [0m          [0m
+            [36m<nav[31m
+              [33mclass[31m=[32m"desktop-nav"[31m
+            [36m>[31m
+              [36m<a[31m
+                [33mclass[31m=[32m"nav-link"[31m
+                [33mdata-discover[31m=[32m"true"[31m
+                [33mhref[31m=[32m"/"[31m
+              [36m>[31m
+                [0mHome[0m
+              [36m</a>[31m
+              [36m<a[31m
+                [33mclass[31m=[32m"nav-link"[31m
+                [33mdata-discover[31m=[32m"true"[31m
+                [33mhref[31m=[32m"/calendar"[31m
+              [36m>[31m
+                [0mCalendar[0m
+              [36m</a>[31m
+              [36m<a[31m
+                [33mclass[31m=[32m"nav-link"[31m
+                [33mdata-discover[31m=[32m"true"[31m
+                [33mhref[31m=[32m"/map"[31m
+              [36m>[31m
+                [0mMap[0m
+              [36m</a>[31m
+              [36m<a[31m
+                [33mclass[31m=[32m"nav-link"[31m
+                [33mdata-discover[31m=[32m"true"[31m
+                [33mhref[31m=[32m"/see-and-do"[31m
+              [36m>[31m
+                [0mSee & Do[0m
+              [36m</a>[31m
+              [36m<a[31m
+                [33mclass[31m=[32m"nav-link"[31m
+                [33mdata-discover[31m=[32m"true"[31m
+                [33mhref[31m=[32m"/events"[31m
+              [36m>[31m
+                [0mEvents[0m
+              [36m</a>[31m
+              [36m<a[31m
+                [33mclass[31m=[32m"nav-link"[31m
+                [33mdata-discover[31m=[32m"true"[31m
+                [33mhref[31m=[32m"/culture"[31m
+              [36m>[31m
+                [0mCulture[0m
+              [36m</a>[31m
+              [36m<a[31m
+                [33mclass[31m=[32m"nav-link"[31m
+                [33mdata-discover[31m=[32m"true"[31m
+                [33mhref[31m=[32m"/recreation"[31m
+              [36m>[31m
+                [0mRecreation[0m
+              [36m</a>[31m
+            [36m</nav>[31m
+            [0m          [0m
+            [36m<div[31m
+              [33mclass[31m=[32m"header-actions"[31m
+            [36m>[31m
+              [36m<div[31m
+                [33mclass[31m=[32m"_languageSwitcher_ea21d9"[31m
+              [36m>[31m
+                [36m<button[31m
+                  [33maria-label[31m=[32m"Select language"[31m
+                  [33mclass[31m=[32m"_currentLanguage_ea21d9"[31m
+                [36m>[31m
+                  [36m<span[31m
+                    [33mclass[31m=[32m"_flag_ea21d9"[31m
+                  [36m>[31m
+                    [0m🇺🇸[0m
+                  [36m</span>[31m
+                  [36m<span[31m
+                    [33mclass[31m=[32m"_langCode_ea21d9"[31m
+                  [36m>[31m
+                    [0mEN[0m
+                  [36m</span>[31m
+                  [36m<span[31m
+                    [33mclass[31m=[32m"_arrow_ea21d9 "[31m
+                  [36m>[31m
+                    [0m▼[0m
+                  [36m</span>[31m
+                [36m</button>[31m
+              [36m</div>[31m
+            [36m</div>[31m
+            [36m<div[31m
+              [33mclass[31m=[32m"mobile-menu-button"[31m
+            [36m>[31m
+              [36m<button[31m
+                [33mclass[31m=[32m"menu-toggle"[31m
+              [36m>[31m
+                [36m<svg[31m
+                  [33mclass[31m=[32m"menu-icon"[31m
+                  [33mfill[31m=[32m"none"[31m
+                  [33mstroke[31m=[32m"currentColor"[31m
+                  [33mviewBox[31m=[32m"0 0 24 24"[31m
+                [36m>[31m
+                  [36m<path[31m
+                    [33md[31m=[32m"M4 6h16M4 12h16M4 18h16"[31m
+                    [33mstroke-linecap[31m=[32m"round"[31m
+                    [33mstroke-linejoin[31m=[32m"round"[31m
+                    [33mstroke-width[31m=[32m"2"[31m
+                  [36m/>[31m
+                [36m</svg>[31m
+              [36m</button>[31m
+            [36m</div>[31m
+          [36m</div>[31m
+        [36m</div>[31m
+      [36m</header>[31m
+      [36m<main[31m
+        [33mclass[31m=[32m"fade-in-up animate-breathe"[31m
+      [36m>[31m
+        [36m<div[31m
+          [33mclass[31m=[32m"new-homepage"[31m
+        [36m>[31m
+          [36m<main>[31m
+            [36m<section[31m
+              [33mclass[31m=[32m"hero-section"[31m
+            [36m>[31m
+              [36m<div[31m
+                [33mclass[31m=[32m"container"[31m
+              [36m>[31m
+                [36m<div[31m
+                  [33mclass[31m=[32m"hero-grid"[31m
+                [36m>[31m
+                  [36m<div[31m
+                    [33mclass[31m=[32m"hero-main-col"[31m
+                  [36m>[31m
+                    [36m<div[31m
+                      [33mclass[31m=[32m"loading-skeleton main-banner-skeleton"[31m
+                    [36m/>[31m
+                  [36m</div>[31m
+                  [36m<div[31m
+                    [33mclass[31m=[32m"hero-grid-col"[31m
+                  [36m>[31m
+                    [36m<div[31m
+                      [33mclass[31m=[32m"loading-skeleton grid-item-skeleton"[31m
+                    [36m/>[31m
+                    [36m<div[31m
+                      [33mclass[31m=[32m"loading-skeleton grid-item-skeleton"[31m
+                    [36m/>[31m
+                    [36m<div[31m
+                      [33mclass[31m=[32m"loading-skeleton grid-item-skeleton"[31m
+                    [36m/>[31m
+                    [36m<div[31m
+                      [33mclass[31m=[32m"loading-skeleton grid-item-skeleton"[31m
+                    [36m/>[31m
+                  [36m</div>[31m
+                [36m</div>[31m
+              [36m</div>[31m
+            [36m</section>[31m
+            [36m<section[31m
+        ...[39m
+[90mstdout[2m | src/App.test.tsx[2m > [22m[2mrenders learn react link[22m[39m
+useFeaturedEvents: Fetching featured events...
+Cookie consent status: { cookieValue: [1mnull[22m }
+No cookie preferences found, showing banner
+Making GET request to /v1/events
+Making GET request to /v1/auth/me
+
+
+[31m⎯⎯⎯⎯⎯⎯[1m[7m Failed Suites 3 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/__tests__/ApiIntegration.test.tsx [2m[ src/components/__tests__/ApiIntegration.test.tsx ][22m
+[31m[1mReferenceError[22m: jest is not defined[39m
+[36m [2m❯[22m src/components/__tests__/ApiIntegration.test.tsx:[2m6:1[22m[39m
+    [90m  4| [39m
+    [90m  5| [39m[90m// Mock axios[39m
+    [90m  6| [39mjest[33m.[39m[34mmock[39m([32m'axios'[39m)[33m;[39m
+    [90m   | [39m[31m^[39m
+    [90m  7| [39m[35mconst[39m mockedAxios [33m=[39m axios [35mas[39m jest[33m.[39m[33mMocked[39m[33m<[39m[35mtypeof[39m axios[33m>[39m[33m;[39m
+    [90m  8| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/18]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/__tests__/HomePage.debug.test.tsx [2m[ src/components/__tests__/HomePage.debug.test.tsx ][22m
+[31m[1mReferenceError[22m: jest is not defined[39m
+[36m [2m❯[22m src/components/__tests__/HomePage.debug.test.tsx:[2m11:16[22m[39m
+    [90m  9| [39m
+    [90m 10| [39m[90m// Mock the fetch API[39m
+    [90m 11| [39mglobal[33m.[39mfetch [33m=[39m jest[33m.[39m[34mfn[39m()[33m;[39m
+    [90m   | [39m               [31m^[39m
+    [90m 12| [39m
+    [90m 13| [39m[35mconst[39m mockHomepageData [33m=[39m {
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/18]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/__tests__/PageComponents.test.tsx [2m[ src/components/__tests__/PageComponents.test.tsx ][22m
+[31m[1mReferenceError[22m: jest is not defined[39m
+[36m [2m❯[22m src/components/__tests__/PageComponents.test.tsx:[2m9:10[22m[39m
+    [90m  7| [39m[35mconst[39m mockAuthContext [33m=[39m {
+    [90m  8| [39m  user[33m:[39m [35mnull[39m[33m,[39m
+    [90m  9| [39m  login[33m:[39m jest[33m.[39m[34mfn[39m()[33m,[39m
+    [90m   | [39m         [31m^[39m
+    [90m 10| [39m  logout[33m:[39m jest[33m.[39m[34mfn[39m()[33m,[39m
+    [90m 11| [39m  loading[33m:[39m [35mfalse[39m[33m,[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/18]⎯[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 8 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/App.test.tsx[2m > [22mrenders learn react link
+[31m[1mTestingLibraryElementError[22m[39m: Unable to find an element with the text: /learn react/i. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body[39m
+  [33mclass[39m=[32m"cookie-consent-visible"[39m
+[36m>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_container_6dc87e gpu-accelerated"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"new-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"container"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-content"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"logo"[39m
+            [36m>[39m
+              [36m<a[39m
+                [33mdata-discover[39m=[32m"true"[39m
+                [33mhref[39m=[32m"/"[39m
+              [36m>[39m
+                [36m<img[39m
+                  [33malt[39m=[32m"YourSkopje"[39m
+                  [33msrc[39m=[32m"/images/YourSkopjeNewLogo.png"[39m
+                [36m/>[39m
+              [36m</a>[39m
+            [36m</div>[39m
+            [0m          [0m
+            [36m<nav[39m
+              [33mclass[39m=[32m"desktop-nav"[39m
+            [36m>[39m
+              [36m<a[39m
+                [33mclass[39m=[32m"nav-link"[39m
+                [33mdata-discover[39m=[32m"true"[39m
+                [33mhref[39m=[32m"/"[39m
+              [36m>[39m
+                [0mHome[0m
+              [36m</a>[39m
+              [36m<a[39m
+                [33mclass[39m=[32m"nav-link"[39m
+                [33mdata-discover[39m=[32m"true"[39m
+                [33mhref[39m=[32m"/calendar"[39m
+              [36m>[39m
+                [0mCalendar[0m
+              [36m</a>[39m
+              [36m<a[39m
+                [33mclass[39m=[32m"nav-link"[39m
+                [33mdata-discover[39m=[32m"true"[39m
+                [33mhref[39m=[32m"/map"[39m
+              [36m>[39m
+                [0mMap[0m
+              [36m</a>[39m
+              [36m<a[39m
+                [33mclass[39m=[32m"nav-link"[39m
+                [33mdata-discover[39m=[32m"true"[39m
+                [33mhref[39m=[32m"/see-and-do"[39m
+              [36m>[39m
+                [0mSee & Do[0m
+              [36m</a>[39m
+              [36m<a[39m
+                [33mclass[39m=[32m"nav-link"[39m
+                [33mdata-discover[39m=[32m"true"[39m
+                [33mhref[39m=[32m"/events"[39m
+              [36m>[39m
+                [0mEvents[0m
+              [36m</a>[39m
+              [36m<a[39m
+                [33mclass[39m=[32m"nav-link"[39m
+                [33mdata-discover[39m=[32m"true"[39m
+                [33mhref[39m=[32m"/culture"[39m
+              [36m>[39m
+                [0mCulture[0m
+              [36m</a>[39m
+              [36m<a[39m
+                [33mclass[39m=[32m"nav-link"[39m
+                [33mdata-discover[39m=[32m"true"[39m
+                [33mhref[39m=[32m"/recreation"[39m
+              [36m>[39m
+                [0mRecreation[0m
+              [36m</a>[39m
+            [36m</nav>[39m
+            [0m          [0m
+            [36m<div[39m
+              [33mclass[39m=[32m"header-actions"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"_languageSwitcher_ea21d9"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Select language"[39m
+                  [33mclass[39m=[32m"_currentLanguage_ea21d9"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"_flag_ea21d9"[39m
+                  [36m>[39m
+                    [0m🇺🇸[0m
+                  [36m</span>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"_langCode_ea21d9"[39m
+                  [36m>[39m
+                    [0mEN[0m
+                  [36m</span>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"_arrow_ea21d9 "[39m
+                  [36m>[39m
+                    [0m▼[0m
+                  [36m</span>[39m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"mobile-menu-button"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"menu-toggle"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33mclass[39m=[32m"menu-icon"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [36m>[39m
+                  [36m<path[39m
+[2m Test Files [22m [1m[31m5 failed[39m[22m[90m (5)[39m
+                    [33md[39m=[32m"M4 6h16M4 12h16M4 18h16"[39m
+[2m      Tests [22m [1m[31m8 failed[39m[22m[90m (8)[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+[2m   Start at [22m 23:44:40
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"2"[39m
+[2m   Duration [22m 7.97s[2m (transform 1.82s, setup 1.66s, collect 5.23s, tests 175ms, environment 7.08s, prepare 3.19s)[22m
+
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+
+        [36m</div>[39m
+      [36m</header>[39m
+[1m[7m[31m FAIL [39m[27m[22m[31m Tests failed. Watching for file changes...[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"fade-in-up animate-breathe"[39m
+      [36m>[39m
+       [2mpress [22m[1mh[22m[2m to show help[22m[2m, [22m[2mpress [22m[1mq[22m[2m to quit[22m
+        [36m<div[39m
+          [33mclass[39m=[32m"new-homepage"[39m
+        [36m>[39m
+          [36m<main>[39m
+            [36m<section[39m
+              [33mclass[39m=[32m"hero-section"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"container"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"hero-grid"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"hero-main-col"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"loading-skeleton main-banner-skeleton"[39m
+                    [36m/>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"hero-grid-col"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"loading-skeleton grid-item-skeleton"[39m
+                    [36m/>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"loading-skeleton grid-item-skeleton"[39m
+                    [36m/>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"loading-skeleton grid-item-skeleton"[39m
+                    [36m/>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"loading-skeleton grid-item-skeleton"[39m
+                    [36m/>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</section>[39m
+            [36m<section[39m
+        ...
+[90m [2m❯[22m Object.getElementError ../../node_modules/.pnpm/@testing-library+dom@8.20.1/node_modules/@testing-library/dom/dist/config.js:[2m37:19[22m[39m
+[90m [2m❯[22m ../../node_modules/.pnpm/@testing-library+dom@8.20.1/node_modules/@testing-library/dom/dist/query-helpers.js:[2m76:38[22m[39m
+[90m [2m❯[22m ../../node_modules/.pnpm/@testing-library+dom@8.20.1/node_modules/@testing-library/dom/dist/query-helpers.js:[2m52:17[22m[39m
+[90m [2m❯[22m ../../node_modules/.pnpm/@testing-library+dom@8.20.1/node_modules/@testing-library/dom/dist/query-helpers.js:[2m95:19[22m[39m
+[36m [2m❯[22m src/App.test.tsx:[2m7:30[22m[39m
+    [90m  5| [39m[34mtest[39m([32m'renders learn react link'[39m[33m,[39m () [33m=>[39m {
+    [90m  6| [39m  [34mrender[39m([33m<[39m[33mApp[39m [33m/[39m[33m>[39m)[33m;[39m
+    [90m  7| [39m  [35mconst[39m linkElement [33m=[39m screen[33m.[39m[34mgetByText[39m([36m/learn react/i[39m)[33m;[39m
+    [90m   | [39m                             [31m^[39m
+    [90m  8| [39m  [34mexpect[39m(linkElement)[33m.[39m[34mtoBeInTheDocument[39m()[33m;[39m
+    [90m  9| [39m})[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/18]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/__tests__/EndToEnd.test.tsx[2m > [22mEnd-to-End User Flows[2m > [22mHomepage User Flow[2m > [22mshould load all required data for homepage
+[31m[1m[7m FAIL [27m[22m[39m src/components/__tests__/EndToEnd.test.tsx[2m > [22mEnd-to-End User Flows[2m > [22mEvent Discovery Flow[2m > [22mshould support full event discovery workflow
+[31m[1m[7m FAIL [27m[22m[39m src/components/__tests__/EndToEnd.test.tsx[2m > [22mEnd-to-End User Flows[2m > [22mLocation Discovery Flow[2m > [22mshould support location search and details
+[31m[1m[7m FAIL [27m[22m[39m src/components/__tests__/EndToEnd.test.tsx[2m > [22mEnd-to-End User Flows[2m > [22mSee and Do Flow[2m > [22mshould support browsing attractions and activities
+[31m[1m[7m FAIL [27m[22m[39m src/components/__tests__/EndToEnd.test.tsx[2m > [22mEnd-to-End User Flows[2m > [22mAuthentication Flow[2m > [22mshould support complete authentication workflow
+[31m[1m[7m FAIL [27m[22m[39m src/components/__tests__/EndToEnd.test.tsx[2m > [22mEnd-to-End User Flows[2m > [22mHealth and Monitoring[2m > [22mshould provide health check endpoints
+[31m[1m[7m FAIL [27m[22m[39m src/components/__tests__/EndToEnd.test.tsx[2m > [22mEnd-to-End User Flows[2m > [22mError Scenarios[2m > [22mshould handle various error conditions gracefully
+[31m[1mReferenceError[22m: jest is not defined[39m
+[36m [2m❯[22m src/components/__tests__/EndToEnd.test.tsx:[2m8:20[22m[39m
+    [90m  6| [39m  [34mbeforeEach[39m(() [33m=>[39m {
+    [90m  7| [39m    [90m// Mock fetch for all tests[39m
+    [90m  8| [39m    global[33m.[39mfetch [33m=[39m jest[33m.[39m[34mfn[39m()[33m;[39m
+    [90m   | [39m                   [31m^[39m
+    [90m  9| [39m  })[33m;[39m
+    [90m 10| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/18]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/__tests__/EndToEnd.test.tsx[2m > [22mEnd-to-End User Flows[2m > [22mHomepage User Flow[2m > [22mshould load all required data for homepage
+[31m[1m[7m FAIL [27m[22m[39m src/components/__tests__/EndToEnd.test.tsx[2m > [22mEnd-to-End User Flows[2m > [22mEvent Discovery Flow[2m > [22mshould support full event discovery workflow
+[31m[1m[7m FAIL [27m[22m[39m src/components/__tests__/EndToEnd.test.tsx[2m > [22mEnd-to-End User Flows[2m > [22mLocation Discovery Flow[2m > [22mshould support location search and details
+[31m[1m[7m FAIL [27m[22m[39m src/components/__tests__/EndToEnd.test.tsx[2m > [22mEnd-to-End User Flows[2m > [22mSee and Do Flow[2m > [22mshould support browsing attractions and activities
+[31m[1m[7m FAIL [27m[22m[39m src/components/__tests__/EndToEnd.test.tsx[2m > [22mEnd-to-End User Flows[2m > [22mAuthentication Flow[2m > [22mshould support complete authentication workflow
+[31m[1m[7m FAIL [27m[22m[39m src/components/__tests__/EndToEnd.test.tsx[2m > [22mEnd-to-End User Flows[2m > [22mHealth and Monitoring[2m > [22mshould provide health check endpoints
+[31m[1m[7m FAIL [27m[22m[39m src/components/__tests__/EndToEnd.test.tsx[2m > [22mEnd-to-End User Flows[2m > [22mError Scenarios[2m > [22mshould handle various error conditions gracefully
+[31m[1mReferenceError[22m: jest is not defined[39m
+[36m [2m❯[22m src/components/__tests__/EndToEnd.test.tsx:[2m12:5[22m[39m
+    [90m 10| [39m
+    [90m 11| [39m  [34mafterEach[39m(() [33m=>[39m {
+    [90m 12| [39m    jest[33m.[39m[34mrestoreAllMocks[39m()[33m;[39m
+    [90m   | [39m    [31m^[39m
+    [90m 13| [39m  })[33m;[39m
+    [90m 14| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/18]⎯[22m[39m
+
