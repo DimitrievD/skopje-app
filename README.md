@@ -86,10 +86,10 @@ pnpm db:seed
 - **Production**: Built static files in `packages/client/dist`
 
 ### Backend API
-- **Development**: http://localhost:3001
-- **Health Check**: http://localhost:3001/health
-- **Events API**: http://localhost:3001/api/v1/events
-- **Categories API**: http://localhost:3001/api/v1/categories
+- **Development**: http://localhost:8000
+- **Health Check**: http://localhost:8000/health
+- **Events API**: http://localhost:8000/api/v1/events
+- **Categories API**: http://localhost:8000/api/v1/categories
 
 ## 📁 Project Structure
 
