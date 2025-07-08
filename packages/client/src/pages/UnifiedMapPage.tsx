@@ -1,8 +1,19 @@
 import { useState, useEffect, useCallback } from 'react';
-import { Calendar, MapPin, Clock, Euro, ExternalLink, Star, Users } from 'lucide-react';
-import ClusteredMap from '../components/maps/ClusteredMap';
+import { Calendar, MapPin, Clock, Euro, ExternalLink, Star } from 'lucide-react';
+import LeafletMap from '../components/maps/Map/LeafletMap';
 import { useNavigate } from 'react-router-dom';
-import { api } from '../lib/api';
+import config from '../config';
+import { 
+  Event, 
+  Venue, 
+  MapItem, 
+  isEvent, 
+  isVenue, 
+  normalizeEvent, 
+  normalizeVenue, 
+  formatDateTime, 
+  formatPrice 
+} from '../types';
 
 const UnifiedMapPage = () => {
   const [events, setEvents] = useState<Event[]>([]);
@@ -401,51 +412,71 @@ const UnifiedMapPage = () => {
                 {/* Venue Events Agenda */}
                 {selectedItem.type === 'venue' && (
                   <div>
-                    <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center">
-                      <Calendar className="w-5 h-5 mr-2 text-blue-600" />
-                      Upcoming Events 
-                      <span className="ml-2 px-2 py-1 bg-blue-100 text-blue-800 text-sm rounded-full">
-                        {selectedVenueEvents.length}
-                      </span>
-                    </h3>
+                    <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-4 mb-6">
+                      <h3 className="text-xl font-bold text-gray-900 mb-2 flex items-center">
+                        <Calendar className="w-6 h-6 mr-3 text-blue-600" />
+                        Upcoming Events
+                      </h3>
+                      <div className="flex items-center justify-between">
+                        <span className="text-gray-600">
+                          Events scheduled at this venue
+                        </span>
+                        <span className="px-3 py-1 bg-blue-100 text-blue-800 text-sm font-semibold rounded-full">
+                          {selectedVenueEvents.length} event{selectedVenueEvents.length !== 1 ? 's' : ''}
+                        </span>
+                      </div>
+                    </div>
                     
                     {selectedVenueEvents.length > 0 ? (
                       <div className="space-y-4">
                         {selectedVenueEvents.map((event) => (
-                          <div key={event.id} className="bg-white rounded-xl p-4 border border-gray-200 shadow-sm hover:shadow-md transition-shadow duration-200">
-                            <div className="flex justify-between items-start mb-3">
-                              <h4 className="font-semibold text-gray-900 text-base leading-tight">{event.title}</h4>
-                              {event.isFeatured && (
-                                <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
-                                  Featured
-                                </span>
-                              )}
+                          <div key={event.id} className="bg-white rounded-xl p-5 border border-gray-100 shadow-sm hover:shadow-lg transition-all duration-300 hover:border-blue-200">
+                            <div className="flex justify-between items-start mb-4">
+                              <div className="flex-1">
+                                <h4 className="font-bold text-gray-900 text-lg leading-tight mb-2">{event.title}</h4>
+                                {event.isFeatured && (
+                                  <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-gradient-to-r from-yellow-400 to-orange-400 text-white shadow-sm">
+                                    ⭐ Featured Event
+                                  </span>
+                                )}
+                              </div>
                             </div>
                             
-                            <p className="text-sm text-gray-600 mb-3 line-clamp-2 leading-relaxed">
-                              {event.description && event.description.length > 80 
-                                ? `${event.description.substring(0, 80)}...` 
-                                : event.description
-                              }
-                            </p>
+                            {event.description && (
+                              <p className="text-gray-600 mb-4 line-clamp-2 leading-relaxed">
+                                {event.description.length > 120 
+                                  ? `${event.description.substring(0, 120)}...` 
+                                  : event.description
+                                }
+                              </p>
+                            )}
                             
-                            <div className="grid grid-cols-1 gap-2 mb-4">
-                              <div className="flex items-center text-xs text-gray-500">
-                                <Clock className="w-3 h-3 mr-2 text-blue-500" />
-                                <span className="font-medium">
-                                  {formatDateTime(event.startDate, event.startTime)}
-                                </span>
+                            <div className="grid grid-cols-1 gap-3 mb-4">
+                              <div className="flex items-center text-sm text-gray-700 bg-gray-50 rounded-lg p-3">
+                                <Clock className="w-4 h-4 mr-3 text-blue-500 flex-shrink-0" />
+                                <div>
+                                  <span className="font-semibold text-gray-900">
+                                    {formatDateTime(event.startDate, event.startTime)}
+                                  </span>
+                                  {event.endDate && event.endDate !== event.startDate && (
+                                    <span className="text-gray-500 ml-2">
+                                      to {formatDateTime(event.endDate, event.endTime)}
+                                    </span>
+                                  )}
+                                </div>
                               </div>
-                              <div className="flex items-center text-xs text-gray-500">
-                                <Euro className="w-3 h-3 mr-2 text-green-500" />
-                                <span className="font-medium">
+                              
+                              <div className="flex items-center text-sm text-gray-700 bg-gray-50 rounded-lg p-3">
+                                <Euro className="w-4 h-4 mr-3 text-green-500 flex-shrink-0" />
+                                <span className="font-semibold text-gray-900">
                                   {formatPrice(event.price, event.currency)}
                                 </span>
                               </div>
+                              
                               {event.category && (
-                                <div className="flex items-center text-xs text-gray-500">
-                                  <span className="w-3 h-3 mr-2">🏷️</span>
-                                  <span className="font-medium">
+                                <div className="flex items-center text-sm text-gray-700 bg-gray-50 rounded-lg p-3">
+                                  <span className="w-4 h-4 mr-3 text-purple-500 flex-shrink-0">🏷️</span>
+                                  <span className="font-semibold text-gray-900">
                                     {typeof event.category === 'object' && event.category?.name 
                                       ? event.category.name 
                                       : typeof event.category === 'string' 
@@ -458,7 +489,7 @@ const UnifiedMapPage = () => {
                             
                             <button
                               onClick={() => handleEventClick(event.id)}
-                              className="w-full text-sm bg-gradient-to-r from-blue-600 to-blue-700 text-white py-2 px-4 rounded-lg hover:from-blue-700 hover:to-blue-800 transition-all duration-200 font-medium shadow-sm hover:shadow-md"
+                              className="w-full bg-gradient-to-r from-blue-600 to-blue-700 text-white py-3 px-4 rounded-xl hover:from-blue-700 hover:to-blue-800 transition-all duration-200 font-semibold shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
                             >
                               View Event Details
                             </button>
@@ -466,22 +497,35 @@ const UnifiedMapPage = () => {
                         ))}
                       </div>
                     ) : (
-                      <div className="text-center py-8">
-                        <Users className="w-12 h-12 text-gray-400 mx-auto mb-3" />
-                        <h4 className="text-sm font-medium text-gray-700 mb-1">No upcoming events</h4>
-                        <p className="text-gray-500 text-xs">This venue doesn't have any scheduled events at the moment</p>
+                      <div className="text-center py-12 bg-gray-50 rounded-xl">
+                        <div className="w-16 h-16 bg-gray-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                          <Calendar className="w-8 h-8 text-gray-400" />
+                        </div>
+                        <h4 className="text-lg font-semibold text-gray-700 mb-2">No upcoming events</h4>
+                        <p className="text-gray-500">This venue doesn't have any scheduled events at the moment.</p>
                       </div>
                     )}
                   </div>
                 )}
               </div>
             ) : (
-              <div className="p-6 text-center">
-                <MapPin className="w-12 h-12 text-gray-400 mx-auto mb-3" />
-                <h3 className="text-lg font-medium text-gray-900 mb-2">Select a location</h3>
-                <p className="text-gray-600">Click on any event or venue marker on the map to see details and agenda</p>
-                <div className="mt-4 text-sm text-gray-500">
-                  <p>{mapItems.length} locations visible on map</p>
+              <div className="p-8 text-center h-full flex flex-col justify-center">
+                <div className="w-20 h-20 bg-gradient-to-br from-blue-100 to-purple-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                  <MapPin className="w-10 h-10 text-gray-400" />
+                </div>
+                <h3 className="text-xl font-semibold text-gray-900 mb-3">Explore Skopje</h3>
+                <p className="text-gray-600 mb-6 leading-relaxed">
+                  Click on any event or venue marker on the map to discover details, schedules, and information about locations around the city.
+                </p>
+                <div className="bg-gray-50 rounded-lg p-4">
+                  <div className="flex items-center justify-between text-sm text-gray-600 mb-2">
+                    <span>Events on map:</span>
+                    <span className="font-semibold text-green-600">{events.length}</span>
+                  </div>
+                  <div className="flex items-center justify-between text-sm text-gray-600">
+                    <span>Venues on map:</span>
+                    <span className="font-semibold text-blue-600">{venues.length}</span>
+                  </div>
                 </div>
               </div>
             )}
