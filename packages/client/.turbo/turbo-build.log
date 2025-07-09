@@ -4,16 +4,16 @@
 
 [36mvite v5.4.19 [32mbuilding for production...[36m[39m
 transforming...
-[32m✓[39m 3311 modules transformed.
+[32m✓[39m 3310 modules transformed.
 rendering chunks...
 computing gzip size...
 [2mdist/[22m[32mindex.html                             [39m[1m[2m    0.87 kB[22m[1m[22m[2m │ gzip:   0.47 kB[22m
 [2mdist/[22m[32massets/YourSkopjeNewLogo-BRgCo6SA.png  [39m[1m[2m2,179.15 kB[22m[1m[22m
-[2mdist/[22m[35massets/index-CDseNn45.css              [39m[1m[2m  263.18 kB[22m[1m[22m[2m │ gzip:  50.48 kB[22m
-[2mdist/[22m[36massets/index-DjVTJbua.js               [39m[1m[33m2,230.82 kB[39m[22m[2m │ gzip: 707.78 kB[22m
+[2mdist/[22m[35massets/index-BKDKpKLD.css              [39m[1m[2m  247.93 kB[22m[1m[22m[2m │ gzip:  47.72 kB[22m
+[2mdist/[22m[36massets/index-B-objbxJ.js               [39m[1m[33m2,234.82 kB[39m[22m[2m │ gzip: 708.85 kB[22m
 [33m
 (!) Some chunks are larger than 500 kB after minification. Consider:
 - Using dynamic import() to code-split the application
+[32m✓ built in 10.05s[39m
 - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
-[32m✓ built in 10.05s[39m
