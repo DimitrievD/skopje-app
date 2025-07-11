@@ -13,7 +13,8 @@ import {
   AlertCircle,
   Shield,
   Activity,
-  MapPin
+  MapPin,
+  Edit
 } from 'lucide-react';
 
 interface User {
@@ -83,6 +84,30 @@ const AdminDashboard: React.FC = () => {
     isEmailVerified: true
   });
 
+  // Edit forms
+  const [editingEvent, setEditingEvent] = useState<Event | null>(null);
+  const [editingVenue, setEditingVenue] = useState<Venue | null>(null);
+  const [editingArticle, setEditingArticle] = useState<Article | null>(null);
+
+  // Edit form data
+  const [editEventForm, setEditEventForm] = useState({
+    title: '',
+    status: ''
+  });
+
+  const [editVenueForm, setEditVenueForm] = useState({
+    name: '',
+    description: '',
+    phone: '',
+    email: '',
+    website: ''
+  });
+
+  const [editArticleForm, setEditArticleForm] = useState({
+    title: '',
+    status: ''
+  });
+
   useEffect(() => {
     if (user && user.role === 'ADMIN') {
       fetchDashboardData();
@@ -93,14 +118,9 @@ const AdminDashboard: React.FC = () => {
     try {
       setLoading(true);
       
-      const token = localStorage.getItem('auth_token');
       const headers: Record<string, string> = {
         'Content-Type': 'application/json'
       };
-      
-      if (token) {
-        headers['Authorization'] = `Bearer ${token}`;
-      }
       
       // Fetch all dashboard data
       const [usersRes, eventsRes, venuesRes, articlesRes, analyticsRes] = await Promise.all([
@@ -177,14 +197,9 @@ const AdminDashboard: React.FC = () => {
     }
     
     try {
-      const token = localStorage.getItem('auth_token');
       const headers: Record<string, string> = {
         'Content-Type': 'application/json'
       };
-      
-      if (token) {
-        headers['Authorization'] = `Bearer ${token}`;
-      }
       
       const response = await fetch('/api/v1/admin/users', {
         method: 'POST',
@@ -303,6 +318,101 @@ const AdminDashboard: React.FC = () => {
       
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to delete article');
+    }
+  };
+
+  // Edit handlers
+  const handleEditEvent = (event: Event) => {
+    setEditingEvent(event);
+    setEditEventForm({
+      title: event.title,
+      status: event.status
+    });
+  };
+
+  const handleEditVenue = (venue: Venue) => {
+    setEditingVenue(venue);
+    setEditVenueForm({
+      name: venue.name,
+      description: venue.description || '',
+      phone: venue.phone || '',
+      email: venue.email || '',
+      website: venue.website || ''
+    });
+  };
+
+  const handleEditArticle = (article: Article) => {
+    setEditingArticle(article);
+    setEditArticleForm({
+      title: article.title,
+      status: article.status
+    });
+  };
+
+  // Update handlers
+  const handleUpdateEvent = async (eventId: number) => {
+    try {
+      const response = await fetch(`/api/v1/admin/events/${eventId}`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        credentials: 'include',
+        body: JSON.stringify(editEventForm)
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to update event');
+      }
+
+      setEditingEvent(null);
+      await fetchDashboardData();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to update event');
+    }
+  };
+
+  const handleUpdateVenue = async (venueId: number) => {
+    try {
+      const response = await fetch(`/api/v1/admin/venues/${venueId}`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        credentials: 'include',
+        body: JSON.stringify(editVenueForm)
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to update venue');
+      }
+
+      setEditingVenue(null);
+      await fetchDashboardData();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to update venue');
+    }
+  };
+
+  const handleUpdateArticle = async (articleId: number) => {
+    try {
+      const response = await fetch(`/api/v1/admin/articles/${articleId}`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        credentials: 'include',
+        body: JSON.stringify(editArticleForm)
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to update article');
+      }
+
+      setEditingArticle(null);
+      await fetchDashboardData();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to update article');
     }
   };
 
@@ -628,56 +738,106 @@ const AdminDashboard: React.FC = () => {
             <div className="grid gap-4">
               {Array.isArray(events) && events.map((event) => (
                 <div key={event.id} className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-                  <div className="flex justify-between items-start">
-                    <div className="flex-1">
-                      <h3 className="text-lg font-semibold text-gray-900 mb-2">{event.title}</h3>
-                      
-                      <div className="flex flex-wrap gap-4 text-sm text-gray-500">
-                        <div className="flex items-center">
-                          <Calendar className="w-4 h-4 mr-1" />
-                          {new Date(event.start_date).toLocaleDateString()}
-                        </div>
-                        {event.location && (
-                          <div className="flex items-center">
-                            <MapPin className="w-4 h-4 mr-1" />
-                            {event.location.name}
-                          </div>
-                        )}
-                        {event.attendees_count !== undefined && (
-                          <div className="flex items-center">
-                            <Users className="w-4 h-4 mr-1" />
-                            {event.attendees_count} attendees
-                          </div>
-                        )}
+                  {editingEvent?.id === event.id ? (
+                    // Edit form for event
+                    <div className="space-y-4">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">Title</label>
+                        <input
+                          type="text"
+                          value={editEventForm.title}
+                          onChange={(e) => setEditEventForm(prev => ({ ...prev, title: e.target.value }))}
+                          className="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">Status</label>
+                        <select
+                          value={editEventForm.status}
+                          onChange={(e) => setEditEventForm(prev => ({ ...prev, status: e.target.value }))}
+                          className="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        >
+                          <option value="draft">Draft</option>
+                          <option value="published">Published</option>
+                          <option value="cancelled">Cancelled</option>
+                        </select>
+                      </div>
+                      <div className="flex space-x-2">
+                        <button
+                          onClick={() => handleUpdateEvent(event.id)}
+                          className="bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700 transition-colors"
+                        >
+                          Save
+                        </button>
+                        <button
+                          onClick={() => setEditingEvent(null)}
+                          className="bg-gray-300 text-gray-700 px-4 py-2 rounded-md hover:bg-gray-400 transition-colors"
+                        >
+                          Cancel
+                        </button>
                       </div>
                     </div>
+                  ) : (
+                    // Display mode
+                    <div className="flex justify-between items-start">
+                      <div className="flex-1">
+                        <h3 className="text-lg font-semibold text-gray-900 mb-2">{event.title}</h3>
+                        
+                        <div className="flex flex-wrap gap-4 text-sm text-gray-500">
+                          <div className="flex items-center">
+                            <Calendar className="w-4 h-4 mr-1" />
+                            {new Date(event.start_date).toLocaleDateString()}
+                          </div>
+                          {event.location && (
+                            <div className="flex items-center">
+                              <MapPin className="w-4 h-4 mr-1" />
+                              {event.location.name}
+                            </div>
+                          )}
+                          {event.attendees_count !== undefined && (
+                            <div className="flex items-center">
+                              <Users className="w-4 h-4 mr-1" />
+                              {event.attendees_count} attendees
+                            </div>
+                          )}
+                        </div>
+                      </div>
 
-                    <div className="flex items-center space-x-2 ml-4">
-                      <span className={`px-2 py-1 text-xs font-medium rounded-full ${
-                        event.status === 'published' ? 'bg-green-100 text-green-800' :
-                        event.status === 'draft' ? 'bg-yellow-100 text-yellow-800' :
-                        'bg-red-100 text-red-800'
-                      }`}>
-                        {event.status}
-                      </span>
-                      
-                      <button
-                        onClick={() => navigate(`/events/${event.id}`)}
-                        className="p-2 text-gray-400 hover:text-blue-600 transition-colors"
-                        title="View Event"
-                      >
-                        <Eye className="w-4 h-4" />
-                      </button>
-                      
-                      <button
-                        onClick={() => handleDeleteEvent(event.id)}
-                        className="p-2 text-gray-400 hover:text-red-600 transition-colors"
-                        title="Delete Event"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
+                      <div className="flex items-center space-x-2 ml-4">
+                        <span className={`px-2 py-1 text-xs font-medium rounded-full ${
+                          event.status === 'published' ? 'bg-green-100 text-green-800' :
+                          event.status === 'draft' ? 'bg-yellow-100 text-yellow-800' :
+                          'bg-red-100 text-red-800'
+                        }`}>
+                          {event.status}
+                        </span>
+                        
+                        <button
+                          onClick={() => navigate(`/events/${event.id}`)}
+                          className="p-2 text-gray-400 hover:text-blue-600 transition-colors"
+                          title="View Event"
+                        >
+                          <Eye className="w-4 h-4" />
+                        </button>
+                        
+                        <button
+                          onClick={() => handleEditEvent(event)}
+                          className="p-2 text-gray-400 hover:text-green-600 transition-colors"
+                          title="Edit Event"
+                        >
+                          <Edit className="w-4 h-4" />
+                        </button>
+                        
+                        <button
+                          onClick={() => handleDeleteEvent(event.id)}
+                          className="p-2 text-gray-400 hover:text-red-600 transition-colors"
+                          title="Delete Event"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
                     </div>
-                  </div>
+                  )}
                 </div>
               ))}
               
@@ -708,60 +868,136 @@ const AdminDashboard: React.FC = () => {
             <div className="grid gap-4">
               {Array.isArray(venues) && venues.map((venue) => (
                 <div key={venue.id} className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-                  <div className="flex justify-between items-start">
-                    <div className="flex-1">
-                      <h3 className="text-lg font-semibold text-gray-900 mb-2">{venue.name}</h3>
-                      
-                      <div className="flex flex-wrap gap-4 text-sm text-gray-500 mb-3">
-                        <div className="flex items-center">
-                          <MapPin className="w-4 h-4 mr-1" />
-                          {venue.address || 'No address'}
+                  {editingVenue?.id === venue.id ? (
+                    // Edit form for venue
+                    <div className="space-y-4">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">Name</label>
+                        <input
+                          type="text"
+                          value={editVenueForm.name}
+                          onChange={(e) => setEditVenueForm(prev => ({ ...prev, name: e.target.value }))}
+                          className="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                        <textarea
+                          value={editVenueForm.description}
+                          onChange={(e) => setEditVenueForm(prev => ({ ...prev, description: e.target.value }))}
+                          className="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                          rows={3}
+                        />
+                      </div>
+                      <div className="grid grid-cols-2 gap-4">
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-1">Phone</label>
+                          <input
+                            type="tel"
+                            value={editVenueForm.phone}
+                            onChange={(e) => setEditVenueForm(prev => ({ ...prev, phone: e.target.value }))}
+                            className="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                          />
                         </div>
-                        {venue.phone && (
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                          <input
+                            type="email"
+                            value={editVenueForm.email}
+                            onChange={(e) => setEditVenueForm(prev => ({ ...prev, email: e.target.value }))}
+                            className="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                          />
+                        </div>
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">Website</label>
+                        <input
+                          type="url"
+                          value={editVenueForm.website}
+                          onChange={(e) => setEditVenueForm(prev => ({ ...prev, website: e.target.value }))}
+                          className="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        />
+                      </div>
+                      <div className="flex space-x-2">
+                        <button
+                          onClick={() => handleUpdateVenue(venue.id)}
+                          className="bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700 transition-colors"
+                        >
+                          Save
+                        </button>
+                        <button
+                          onClick={() => setEditingVenue(null)}
+                          className="bg-gray-300 text-gray-700 px-4 py-2 rounded-md hover:bg-gray-400 transition-colors"
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    // Display mode
+                    <div className="flex justify-between items-start">
+                      <div className="flex-1">
+                        <h3 className="text-lg font-semibold text-gray-900 mb-2">{venue.name}</h3>
+                        
+                        <div className="flex flex-wrap gap-4 text-sm text-gray-500 mb-3">
                           <div className="flex items-center">
-                            <span className="w-4 h-4 mr-1">📞</span>
-                            {venue.phone}
+                            <MapPin className="w-4 h-4 mr-1" />
+                            {venue.address || 'No address'}
                           </div>
-                        )}
-                        {venue.email && (
-                          <div className="flex items-center">
-                            <span className="w-4 h-4 mr-1">✉️</span>
-                            {venue.email}
-                          </div>
+                          {venue.phone && (
+                            <div className="flex items-center">
+                              <span className="w-4 h-4 mr-1">📞</span>
+                              {venue.phone}
+                            </div>
+                          )}
+                          {venue.email && (
+                            <div className="flex items-center">
+                              <span className="w-4 h-4 mr-1">✉️</span>
+                              {venue.email}
+                            </div>
+                          )}
+                        </div>
+
+                        {venue.description && (
+                          <p className="text-sm text-gray-600 mb-3 line-clamp-2">{venue.description}</p>
                         )}
                       </div>
 
-                      {venue.description && (
-                        <p className="text-sm text-gray-600 mb-3 line-clamp-2">{venue.description}</p>
-                      )}
+                      <div className="flex items-center space-x-2 ml-4">
+                        <span className={`px-2 py-1 text-xs font-medium rounded-full ${
+                          venue.status === 'active' ? 'bg-green-100 text-green-800' :
+                          venue.status === 'pending' ? 'bg-yellow-100 text-yellow-800' :
+                          'bg-red-100 text-red-800'
+                        }`}>
+                          {venue.status}
+                        </span>
+                        
+                        <button
+                          onClick={() => navigate(`/venues/${venue.id}`)}
+                          className="p-2 text-gray-400 hover:text-blue-600 transition-colors"
+                          title="View Venue"
+                        >
+                          <Eye className="w-4 h-4" />
+                        </button>
+                        
+                        <button
+                          onClick={() => handleEditVenue(venue)}
+                          className="p-2 text-gray-400 hover:text-green-600 transition-colors"
+                          title="Edit Venue"
+                        >
+                          <Edit className="w-4 h-4" />
+                        </button>
+                        
+                        <button
+                          onClick={() => handleDeleteVenue(venue.id)}
+                          className="p-2 text-gray-400 hover:text-red-600 transition-colors"
+                          title="Delete Venue"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
                     </div>
-
-                    <div className="flex items-center space-x-2 ml-4">
-                      <span className={`px-2 py-1 text-xs font-medium rounded-full ${
-                        venue.status === 'active' ? 'bg-green-100 text-green-800' :
-                        venue.status === 'pending' ? 'bg-yellow-100 text-yellow-800' :
-                        'bg-red-100 text-red-800'
-                      }`}>
-                        {venue.status}
-                      </span>
-                      
-                      <button
-                        onClick={() => navigate(`/venues/${venue.id}`)}
-                        className="p-2 text-gray-400 hover:text-blue-600 transition-colors"
-                        title="View Venue"
-                      >
-                        <Eye className="w-4 h-4" />
-                      </button>
-                      
-                      <button
-                        onClick={() => handleDeleteVenue(venue.id)}
-                        className="p-2 text-gray-400 hover:text-red-600 transition-colors"
-                        title="Delete Venue"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
-                    </div>
-                  </div>
+                  )}
                 </div>
               ))}
               
@@ -792,42 +1028,91 @@ const AdminDashboard: React.FC = () => {
             <div className="grid gap-4">
               {Array.isArray(articles) && articles.map((article) => (
                 <div key={article.id} className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-                  <div className="flex justify-between items-start">
-                    <div className="flex-1">
-                      <h3 className="text-lg font-semibold text-gray-900 mb-2">{article.title}</h3>
-                      
-                      <div className="flex gap-4 text-sm text-gray-500">
-                        <div>Created: {new Date(article.created_at).toLocaleDateString()}</div>
-                        <div>Slug: /{article.slug}</div>
+                  {editingArticle?.id === article.id ? (
+                    // Edit form for article
+                    <div className="space-y-4">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">Title</label>
+                        <input
+                          type="text"
+                          value={editArticleForm.title}
+                          onChange={(e) => setEditArticleForm(prev => ({ ...prev, title: e.target.value }))}
+                          className="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">Status</label>
+                        <select
+                          value={editArticleForm.status}
+                          onChange={(e) => setEditArticleForm(prev => ({ ...prev, status: e.target.value }))}
+                          className="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        >
+                          <option value="DRAFT">Draft</option>
+                          <option value="PUBLISHED">Published</option>
+                        </select>
+                      </div>
+                      <div className="flex space-x-2">
+                        <button
+                          onClick={() => handleUpdateArticle(article.id)}
+                          className="bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700 transition-colors"
+                        >
+                          Save
+                        </button>
+                        <button
+                          onClick={() => setEditingArticle(null)}
+                          className="bg-gray-300 text-gray-700 px-4 py-2 rounded-md hover:bg-gray-400 transition-colors"
+                        >
+                          Cancel
+                        </button>
                       </div>
                     </div>
+                  ) : (
+                    // Display mode
+                    <div className="flex justify-between items-start">
+                      <div className="flex-1">
+                        <h3 className="text-lg font-semibold text-gray-900 mb-2">{article.title}</h3>
+                        
+                        <div className="flex gap-4 text-sm text-gray-500">
+                          <div>Created: {new Date(article.created_at).toLocaleDateString()}</div>
+                          <div>Slug: /{article.slug}</div>
+                        </div>
+                      </div>
 
-                    <div className="flex items-center space-x-2 ml-4">
-                      <span className={`px-2 py-1 text-xs font-medium rounded-full ${
-                        article.status === 'published' ? 'bg-green-100 text-green-800' :
-                        article.status === 'draft' ? 'bg-yellow-100 text-yellow-800' :
-                        'bg-red-100 text-red-800'
-                      }`}>
-                        {article.status}
-                      </span>
-                      
-                      <button
-                        onClick={() => navigate(`/articles/${article.slug}`)}
-                        className="p-2 text-gray-400 hover:text-blue-600 transition-colors"
-                        title="View Article"
-                      >
-                        <Eye className="w-4 h-4" />
-                      </button>
-                      
-                      <button
-                        onClick={() => handleDeleteArticle(article.id)}
-                        className="p-2 text-gray-400 hover:text-red-600 transition-colors"
-                        title="Delete Article"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
+                      <div className="flex items-center space-x-2 ml-4">
+                        <span className={`px-2 py-1 text-xs font-medium rounded-full ${
+                          article.status === 'published' ? 'bg-green-100 text-green-800' :
+                          article.status === 'draft' ? 'bg-yellow-100 text-yellow-800' :
+                          'bg-red-100 text-red-800'
+                        }`}>
+                          {article.status}
+                        </span>
+                        
+                        <button
+                          onClick={() => navigate(`/articles/${article.slug}`)}
+                          className="p-2 text-gray-400 hover:text-blue-600 transition-colors"
+                          title="View Article"
+                        >
+                          <Eye className="w-4 h-4" />
+                        </button>
+                        
+                        <button
+                          onClick={() => handleEditArticle(article)}
+                          className="p-2 text-gray-400 hover:text-green-600 transition-colors"
+                          title="Edit Article"
+                        >
+                          <Edit className="w-4 h-4" />
+                        </button>
+                        
+                        <button
+                          onClick={() => handleDeleteArticle(article.id)}
+                          className="p-2 text-gray-400 hover:text-red-600 transition-colors"
+                          title="Delete Article"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
                     </div>
-                  </div>
+                  )}
                 </div>
               ))}
             </div>

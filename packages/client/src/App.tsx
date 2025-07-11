@@ -54,7 +54,7 @@ import DebugAuthPage from './pages/_archive/DebugAuthPage';
 import CreateArticlePage from './pages/dashboards/CreateArticlePage';
 import CreateVenuePage from './pages/dashboards/CreateVenuePage';
 import MyVenuePage from './pages/dashboards/MyVenuePage';
-import AdminDashboard from './pages/dashboards/AdminDashboard';
+import AdminDashboard from './pages/dashboards/AdminDashboardFixed';
 import UserManagement from './pages/UserManagement/UserManagement';
 import ProfilePage from './pages/ProfilePage/ProfilePage';
 import { NotificationProvider } from './components/notifications/NotificationSystem';

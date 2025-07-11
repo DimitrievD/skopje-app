@@ -248,6 +248,95 @@ router.put('/articles/:id', requireAdmin, async (req: Request, res: Response) =>
 });
 
 /**
+ * PATCH /api/admin/articles/:id
+ * Partially update article (Admin only) - RESTful approach for partial updates
+ */
+router.patch('/articles/:id', requireAdmin, async (req: Request, res: Response) => {
+  try {
+    const articleId = parseInt(req.params.id);
+    
+    if (isNaN(articleId)) {
+      return res.status(400).json({
+        success: false,
+        error: 'Invalid article ID'
+      });
+    }
+    
+    const validatedData = UpdateArticleSchema.parse(req.body);
+    
+    // Check if article exists
+    const existingArticle = await prisma.article.findUnique({
+      where: { id: articleId }
+    });
+    
+    if (!existingArticle) {
+      return res.status(404).json({
+        success: false,
+        error: 'Article not found'
+      });
+    }
+    
+    // Verify author exists if being updated
+    if (validatedData.authorId) {
+      const author = await prisma.user.findUnique({
+        where: { id: validatedData.authorId }
+      });
+      
+      if (!author) {
+        return res.status(400).json({
+          success: false,
+          error: 'Author not found'
+        });
+      }
+    }
+    
+    // Verify venues exist if being updated
+    if (validatedData.venueIds && validatedData.venueIds.length > 0) {
+      const venues = await prisma.venue.findMany({
+        where: { id: { in: validatedData.venueIds } }
+      });
+      
+      if (venues.length !== validatedData.venueIds.length) {
+        return res.status(400).json({
+          success: false,
+          error: 'One or more venues not found'
+        });
+      }
+    }
+    
+    // Use article service for update
+    const articleService = new ArticleService(prisma);
+    const updatedArticle = await articleService.updateArticle(
+      articleId, 
+      validatedData, 
+      (req as any).user!.id, 
+      (req as any).user!.role
+    );
+    
+    res.json({
+      success: true,
+      data: updatedArticle
+    });
+    
+  } catch (error) {
+    console.error('Error updating article:', error);
+    
+    if (error instanceof z.ZodError) {
+      return res.status(400).json({
+        success: false,
+        error: 'Validation error',
+        details: error.errors
+      });
+    }
+    
+    res.status(500).json({
+      success: false,
+      error: 'Failed to update article'
+    });
+  }
+});
+
+/**
  * DELETE /api/admin/articles/:id
  * Delete article (Admin only)
  */

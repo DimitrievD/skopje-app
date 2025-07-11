@@ -1,9 +1,11 @@
 Project Structure:
 ==================
+├── .dockerignore
 ├── .env
 ├── .gitignore
 ├── BACKEND_CONSOLIDATION_COMPLETE.md
 ├── docker-compose.yml
+├── DOCKER_SETUP_INSTRUCTIONS.md
 ├── docs
 │   ├── CALENDAR_MULTIDAY_EVENTS.md
 │   ├── deployment
@@ -41,16 +43,21 @@ Project Structure:
 │   └── TESTING_SUMMARY.md
 ├── FINAL_CONSOLIDATION_REPORT.md
 ├── FIXES_AND_DATA_TYPES_SUMMARY.md
+├── initdb
 ├── items_response.json
 ├── list.js
 ├── package-lock.json
 ├── package.json
 ├── packages
 │   ├── client
+│   │   ├── .dockerignore
 │   │   ├── .env
 │   │   ├── .env.cloudflare
+│   │   ├── .env.docker
 │   │   ├── .env.example
 │   │   ├── .env.production
+│   │   ├── docker-compose.yml
+│   │   ├── Dockerfile
 │   │   ├── eslint.config.js
 │   │   ├── index.html
 │   │   ├── package.json
@@ -98,7 +105,6 @@ Project Structure:
 │   │   │   │   ├── BigCalendar
 │   │   │   │   │   ├── BigCalendar.css
 │   │   │   │   │   └── BigCalendar.tsx
-│   │   │   │   ├── calendar
 │   │   │   │   ├── cards
 │   │   │   │   │   └── ArticleCard.tsx
 │   │   │   │   ├── common
@@ -154,10 +160,14 @@ Project Structure:
 │   │   │   │   │   └── LeafletMap.tsx
 │   │   │   │   ├── MapComponent.tsx
 │   │   │   │   ├── maps
+│   │   │   │   │   ├── ClusteredMap.css
+│   │   │   │   │   ├── ClusteredMap.tsx
 │   │   │   │   │   ├── LocationPicker
 │   │   │   │   │   │   ├── LocationPicker.css
 │   │   │   │   │   │   └── LocationPicker.tsx
 │   │   │   │   │   ├── Map
+│   │   │   │   │   │   ├── ClusteredLeafletMap.css
+│   │   │   │   │   │   ├── ClusteredLeafletMap.jsx
 │   │   │   │   │   │   ├── index.ts
 │   │   │   │   │   │   ├── InteractiveMap.tsx
 │   │   │   │   │   │   ├── InteractiveMapLeaflet.tsx
@@ -305,7 +315,9 @@ Project Structure:
 │   │   │   │   ├── CulturePage
 │   │   │   │   │   └── CulturePage.tsx
 │   │   │   │   ├── dashboards
+│   │   │   │   │   ├── AdminDashboard.backup.tsx
 │   │   │   │   │   ├── AdminDashboard.tsx
+│   │   │   │   │   ├── AdminDashboardFixed.tsx
 │   │   │   │   │   ├── CreateArticlePage.tsx
 │   │   │   │   │   ├── CreateVenuePage.tsx
 │   │   │   │   │   └── MyVenuePage.tsx
@@ -327,6 +339,7 @@ Project Structure:
 │   │   │   │   │   └── ItemDetailPage.tsx
 │   │   │   │   ├── MapDemo.css
 │   │   │   │   ├── MapPage.tsx
+│   │   │   │   ├── MapPageFixed.tsx
 │   │   │   │   ├── MyEventsPage
 │   │   │   │   │   ├── MyEventsPage.module.css
 │   │   │   │   │   └── MyEventsPage.tsx
@@ -418,10 +431,14 @@ Project Structure:
 │   ├── data
 │   │   └── app.db
 │   ├── server
+│   │   ├── .dockerignore
 │   │   ├── .env
+│   │   ├── .env.docker
 │   │   ├── .env.example
 │   │   ├── data
 │   │   │   └── app.db
+│   │   ├── docker-compose.yml
+│   │   ├── Dockerfile
 │   │   ├── jest.config.js
 │   │   ├── package.json
 │   │   ├── prisma
@@ -440,6 +457,7 @@ Project Structure:
 │   │   │   │   └── v1
 │   │   │   │       ├── admin
 │   │   │   │       │   ├── analytics.routes.ts
+│   │   │   │       │   ├── articles.routes.ts
 │   │   │   │       │   ├── categories.routes.ts
 │   │   │   │       │   ├── events.routes.ts
 │   │   │   │       │   ├── index.ts
@@ -617,12 +635,17 @@ Project Structure:
 │   ├── migrate_unified_events.bat
 │   ├── migrate_unified_events.sh
 │   ├── README.md
-│   └── setup
-│       ├── setup-cloudflare.ps1
-│       ├── setup-homepage-features.bat
-│       ├── setup-oauth.bat
-│       ├── setup-oauth.sh
-│       ├── setup-render.bat
-│       └── setup-render.sh
+│   ├── setup
+│   │   ├── setup-cloudflare.ps1
+│   │   ├── setup-homepage-features.bat
+│   │   ├── setup-oauth.bat
+│   │   ├── setup-oauth.sh
+│   │   ├── setup-render.bat
+│   │   └── setup-render.sh
+│   ├── setup-ngrok.bat
+│   ├── start-docker-full.bat
+│   ├── start-docker-server.bat
+│   └── stop-docker.bat
+├── test_admin_endpoints.js
 ├── tsconfig.json
 └── turbo.json
