@@ -4,6 +4,7 @@ Project Structure:
 ├── .env
 ├── .gitignore
 ├── BACKEND_CONSOLIDATION_COMPLETE.md
+├── docker-compose.dev.yml
 ├── docker-compose.yml
 ├── DOCKER_SETUP_INSTRUCTIONS.md
 ├── docs
@@ -25,6 +26,9 @@ Project Structure:
 │   │   ├── MAPS_SUCCESS.md
 │   │   ├── SECURITY_IMPLEMENTATION.md
 │   │   └── SEE_AND_DO_IMPLEMENTATION_COMPLETE.md
+│   ├── frontend
+│   │   ├── AUTHENTICATION_SESSION_MIGRATION.md
+│   │   └── IMPLEMENTATION_COMPLETE.md
 │   ├── project
 │   │   ├── IMPLEMENTATION_COMPLETE.md
 │   │   ├── IMPLEMENTATION_GUIDE.md
@@ -217,6 +221,7 @@ Project Structure:
 │   │   │   │   │   ├── WeekendEvents.tsx
 │   │   │   │   │   ├── WeekendTipsCarousel.tsx
 │   │   │   │   │   └── WeekendTipsCarouselWorking.tsx
+│   │   │   │   ├── SessionWrapper.tsx
 │   │   │   │   ├── Sidebar
 │   │   │   │   │   ├── Sidebar.module.css
 │   │   │   │   │   └── Sidebar.tsx
@@ -260,6 +265,7 @@ Project Structure:
 │   │   │   ├── hooks
 │   │   │   │   ├── useAnimations.ts
 │   │   │   │   ├── useApi.ts
+│   │   │   │   ├── useAuth.ts
 │   │   │   │   ├── useEvents.ts
 │   │   │   │   ├── useEventsModern.ts
 │   │   │   │   ├── useEventsWithMock.ts
@@ -267,6 +273,7 @@ Project Structure:
 │   │   │   │   ├── useFetch.ts
 │   │   │   │   ├── useI18n.ts
 │   │   │   │   ├── useLocations.ts
+│   │   │   │   ├── useSessionManager.ts
 │   │   │   │   └── useTracking.ts
 │   │   │   ├── i18n
 │   │   │   │   ├── index.ts
@@ -421,6 +428,7 @@ Project Structure:
 │   │   │   │   ├── mockData.ts
 │   │   │   │   ├── notifications.ts
 │   │   │   │   ├── renderHelpers.ts
+│   │   │   │   ├── sessionUtils.ts
 │   │   │   │   ├── testUtils.ts
 │   │   │   │   └── timeUtils.ts
 │   │   │   └── vite-env.d.ts
@@ -620,6 +628,89 @@ Project Structure:
 │       └── tsconfig.tsbuildinfo
 ├── pnpm-lock.yaml
 ├── pnpm-workspace.yaml
+├── project
+│   ├── JAVA_BACKEND_PORT_SUMMARY.md
+│   └── project
+│       ├── .gitattributes
+│       ├── .gitignore
+│       ├── .mvn
+│       │   └── wrapper
+│       │       └── maven-wrapper.properties
+│       ├── Dockerfile
+│       ├── HELP.md
+│       ├── mvnw
+│       ├── mvnw.cmd
+│       ├── pom.xml
+│       ├── src
+│       │   ├── main
+│       │   │   ├── java
+│       │   │   │   └── com
+│       │   │   │       └── skopje
+│       │   │   │           └── project
+│       │   │   │               ├── config
+│       │   │   │               │   ├── ActuatorHttpExchangesConfiguration.java
+│       │   │   │               │   ├── CorsProperties.java
+│       │   │   │               │   ├── DevWebSecurityConfig.java
+│       │   │   │               │   ├── JwtAuthConverter.java
+│       │   │   │               │   ├── JwtAuthConverterProperties.java
+│       │   │   │               │   ├── WebConfig.java
+│       │   │   │               │   └── WebSecurityConfig.java
+│       │   │   │               ├── dto
+│       │   │   │               │   ├── CreateEventDto.java
+│       │   │   │               │   └── LoginDto.java
+│       │   │   │               ├── exception
+│       │   │   │               │   └── JwtTokenException.java
+│       │   │   │               ├── persistence
+│       │   │   │               │   └── entity
+│       │   │   │               │       ├── Category.java
+│       │   │   │               │       ├── Event.java
+│       │   │   │               │       ├── Location.java
+│       │   │   │               │       └── User.java
+│       │   │   │               ├── ProjectApplication.java
+│       │   │   │               ├── rest
+│       │   │   │               │   ├── ApiController.java
+│       │   │   │               │   ├── AuthController.java
+│       │   │   │               │   └── EventController.java
+│       │   │   │               ├── service
+│       │   │   │               │   ├── AuthService.java
+│       │   │   │               │   └── EventService.java
+│       │   │   │               └── util
+│       │   │   └── resources
+│       │   │       ├── application-dev.yml
+│       │   │       ├── application-local-nokeycloack.yml
+│       │   │       ├── application.properties
+│       │   │       ├── application.yml
+│       │   │       ├── db
+│       │   │       │   └── migration
+│       │   │       │       ├── createNewSqlScript.sh
+│       │   │       │       ├── migration.ps1
+│       │   │       │       └── V2025.07.11.15.07.02__CreateUserAndRoleTables.sql
+│       │   │       └── templates
+│       │   └── test
+│       │       └── java
+│       │           └── com
+│       │               └── skopje
+│       │                   └── project
+│       │                       └── ProjectApplicationTests.java
+│       └── target
+│           ├── classes
+│           │   ├── application-dev.yml
+│           │   ├── application-local-nokeycloack.yml
+│           │   ├── application.properties
+│           │   ├── application.yml
+│           │   └── db
+│           │       └── migration
+│           │           ├── createNewSqlScript.sh
+│           │           ├── migration.ps1
+│           │           └── V2025.07.11.15.07.02__CreateUserAndRoleTables.sql
+│           ├── generated-sources
+│           │   └── annotations
+│           └── maven-status
+│               └── maven-compiler-plugin
+│                   └── compile
+│                       └── default-compile
+│                           ├── createdFiles.lst
+│                           └── inputFiles.lst
 ├── README.md
 ├── scripts
 │   ├── cleanup.bat
@@ -646,6 +737,11 @@ Project Structure:
 │   ├── start-docker-full.bat
 │   ├── start-docker-server.bat
 │   └── stop-docker.bat
+├── start-app.bat
+├── start-app.ps1
+├── start-app.sh
+├── STARTUP_GUIDE.md
 ├── test_admin_endpoints.js
 ├── tsconfig.json
-└── turbo.json
+├── turbo.json
+└── UNIFIED_SETUP_COMPLETE.md

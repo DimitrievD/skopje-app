@@ -1,11 +1,13 @@
-import { createContext, useState, useEffect, useContext, ReactNode } from 'react';
+import { createContext, useState, useEffect, ReactNode } from 'react';
 import { authAPI } from './services/apiService';
 import { canCreateEvents } from './utils/environment';
+import { clearAuthData, extractErrorMessage } from './utils/sessionUtils';
 
 interface ApiError {
     response?: {
         data?: {
             message?: string;
+            error?: string;
         };
     };
 }
@@ -44,45 +46,62 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+export { AuthContext };
+
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const [user, setUser] = useState<User | null>(null);
     const [loading, setLoading] = useState(true);
 
-    // Check if user is logged in on app start - only if we have a token
+    // Check if user is logged in on app start - for cookie-based sessions
     useEffect(() => {
         checkLoggedIn();
     }, []);
 
     const checkLoggedIn = async () => {
         try {
-            // Only check if we have a token in cookies or localStorage
-            const hasToken = document.cookie.includes('token=') || localStorage.getItem('token');
-            
-            if (!hasToken) {
-                setUser(null);
-                setLoading(false);
-                return;
-            }
-
+            // With cookie-based authentication, we don't need to check for tokens
+            // The session cookie will be automatically sent with the request
             const response = await authAPI.getProfile();
-            // API v1 returns { success: true, data: { user } }
-            setUser(response.data.data.user);
+            
+            // Check if the response format matches Java backend
+            if (response.data.success && response.data.data) {
+                setUser(response.data.data);
+            } else if (response.data.data) {
+                // Handle direct user data response
+                setUser(response.data.data);
+            } else {
+                // Fallback to response.data if it contains user info directly
+                setUser(response.data);
+            }
         } catch {
-            // User not logged in or token is invalid - this is expected behavior
+            // User not logged in or session expired - this is expected behavior
             setUser(null);
+            // Clear any legacy authentication data
+            clearAuthData();
         } finally {
             setLoading(false);
         }
     };    const login = async (emailOrUsername: string, password: string): Promise<User> => {
         try {
             const response = await authAPI.login(emailOrUsername, password);
-            // API v1 returns { success: true, data: { user, token } }
-            const userData = response.data.data.user;
+            
+            // Handle Java backend response format
+            let userData: User;
+            if (response.data.success && response.data.data) {
+                // Java backend format: { success: true, data: { user } }
+                userData = response.data.data.user || response.data.data;
+            } else if (response.data.data) {
+                // Alternative format: { data: { user } }
+                userData = response.data.data.user || response.data.data;
+            } else {
+                // Direct user data
+                userData = response.data;
+            }
+            
             setUser(userData);
             return userData;
         } catch (error: unknown) {
-            const apiError = error as ApiError;
-            const errorMessage = apiError?.response?.data?.message || 'Login failed';
+            const errorMessage = extractErrorMessage(error);
             throw new Error(errorMessage);
         }
     };
@@ -90,13 +109,21 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const register = async (email: string, password: string, firstName?: string, lastName?: string, username?: string): Promise<User> => {
         try {
             const response = await authAPI.register(email, password, firstName, lastName, username);
-            // API v1 returns { success: true, data: { user, message } }
-            const userData = response.data.data.user;
+            
+            // Handle Java backend response format
+            let userData: User;
+            if (response.data.success && response.data.data) {
+                userData = response.data.data.user || response.data.data;
+            } else if (response.data.data) {
+                userData = response.data.data.user || response.data.data;
+            } else {
+                userData = response.data;
+            }
+            
             // Don't set user automatically since email verification is required
             return userData;
         } catch (error: unknown) {
-            const apiError = error as ApiError;
-            const errorMessage = apiError?.response?.data?.message || 'Registration failed';
+            const errorMessage = extractErrorMessage(error);
             throw new Error(errorMessage);
         }
     };
@@ -107,18 +134,30 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         } catch (error) {
             console.error('Logout error:', error);
         } finally {
+            // Clear user state regardless of API call success
             setUser(null);
+            // Clear all authentication data
+            clearAuthData();
         }
     };
 
     const refreshUser = async (): Promise<void> => {
         try {
             const response = await authAPI.getProfile();
-            // API v1 returns { success: true, data: { user } }
-            setUser(response.data.data.user);
+            
+            // Handle Java backend response format
+            if (response.data.success && response.data.data) {
+                setUser(response.data.data);
+            } else if (response.data.data) {
+                setUser(response.data.data);
+            } else {
+                setUser(response.data);
+            }
         } catch (error) {
             console.error('Failed to refresh user:', error);
             setUser(null);
+            // Clear authentication data on refresh failure
+            clearAuthData();
         }
     };
 
@@ -176,12 +215,4 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
             {children}
         </AuthContext.Provider>
     );
-};
-
-export const useAuth = () => {
-    const context = useContext(AuthContext);
-    if (context === undefined) {
-        throw new Error('useAuth must be used within an AuthProvider');
-    }
-    return context;
 };

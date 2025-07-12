@@ -1,0 +1,45 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: product-catalog
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:mem:testdb
+    username: sa
+    password: password
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+  
+# CORS configuration for frontend communication
+allowed-origins:
+  urls:
+    - http://localhost:3000
+    - http://localhost:3000/
+
+# Disable OAuth2 for local development
+spring.security.oauth2.resourceserver.jwt.enabled: false
+
+springdoc:
+  api-docs:
+    enabled: true
+    use-root-path: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,env
+
+logging:
+  level:
+    com.skopje: DEBUG
+    org.springframework.web: DEBUG

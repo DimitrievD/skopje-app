@@ -16,6 +16,8 @@ import org.zalando.logbook.Logbook;
 import org.zalando.logbook.core.DefaultHttpLogFormatter;
 import org.zalando.logbook.core.DefaultHttpLogWriter;
 import org.zalando.logbook.core.DefaultSink;
+import com.skopje.project.config.security.JwtAuthConverter;
+
 
 @Profile({"dev", "local", "development"})
 @RequiredArgsConstructor
@@ -64,4 +66,3 @@ public class DevWebSecurityConfig {
                 .build();
     }
 }
-
