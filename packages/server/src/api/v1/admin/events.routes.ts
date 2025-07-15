@@ -259,6 +259,144 @@ router.put('/events/:id', requireAdmin, async (req: Request, res: Response) => {
 });
 
 /**
+ * PATCH /api/admin/events/:id
+ * Partially update event (Admin only) - RESTful approach for partial updates
+ */
+router.patch('/events/:id', requireAdmin, async (req: Request, res: Response) => {
+  try {
+    const eventId = parseInt(req.params.id);
+    
+    if (isNaN(eventId)) {
+      return res.status(400).json({
+        success: false,
+        error: 'Invalid event ID'
+      });
+    }
+    
+    const validatedData = UpdateEventSchema.parse(req.body);
+    
+    // Check if event exists
+    const existingEvent = await prisma.event.findUnique({
+      where: { id: eventId }
+    });
+    
+    if (!existingEvent) {
+      return res.status(404).json({
+        success: false,
+        error: 'Event not found'
+      });
+    }
+    
+    // Verify category exists if being updated
+    if (validatedData.categoryId) {
+      const category = await prisma.category.findUnique({
+        where: { id: validatedData.categoryId }
+      });
+      
+      if (!category) {
+        return res.status(400).json({
+          success: false,
+          error: 'Category not found'
+        });
+      }
+    }
+    
+    // Verify location exists if being updated
+    if (validatedData.locationId) {
+      const location = await prisma.location.findUnique({
+        where: { id: validatedData.locationId }
+      });
+      
+      if (!location) {
+        return res.status(400).json({
+          success: false,
+          error: 'Location not found'
+        });
+      }
+    }
+    
+    // Verify venue exists if being updated
+    if (validatedData.venueId) {
+      const venue = await prisma.venue.findUnique({
+        where: { id: validatedData.venueId }
+      });
+      
+      if (!venue) {
+        return res.status(400).json({
+          success: false,
+          error: 'Venue not found'
+        });
+      }
+    }
+    
+    // Prepare update data - only include provided fields
+    const updateData: any = {};
+    
+    if (validatedData.title) {
+      updateData.title = validatedData.title;
+      updateData.slug = validatedData.title
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/(^-|-$)/g, '');
+    }
+    
+    if (validatedData.description !== undefined) updateData.description = validatedData.description;
+    if (validatedData.categoryId !== undefined) updateData.categoryId = validatedData.categoryId;
+    if (validatedData.locationId !== undefined) updateData.locationId = validatedData.locationId;
+    if (validatedData.price !== undefined) updateData.price = validatedData.price;
+    if (validatedData.currency !== undefined) updateData.currency = validatedData.currency;
+    if (validatedData.websiteUrl !== undefined) updateData.websiteUrl = validatedData.websiteUrl;
+    if (validatedData.startDate) updateData.startDate = new Date(validatedData.startDate + 'T00:00:00.000Z');
+    if (validatedData.endDate) updateData.endDate = new Date(validatedData.endDate + 'T23:59:59.999Z');
+    if (validatedData.isFeatured !== undefined) updateData.isFeatured = validatedData.isFeatured;
+    if (validatedData.isActive !== undefined) updateData.isActive = validatedData.isActive;
+    if (validatedData.venueId !== undefined) updateData.venueId = validatedData.venueId;
+    if (validatedData.mainImageUrl !== undefined) updateData.mainImageUrl = validatedData.mainImageUrl;
+    if (validatedData.creatorId !== undefined) updateData.creatorId = validatedData.creatorId;
+    
+    // Update event
+    const event = await prisma.event.update({
+      where: { id: eventId },
+      data: updateData,
+      include: {
+        category: true,
+        location: true,
+        venue: true,
+        creator: {
+          select: {
+            id: true,
+            email: true,
+            firstName: true,
+            lastName: true
+          }
+        }
+      }
+    });
+    
+    res.json({
+      success: true,
+      data: event
+    });
+    
+  } catch (error) {
+    console.error('Error updating event:', error);
+    
+    if (error instanceof z.ZodError) {
+      return res.status(400).json({
+        success: false,
+        error: 'Validation error',
+        details: error.errors
+      });
+    }
+    
+    res.status(500).json({
+      success: false,
+      error: 'Failed to update event'
+    });
+  }
+});
+
+/**
  * GET /api/admin/events
  * Get all events (Admin only)
  */

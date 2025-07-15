@@ -1,11 +1,15 @@
 import axios, { AxiosResponse, AxiosError } from 'axios';
 import config from '../config';
+import { clearAuthData } from '../utils/sessionUtils';
 
 // Create axios instance with base configuration
 const api = axios.create({
-    baseURL: config.apiUrl, // Use config for API URL (http://localhost:5000/api)
-    withCredentials: true, // IMPORTANT: this sends the cookie
-    timeout: 10000, // 10 second timeout
+    baseURL: config.apiUrl, // Use config for API URL (http://localhost:8081/api/v1)
+    withCredentials: true, // IMPORTANT: this sends cookies including session cookies
+    timeout: 15000, // 15 second timeout
+    headers: {
+        'Content-Type': 'application/json',
+    },
 });
 
 // Request interceptor
@@ -20,7 +24,7 @@ api.interceptors.request.use(
     }
 );
 
-// Response interceptor for global error handling
+// Response interceptor for global error handling and session management
 api.interceptors.response.use(
     (response: AxiosResponse) => {
         return response;
@@ -28,10 +32,14 @@ api.interceptors.response.use(
     (error: AxiosError) => {
         // Handle common errors
         if (error.response?.status === 401) {
-            // Don't log 401 errors for /auth/me as they're expected when not logged in
-            const isAuthMeRequest = error.config?.url?.includes('/auth/me');
-            if (!isAuthMeRequest) {
-                console.warn('Unauthorized request');
+            // Don't log 401 errors for /auth/me or /auth/profile as they're expected when not logged in
+            const isAuthRequest = error.config?.url?.includes('/auth/me') || 
+                                  error.config?.url?.includes('/auth/profile');
+            if (!isAuthRequest) {
+                console.warn('Unauthorized request - session may have expired');
+                // Clear any local authentication data when unauthorized
+                clearAuthData();
+                // Optionally trigger a logout event or redirect
             }
         } else if (error.response?.status === 403) {
             // Forbidden
@@ -57,7 +65,7 @@ export const authAPI = {
         api.post('/auth/logout'),
     
     getProfile: () => 
-        api.get('/auth/me'),
+        api.get('/auth/profile'),
     
     verifyEmail: (token: string) =>
         api.get(`/auth/verify-email?token=${token}`),
@@ -312,6 +320,34 @@ export const adminAPI = {
     // Analytics
     getAnalytics: () => 
         api.get('/admin/analytics'),
+};
+
+// Session validation utilities
+export const sessionAPI = {
+    /**
+     * Check if the current session is valid by making a lightweight API call
+     */
+    validateSession: async (): Promise<boolean> => {
+        try {
+            await authAPI.getProfile();
+            return true;
+        } catch {
+            return false;
+        }
+    },
+
+    /**
+     * Attempt to refresh the session
+     */
+    refreshSession: async (): Promise<boolean> => {
+        try {
+            await authAPI.getProfile();
+            return true;
+        } catch {
+            clearAuthData();
+            return false;
+        }
+    },
 };
 
 export default api;

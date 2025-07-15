@@ -1,0 +1,154 @@
+openapi: 3.0.0
+info:
+  title: Authentication API
+  version: 1.0.0
+  description: API for user registration, login, and other security-related operations.
+paths:
+  /auth/register:
+    post:
+      summary: Register a new user
+      operationId: registerUser
+      requestBody:
+        description: User registration details
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password, username]
+              properties:
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+                  format: password
+                username:
+                  type: string
+      responses:
+        '201':
+          description: User successfully registered
+  /auth/login:
+    post:
+      summary: Log in a user
+      operationId: loginUser
+      requestBody:
+        description: User credentials
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+                  format: password
+      responses:
+        '200':
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  accessToken:
+                    type: string
+  /auth/verify-email:
+    post:
+      summary: Verify a user's email address
+      operationId: verifyEmail
+      description: Uses the token sent to the user's email. This interacts with the 'email_tokens' table.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token]
+              properties:
+                token:
+                  type: string
+      responses:
+        '200':
+          description: Email verified successfully
+  /auth/request-password-reset:
+    post:
+      summary: Request a password reset email
+      operationId: requestPasswordReset
+      description: Generates a password reset token and emails it to the user.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email]
+              properties:
+                email:
+                  type: string
+                  format: email
+      responses:
+        '200':
+          description: If a user with that email exists, a reset email has been sent.
+  /auth/reset-password:
+    post:
+      summary: Reset user password
+      operationId: resetPassword
+      description: Sets a new password using a valid reset token.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token, newPassword]
+              properties:
+                token:
+                  type: string
+                newPassword:
+                  type: string
+                  format: password
+      responses:
+        '200':
+          description: Password has been reset successfully.
+  /auth/{provider}/redirect:
+    get:
+      summary: Redirect to an OAuth provider
+      operationId: oauthRedirect
+      description: Redirects the user to the OAuth provider (e.g., Google, GitHub) for authentication. This flow uses the 'oauth_accounts' table.
+      parameters:
+        - name: provider
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [google, github, facebook]
+      responses:
+        '302':
+          description: Redirecting to the OAuth provider's login page.
+  /auth/{provider}/callback:
+    get:
+      summary: OAuth provider callback
+      operationId: oauthCallback
+      description: The endpoint the OAuth provider redirects back to after successful authentication. The API will handle token exchange and user creation/login.
+      parameters:
+        - name: provider
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [google, github, facebook]
+      responses:
+        '200':
+          description: OAuth login successful, returns an access token.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  accessToken:
+                    type: string

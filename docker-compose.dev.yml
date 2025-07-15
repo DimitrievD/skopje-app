@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  # Java Backend Service
+  backend:
+    build:
+      context: ./project/project
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=local-nokeycloack
+      - SPRING_DATASOURCE_URL=jdbc:h2:mem:testdb
+      - SPRING_DATASOURCE_USERNAME=sa
+      - SPRING_DATASOURCE_PASSWORD=password
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - yourskopje-network
+
+  # React Frontend Service  
+  frontend:
+    build:
+      context: ./packages/client
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - VITE_API_BASE_URL=http://localhost:8080/api/v1
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - yourskopje-network
+
+networks:
+  yourskopje-network:
+    driver: bridge
+
+volumes:
+  h2-data:

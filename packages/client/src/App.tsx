@@ -54,21 +54,23 @@ import DebugAuthPage from './pages/_archive/DebugAuthPage';
 import CreateArticlePage from './pages/dashboards/CreateArticlePage';
 import CreateVenuePage from './pages/dashboards/CreateVenuePage';
 import MyVenuePage from './pages/dashboards/MyVenuePage';
-import AdminDashboard from './pages/dashboards/AdminDashboard';
+import AdminDashboard from './pages/dashboards/AdminDashboardFixed';
 import UserManagement from './pages/UserManagement/UserManagement';
 import ProfilePage from './pages/ProfilePage/ProfilePage';
 import { NotificationProvider } from './components/notifications/NotificationSystem';
 import VenueRatingsDemoPage from './pages/_archive/VenueRatingsDemoPage';
+import { SessionWrapper } from './components/SessionWrapper';
 
 function App() {
   return (
     <AuthProvider>
       <NotificationProvider>
-        <Router>
-            <div className={`${styles.container} gpu-accelerated`}>
-                <Header />
-                <main className="fade-in-up animate-breathe">
-                    <Routes>
+        <SessionWrapper>
+          <Router>
+              <div className={`${styles.container} gpu-accelerated`}>
+                  <Header />
+                  <main className="fade-in-up animate-breathe">
+                      <Routes>
                         {/* Debug Route */}
                         <Route path="/debug" element={<DebugPage />} />
                         <Route path="/debug-auth" element={<DebugAuthPage />} />
@@ -165,6 +167,7 @@ function App() {
                 <CookieConsent />
             </div>
         </Router>
+        </SessionWrapper>
       </NotificationProvider>
     </AuthProvider>
   );

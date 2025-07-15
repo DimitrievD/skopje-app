@@ -247,6 +247,133 @@ router.put('/venues/:id', requireAdmin, async (req: Request, res: Response) => {
 });
 
 /**
+ * PATCH /api/admin/venues/:id
+ * Partially update venue (Admin only) - RESTful approach for partial updates
+ */
+router.patch('/venues/:id', requireAdmin, async (req: Request, res: Response) => {
+  try {
+    const venueId = parseInt(req.params.id);
+    
+    if (isNaN(venueId)) {
+      return res.status(400).json({
+        success: false,
+        error: 'Invalid venue ID'
+      });
+    }
+    
+    const validatedData = UpdateVenueSchema.parse(req.body);
+    
+    // Check if venue exists
+    const existingVenue = await prisma.venue.findUnique({
+      where: { id: venueId }
+    });
+    
+    if (!existingVenue) {
+      return res.status(404).json({
+        success: false,
+        error: 'Venue not found'
+      });
+    }
+    
+    // Verify owner exists if being updated
+    if (validatedData.ownerId) {
+      const owner = await prisma.user.findUnique({
+        where: { id: validatedData.ownerId }
+      });
+      
+      if (!owner) {
+        return res.status(400).json({
+          success: false,
+          error: 'Owner not found'
+        });
+      }
+    }
+    
+    // Verify location exists if being updated
+    if (validatedData.locationId) {
+      const location = await prisma.location.findUnique({
+        where: { id: validatedData.locationId }
+      });
+      
+      if (!location) {
+        return res.status(400).json({
+          success: false,
+          error: 'Location not found'
+        });
+      }
+    }
+    
+    // Verify category exists if being updated
+    if (validatedData.categoryId) {
+      const category = await prisma.category.findUnique({
+        where: { id: validatedData.categoryId }
+      });
+      
+      if (!category) {
+        return res.status(400).json({
+          success: false,
+          error: 'Category not found'
+        });
+      }
+    }
+    
+    // Prepare update data - only include provided fields
+    const updateData: any = {};
+    
+    if (validatedData.name !== undefined) updateData.name = validatedData.name;
+    if (validatedData.description !== undefined) updateData.description = validatedData.description;
+    if (validatedData.phone !== undefined) updateData.phone = validatedData.phone;
+    if (validatedData.email !== undefined) updateData.email = validatedData.email;
+    if (validatedData.websiteUrl !== undefined) updateData.websiteUrl = validatedData.websiteUrl;
+    if (validatedData.openingHours !== undefined) updateData.openingHours = validatedData.openingHours;
+    if (validatedData.mainImageUrl !== undefined) updateData.mainImageUrl = validatedData.mainImageUrl;
+    if (validatedData.isActive !== undefined) updateData.isActive = validatedData.isActive;
+    if (validatedData.ownerId !== undefined) updateData.ownerId = validatedData.ownerId;
+    if (validatedData.locationId !== undefined) updateData.locationId = validatedData.locationId;
+    if (validatedData.categoryId !== undefined) updateData.categoryId = validatedData.categoryId;
+    
+    // Update venue
+    const venue = await prisma.venue.update({
+      where: { id: venueId },
+      data: updateData,
+      include: {
+        owner: {
+          select: {
+            id: true,
+            email: true,
+            firstName: true,
+            lastName: true
+          }
+        },
+        location: true,
+        category: true
+      }
+    });
+    
+    res.json({
+      success: true,
+      data: venue
+    });
+    
+  } catch (error) {
+    console.error('Error updating venue:', error);
+    
+    if (error instanceof z.ZodError) {
+      return res.status(400).json({
+        success: false,
+        error: 'Validation error',
+        details: error.errors
+      });
+    }
+    
+    res.status(500).json({
+      success: false,
+      error: 'Failed to update venue'
+    });
+  }
+});
+
+/**
  * GET /api/admin/venues
  * Get all venues (Admin only)
  */

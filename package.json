@@ -4,17 +4,25 @@
   "private": true,
   "scripts": {
     "dev": "turbo dev",
+    "dev:frontend": "pnpm --filter @yourskopje/client dev",
+    "dev:backend": "cd project/project && mvn spring-boot:run -Dspring-boot.run.profiles=local-nokeycloack",
+    "dev:full": "concurrently \"pnpm dev:backend\" \"pnpm dev:frontend\"",
     "build": "turbo build",
     "start": "turbo start",
+    "start:backend": "cd project/project && mvn spring-boot:run -Dspring-boot.run.profiles=local-nokeycloack",
+    "start:frontend": "pnpm --filter @yourskopje/client start",
     "test": "turbo test",
     "lint": "turbo lint",
     "db:migrate": "pnpm --filter @yourskopje/server db:migrate",
     "db:push": "pnpm --filter @yourskopje/server db:push",
     "db:seed": "pnpm --filter @yourskopje/server db:seed",
     "clean": "turbo clean",
-    "type-check": "turbo type-check"
+    "type-check": "turbo type-check",
+    "docker:dev": "docker-compose -f docker-compose.dev.yml up --build",
+    "docker:down": "docker-compose -f docker-compose.dev.yml down"
   },
   "devDependencies": {
+    "concurrently": "^8.2.2",
     "eslint": "^8.56.0",
     "prettier": "^3.1.0",
     "turbo": "^1.12.4",
@@ -24,6 +32,7 @@
   "dependencies": {
     "axios": "^1.10.0",
     "leaflet.markercluster": "^1.5.3",
+    "node-fetch": "^3.3.2",
     "react-leaflet-markercluster": "^5.0.0-rc.0"
   }
 }
