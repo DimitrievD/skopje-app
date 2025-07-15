@@ -1,4 +1,3 @@
-// project/src/main/java/com/skopje/project/persistence/entity/SavedEvent.java
 package com.skopje.project.persistence.entity;
 
 import lombok.Data;
@@ -10,11 +9,8 @@ import java.time.LocalDateTime;
 @Table(name = "saved_events", uniqueConstraints = {
     @UniqueConstraint(columnNames = {"user_id", "event_id"})
 })
-public class SavedEvent {
+public class SavedEvent extends BaseModel {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
@@ -24,6 +20,4 @@ public class SavedEvent {
     @JoinColumn(name = "event_id", nullable = false)
     private Event event;
 
-    @Column(nullable = false, updatable = false)
-    private LocalDateTime createdAt;
 }

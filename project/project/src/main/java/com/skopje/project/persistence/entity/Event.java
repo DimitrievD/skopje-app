@@ -1,19 +1,20 @@
-// project/src/main/java/com/skopje/project/persistence/entity/Event.java
 package com.skopje.project.persistence.entity;
 
+import lombok.AllArgsConstructor;
 import lombok.Data;
 import jakarta.persistence.*;
+import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
+
 import java.time.LocalDateTime;
 import java.util.Set;
 
 @Data
+@NoArgsConstructor
+@AllArgsConstructor
 @Entity
-@Table(name = "events")
-public class Event {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+@EqualsAndHashCode(callSuper=false)
+public class Event extends BaseModel{
 
     @Column(nullable = false)
     private String title;
@@ -45,12 +46,6 @@ public class Event {
 
     @Column(nullable = false)
     private LocalDateTime endDate;
-
-    @Column(nullable = false, updatable = false)
-    private LocalDateTime createdAt;
-
-    @Column(nullable = false)
-    private LocalDateTime updatedAt;
 
     // --- Relationships ---
 

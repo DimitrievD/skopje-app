@@ -1,20 +1,22 @@
-// project/src/main/java/com/skopje/project/persistence/entity/OauthAccount.java
 package com.skopje.project.persistence.entity;
 
+import lombok.AllArgsConstructor;
 import lombok.Data;
 import jakarta.persistence.*;
+import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
+
 import java.time.LocalDateTime;
 
 @Data
+@NoArgsConstructor
+@AllArgsConstructor
+@EqualsAndHashCode(callSuper=false)
 @Entity
 @Table(name = "oauth_accounts", uniqueConstraints = {
     @UniqueConstraint(columnNames = {"provider", "provider_account_id"})
 })
-public class OauthAccount {
-
-    @Id
-    @Column(length = 191)
-    private String id;
+public class OauthAccount extends BaseModel{
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
@@ -33,7 +35,4 @@ public class OauthAccount {
     private String refreshToken;
 
     private LocalDateTime expiresAt;
-
-    @Column(nullable = false, updatable = false)
-    private LocalDateTime createdAt;
 }

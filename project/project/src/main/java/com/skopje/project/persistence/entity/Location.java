@@ -1,18 +1,19 @@
-// project/src/main/java/com/skopje/project/persistence/entity/Location.java
 package com.skopje.project.persistence.entity;
 
+import lombok.AllArgsConstructor;
 import lombok.Data;
 import jakarta.persistence.*;
+import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
+
 import java.time.LocalDateTime;
 
 @Data
+@NoArgsConstructor
+@AllArgsConstructor
 @Entity
-@Table(name = "locations")
-public class Location {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+@EqualsAndHashCode(callSuper=false)
+public class Location extends BaseModel{
 
     @Column(nullable = false)
     private String name;
@@ -25,10 +26,4 @@ public class Location {
 
     @Column(nullable = false)
     private Float longitude;
-
-    @Column(nullable = false, updatable = false)
-    private LocalDateTime createdAt;
-
-    @Column(nullable = false)
-    private LocalDateTime updatedAt;
 }

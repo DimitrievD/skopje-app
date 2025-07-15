@@ -1,4 +1,3 @@
-// project/src/main/java/com/skopje/project/persistence/entity/User.java
 package com.skopje.project.persistence.entity;
 
 import lombok.Data;
@@ -9,11 +8,8 @@ import java.util.List;
 @Data
 @Entity
 @Table(name = "users")
-public class User {
+public class User extends  BaseModel{
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
 
     @Column(unique = true, nullable = false, length = 191)
     private String email;
@@ -34,15 +30,6 @@ public class User {
 
     @Column(nullable = false)
     private boolean isEmailVerified = false;
-
-    @Column(nullable = false)
-    private boolean isDeleted = false;
-
-    @Column(nullable = false, updatable = false)
-    private LocalDateTime createdAt;
-
-    @Column(nullable = false)
-    private LocalDateTime updatedAt;
 
     // --- Relationships ---
 

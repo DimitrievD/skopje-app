@@ -1,4 +1,3 @@
-// project/src/main/java/com/skopje/project/persistence/entity/Venue.java
 package com.skopje.project.persistence.entity;
 
 import lombok.Data;
@@ -10,11 +9,7 @@ import java.util.Set;
 @Data
 @Entity
 @Table(name = "venues")
-public class Venue {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+public class Venue extends  BaseModel{
 
     @Column(nullable = false)
     private String name;
@@ -37,15 +32,6 @@ public class Venue {
 
     @Column(nullable = false)
     private boolean isActive = true;
-
-    @Column(nullable = false)
-    private boolean isDeleted = false;
-
-    @Column(nullable = false, updatable = false)
-    private LocalDateTime createdAt;
-
-    @Column(nullable = false)
-    private LocalDateTime updatedAt;
 
     // --- Relationships ---
 

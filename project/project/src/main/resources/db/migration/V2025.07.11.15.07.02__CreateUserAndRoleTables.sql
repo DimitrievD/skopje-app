@@ -1,10 +1,6 @@
--- V1__Initial_Schema.sql
--- This schema is designed for session management using a stateless (JWT)
--- or external cache (Redis) approach, so the 'user_sessions' table has been removed.
-
-CREATE TABLE users
+CREATE TABLE user
 (
-    id                INT AUTO_INCREMENT PRIMARY KEY,
+    id                varchar(36)                          not null primary key,
     email             VARCHAR(191) NOT NULL UNIQUE,
     username          VARCHAR(191) UNIQUE,
     password          VARCHAR(255),
@@ -13,34 +9,43 @@ CREATE TABLE users
     last_name         VARCHAR(255),
     avatar_url        VARCHAR(255),
     is_email_verified BOOLEAN      NOT NULL DEFAULT FALSE,
-    is_deleted        BOOLEAN      NOT NULL DEFAULT FALSE,
-    created_at        DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
-    updated_at        DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3)
+    created_on        datetime default current_timestamp() null,
+    created_by        varchar(255)                         null,
+    modified_on       datetime                             null,
+    modified_by       varchar(255)                         null,
+    deleted           bit      default b'0'                null
 );
 
-CREATE TABLE locations
+CREATE TABLE location
 (
-    id         INT AUTO_INCREMENT PRIMARY KEY,
-    name       VARCHAR(255) NOT NULL,
-    address    TEXT,
-    latitude   FLOAT        NOT NULL,
-    longitude  FLOAT        NOT NULL,
-    created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
-    updated_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3)
+    id          varchar(36)                          not null primary key,
+    name        VARCHAR(255) NOT NULL,
+    address     TEXT,
+    latitude    FLOAT        NOT NULL,
+    longitude   FLOAT        NOT NULL,
+    created_on  datetime default current_timestamp() null,
+    created_by  varchar(255)                         null,
+    modified_on datetime                             null,
+    modified_by varchar(255)                         null,
+    deleted     bit      default b'0'                null
 );
 
-CREATE TABLE categories
+CREATE TABLE categorie
 (
-    id          INT AUTO_INCREMENT PRIMARY KEY,
+    id          varchar(36)                          not null primary key,
     name        VARCHAR(191) NOT NULL UNIQUE,
     description TEXT,
     type        VARCHAR(50)  NOT NULL DEFAULT 'EVENT',
-    created_at  DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
+    created_on  datetime default current_timestamp() null,
+    created_by  varchar(255)                         null,
+    modified_on datetime                             null,
+    modified_by varchar(255)                         null,
+    deleted     bit      default b'0'                null
 );
 
-CREATE TABLE venues
+CREATE TABLE venue
 (
-    id             INT AUTO_INCREMENT PRIMARY KEY,
+    id             varchar(36)                          not null primary key,
     name           VARCHAR(255) NOT NULL,
     description    TEXT,
     phone          VARCHAR(50),
@@ -49,20 +54,22 @@ CREATE TABLE venues
     main_image_url VARCHAR(255),
     opening_hours  TEXT,
     is_active      BOOLEAN      NOT NULL DEFAULT TRUE,
-    is_deleted     BOOLEAN      NOT NULL DEFAULT FALSE,
-    created_at     DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
-    updated_at     DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
-    owner_id       INT          NOT NULL,
-    location_id    INT          NOT NULL UNIQUE,
-    category_id    INT          NOT NULL,
-    FOREIGN KEY (owner_id) REFERENCES users (id),
-    FOREIGN KEY (location_id) REFERENCES locations (id),
-    FOREIGN KEY (category_id) REFERENCES categories (id)
+    owner_id       varchar(36)  NOT NULL,
+    location_id    varchar(36)  NOT NULL UNIQUE,
+    category_id    varchar(36)  NOT NULL,
+    created_on     datetime default current_timestamp() null,
+    created_by     varchar(255)                         null,
+    modified_on    datetime                             null,
+    modified_by    varchar(255)                         null,
+    deleted        bit      default b'0'                null,
+    FOREIGN KEY (owner_id) REFERENCES user (id),
+    FOREIGN KEY (location_id) REFERENCES location (id),
+    FOREIGN KEY (category_id) REFERENCES categorie (id)
 );
 
-CREATE TABLE events
+CREATE TABLE event
 (
-    id             INT AUTO_INCREMENT PRIMARY KEY,
+    id             varchar(36)                          not null primary key,
     title          VARCHAR(255) NOT NULL,
     description    TEXT         NOT NULL,
     slug           VARCHAR(191) NOT NULL UNIQUE,
@@ -74,116 +81,160 @@ CREATE TABLE events
     is_active      BOOLEAN      NOT NULL DEFAULT TRUE,
     start_date     DATETIME(3) NOT NULL,
     end_date       DATETIME(3) NOT NULL,
-    created_at     DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
-    updated_at     DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
-    creator_id     INT          NOT NULL,
-    location_id    INT          NOT NULL,
-    category_id    INT          NOT NULL,
-    venue_id       INT,
-    FOREIGN KEY (creator_id) REFERENCES users (id),
-    FOREIGN KEY (location_id) REFERENCES locations (id),
-    FOREIGN KEY (category_id) REFERENCES categories (id),
-    FOREIGN KEY (venue_id) REFERENCES venues (id)
+    creator_id     varchar(36)  NOT NULL,
+    location_id    varchar(36)  NOT NULL,
+    category_id    varchar(36)  NOT NULL,
+    venue_id       varchar(36),
+    created_on     datetime default current_timestamp() null,
+    created_by     varchar(255)                         null,
+    modified_on    datetime                             null,
+    modified_by    varchar(255)                         null,
+    deleted        bit      default b'0'                null,
+    FOREIGN KEY (creator_id) REFERENCES user (id),
+    FOREIGN KEY (location_id) REFERENCES location (id),
+    FOREIGN KEY (category_id) REFERENCES categorie (id),
+    FOREIGN KEY (venue_id) REFERENCES venue (id)
 );
 
-CREATE TABLE articles
+CREATE TABLE article
 (
-    id             INT AUTO_INCREMENT PRIMARY KEY,
+    id             varchar(36)                          not null primary key,
     title          VARCHAR(255) NOT NULL,
     slug           VARCHAR(191) NOT NULL UNIQUE,
     content        TEXT         NOT NULL,
     main_image_url VARCHAR(255),
     status         VARCHAR(50)  NOT NULL DEFAULT 'DRAFT',
-    is_deleted     BOOLEAN      NOT NULL DEFAULT FALSE,
     published_at   DATETIME(3),
-    created_at     DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
-    updated_at     DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
-    author_id      INT          NOT NULL,
-    FOREIGN KEY (author_id) REFERENCES users (id)
+    author_id      varchar(36)  NOT NULL,
+    created_on     datetime default current_timestamp() null,
+    created_by     varchar(255)                         null,
+    modified_on    datetime                             null,
+    modified_by    varchar(255)                         null,
+    deleted        bit      default b'0'                null,
+    FOREIGN KEY (author_id) REFERENCES user (id)
 );
 
-CREATE TABLE tags
+CREATE TABLE tag
 (
-    id   INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(191) NOT NULL UNIQUE
+    id          varchar(36)                          not null primary key,
+    name        VARCHAR(191) NOT NULL UNIQUE,
+    created_on  datetime default current_timestamp() null,
+    created_by  varchar(255)                         null,
+    modified_on datetime                             null,
+    modified_by varchar(255)                         null,
+    deleted     bit      default b'0'                null
 );
 
 -- Join Tables
-CREATE TABLE article_venues
+CREATE TABLE article_venue
 (
-    article_id INT NOT NULL,
-    venue_id   INT NOT NULL,
-    PRIMARY KEY (article_id, venue_id),
-    FOREIGN KEY (article_id) REFERENCES articles (id) ON DELETE CASCADE,
-    FOREIGN KEY (venue_id) REFERENCES venues (id) ON DELETE CASCADE
+    id          varchar(36)                          not null primary key,
+    article_id  varchar(36) NOT NULL,
+    venue_id    varchar(36) NOT NULL,
+    created_on  datetime default current_timestamp() null,
+    created_by  varchar(255)                         null,
+    modified_on datetime                             null,
+    modified_by varchar(255)                         null,
+    deleted     bit      default b'0'                null,
+    UNIQUE (article_id, venue_id),
+    FOREIGN KEY (article_id) REFERENCES article (id) ON DELETE CASCADE,
+    FOREIGN KEY (venue_id) REFERENCES venue (id) ON DELETE CASCADE
 );
 
-CREATE TABLE article_events
+CREATE TABLE article_event
 (
-    article_id INT NOT NULL,
-    event_id   INT NOT NULL,
-    PRIMARY KEY (article_id, event_id),
-    FOREIGN KEY (article_id) REFERENCES articles (id) ON DELETE CASCADE,
-    FOREIGN KEY (event_id) REFERENCES events (id) ON DELETE CASCADE
+    id          varchar(36)                          not null primary key,
+    article_id  varchar(36) NOT NULL,
+    event_id    varchar(36) NOT NULL,
+    created_on  datetime default current_timestamp() null,
+    created_by  varchar(255)                         null,
+    modified_on datetime                             null,
+    modified_by varchar(255)                         null,
+    deleted     bit      default b'0'                null,
+    UNIQUE (article_id, event_id),
+    FOREIGN KEY (article_id) REFERENCES article (id) ON DELETE CASCADE,
+    FOREIGN KEY (event_id) REFERENCES event (id) ON DELETE CASCADE
 );
 
-CREATE TABLE event_tags
+CREATE TABLE event_tag
 (
-    event_id INT NOT NULL,
-    tag_id   INT NOT NULL,
-    PRIMARY KEY (event_id, tag_id),
-    FOREIGN KEY (event_id) REFERENCES events (id) ON DELETE CASCADE,
-    FOREIGN KEY (tag_id) REFERENCES tags (id) ON DELETE CASCADE
+    id          varchar(36)                          not null primary key,
+    event_id    varchar(36) NOT NULL,
+    tag_id      varchar(36) NOT NULL,
+    created_on  datetime default current_timestamp() null,
+    created_by  varchar(255)                         null,
+    modified_on datetime                             null,
+    modified_by varchar(255)                         null,
+    deleted     bit      default b'0'                null,
+    UNIQUE (event_id, tag_id),
+    FOREIGN KEY (event_id) REFERENCES event (id) ON DELETE CASCADE,
+    FOREIGN KEY (tag_id) REFERENCES tag (id) ON DELETE CASCADE
 );
 
-CREATE TABLE saved_events
+CREATE TABLE saved_event
 (
-    id         INT AUTO_INCREMENT PRIMARY KEY,
-    user_id    INT NOT NULL,
-    event_id   INT NOT NULL,
-    created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    id          varchar(36)                          not null primary key,
+    user_id     varchar(36) NOT NULL,
+    event_id    varchar(36) NOT NULL,
+    created_on  datetime default current_timestamp() null,
+    created_by  varchar(255)                         null,
+    modified_on datetime                             null,
+    modified_by varchar(255)                         null,
+    deleted     bit      default b'0'                null,
     UNIQUE (user_id, event_id),
-    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
-    FOREIGN KEY (event_id) REFERENCES events (id) ON DELETE CASCADE
+    FOREIGN KEY (user_id) REFERENCES user (id) ON DELETE CASCADE,
+    FOREIGN KEY (event_id) REFERENCES event (id) ON DELETE CASCADE
 );
 
 CREATE TABLE venue_ratings
 (
-    id         INT AUTO_INCREMENT PRIMARY KEY,
-    rating     INT NOT NULL,
-    comment    TEXT,
-    user_id    INT NOT NULL,
-    venue_id   INT NOT NULL,
-    created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
-    updated_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
+    id          varchar(36)                          not null primary key,
+    rating      INT NOT NULL,
+    comment     TEXT,
+    user_id     varchar(36) NOT NULL,
+    venue_id    varchar(36) NOT NULL,
+    created_on  datetime default current_timestamp() null,
+    created_by  varchar(255)                         null,
+    modified_on datetime                             null,
+    modified_by varchar(255)                         null,
+    deleted     bit      default b'0'                null,
     UNIQUE (venue_id, user_id),
-    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
-    FOREIGN KEY (venue_id) REFERENCES venues (id) ON DELETE CASCADE
+    FOREIGN KEY (user_id) REFERENCES user (id) ON DELETE CASCADE,
+    FOREIGN KEY (venue_id) REFERENCES venue (id) ON DELETE CASCADE
 );
 
 -- Security and Authentication Tables (NOT for session state)
-CREATE TABLE oauth_accounts
+CREATE TABLE oauth_account
 (
-    id                  VARCHAR(191) PRIMARY KEY,
-    user_id             INT          NOT NULL,
+    id                  varchar(36)                          not null primary key,
+    user_id             varchar(36)  NOT NULL,
     provider            VARCHAR(191) NOT NULL,
     provider_account_id VARCHAR(191) NOT NULL,
     access_token        TEXT,
     refresh_token       TEXT,
     expires_at          DATETIME(3),
-    created_at          DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    created_on          datetime default current_timestamp() null,
+    created_by          varchar(255)                         null,
+    modified_on         datetime                             null,
+    modified_by         varchar(255)                         null,
+    deleted             bit      default b'0'                null,
     UNIQUE (provider, provider_account_id),
-    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+    FOREIGN KEY (user_id) REFERENCES user (id) ON DELETE CASCADE
 );
 
-CREATE TABLE email_tokens
+CREATE TABLE email_token
 (
-    id         VARCHAR(191) PRIMARY KEY,
-    user_id    INT          NOT NULL,
-    token      VARCHAR(191) NOT NULL UNIQUE,
-    type       VARCHAR(50)  NOT NULL,
-    expires_at DATETIME(3) NOT NULL,
-    used       BOOLEAN      NOT NULL DEFAULT FALSE,
-    created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
-    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+    id          varchar(36)                          not null primary key,
+    user_id     varchar(36)  NOT NULL,
+    token       VARCHAR(191) NOT NULL UNIQUE,
+    type        VARCHAR(50)  NOT NULL,
+    expires_at  DATETIME(3) NOT NULL,
+    used        BOOLEAN      NOT NULL DEFAULT FALSE,
+    created_on  datetime default current_timestamp() null,
+    created_by  varchar(255)                         null,
+    modified_on datetime                             null,
+    modified_by varchar(255)                         null,
+    deleted     bit      default b'0'                null,
+    FOREIGN KEY (user_id) REFERENCES user (id) ON DELETE CASCADE
 );
+
