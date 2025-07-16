@@ -1,0 +1,94 @@
+openapi: 3.0.0
+info:
+  title: Map API
+  version: 1.0.0
+paths:
+  /locations:
+    get:
+      summary: Get all locations
+      operationId: getLocations
+      responses:
+        '200':
+          description: A list of locations to be displayed on the map.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Location'
+  /venues/{venueId}/events:
+    get:
+      summary: Get the next 10 events for a venue
+      operationId: getVenueEvents
+      parameters:
+        - name: venueId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: A list of the next 10 events for the specified venue.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/EventSummary'
+  /events/{eventId}:
+    get:
+      summary: Get event details by ID
+      operationId: getEventById
+      parameters:
+        - name: eventId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Detailed information for a specific event. [4]
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventDetails'
+components:
+  schemas:
+    Location:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        latitude:
+          type: number
+        longitude:
+          type: number
+        location_type:
+          type: string
+    EventSummary:
+      type: object
+      properties:
+        start_date:
+          type: string
+          format: date-time
+        description:
+          type: string
+        price:
+          type: number
+          format: float
+    EventDetails:
+      type: object
+      properties:
+        description:
+          type: string
+        price:
+          type: number
+          format: float
+        start_date:
+          type: string
+          format: date-time
+        end_date:
+          type: string
+          format: date-time

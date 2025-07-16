@@ -1,7 +1,6 @@
 package com.skopje.project.rest;
 
 import com.skopje.project.dto.LoginDto;
-import com.skopje.project.service.AuthService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;

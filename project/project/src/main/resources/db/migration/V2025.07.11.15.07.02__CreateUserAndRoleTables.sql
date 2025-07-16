@@ -23,12 +23,16 @@ CREATE TABLE location
     address       TEXT,
     latitude      FLOAT        NOT NULL,
     longitude     FLOAT        NOT NULL,
-    location_type VARCHAR(50)  NOT NULL,
+    venue_id      varchar(36)                          null,
+    event_id      varchar(36)                          null,
     created_on    datetime default current_timestamp() null,
     created_by    varchar(255)                         null,
     modified_on   datetime                             null,
     modified_by   varchar(255)                         null,
-    deleted       bit      default b'0'                null
+    deleted       bit      default b'0'                null,
+    UNIQUE KEY uq_location_venue (venue_id),
+    UNIQUE KEY uq_location_event (event_id),
+    CONSTRAINT chk_location_owner CHECK ((venue_id IS NOT NULL AND event_id IS NULL) OR (venue_id IS NULL AND event_id IS NOT NULL))
 );
 
 CREATE TABLE categorie
@@ -56,7 +60,6 @@ CREATE TABLE venue
     opening_hours  TEXT,
     is_active      BOOLEAN      NOT NULL DEFAULT TRUE,
     owner_id       varchar(36)  NOT NULL,
-    location_id    varchar(36)  NOT NULL UNIQUE,
     category_id    varchar(36)  NOT NULL,
     created_on     datetime default current_timestamp() null,
     created_by     varchar(255)                         null,
@@ -64,7 +67,6 @@ CREATE TABLE venue
     modified_by    varchar(255)                         null,
     deleted        bit      default b'0'                null,
     FOREIGN KEY (owner_id) REFERENCES user (id),
-    FOREIGN KEY (location_id) REFERENCES location (id),
     FOREIGN KEY (category_id) REFERENCES categorie (id)
 );
 
@@ -83,7 +85,6 @@ CREATE TABLE event
     start_date     DATETIME(3) NOT NULL,
     end_date       DATETIME(3) NOT NULL,
     creator_id     varchar(36)  NOT NULL,
-    location_id    varchar(36)  NOT NULL,
     category_id    varchar(36)  NOT NULL,
     venue_id       varchar(36),
     created_on     datetime default current_timestamp() null,
@@ -92,7 +93,6 @@ CREATE TABLE event
     modified_by    varchar(255)                         null,
     deleted        bit      default b'0'                null,
     FOREIGN KEY (creator_id) REFERENCES user (id),
-    FOREIGN KEY (location_id) REFERENCES location (id),
     FOREIGN KEY (category_id) REFERENCES categorie (id),
     FOREIGN KEY (venue_id) REFERENCES venue (id)
 );
@@ -239,3 +239,77 @@ CREATE TABLE email_token
     FOREIGN KEY (user_id) REFERENCES user (id) ON DELETE CASCADE
 );
 
+DELIMITER //
+
+CREATE TRIGGER after_event_insert
+    AFTER INSERT ON event
+    FOR EACH ROW
+BEGIN
+    DECLARE venue_location_id VARCHAR(36);
+    DECLARE venue_name VARCHAR(255);
+    DECLARE venue_address TEXT;
+    DECLARE venue_latitude FLOAT;
+    DECLARE venue_longitude FLOAT;
+
+    IF NEW.venue_id IS NOT NULL THEN
+        -- Find the location details of the venue
+    SELECT id, name, address, latitude, longitude
+    INTO venue_location_id, venue_name, venue_address, venue_latitude, venue_longitude
+    FROM location
+    WHERE venue_id = NEW.venue_id;
+
+    -- Create a new location for the event, copying the venue's location details
+    IF venue_location_id IS NOT NULL THEN
+            INSERT INTO location (id, name, address, latitude, longitude, event_id)
+            VALUES (UUID(), venue_name, venue_address, venue_latitude, venue_longitude, NEW.id);
+END IF;
+END IF;
+END//
+
+DELIMITER ;
+
+   DELIMITER //
+
+CREATE TRIGGER after_event_update
+    AFTER UPDATE ON event
+    FOR EACH ROW
+BEGIN
+    DECLARE venue_location_id VARCHAR(36);
+    DECLARE venue_name VARCHAR(255);
+    DECLARE venue_address TEXT;
+    DECLARE venue_latitude FLOAT;
+    DECLARE venue_longitude FLOAT;
+
+    -- Case 1: A venue is assigned to an event that previously had none.
+    IF OLD.venue_id IS NULL AND NEW.venue_id IS NOT NULL THEN
+    SELECT id, name, address, latitude, longitude
+    INTO venue_location_id, venue_name, venue_address, venue_latitude, venue_longitude
+    FROM location
+    WHERE venue_id = NEW.venue_id;
+
+    IF venue_location_id IS NOT NULL THEN
+            INSERT INTO location (id, name, address, latitude, longitude, event_id)
+            VALUES (UUID(), venue_name, venue_address, venue_latitude, venue_longitude, NEW.id);
+END IF;
+
+-- Case 2: The venue for an event is changed.
+ELSEIF OLD.venue_id IS NOT NULL AND NEW.venue_id IS NOT NULL AND OLD.venue_id != NEW.venue_id THEN
+SELECT name, address, latitude, longitude
+INTO venue_name, venue_address, venue_latitude, venue_longitude
+FROM location
+WHERE venue_id = NEW.venue_id;
+
+UPDATE location
+SET name = venue_name,
+    address = venue_address,
+    latitude = venue_latitude,
+    longitude = venue_longitude
+WHERE event_id = NEW.id;
+
+-- Case 3: The venue is removed from an event.
+ELSEIF OLD.venue_id IS NOT NULL AND NEW.venue_id IS NULL THEN
+DELETE FROM location WHERE event_id = NEW.id;
+END IF;
+END//
+
+DELIMITER ;

@@ -1,0 +1,66 @@
+openapi: 3.0.0
+info:
+  title: Calendar Events API
+  description: An API for fetching events for display in a calendar view, sectioned by time periods.
+  version: 1.0.0
+
+paths:
+  /calendar/events:
+    get:
+      summary: Retrieve events for a specified time period
+      description: >
+        Fetches a list of events based on a predefined time period (day, week, month)
+        or a custom date range.
+      parameters:
+        - name: start_date
+          in: query
+          description: "The start date for the event search range. (e.g., 2024-07-21T00:00:00Z)"
+          required: true
+          schema:
+            type: string
+            format: date-time
+        - name: end_date
+          in: query
+          description: "The end date for the event search range. (e.g., 2024-07-28T23:59:59Z)"
+          required: true
+          schema:
+            type: string
+            format: date-time
+      responses:
+        '200':
+          description: A list of events within the specified time period.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CalendarEvent'
+        '400':
+          description: Bad request, such as invalid date format or missing required parameters.
+
+components:
+  schemas:
+    CalendarEvent:
+      type: object
+      properties:
+        time_from:
+          type: string
+          format: date-time
+          description: The start date and time of the event.
+        time_to:
+          type: string
+          format: date-time
+          description: The end date and time of the event.
+        price:
+          type: number
+          format: float
+          description: The price of the event.
+        short_description:
+          type: string
+          description: A brief summary of the event.
+        location_name:
+          type: string
+          description: The name of the event's location.
+        venue_name:
+          type: string
+          description: The name of the venue, if the event is associated with one.
