@@ -18,16 +18,17 @@ CREATE TABLE user
 
 CREATE TABLE location
 (
-    id          varchar(36)                          not null primary key,
-    name        VARCHAR(255) NOT NULL,
-    address     TEXT,
-    latitude    FLOAT        NOT NULL,
-    longitude   FLOAT        NOT NULL,
-    created_on  datetime default current_timestamp() null,
-    created_by  varchar(255)                         null,
-    modified_on datetime                             null,
-    modified_by varchar(255)                         null,
-    deleted     bit      default b'0'                null
+    id            varchar(36)                          not null primary key,
+    name          VARCHAR(255) NOT NULL,
+    address       TEXT,
+    latitude      FLOAT        NOT NULL,
+    longitude     FLOAT        NOT NULL,
+    location_type VARCHAR(50)  NOT NULL,
+    created_on    datetime default current_timestamp() null,
+    created_by    varchar(255)                         null,
+    modified_on   datetime                             null,
+    modified_by   varchar(255)                         null,
+    deleted       bit      default b'0'                null
 );
 
 CREATE TABLE categorie
