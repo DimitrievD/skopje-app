@@ -1,7 +1,7 @@
 Project Manifest
 ================
 Project Root: ./project
-Generated on: Fri, 11 Jul 2025 21:46:14 GMT
+Generated on: Wed, 16 Jul 2025 13:31:15 GMT
 
 ├── JAVA_BACKEND_PORT_SUMMARY.md
 │   ```md
@@ -546,6 +546,8 @@ import org.zalando.logbook.Logbook;
 import org.zalando.logbook.core.DefaultHttpLogFormatter;
 import org.zalando.logbook.core.DefaultHttpLogWriter;
 import org.zalando.logbook.core.DefaultSink;
+import com.skopje.project.config.security.JwtAuthConverter;
+
 
 @Profile({"dev", "local", "development"})
 @RequiredArgsConstructor
@@ -935,248 +937,356 @@ public class JwtTokenException extends RuntimeException {
         │   │               │       ```
 
         │   │               ├── persistence
-        │   │               │   └── entity
-        │   │               │       ├── Category.java
-        │   │               │       │   ```java
+        │   │               │   ├── entity
+        │   │               │   │   ├── Article.java
+        │   │               │   │   │   ```java
 package com.skopje.project.persistence.entity;
 
-import jakarta.persistence.*;
-import org.hibernate.annotations.CreationTimestamp;
-
-import java.time.LocalDateTime;
-import java.util.List;
-import com.skopje.project.persistence.entity.Event;
-
-@Entity
-@Table(name = "categories")
-public class Category {
-    
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-    
-    @Column(nullable = false, unique = true)
-    private String name;
-    
-    private String description;
-    
-    @Column(nullable = false)
-    private String type = "EVENT";
-    
-    @CreationTimestamp
-    @Column(name = "created_at", nullable = false, updatable = false)
-    private LocalDateTime createdAt;
-    
-    // Relationships
-    @OneToMany(mappedBy = "category", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    private List<Event> events;
-    
-    @OneToMany(mappedBy = "category", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    private List<Venue> venues;
-}
-        │   │               │       │   ```
-
-        │   │               │       ├── Event.java
-        │   │               │       │   ```java
-package com.skopje.project.persistence.entity;
-
-import jakarta.persistence.*;
-import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.UpdateTimestamp;
-
-import java.time.LocalDateTime;
-
-@Entity
-@Table(name = "events")
-public class Event {
-    
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-    
-    @Column(nullable = false)
-    private String title;
-    
-    @Column(nullable = false, columnDefinition = "TEXT")
-    private String description;
-    
-    @Column(nullable = false, unique = true)
-    private String slug;
-    
-    @Column(name = "main_image_url")
-    private String mainImageUrl;
-    
-    private Double price;
-    
-    @Column(nullable = false)
-    private String currency = "EUR";
-    
-    @Column(name = "website_url")
-    private String websiteUrl;
-    
-    @Column(name = "is_featured", nullable = false)
-    private Boolean isFeatured = false;
-    
-    @Column(name = "is_active", nullable = false)
-    private Boolean isActive = true;
-    
-    @Column(name = "start_date", nullable = false)
-    private LocalDateTime startDate;
-    
-    @Column(name = "end_date", nullable = false)
-    private LocalDateTime endDate;
-    
-    @CreationTimestamp
-    @Column(name = "created_at", nullable = false, updatable = false)
-    private LocalDateTime createdAt;
-    
-    @UpdateTimestamp
-    @Column(name = "updated_at", nullable = false)
-    private LocalDateTime updatedAt;
-    
-    @Column(name = "creator_id", nullable = false)
-    private Long creatorId;
-    
-    @Column(name = "location_id", nullable = false)
-    private Long locationId;
-    
-    @Column(name = "category_id", nullable = false)
-    private Long categoryId;
-    
-    @Column(name = "venue_id")
-    private Long venueId;
-    
-    // Constructors
-    public Event() {}
-    
-    // Getters and Setters
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
-    
-    public String getTitle() { return title; }
-    public void setTitle(String title) { this.title = title; }
-    
-    public String getDescription() { return description; }
-    public void setDescription(String description) { this.description = description; }
-    
-    public String getSlug() { return slug; }
-    public void setSlug(String slug) { this.slug = slug; }
-    
-    public String getMainImageUrl() { return mainImageUrl; }
-    public void setMainImageUrl(String mainImageUrl) { this.mainImageUrl = mainImageUrl; }
-    
-    public Double getPrice() { return price; }
-    public void setPrice(Double price) { this.price = price; }
-    
-    public String getCurrency() { return currency; }
-    public void setCurrency(String currency) { this.currency = currency; }
-    
-    public String getWebsiteUrl() { return websiteUrl; }
-    public void setWebsiteUrl(String websiteUrl) { this.websiteUrl = websiteUrl; }
-    
-    public Boolean getIsFeatured() { return isFeatured; }
-    public void setIsFeatured(Boolean isFeatured) { this.isFeatured = isFeatured; }
-    
-    public Boolean getIsActive() { return isActive; }
-    public void setIsActive(Boolean isActive) { this.isActive = isActive; }
-    
-    public LocalDateTime getStartDate() { return startDate; }
-    public void setStartDate(LocalDateTime startDate) { this.startDate = startDate; }
-    
-    public LocalDateTime getEndDate() { return endDate; }
-    public void setEndDate(LocalDateTime endDate) { this.endDate = endDate; }
-    
-    public LocalDateTime getCreatedAt() { return createdAt; }
-    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
-    
-    public LocalDateTime getUpdatedAt() { return updatedAt; }
-    public void setUpdatedAt(LocalDateTime updatedAt) { this.updatedAt = updatedAt; }
-    
-    public Long getCreatorId() { return creatorId; }
-    public void setCreatorId(Long creatorId) { this.creatorId = creatorId; }
-    
-    public Long getLocationId() { return locationId; }
-    public void setLocationId(Long locationId) { this.locationId = locationId; }
-    
-    public Long getCategoryId() { return categoryId; }
-    public void setCategoryId(Long categoryId) { this.categoryId = categoryId; }
-    
-    public Long getVenueId() { return venueId; }
-    public void setVenueId(Long venueId) { this.venueId = venueId; }
-}
-        │   │               │       │   ```
-
-        │   │               │       ├── Location.java
-        │   │               │       │   ```java
-package com.skopje.project.persistence.entity;
-
-import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import jakarta.persistence.*;
+import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
-import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
-import java.util.List;
+import java.util.Set;
 
-@Entity
-@Table(name = "locations")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class Location {
-    
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-    
-    @Column(nullable = false)
-    private String name;
-    
-    @Column(nullable = false)
-    private String address;
-    
-    @Column(nullable = false)
-    private Double latitude;
-    
-    @Column(nullable = false)
-    private Double longitude;
-    
-    @CreationTimestamp
-    @Column(name = "created_at", nullable = false, updatable = false)
-    private LocalDateTime createdAt;
-    
-    @UpdateTimestamp
-    @Column(name = "updated_at", nullable = false)
-    private LocalDateTime updatedAt;
-    
-    // Relationships
-    @OneToMany(mappedBy = "location", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    private List<Event> events;
-    
-    @OneToOne(mappedBy = "location", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    private Venue venue;
-}
-        │   │               │       │   ```
+@Entity
+@EqualsAndHashCode(callSuper=false)
+public class Article extends BaseModel{
 
-        │   │               │       └── User.java
-        │   │               │           ```java
+    @Column(nullable = false)
+    private String title;
+    @Column(unique = true, nullable = false, length = 191)
+    private String slug;
+    @Lob
+    @Column(nullable = false)
+    private String content;
+    private String mainImageUrl;
+    @Column(nullable = false, length = 50)
+    private String status = "DRAFT";
+    private LocalDateTime publishedAt;
+
+    // --- Relationships ---
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "author_id", nullable = false)
+    private User author;
+
+    @ManyToMany
+    @JoinTable(
+        name = "article_venues",
+        joinColumns = @JoinColumn(name = "article_id"),
+        inverseJoinColumns = @JoinColumn(name = "venue_id")
+    )
+    private Set<Venue> venues;
+
+    @ManyToMany
+    @JoinTable(
+        name = "article_events",
+        joinColumns = @JoinColumn(name = "article_id"),
+        inverseJoinColumns = @JoinColumn(name = "event_id")
+    )
+    private Set<Event> events;
+}
+        │   │               │   │   │   ```
+
+        │   │               │   │   ├── BaseModel.java
+        │   │               │   │   │   ```java
+package com.skopje.project.persistence.entity;
+
+
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.MappedSuperclass;
+import lombok.Data;
+
+import java.time.LocalDateTime;
+
+
+@MappedSuperclass
+@Data
+public class BaseModel {
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private String id;
+    private LocalDateTime createdOn = LocalDateTime.now();
+    private String createdBy;
+    private LocalDateTime modifiedOn;
+    private String modifiedBy;
+    private Boolean deleted = false;
+}
+        │   │               │   │   │   ```
+
+        │   │               │   │   ├── Category.java
+        │   │               │   │   │   ```java
+package com.skopje.project.persistence.entity;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import jakarta.persistence.*;
+import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
+
+import java.time.LocalDateTime;
+
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Entity
+@EqualsAndHashCode(callSuper=false)
+public class Category extends BaseModel{
+    @Column(unique = true, nullable = false, length = 191)
+    private String name;
+    @Lob
+    private String description;
+    @Column(nullable = false, length = 50)
+    private String type = "EVENT";
+}
+        │   │               │   │   │   ```
+
+        │   │               │   │   ├── EmailToken.java
+        │   │               │   │   │   ```java
+package com.skopje.project.persistence.entity;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import jakarta.persistence.*;
+import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
+
+import java.time.LocalDateTime;
+
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Entity
+@EqualsAndHashCode(callSuper=false)
+public class EmailToken extends BaseModel{
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
+
+    @Column(unique = true, nullable = false, length = 191)
+    private String token;
+
+    @Column(nullable = false, length = 50)
+    private String type;
+
+    @Column(nullable = false)
+    private LocalDateTime expiresAt;
+
+    @Column(nullable = false)
+    private boolean used = false;
+}
+        │   │               │   │   │   ```
+
+        │   │               │   │   ├── Event.java
+        │   │               │   │   │   ```java
+package com.skopje.project.persistence.entity;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import jakarta.persistence.*;
+import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
+
+import java.time.LocalDateTime;
+import java.util.Set;
+
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Entity
+@EqualsAndHashCode(callSuper=false)
+public class Event extends BaseModel{
+
+    @Column(nullable = false)
+    private String title;
+
+    @Lob
+    @Column(nullable = false)
+    private String description;
+
+    @Column(unique = true, nullable = false, length = 191)
+    private String slug;
+
+    private String mainImageUrl;
+
+    private Float price;
+
+    @Column(nullable = false, length = 10)
+    private String currency = "EUR";
+
+    private String websiteUrl;
+
+    @Column(nullable = false)
+    private boolean isFeatured = false;
+
+    @Column(nullable = false)
+    private boolean isActive = true;
+
+    @Column(nullable = false)
+    private LocalDateTime startDate;
+
+    @Column(nullable = false)
+    private LocalDateTime endDate;
+
+    // --- Relationships ---
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "creator_id", nullable = false)
+    private User creator;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "location_id", nullable = false)
+    private Location location;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "category_id", nullable = false)
+    private Category category;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "venue_id")
+    private Venue venue;
+
+    @ManyToMany
+    @JoinTable(
+        name = "event_tags",
+        joinColumns = @JoinColumn(name = "event_id"),
+        inverseJoinColumns = @JoinColumn(name = "tag_id")
+    )
+    private Set<Tag> tags;
+
+    @ManyToMany(mappedBy = "events")
+    private Set<Article> articles;
+}
+        │   │               │   │   │   ```
+
+        │   │               │   │   ├── Location.java
+        │   │               │   │   │   ```java
+package com.skopje.project.persistence.entity;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import jakarta.persistence.*;
+import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
+
+import java.time.LocalDateTime;
+
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Entity
+@EqualsAndHashCode(callSuper=false)
+public class Location extends BaseModel{
+
+    private String name;
+    private String address;
+    private Float latitude;
+    private Float longitude;
+}
+        │   │               │   │   │   ```
+
+        │   │               │   │   ├── OauthAccount.java
+        │   │               │   │   │   ```java
+package com.skopje.project.persistence.entity;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import jakarta.persistence.*;
+import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
+
+import java.time.LocalDateTime;
+
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@EqualsAndHashCode(callSuper=false)
+@Entity
+@Table(name = "oauth_accounts", uniqueConstraints = {
+    @UniqueConstraint(columnNames = {"provider", "provider_account_id"})
+})
+public class OauthAccount extends BaseModel{
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
+    private String provider;
+    private String providerAccountId;
+    private String accessToken;
+    private String refreshToken;
+    private LocalDateTime expiresAt;
+}
+        │   │               │   │   │   ```
+
+        │   │               │   │   ├── SavedEvent.java
+        │   │               │   │   │   ```java
 package com.skopje.project.persistence.entity;
 
 import lombok.Data;
-import javax.persistence.*;
+import jakarta.persistence.*;
+import java.time.LocalDateTime;
+
+@Data
+@Entity
+@Table(name = "saved_events", uniqueConstraints = {
+    @UniqueConstraint(columnNames = {"user_id", "event_id"})
+})
+public class SavedEvent extends BaseModel {
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "event_id", nullable = false)
+    private Event event;
+
+}
+        │   │               │   │   │   ```
+
+        │   │               │   │   ├── Tag.java
+        │   │               │   │   │   ```java
+package com.skopje.project.persistence.entity;
+
+import lombok.Data;
+import jakarta.persistence.*;
+import java.util.Set;
+
+@Data
+@Entity
+@Table(name = "tags")
+public class Tag extends BaseModel{
+
+    @Column(unique = true, nullable = false, length = 191)
+    private String name;
+
+    @ManyToMany(mappedBy = "tags")
+    private Set<Event> events;
+}
+        │   │               │   │   │   ```
+
+        │   │               │   │   ├── User.java
+        │   │               │   │   │   ```java
+package com.skopje.project.persistence.entity;
+
+import lombok.Data;
+import jakarta.persistence.*;
 import java.time.LocalDateTime;
 import java.util.List;
 
 @Data
 @Entity
 @Table(name = "users")
-public class User {
+public class User extends  BaseModel{
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
 
     @Column(unique = true, nullable = false, length = 191)
     private String email;
@@ -1198,15 +1308,6 @@ public class User {
     @Column(nullable = false)
     private boolean isEmailVerified = false;
 
-    @Column(nullable = false)
-    private boolean isDeleted = false;
-
-    @Column(nullable = false, updatable = false)
-    private LocalDateTime createdAt;
-
-    @Column(nullable = false)
-    private LocalDateTime updatedAt;
-
     // --- Relationships ---
 
     @OneToMany(mappedBy = "author")
@@ -1226,6 +1327,276 @@ public class User {
 
     @OneToMany(mappedBy = "user")
     private List<OauthAccount> oauthAccounts;
+}
+        │   │               │   │   │   ```
+
+        │   │               │   │   ├── Venue.java
+        │   │               │   │   │   ```java
+package com.skopje.project.persistence.entity;
+
+import lombok.Data;
+import jakarta.persistence.*;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Set;
+
+@Data
+@Entity
+@Table(name = "venues")
+public class Venue extends  BaseModel{
+
+    @Column(nullable = false)
+    private String name;
+
+    @Lob
+    private String description;
+
+    @Column(length = 50)
+    private String phone;
+
+    @Column(length = 191)
+    private String email;
+
+    private String websiteUrl;
+
+    private String mainImageUrl;
+
+    @Lob
+    private String openingHours;
+
+    @Column(nullable = false)
+    private boolean isActive = true;
+
+    // --- Relationships ---
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "owner_id", nullable = false)
+    private User owner;
+
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "location_id", nullable = false, unique = true)
+    private Location location;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "category_id", nullable = false)
+    private Category category;
+
+    @OneToMany(mappedBy = "venue")
+    private List<Event> events;
+
+    @ManyToMany(mappedBy = "venues")
+    private Set<Article> articles;
+}
+        │   │               │   │   │   ```
+
+        │   │               │   │   └── VenueRating.java
+        │   │               │   │       ```java
+package com.skopje.project.persistence.entity;
+
+import lombok.Data;
+import jakarta.persistence.*;
+import java.time.LocalDateTime;
+
+@Data
+@Entity
+@Table(name = "venue_ratings", uniqueConstraints = {
+    @UniqueConstraint(columnNames = {"venue_id", "user_id"})
+})
+public class VenueRating extends BaseModel{
+
+    @Column(nullable = false)
+    private int rating;
+    @Lob
+    private String comment;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "venue_id", nullable = false)
+    private Venue venue;
+}
+        │   │               │   │       ```
+
+        │   │               │   └── repo
+        │   │               │       ├── ArticleRepository.java
+        │   │               │       │   ```java
+package com.skopje.project.persistence.repo;
+
+import com.skopje.project.persistence.entity.Article;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface ArticleRepository extends BaseRepo<Article>{
+}
+        │   │               │       │   ```
+
+        │   │               │       ├── BaseRepo.java
+        │   │               │       │   ```java
+package com.skopje.project.persistence.repo;
+
+
+import com.skopje.project.persistence.entity.BaseModel;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.NoRepositoryBean;
+import org.springframework.data.repository.query.Param;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+import java.util.Optional;
+
+@NoRepositoryBean
+@Transactional
+public interface BaseRepo<T extends BaseModel> extends JpaRepository<T, String> {
+    Page<T> findAll(Specification<T> tSpecification, Pageable pageable);
+
+    @Modifying
+    @Query("SELECT t FROM #{#entityName} t WHERE t.deleted != true")
+    List<T> findAll();
+
+    @Modifying
+    @Query("SELECT t FROM #{#entityName} t WHERE t.id IN :ids AND t.deleted != true")
+    List<T> findAllById(List<String> ids);
+
+    @Modifying
+    @Query("UPDATE #{#entityName} t SET t.deleted = true WHERE t.id = :id")
+    void softDeleteById(@Param("id") String id);
+
+    @Modifying
+    @Query("UPDATE #{#entityName} t SET t.deleted = true WHERE t.id IN :ids")
+    void softDeleteById(@Param("ids") List<String> ids);
+
+    @Modifying
+    @Query("UPDATE #{#entityName} t SET t.deleted = true WHERE t IN :entities")
+    void softDeleteObjects(@Param("entities") List<T> entities);
+
+    Optional<T> findByIdAndDeletedNot(String id, Boolean deleted);
+}
+        │   │               │       │   ```
+
+        │   │               │       ├── CategoryRepository.java
+        │   │               │       │   ```java
+package com.skopje.project.persistence.repo;
+
+import com.skopje.project.persistence.entity.Category;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface CategoryRepository extends BaseRepo<Category> {
+}
+        │   │               │       │   ```
+
+        │   │               │       ├── EmailTokenRepository.java
+        │   │               │       │   ```java
+package com.skopje.project.persistence.repo;
+
+import com.skopje.project.persistence.entity.EmailToken;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface EmailTokenRepository extends BaseRepo<EmailToken> {
+}
+        │   │               │       │   ```
+
+        │   │               │       ├── EventRepository.java
+        │   │               │       │   ```java
+package com.skopje.project.persistence.repo;
+
+import com.skopje.project.persistence.entity.Event;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface EventRepository extends BaseRepo<Event> {
+}
+        │   │               │       │   ```
+
+        │   │               │       ├── LocationRepository.java
+        │   │               │       │   ```java
+package com.skopje.project.persistence.repo;
+
+import com.skopje.project.persistence.entity.Location;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface LocationRepository extends BaseRepo<Location> {
+}
+        │   │               │       │   ```
+
+        │   │               │       ├── OauthRepository.java
+        │   │               │       │   ```java
+package com.skopje.project.persistence.repo;
+
+import com.skopje.project.persistence.entity.OauthAccount;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface OauthRepository extends BaseRepo<OauthAccount> {
+}
+        │   │               │       │   ```
+
+        │   │               │       ├── SavedEventRepository.java
+        │   │               │       │   ```java
+package com.skopje.project.persistence.repo;
+
+import com.skopje.project.persistence.entity.SavedEvent;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface SavedEventRepository extends BaseRepo<SavedEvent> {
+}
+        │   │               │       │   ```
+
+        │   │               │       ├── TagRepository.java
+        │   │               │       │   ```java
+package com.skopje.project.persistence.repo;
+
+import com.skopje.project.persistence.entity.Tag;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface TagRepository extends BaseRepo<Tag> {
+}
+        │   │               │       │   ```
+
+        │   │               │       ├── UserRepository.java
+        │   │               │       │   ```java
+package com.skopje.project.persistence.repo;
+
+import com.skopje.project.persistence.entity.User;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface UserRepository extends BaseRepo<User> {
+}
+        │   │               │       │   ```
+
+        │   │               │       ├── VenueRatingRepository.java
+        │   │               │       │   ```java
+package com.skopje.project.persistence.repo;
+
+import com.skopje.project.persistence.entity.VenueRating;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface VenueRatingRepository extends BaseRepo<VenueRating> {
+}
+        │   │               │       │   ```
+
+        │   │               │       └── VenueRepository.java
+        │   │               │           ```java
+package com.skopje.project.persistence.repo;
+
+import com.skopje.project.persistence.entity.Venue;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface VenueRepository extends BaseRepo<Venue>{
 }
         │   │               │           ```
 
@@ -1308,7 +1679,6 @@ public class ApiController {
 package com.skopje.project.rest;
 
 import com.skopje.project.dto.LoginDto;
-import com.skopje.project.service.AuthService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -1434,10 +1804,8 @@ public class AuthController {
 package com.skopje.project.rest;
 
 import com.skopje.project.dto.CreateEventDto;
-import com.skopje.project.service.EventService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -1702,503 +2070,44 @@ public class EventController {
         │   │               │       ```
 
         │   │               ├── service
-        │   │               │   ├── AuthService.java
+        │   │               │   ├── BaseService.java
         │   │               │   │   ```java
 package com.skopje.project.service;
 
-import com.skopje.project.dto.LoginDto;
-import org.springframework.stereotype.Service;
-
-import java.time.LocalDateTime;
-import java.util.Map;
-
-@Service
-public class AuthService {
-    
-    // TODO: Replace with actual repository injection and password encoding
-    // @Autowired
-    // private UserRepository userRepository;
-    // @Autowired
-    // private PasswordEncoder passwordEncoder;
-    // @Autowired
-    // private JwtTokenProvider jwtTokenProvider;
-    
-    /**
-     * User login
-     */
-    public Map<String, Object> login(LoginDto loginDto) {
-        // TODO: Implement actual authentication with database lookup and password verification
-        
-        // Mock authentication - replace with real implementation
-        if ("admin@example.com".equals(loginDto.getEmail()) && "password".equals(loginDto.getPassword())) {
-            // Mock user data
-            Map<String, Object> user = Map.of(
-                "id", 1L,
-                "email", "admin@example.com",
-                "username", "admin",
-                "firstName", "Admin",
-                "lastName", "User",
-                "role", "ADMIN",
-                "isEmailVerified", true,
-                "createdAt", LocalDateTime.now().minusDays(30)
-            );
-            
-            // Mock JWT token
-            String token = "mock-jwt-token-12345";
-            
-            return Map.of(
-                "user", user,
-                "token", token
-            );
-        }
-        
-        // Mock regular user
-        if ("user@example.com".equals(loginDto.getEmail()) && "password".equals(loginDto.getPassword())) {
-            Map<String, Object> user = Map.of(
-                "id", 2L,
-                "email", "user@example.com",
-                "username", "user",
-                "firstName", "Regular",
-                "lastName", "User",
-                "role", "USER",
-                "isEmailVerified", true,
-                "createdAt", LocalDateTime.now().minusDays(15)
-            );
-            
-            String token = "mock-jwt-token-67890";
-            
-            return Map.of(
-                "user", user,
-                "token", token
-            );
-        }
-        
-        return null; // Invalid credentials
-    }
-    
-    /**
-     * User registration
-     */
-    public Map<String, Object> register(LoginDto registerDto) {
-        // TODO: Implement actual registration with database save and password hashing
-        
-        // Mock check for existing email
-        if ("admin@example.com".equals(registerDto.getEmail()) || "user@example.com".equals(registerDto.getEmail())) {
-            throw new RuntimeException("Email already exists");
-        }
-        
-        // Mock user creation
-        Map<String, Object> newUser = Map.of(
-            "id", 999L,
-            "email", registerDto.getEmail(),
-            "username", registerDto.getEmail().split("@")[0],
-            "firstName", "",
-            "lastName", "",
-            "role", "USER",
-            "isEmailVerified", false,
-            "createdAt", LocalDateTime.now()
-        );
-        
-        return Map.of(
-            "user", newUser,
-            "message", "Registration successful. Please check your email for verification."
-        );
-    }
-    
-    /**
-     * Get user profile by ID
-     */
-    public Map<String, Object> getUserProfile(Long userId) {
-        // TODO: Implement actual database lookup
-        
-        if (userId.equals(1L)) {
-            return Map.of(
-                "id", 1L,
-                "email", "admin@example.com",
-                "username", "admin",
-                "firstName", "Admin",
-                "lastName", "User",
-                "role", "ADMIN",
-                "isEmailVerified", true,
-                "createdAt", LocalDateTime.now().minusDays(30),
-                "updatedAt", LocalDateTime.now()
-            );
-        }
-        
-        if (userId.equals(2L)) {
-            return Map.of(
-                "id", 2L,
-                "email", "user@example.com",
-                "username", "user",
-                "firstName", "Regular",
-                "lastName", "User",
-                "role", "USER",
-                "isEmailVerified", true,
-                "createdAt", LocalDateTime.now().minusDays(15),
-                "updatedAt", LocalDateTime.now()
-            );
-        }
-        
-        return null; // User not found
-    }
-    
-    /**
-     * Update user profile
-     */
-    public Map<String, Object> updateProfile(Long userId, Map<String, Object> updateData) {
-        // TODO: Implement actual database update
-        Map<String, Object> existingUser = getUserProfile(userId);
-        if (existingUser == null) {
-            return null;
-        }
-        
-        // Update fields
-        if (updateData.containsKey("firstName")) {
-            existingUser.put("firstName", updateData.get("firstName"));
-        }
-        if (updateData.containsKey("lastName")) {
-            existingUser.put("lastName", updateData.get("lastName"));
-        }
-        if (updateData.containsKey("username")) {
-            existingUser.put("username", updateData.get("username"));
-        }
-        
-        existingUser.put("updatedAt", LocalDateTime.now());
-        
-        return existingUser;
-    }
-    
-    /**
-     * Change password
-     */
-    public boolean changePassword(Long userId, String currentPassword, String newPassword) {
-        // TODO: Implement actual password verification and update
-        
-        // Mock password validation
-        if (!"password".equals(currentPassword)) {
-            throw new RuntimeException("Current password is incorrect");
-        }
-        
-        if (newPassword.length() < 6) {
-            throw new RuntimeException("New password must be at least 6 characters");
-        }
-        
-        // Mock password update
-        return true;
-    }
-    
-    /**
-     * Email verification
-     */
-    public boolean verifyEmail(String token) {
-        // TODO: Implement actual email verification with token validation
-        
-        // Mock token validation
-        if ("mock-verification-token".equals(token)) {
-            return true;
-        }
-        
-        return false;
-    }
-    
-    /**
-     * Send password reset email
-     */
-    public boolean sendPasswordResetEmail(String email) {
-        // TODO: Implement actual email sending
-        
-        // Mock email validation
-        if ("admin@example.com".equals(email) || "user@example.com".equals(email)) {
-            // Mock email sent
-            return true;
-        }
-        
-        return false;
-    }
-    
-    /**
-     * Reset password with token
-     */
-    public boolean resetPassword(String token, String newPassword) {
-        // TODO: Implement actual password reset with token validation
-        
-        if (newPassword.length() < 6) {
-            throw new RuntimeException("Password must be at least 6 characters");
-        }
-        
-        // Mock token validation and password reset
-        if ("mock-reset-token".equals(token)) {
-            return true;
-        }
-        
-        return false;
-    }
+public class BaseService {
 }
         │   │               │   │   ```
 
-        │   │               │   └── EventService.java
+        │   │               │   └── BaseServiceI.java
         │   │               │       ```java
 package com.skopje.project.service;
 
-import com.skopje.project.dto.CreateEventDto;
-import com.skopje.project.persistence.entity.Event;
-import org.springframework.stereotype.Service;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 
-import java.time.LocalDateTime;
-import java.util.*;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.List;
 
-@Service
-public class EventService {
-    
-    // TODO: Replace with actual repository injection
-    // @Autowired
-    // private EventRepository eventRepository;
-    
-    /**
-     * Get all events with filtering and pagination
-     */
-    public Map<String, Object> getAllEvents(int page, int size, String category, Boolean featured, 
-                                          String search, String startDate, String endDate, 
-                                          String[] tags, Double minRating, Double maxPrice, 
-                                          Boolean hasLocation) {
-        
-        // TODO: Implement actual database queries
-        // For now, return mock data
-        List<Map<String, Object>> events = new ArrayList<>();
-        
-        // Mock event data
-        Map<String, Object> event1 = createMockEvent(1L, "Sample Event 1", "This is a sample event", 
-                                                    LocalDateTime.now().plusDays(7), 
-                                                    LocalDateTime.now().plusDays(7).plusHours(3));
-        Map<String, Object> event2 = createMockEvent(2L, "Sample Event 2", "This is another sample event", 
-                                                    LocalDateTime.now().plusDays(14), 
-                                                    LocalDateTime.now().plusDays(14).plusHours(2));
-        
-        events.add(event1);
-        events.add(event2);
-        
-        // Apply filtering based on parameters
-        if (featured != null && featured) {
-            events = events.stream()
-                    .filter(e -> Boolean.TRUE.equals(e.get("isFeatured")))
-                    .toList();
-        }
-        
-        if (search != null && !search.isEmpty()) {
-            events = events.stream()
-                    .filter(e -> e.get("title").toString().toLowerCase().contains(search.toLowerCase()) ||
-                               e.get("description").toString().toLowerCase().contains(search.toLowerCase()))
-                    .toList();
-        }
-        
-        // Pagination
-        int totalElements = events.size();
-        int fromIndex = Math.min(page * size, totalElements);
-        int toIndex = Math.min(fromIndex + size, totalElements);
-        List<Map<String, Object>> paginatedEvents = events.subList(fromIndex, toIndex);
-        
-        Map<String, Object> pagination = Map.of(
-            "page", page,
-            "size", size,
-            "totalElements", totalElements,
-            "totalPages", (int) Math.ceil((double) totalElements / size),
-            "hasNext", toIndex < totalElements,
-            "hasPrevious", page > 0
-        );
-        
-        return Map.of(
-            "events", paginatedEvents,
-            "pagination", pagination
-        );
-    }
-    
-    /**
-     * Get featured events
-     */
-    public List<Map<String, Object>> getFeaturedEvents(int limit) {
-        // TODO: Implement actual database query
-        List<Map<String, Object>> events = new ArrayList<>();
-        
-        Map<String, Object> featuredEvent = createMockEvent(1L, "Featured Event", "This is a featured event", 
-                                                           LocalDateTime.now().plusDays(3), 
-                                                           LocalDateTime.now().plusDays(3).plusHours(4));
-        featuredEvent.put("isFeatured", true);
-        events.add(featuredEvent);
-        
-        return events.stream().limit(limit).toList();
-    }
-    
-    /**
-     * Get event by ID
-     */
-    public Map<String, Object> getEventById(Long id) {
-        // TODO: Implement actual database query
-        if (id.equals(1L)) {
-            return createMockEvent(1L, "Sample Event 1", "This is a sample event", 
-                                 LocalDateTime.now().plusDays(7), 
-                                 LocalDateTime.now().plusDays(7).plusHours(3));
-        }
-        return null;
-    }
-    
-    /**
-     * Get event by slug
-     */
-    public Map<String, Object> getEventBySlug(String slug) {
-        // TODO: Implement actual database query
-        if ("sample-event-1".equals(slug)) {
-            return createMockEvent(1L, "Sample Event 1", "This is a sample event", 
-                                 LocalDateTime.now().plusDays(7), 
-                                 LocalDateTime.now().plusDays(7).plusHours(3));
-        }
-        return null;
-    }
-    
-    /**
-     * Get related events
-     */
-    public List<Map<String, Object>> getRelatedEvents(Long eventId, int limit) {
-        // TODO: Implement actual database query for related events
-        List<Map<String, Object>> events = new ArrayList<>();
-        
-        if (!eventId.equals(1L)) {
-            Map<String, Object> relatedEvent = createMockEvent(1L, "Related Event", "This is a related event", 
-                                                              LocalDateTime.now().plusDays(10), 
-                                                              LocalDateTime.now().plusDays(10).plusHours(2));
-            events.add(relatedEvent);
-        }
-        
-        return events.stream().limit(limit).toList();
-    }
-    
-    /**
-     * Create new event
-     */
-    public Map<String, Object> createEvent(CreateEventDto createEventDto, Long creatorId) {
-        // TODO: Implement actual database save
-        // For now, return mock created event
-        Map<String, Object> event = createMockEvent(999L, createEventDto.getTitle(), 
-                                                   createEventDto.getDescription(), 
-                                                   createEventDto.getStartDate(), 
-                                                   createEventDto.getEndDate());
-        event.put("price", createEventDto.getPrice());
-        event.put("currency", createEventDto.getCurrency());
-        event.put("websiteUrl", createEventDto.getWebsiteUrl());
-        event.put("isFeatured", createEventDto.getIsFeatured());
-        event.put("isActive", createEventDto.getIsActive());
-        event.put("creatorId", creatorId);
-        event.put("categoryId", createEventDto.getCategoryId());
-        event.put("locationId", createEventDto.getLocationId());
-        event.put("venueId", createEventDto.getVenueId());
-        
-        return event;
-    }
-    
-    /**
-     * Update event
-     */
-    public Map<String, Object> updateEvent(Long id, CreateEventDto updateEventDto, Long userId, String userRole) {
-        // TODO: Implement actual database update with authorization checks
-        Map<String, Object> existingEvent = getEventById(id);
-        if (existingEvent == null) {
-            return null;
-        }
-        
-        // Check authorization (simplified for now)
-        if (!existingEvent.get("creatorId").equals(userId) && !"ADMIN".equals(userRole)) {
-            throw new RuntimeException("Not authorized to update this event");
-        }
-        
-        // Update fields
-        existingEvent.put("title", updateEventDto.getTitle());
-        existingEvent.put("description", updateEventDto.getDescription());
-        existingEvent.put("startDate", updateEventDto.getStartDate());
-        existingEvent.put("endDate", updateEventDto.getEndDate());
-        existingEvent.put("price", updateEventDto.getPrice());
-        existingEvent.put("currency", updateEventDto.getCurrency());
-        existingEvent.put("websiteUrl", updateEventDto.getWebsiteUrl());
-        existingEvent.put("isFeatured", updateEventDto.getIsFeatured());
-        existingEvent.put("isActive", updateEventDto.getIsActive());
-        existingEvent.put("categoryId", updateEventDto.getCategoryId());
-        existingEvent.put("locationId", updateEventDto.getLocationId());
-        existingEvent.put("venueId", updateEventDto.getVenueId());
-        existingEvent.put("updatedAt", LocalDateTime.now());
-        
-        return existingEvent;
-    }
-    
-    /**
-     * Delete event (soft delete)
-     */
-    public boolean deleteEvent(Long id, Long userId, String userRole) {
-        // TODO: Implement actual database soft delete with authorization checks
-        Map<String, Object> existingEvent = getEventById(id);
-        if (existingEvent == null) {
-            return false;
-        }
-        
-        // Check authorization (simplified for now)
-        if (!existingEvent.get("creatorId").equals(userId) && !"ADMIN".equals(userRole)) {
-            throw new RuntimeException("Not authorized to delete this event");
-        }
-        
-        // In actual implementation, set isDeleted = true
-        return true;
-    }
-    
-    /**
-     * Get categories
-     */
-    public List<Map<String, Object>> getCategories() {
-        // TODO: Implement actual database query
-        return List.of(
-            Map.of("id", 1L, "name", "Music", "description", "Music events"),
-            Map.of("id", 2L, "name", "Sports", "description", "Sports events"),
-            Map.of("id", 3L, "name", "Art", "description", "Art exhibitions")
-        );
-    }
-    
-    /**
-     * Get tags
-     */
-    public List<Map<String, Object>> getTags() {
-        // TODO: Implement actual database query
-        return List.of(
-            Map.of("id", 1L, "name", "outdoor"),
-            Map.of("id", 2L, "name", "family-friendly"),
-            Map.of("id", 3L, "name", "live-music")
-        );
-    }
-    
-    /**
-     * Helper method to create mock event data
-     */
-    private Map<String, Object> createMockEvent(Long id, String title, String description, 
-                                               LocalDateTime startDate, LocalDateTime endDate) {
-        return Map.of(
-            "id", id,
-            "title", title,
-            "slug", title.toLowerCase().replace(" ", "-"),
-            "description", description,
-            "startDate", startDate,
-            "endDate", endDate,
-            "price", 25.0,
-            "currency", "EUR",
-            "websiteUrl", "https://example.com",
-            "isFeatured", false,
-            "isActive", true,
-            "createdAt", LocalDateTime.now(),
-            "updatedAt", LocalDateTime.now(),
-            "creatorId", 1L,
-            "categoryId", 1L,
-            "locationId", 1L,
-            "category", Map.of("id", 1L, "name", "Music", "description", "Music events"),
-            "location", Map.of("id", 1L, "name", "City Center", "address", "123 Main St", 
-                             "latitude", 41.9973, "longitude", 21.4280),
-            "creator", Map.of("id", 1L, "username", "admin", "firstName", "Admin", "lastName", "User"),
-            "tags", List.of(Map.of("id", 1L, "name", "live-music"))
-        );
-    }
+public interface BaseServiceI<T, D, C, U> {
+    List<D> getAll(String fields, Integer offset, Integer limit);
+    Page<T> getAll(String fields, Integer offset, Integer limit, String sort);
+    Page<T> getAll(Specification<T> tSpecification, Pageable pageRequest);
+    D create(C toCreate);
+    D update(String id, U toUpdate);
+    D patch(String id, Map<String, Object> updates) throws Throwable;
+    D patchByObject(String id, U toUpdate);
+    void delete(String id);
+    D getById(String id, String fields);
+    T getById(String id) throws IdNotFoundException;
+
+    Optional<T> getByIdIfPresent(String id);
+
+    List<T> getAllById(List<String> ids);
+    PagedDataResponse getAll(PagedDataRequest request, GenericSpecificationBuilder<T> genericSpecificationBuilder);
+    PagedDataResponse getAll(PagedDataFilterRequest request);
 }
         │   │               │       ```
 
@@ -2289,13 +2198,9 @@ Write-Output "Created migration file: $filename"
 
         │       │       └── V2025.07.11.15.07.02__CreateUserAndRoleTables.sql
         │       │           ```sql
--- V1__Initial_Schema.sql
--- This schema is designed for session management using a stateless (JWT)
--- or external cache (Redis) approach, so the 'user_sessions' table has been removed.
-
-CREATE TABLE users
+CREATE TABLE user
 (
-    id                INT AUTO_INCREMENT PRIMARY KEY,
+    id                varchar(36)                          not null primary key,
     email             VARCHAR(191) NOT NULL UNIQUE,
     username          VARCHAR(191) UNIQUE,
     password          VARCHAR(255),
@@ -2304,34 +2209,48 @@ CREATE TABLE users
     last_name         VARCHAR(255),
     avatar_url        VARCHAR(255),
     is_email_verified BOOLEAN      NOT NULL DEFAULT FALSE,
-    is_deleted        BOOLEAN      NOT NULL DEFAULT FALSE,
-    created_at        DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
-    updated_at        DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3)
+    created_on        datetime default current_timestamp() null,
+    created_by        varchar(255)                         null,
+    modified_on       datetime                             null,
+    modified_by       varchar(255)                         null,
+    deleted           bit      default b'0'                null
 );
 
-CREATE TABLE locations
+CREATE TABLE location
 (
-    id         INT AUTO_INCREMENT PRIMARY KEY,
-    name       VARCHAR(255) NOT NULL,
-    address    TEXT,
-    latitude   FLOAT        NOT NULL,
-    longitude  FLOAT        NOT NULL,
-    created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
-    updated_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3)
+    id            varchar(36)                          not null primary key,
+    name          VARCHAR(255) NOT NULL,
+    address       TEXT,
+    latitude      FLOAT        NOT NULL,
+    longitude     FLOAT        NOT NULL,
+    venue_id      varchar(36)                          null,
+    event_id      varchar(36)                          null,
+    created_on    datetime default current_timestamp() null,
+    created_by    varchar(255)                         null,
+    modified_on   datetime                             null,
+    modified_by   varchar(255)                         null,
+    deleted       bit      default b'0'                null,
+    UNIQUE KEY uq_location_venue (venue_id),
+    UNIQUE KEY uq_location_event (event_id),
+    CONSTRAINT chk_location_owner CHECK ((venue_id IS NOT NULL AND event_id IS NULL) OR (venue_id IS NULL AND event_id IS NOT NULL))
 );
 
-CREATE TABLE categories
+CREATE TABLE categorie
 (
-    id          INT AUTO_INCREMENT PRIMARY KEY,
+    id          varchar(36)                          not null primary key,
     name        VARCHAR(191) NOT NULL UNIQUE,
     description TEXT,
     type        VARCHAR(50)  NOT NULL DEFAULT 'EVENT',
-    created_at  DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
+    created_on  datetime default current_timestamp() null,
+    created_by  varchar(255)                         null,
+    modified_on datetime                             null,
+    modified_by varchar(255)                         null,
+    deleted     bit      default b'0'                null
 );
 
-CREATE TABLE venues
+CREATE TABLE venue
 (
-    id             INT AUTO_INCREMENT PRIMARY KEY,
+    id             varchar(36)                          not null primary key,
     name           VARCHAR(255) NOT NULL,
     description    TEXT,
     phone          VARCHAR(50),
@@ -2340,20 +2259,20 @@ CREATE TABLE venues
     main_image_url VARCHAR(255),
     opening_hours  TEXT,
     is_active      BOOLEAN      NOT NULL DEFAULT TRUE,
-    is_deleted     BOOLEAN      NOT NULL DEFAULT FALSE,
-    created_at     DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
-    updated_at     DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
-    owner_id       INT          NOT NULL,
-    location_id    INT          NOT NULL UNIQUE,
-    category_id    INT          NOT NULL,
-    FOREIGN KEY (owner_id) REFERENCES users (id),
-    FOREIGN KEY (location_id) REFERENCES locations (id),
-    FOREIGN KEY (category_id) REFERENCES categories (id)
+    owner_id       varchar(36)  NOT NULL,
+    category_id    varchar(36)  NOT NULL,
+    created_on     datetime default current_timestamp() null,
+    created_by     varchar(255)                         null,
+    modified_on    datetime                             null,
+    modified_by    varchar(255)                         null,
+    deleted        bit      default b'0'                null,
+    FOREIGN KEY (owner_id) REFERENCES user (id),
+    FOREIGN KEY (category_id) REFERENCES categorie (id)
 );
 
-CREATE TABLE events
+CREATE TABLE event
 (
-    id             INT AUTO_INCREMENT PRIMARY KEY,
+    id             varchar(36)                          not null primary key,
     title          VARCHAR(255) NOT NULL,
     description    TEXT         NOT NULL,
     slug           VARCHAR(191) NOT NULL UNIQUE,
@@ -2365,122 +2284,250 @@ CREATE TABLE events
     is_active      BOOLEAN      NOT NULL DEFAULT TRUE,
     start_date     DATETIME(3) NOT NULL,
     end_date       DATETIME(3) NOT NULL,
-    created_at     DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
-    updated_at     DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
-    creator_id     INT          NOT NULL,
-    location_id    INT          NOT NULL,
-    category_id    INT          NOT NULL,
-    venue_id       INT,
-    FOREIGN KEY (creator_id) REFERENCES users (id),
-    FOREIGN KEY (location_id) REFERENCES locations (id),
-    FOREIGN KEY (category_id) REFERENCES categories (id),
-    FOREIGN KEY (venue_id) REFERENCES venues (id)
+    creator_id     varchar(36)  NOT NULL,
+    category_id    varchar(36)  NOT NULL,
+    venue_id       varchar(36),
+    created_on     datetime default current_timestamp() null,
+    created_by     varchar(255)                         null,
+    modified_on    datetime                             null,
+    modified_by    varchar(255)                         null,
+    deleted        bit      default b'0'                null,
+    FOREIGN KEY (creator_id) REFERENCES user (id),
+    FOREIGN KEY (category_id) REFERENCES categorie (id),
+    FOREIGN KEY (venue_id) REFERENCES venue (id)
 );
 
-CREATE TABLE articles
+CREATE TABLE article
 (
-    id             INT AUTO_INCREMENT PRIMARY KEY,
+    id             varchar(36)                          not null primary key,
     title          VARCHAR(255) NOT NULL,
     slug           VARCHAR(191) NOT NULL UNIQUE,
     content        TEXT         NOT NULL,
     main_image_url VARCHAR(255),
     status         VARCHAR(50)  NOT NULL DEFAULT 'DRAFT',
-    is_deleted     BOOLEAN      NOT NULL DEFAULT FALSE,
     published_at   DATETIME(3),
-    created_at     DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
-    updated_at     DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
-    author_id      INT          NOT NULL,
-    FOREIGN KEY (author_id) REFERENCES users (id)
+    author_id      varchar(36)  NOT NULL,
+    created_on     datetime default current_timestamp() null,
+    created_by     varchar(255)                         null,
+    modified_on    datetime                             null,
+    modified_by    varchar(255)                         null,
+    deleted        bit      default b'0'                null,
+    FOREIGN KEY (author_id) REFERENCES user (id)
 );
 
-CREATE TABLE tags
+CREATE TABLE tag
 (
-    id   INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(191) NOT NULL UNIQUE
+    id          varchar(36)                          not null primary key,
+    name        VARCHAR(191) NOT NULL UNIQUE,
+    created_on  datetime default current_timestamp() null,
+    created_by  varchar(255)                         null,
+    modified_on datetime                             null,
+    modified_by varchar(255)                         null,
+    deleted     bit      default b'0'                null
 );
 
 -- Join Tables
-CREATE TABLE article_venues
+CREATE TABLE article_venue
 (
-    article_id INT NOT NULL,
-    venue_id   INT NOT NULL,
-    PRIMARY KEY (article_id, venue_id),
-    FOREIGN KEY (article_id) REFERENCES articles (id) ON DELETE CASCADE,
-    FOREIGN KEY (venue_id) REFERENCES venues (id) ON DELETE CASCADE
+    id          varchar(36)                          not null primary key,
+    article_id  varchar(36) NOT NULL,
+    venue_id    varchar(36) NOT NULL,
+    created_on  datetime default current_timestamp() null,
+    created_by  varchar(255)                         null,
+    modified_on datetime                             null,
+    modified_by varchar(255)                         null,
+    deleted     bit      default b'0'                null,
+    UNIQUE (article_id, venue_id),
+    FOREIGN KEY (article_id) REFERENCES article (id) ON DELETE CASCADE,
+    FOREIGN KEY (venue_id) REFERENCES venue (id) ON DELETE CASCADE
 );
 
-CREATE TABLE article_events
+CREATE TABLE article_event
 (
-    article_id INT NOT NULL,
-    event_id   INT NOT NULL,
-    PRIMARY KEY (article_id, event_id),
-    FOREIGN KEY (article_id) REFERENCES articles (id) ON DELETE CASCADE,
-    FOREIGN KEY (event_id) REFERENCES events (id) ON DELETE CASCADE
+    id          varchar(36)                          not null primary key,
+    article_id  varchar(36) NOT NULL,
+    event_id    varchar(36) NOT NULL,
+    created_on  datetime default current_timestamp() null,
+    created_by  varchar(255)                         null,
+    modified_on datetime                             null,
+    modified_by varchar(255)                         null,
+    deleted     bit      default b'0'                null,
+    UNIQUE (article_id, event_id),
+    FOREIGN KEY (article_id) REFERENCES article (id) ON DELETE CASCADE,
+    FOREIGN KEY (event_id) REFERENCES event (id) ON DELETE CASCADE
 );
 
-CREATE TABLE event_tags
+CREATE TABLE event_tag
 (
-    event_id INT NOT NULL,
-    tag_id   INT NOT NULL,
-    PRIMARY KEY (event_id, tag_id),
-    FOREIGN KEY (event_id) REFERENCES events (id) ON DELETE CASCADE,
-    FOREIGN KEY (tag_id) REFERENCES tags (id) ON DELETE CASCADE
+    id          varchar(36)                          not null primary key,
+    event_id    varchar(36) NOT NULL,
+    tag_id      varchar(36) NOT NULL,
+    created_on  datetime default current_timestamp() null,
+    created_by  varchar(255)                         null,
+    modified_on datetime                             null,
+    modified_by varchar(255)                         null,
+    deleted     bit      default b'0'                null,
+    UNIQUE (event_id, tag_id),
+    FOREIGN KEY (event_id) REFERENCES event (id) ON DELETE CASCADE,
+    FOREIGN KEY (tag_id) REFERENCES tag (id) ON DELETE CASCADE
 );
 
-CREATE TABLE saved_events
+CREATE TABLE saved_event
 (
-    id         INT AUTO_INCREMENT PRIMARY KEY,
-    user_id    INT NOT NULL,
-    event_id   INT NOT NULL,
-    created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    id          varchar(36)                          not null primary key,
+    user_id     varchar(36) NOT NULL,
+    event_id    varchar(36) NOT NULL,
+    created_on  datetime default current_timestamp() null,
+    created_by  varchar(255)                         null,
+    modified_on datetime                             null,
+    modified_by varchar(255)                         null,
+    deleted     bit      default b'0'                null,
     UNIQUE (user_id, event_id),
-    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
-    FOREIGN KEY (event_id) REFERENCES events (id) ON DELETE CASCADE
+    FOREIGN KEY (user_id) REFERENCES user (id) ON DELETE CASCADE,
+    FOREIGN KEY (event_id) REFERENCES event (id) ON DELETE CASCADE
 );
 
 CREATE TABLE venue_ratings
 (
-    id         INT AUTO_INCREMENT PRIMARY KEY,
-    rating     INT NOT NULL,
-    comment    TEXT,
-    user_id    INT NOT NULL,
-    venue_id   INT NOT NULL,
-    created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
-    updated_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
+    id          varchar(36)                          not null primary key,
+    rating      INT NOT NULL,
+    comment     TEXT,
+    user_id     varchar(36) NOT NULL,
+    venue_id    varchar(36) NOT NULL,
+    created_on  datetime default current_timestamp() null,
+    created_by  varchar(255)                         null,
+    modified_on datetime                             null,
+    modified_by varchar(255)                         null,
+    deleted     bit      default b'0'                null,
     UNIQUE (venue_id, user_id),
-    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
-    FOREIGN KEY (venue_id) REFERENCES venues (id) ON DELETE CASCADE
+    FOREIGN KEY (user_id) REFERENCES user (id) ON DELETE CASCADE,
+    FOREIGN KEY (venue_id) REFERENCES venue (id) ON DELETE CASCADE
 );
 
 -- Security and Authentication Tables (NOT for session state)
-CREATE TABLE oauth_accounts
+CREATE TABLE oauth_account
 (
-    id                  VARCHAR(191) PRIMARY KEY,
-    user_id             INT          NOT NULL,
+    id                  varchar(36)                          not null primary key,
+    user_id             varchar(36)  NOT NULL,
     provider            VARCHAR(191) NOT NULL,
     provider_account_id VARCHAR(191) NOT NULL,
     access_token        TEXT,
     refresh_token       TEXT,
     expires_at          DATETIME(3),
-    created_at          DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    created_on          datetime default current_timestamp() null,
+    created_by          varchar(255)                         null,
+    modified_on         datetime                             null,
+    modified_by         varchar(255)                         null,
+    deleted             bit      default b'0'                null,
     UNIQUE (provider, provider_account_id),
-    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+    FOREIGN KEY (user_id) REFERENCES user (id) ON DELETE CASCADE
 );
 
-CREATE TABLE email_tokens
+CREATE TABLE email_token
 (
-    id         VARCHAR(191) PRIMARY KEY,
-    user_id    INT          NOT NULL,
-    token      VARCHAR(191) NOT NULL UNIQUE,
-    type       VARCHAR(50)  NOT NULL,
-    expires_at DATETIME(3) NOT NULL,
-    used       BOOLEAN      NOT NULL DEFAULT FALSE,
-    created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
-    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+    id          varchar(36)                          not null primary key,
+    user_id     varchar(36)  NOT NULL,
+    token       VARCHAR(191) NOT NULL UNIQUE,
+    type        VARCHAR(50)  NOT NULL,
+    expires_at  DATETIME(3) NOT NULL,
+    used        BOOLEAN      NOT NULL DEFAULT FALSE,
+    created_on  datetime default current_timestamp() null,
+    created_by  varchar(255)                         null,
+    modified_on datetime                             null,
+    modified_by varchar(255)                         null,
+    deleted     bit      default b'0'                null,
+    FOREIGN KEY (user_id) REFERENCES user (id) ON DELETE CASCADE
 );
+
+DELIMITER //
+
+CREATE TRIGGER after_event_insert
+    AFTER INSERT ON event
+    FOR EACH ROW
+BEGIN
+    DECLARE venue_location_id VARCHAR(36);
+    DECLARE venue_name VARCHAR(255);
+    DECLARE venue_address TEXT;
+    DECLARE venue_latitude FLOAT;
+    DECLARE venue_longitude FLOAT;
+
+    IF NEW.venue_id IS NOT NULL THEN
+        -- Find the location details of the venue
+    SELECT id, name, address, latitude, longitude
+    INTO venue_location_id, venue_name, venue_address, venue_latitude, venue_longitude
+    FROM location
+    WHERE venue_id = NEW.venue_id;
+
+    -- Create a new location for the event, copying the venue's location details
+    IF venue_location_id IS NOT NULL THEN
+            INSERT INTO location (id, name, address, latitude, longitude, event_id)
+            VALUES (UUID(), venue_name, venue_address, venue_latitude, venue_longitude, NEW.id);
+END IF;
+END IF;
+END//
+
+DELIMITER ;
+
+   DELIMITER //
+
+CREATE TRIGGER after_event_update
+    AFTER UPDATE ON event
+    FOR EACH ROW
+BEGIN
+    DECLARE venue_location_id VARCHAR(36);
+    DECLARE venue_name VARCHAR(255);
+    DECLARE venue_address TEXT;
+    DECLARE venue_latitude FLOAT;
+    DECLARE venue_longitude FLOAT;
+
+    -- Case 1: A venue is assigned to an event that previously had none.
+    IF OLD.venue_id IS NULL AND NEW.venue_id IS NOT NULL THEN
+    SELECT id, name, address, latitude, longitude
+    INTO venue_location_id, venue_name, venue_address, venue_latitude, venue_longitude
+    FROM location
+    WHERE venue_id = NEW.venue_id;
+
+    IF venue_location_id IS NOT NULL THEN
+            INSERT INTO location (id, name, address, latitude, longitude, event_id)
+            VALUES (UUID(), venue_name, venue_address, venue_latitude, venue_longitude, NEW.id);
+END IF;
+
+-- Case 2: The venue for an event is changed.
+ELSEIF OLD.venue_id IS NOT NULL AND NEW.venue_id IS NOT NULL AND OLD.venue_id != NEW.venue_id THEN
+SELECT name, address, latitude, longitude
+INTO venue_name, venue_address, venue_latitude, venue_longitude
+FROM location
+WHERE venue_id = NEW.venue_id;
+
+UPDATE location
+SET name = venue_name,
+    address = venue_address,
+    latitude = venue_latitude,
+    longitude = venue_longitude
+WHERE event_id = NEW.id;
+
+-- Case 3: The venue is removed from an event.
+ELSEIF OLD.venue_id IS NOT NULL AND NEW.venue_id IS NULL THEN
+DELETE FROM location WHERE event_id = NEW.id;
+END IF;
+END//
+
+DELIMITER ;
         │       │           ```
 
         │       └── templates
+        │           ├── articles-api.yml
+        │           ├── auth-api.yml
+        │           ├── calendar-endpoints.yml
+        │           ├── categories-api.yml
+        │           ├── events-api.yml
+        │           ├── Events.yaml
+        │           ├── locations-api.yml
+        │           ├── map-endpoints.yml
+        │           ├── see-and-do-endpoints.yml
+        │           ├── tags-api.yml
+        │           ├── users-api.yml
+        │           └── venues-api.yml
         └── test
             └── java
                 └── com
