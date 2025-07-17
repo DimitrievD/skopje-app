@@ -2,6 +2,8 @@ package com.skopje.project.rest;
 
 import com.skopje.project.dto.LoginDto;
 import com.skopje.project.service.AuthService;
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -36,7 +38,7 @@ public class AuthController {
      * POST /api/v1/auth/login
      */
     @PostMapping("/login")
-    public ResponseEntity<Map<String, Object>> login(@Valid @RequestBody LoginDto loginDto) {
+    public ResponseEntity<Map<String, Object>> login(@Valid @RequestBody LoginDto loginDto, HttpServletResponse response) {
         try {
             var result = authService.login(loginDto);
             
@@ -44,6 +46,22 @@ public class AuthController {
                 return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                         .body(Map.of("success", false, "error", "Invalid credentials"));
             }
+            
+            // Set access token as HttpOnly cookie
+            Cookie accessTokenCookie = new Cookie("accessToken", (String) result.get("accessToken"));
+            accessTokenCookie.setHttpOnly(true);
+            accessTokenCookie.setSecure(false); // Set to true in production with HTTPS
+            accessTokenCookie.setPath("/");
+            accessTokenCookie.setMaxAge(86400); // 24 hours
+            response.addCookie(accessTokenCookie);
+            
+            // Set refresh token as HttpOnly cookie
+            Cookie refreshTokenCookie = new Cookie("refreshToken", (String) result.get("refreshToken"));
+            refreshTokenCookie.setHttpOnly(true);
+            refreshTokenCookie.setSecure(false); // Set to true in production with HTTPS
+            refreshTokenCookie.setPath("/");
+            refreshTokenCookie.setMaxAge(604800); // 7 days
+            response.addCookie(refreshTokenCookie);
             
             return ResponseEntity.ok(Map.of(
                 "success", true,

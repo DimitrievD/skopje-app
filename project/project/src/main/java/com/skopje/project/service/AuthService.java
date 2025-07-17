@@ -1,230 +1,202 @@
 package com.skopje.project.service;
 
 import com.skopje.project.dto.LoginDto;
-import org.springframework.stereotype.Service;
+import com.skopje.project.persistence.entity.User;
+import com.skopje.project.persistence.repo.UserRepository;
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.security.Keys;
 
+import javax.crypto.SecretKey;
+import java.security.Key;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.security.Key;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.util.Date;
+import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 
 @Service
-public class AuthService {
-    
-    // TODO: Replace with actual repository injection and password encoding
-    // @Autowired
-    // private UserRepository userRepository;
-    // @Autowired
-    // private PasswordEncoder passwordEncoder;
-    // @Autowired
-    // private JwtTokenProvider jwtTokenProvider;
-    
-    /**
-     * User login
-     */
+@RequiredArgsConstructor
+@Slf4j
+@Transactional
+public class AuthService implements AuthServiceI {
+
+    private final UserRepository userRepository;
+    private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
+
+    @Value("${app.jwt.secret:mySecretKey123456789012345678901234567890}")
+    private String jwtSecret;
+
+    @Value("${app.jwt.expiration:86400}")
+    private int jwtExpirationInSeconds;
+
+    @Value("${app.jwt.refresh-expiration:604800}")
+    private int refreshExpirationInSeconds;
+
+    private SecretKey getSigningKey() {
+        return Keys.hmacShaKeyFor(jwtSecret.getBytes());
+    }
+
+    @Override
     public Map<String, Object> login(LoginDto loginDto) {
-        // TODO: Implement actual authentication with database lookup and password verification
-        
-        // Mock authentication - replace with real implementation
-        if ("admin@example.com".equals(loginDto.getEmail()) && "password".equals(loginDto.getPassword())) {
-            // Mock user data
-            Map<String, Object> user = Map.of(
-                "id", 1L,
-                "email", "admin@example.com",
-                "username", "admin",
-                "firstName", "Admin",
-                "lastName", "User",
-                "role", "ADMIN",
-                "isEmailVerified", true,
-                "createdAt", LocalDateTime.now().minusDays(30)
-            );
+        try {
+            Optional<User> userOpt = userRepository.findByEmail(loginDto.getEmail());
             
-            // Mock JWT token
-            String token = "mock-jwt-token-12345";
+            if (userOpt.isEmpty()) {
+                return null;
+            }
             
-            return Map.of(
-                "user", user,
-                "token", token
-            );
+            User user = userOpt.get();
+            
+            if (!passwordEncoder.matches(loginDto.getPassword(), user.getPassword())) {
+                return null;
+            }
+            
+            String accessToken = generateAccessToken(user);
+            String refreshToken = generateRefreshToken(user);
+            
+            Map<String, Object> result = new HashMap<>();
+            result.put("accessToken", accessToken);
+            result.put("refreshToken", refreshToken);
+            result.put("user", createUserResponse(user));
+            result.put("tokenType", "Bearer");
+            result.put("expiresIn", jwtExpirationInSeconds);
+            
+            return result;
+        } catch (Exception e) {
+            log.error("Error during login", e);
+            throw new RuntimeException("Login failed: " + e.getMessage());
         }
-        
-        // Mock regular user
-        if ("user@example.com".equals(loginDto.getEmail()) && "password".equals(loginDto.getPassword())) {
-            Map<String, Object> user = Map.of(
-                "id", 2L,
-                "email", "user@example.com",
-                "username", "user",
-                "firstName", "Regular",
-                "lastName", "User",
-                "role", "USER",
-                "isEmailVerified", true,
-                "createdAt", LocalDateTime.now().minusDays(15)
-            );
-            
-            String token = "mock-jwt-token-67890";
-            
-            return Map.of(
-                "user", user,
-                "token", token
-            );
-        }
-        
-        return null; // Invalid credentials
     }
-    
-    /**
-     * User registration
-     */
+
+    @Override
     public Map<String, Object> register(LoginDto registerDto) {
-        // TODO: Implement actual registration with database save and password hashing
-        
-        // Mock check for existing email
-        if ("admin@example.com".equals(registerDto.getEmail()) || "user@example.com".equals(registerDto.getEmail())) {
-            throw new RuntimeException("Email already exists");
+        try {
+            // Check if user already exists
+            if (userRepository.findByEmail(registerDto.getEmail()).isPresent()) {
+                throw new RuntimeException("User with email " + registerDto.getEmail() + " already exists");
+            }
+            
+            // Create new user
+            User user = new User();
+            user.setEmail(registerDto.getEmail());
+            user.setPassword(passwordEncoder.encode(registerDto.getPassword()));
+            user.setRole("USER");
+            user.setEmailVerified(false);
+            user.setCreatedAt(LocalDateTime.now());
+            user.setUpdatedAt(LocalDateTime.now());
+            
+            user = userRepository.save(user);
+            
+            String accessToken = generateAccessToken(user);
+            String refreshToken = generateRefreshToken(user);
+            
+            Map<String, Object> result = new HashMap<>();
+            result.put("accessToken", accessToken);
+            result.put("refreshToken", refreshToken);
+            result.put("user", createUserResponse(user));
+            result.put("tokenType", "Bearer");
+            result.put("expiresIn", jwtExpirationInSeconds);
+            
+            return result;
+        } catch (Exception e) {
+            log.error("Error during registration", e);
+            throw new RuntimeException("Registration failed: " + e.getMessage());
         }
-        
-        // Mock user creation
-        Map<String, Object> newUser = Map.of(
-            "id", 999L,
-            "email", registerDto.getEmail(),
-            "username", registerDto.getEmail().split("@")[0],
-            "firstName", "",
-            "lastName", "",
-            "role", "USER",
-            "isEmailVerified", false,
-            "createdAt", LocalDateTime.now()
-        );
-        
-        return Map.of(
-            "user", newUser,
-            "message", "Registration successful. Please check your email for verification."
-        );
     }
-    
-    /**
-     * Get user profile by ID
-     */
-    public Map<String, Object> getUserProfile(Long userId) {
-        // TODO: Implement actual database lookup
-        
-        if (userId.equals(1L)) {
-            return Map.of(
-                "id", 1L,
-                "email", "admin@example.com",
-                "username", "admin",
-                "firstName", "Admin",
-                "lastName", "User",
-                "role", "ADMIN",
-                "isEmailVerified", true,
-                "createdAt", LocalDateTime.now().minusDays(30),
-                "updatedAt", LocalDateTime.now()
-            );
-        }
-        
-        if (userId.equals(2L)) {
-            return Map.of(
-                "id", 2L,
-                "email", "user@example.com",
-                "username", "user",
-                "firstName", "Regular",
-                "lastName", "User",
-                "role", "USER",
-                "isEmailVerified", true,
-                "createdAt", LocalDateTime.now().minusDays(15),
-                "updatedAt", LocalDateTime.now()
-            );
-        }
-        
-        return null; // User not found
+
+    @Override
+    public User getUserProfile(Long userId) {
+        return userRepository.findById(userId.toString()).orElse(null);
     }
-    
-    /**
-     * Update user profile
-     */
-    public Map<String, Object> updateProfile(Long userId, Map<String, Object> updateData) {
-        // TODO: Implement actual database update
-        Map<String, Object> existingUser = getUserProfile(userId);
-        if (existingUser == null) {
+
+    @Override
+    public void logout(String token) {
+        // For now, we'll just log the logout
+        // In a production system, you'd want to maintain a blacklist of tokens
+        log.info("User logged out with token: {}", token.substring(0, Math.min(20, token.length())));
+    }
+
+    @Override
+    public String generateAccessToken(User user) {
+        Date now = new Date();
+        Date expiryDate = new Date(now.getTime() + jwtExpirationInSeconds * 1000L);
+
+        return Jwts.builder()
+                .setSubject(user.getId())
+                .setIssuedAt(now)
+                .setExpiration(expiryDate)
+                .claim("email", user.getEmail())
+                .claim("role", user.getRole())
+                .claim("type", "access")
+                .signWith(getSigningKey())
+                .compact();
+    }
+
+    @Override
+    public String generateRefreshToken(User user) {
+        Date now = new Date();
+        Date expiryDate = new Date(now.getTime() + refreshExpirationInSeconds * 1000L);
+
+        return Jwts.builder()
+                .setSubject(user.getId())
+                .setIssuedAt(now)
+                .setExpiration(expiryDate)
+                .claim("type", "refresh")
+                .signWith(getSigningKey())
+                .compact();
+    }
+
+    @Override
+    public boolean validateToken(String token) {
+        try {
+            Jwts.parser()
+                    .verifyWith(getSigningKey())
+                    .build()
+                    .parseSignedClaims(token);
+            return true;
+        } catch (Exception e) {
+            log.error("Token validation failed", e);
+            return false;
+        }
+    }
+
+    @Override
+    public User getUserFromToken(String token) {
+        try {
+            Claims claims = Jwts.parser()
+                    .verifyWith(getSigningKey())
+                    .build()
+                    .parseSignedClaims(token)
+                    .getPayload();
+
+            String userId = claims.getSubject();
+            return userRepository.findById(userId).orElse(null);
+        } catch (Exception e) {
+            log.error("Error extracting user from token", e);
             return null;
         }
-        
-        // Update fields
-        if (updateData.containsKey("firstName")) {
-            existingUser.put("firstName", updateData.get("firstName"));
-        }
-        if (updateData.containsKey("lastName")) {
-            existingUser.put("lastName", updateData.get("lastName"));
-        }
-        if (updateData.containsKey("username")) {
-            existingUser.put("username", updateData.get("username"));
-        }
-        
-        existingUser.put("updatedAt", LocalDateTime.now());
-        
-        return existingUser;
     }
-    
-    /**
-     * Change password
-     */
-    public boolean changePassword(Long userId, String currentPassword, String newPassword) {
-        // TODO: Implement actual password verification and update
-        
-        // Mock password validation
-        if (!"password".equals(currentPassword)) {
-            throw new RuntimeException("Current password is incorrect");
-        }
-        
-        if (newPassword.length() < 6) {
-            throw new RuntimeException("New password must be at least 6 characters");
-        }
-        
-        // Mock password update
-        return true;
-    }
-    
-    /**
-     * Email verification
-     */
-    public boolean verifyEmail(String token) {
-        // TODO: Implement actual email verification with token validation
-        
-        // Mock token validation
-        if ("mock-verification-token".equals(token)) {
-            return true;
-        }
-        
-        return false;
-    }
-    
-    /**
-     * Send password reset email
-     */
-    public boolean sendPasswordResetEmail(String email) {
-        // TODO: Implement actual email sending
-        
-        // Mock email validation
-        if ("admin@example.com".equals(email) || "user@example.com".equals(email)) {
-            // Mock email sent
-            return true;
-        }
-        
-        return false;
-    }
-    
-    /**
-     * Reset password with token
-     */
-    public boolean resetPassword(String token, String newPassword) {
-        // TODO: Implement actual password reset with token validation
-        
-        if (newPassword.length() < 6) {
-            throw new RuntimeException("Password must be at least 6 characters");
-        }
-        
-        // Mock token validation and password reset
-        if ("mock-reset-token".equals(token)) {
-            return true;
-        }
-        
-        return false;
+
+    private Map<String, Object> createUserResponse(User user) {
+        Map<String, Object> userResponse = new HashMap<>();
+        userResponse.put("id", user.getId());
+        userResponse.put("email", user.getEmail());
+        userResponse.put("username", user.getUsername());
+        userResponse.put("firstName", user.getFirstName());
+        userResponse.put("lastName", user.getLastName());
+        userResponse.put("role", user.getRole());
+        userResponse.put("avatarUrl", user.getAvatarUrl());
+        userResponse.put("isEmailVerified", user.isEmailVerified());
+        return userResponse;
     }
 }

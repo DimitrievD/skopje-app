@@ -15,15 +15,8 @@ import java.time.LocalDateTime;
 @EqualsAndHashCode(callSuper=false)
 public class Location extends BaseModel{
 
-    @Column(nullable = false)
     private String name;
-
-    @Lob
     private String address;
-
-    @Column(nullable = false)
     private Float latitude;
-
-    @Column(nullable = false)
     private Float longitude;
 }

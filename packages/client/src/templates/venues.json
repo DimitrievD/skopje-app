@@ -1,0 +1,86 @@
+{
+  "createVenue": {
+    "name": "The Jazz Club",
+    "description": "An intimate venue perfect for jazz performances and acoustic sets.",
+    "phone": "+38970123456",
+    "email": "info@jazzclub.mk",
+    "websiteUrl": "https://jazzclub.mk",
+    "mainImageUrl": "https://example.com/jazz-club.jpg",
+    "openingHours": "Mon-Thu: 6:00 PM - 12:00 AM, Fri-Sat: 6:00 PM - 2:00 AM, Sun: Closed",
+    "isActive": true,
+    "ownerId": "user-id-123",
+    "categoryId": "category-id-123",
+    "locationId": "location-id-123"
+  },
+  "updateVenue": {
+    "name": "The Updated Jazz Club",
+    "description": "An updated intimate venue perfect for jazz performances.",
+    "phone": "+38970123457",
+    "openingHours": "Mon-Thu: 7:00 PM - 1:00 AM, Fri-Sat: 7:00 PM - 3:00 AM, Sun: Closed"
+  },
+  "venueResponse": {
+    "id": "venue-id-123",
+    "name": "The Jazz Club",
+    "description": "An intimate venue perfect for jazz performances and acoustic sets.",
+    "phone": "+38970123456",
+    "email": "info@jazzclub.mk",
+    "websiteUrl": "https://jazzclub.mk",
+    "mainImageUrl": "https://example.com/jazz-club.jpg",
+    "openingHours": "Mon-Thu: 6:00 PM - 12:00 AM, Fri-Sat: 6:00 PM - 2:00 AM, Sun: Closed",
+    "isActive": true,
+    "createdOn": "2025-07-17T09:00:00",
+    "owner": {
+      "id": "user-id-123",
+      "username": "venueowner123",
+      "firstName": "Jane",
+      "lastName": "Smith"
+    },
+    "location": {
+      "id": "location-id-123",
+      "name": "Downtown Arts District",
+      "address": "456 Arts Street, Skopje",
+      "latitude": 41.9981,
+      "longitude": 21.4254
+    },
+    "category": {
+      "id": "category-id-123",
+      "name": "Music",
+      "description": "Music venues and events"
+    },
+    "events": [],
+    "articles": []
+  },
+  "venuesListResponse": {
+    "success": true,
+    "data": {
+      "venues": [
+        {
+          "id": "venue-id-123",
+          "name": "The Jazz Club",
+          "description": "An intimate venue perfect for jazz performances.",
+          "phone": "+38970123456",
+          "email": "info@jazzclub.mk",
+          "websiteUrl": "https://jazzclub.mk",
+          "mainImageUrl": "https://example.com/jazz-club.jpg",
+          "isActive": true,
+          "category": {
+            "id": "category-id-123",
+            "name": "Music"
+          },
+          "location": {
+            "id": "location-id-123",
+            "name": "Downtown Arts District",
+            "latitude": 41.9981,
+            "longitude": 21.4254
+          }
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 1,
+        "totalPages": 1
+      }
+    }
+  }
+}

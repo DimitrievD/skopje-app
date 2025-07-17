@@ -1,0 +1,35 @@
+{
+  "createTag": {
+    "name": "family-friendly"
+  },
+  "tagResponse": {
+    "id": "tag-id-123",
+    "name": "family-friendly",
+    "createdOn": "2025-07-17T09:00:00"
+  },
+  "tagsListResponse": {
+    "success": true,
+    "data": [
+      {
+        "id": "tag-id-1",
+        "name": "outdoor"
+      },
+      {
+        "id": "tag-id-2",
+        "name": "family-friendly"
+      },
+      {
+        "id": "tag-id-3",
+        "name": "live-music"
+      },
+      {
+        "id": "tag-id-4",
+        "name": "food-drinks"
+      },
+      {
+        "id": "tag-id-5",
+        "name": "cultural"
+      }
+    ]
+  }
+}

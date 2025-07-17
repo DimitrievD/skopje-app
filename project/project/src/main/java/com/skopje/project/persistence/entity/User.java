@@ -31,6 +31,9 @@ public class User extends  BaseModel{
     @Column(nullable = false)
     private boolean isEmailVerified = false;
 
+    private LocalDateTime createdAt = LocalDateTime.now();
+    private LocalDateTime updatedAt;
+
     // --- Relationships ---
 
     @OneToMany(mappedBy = "author")

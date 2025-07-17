@@ -1,0 +1,48 @@
+{
+  "createUser": {
+    "email": "user@example.com",
+    "username": "user123",
+    "password": "securepassword123",
+    "firstName": "John",
+    "lastName": "Doe",
+    "avatarUrl": "https://example.com/avatar.jpg"
+  },
+  "updateUser": {
+    "firstName": "John",
+    "lastName": "Smith",
+    "avatarUrl": "https://example.com/new-avatar.jpg"
+  },
+  "userResponse": {
+    "id": "user-id-123",
+    "email": "user@example.com",
+    "username": "user123",
+    "firstName": "John",
+    "lastName": "Doe",
+    "avatarUrl": "https://example.com/avatar.jpg",
+    "role": "USER",
+    "isEmailVerified": true,
+    "createdOn": "2025-07-17T09:00:00"
+  },
+  "usersListResponse": {
+    "success": true,
+    "data": {
+      "users": [
+        {
+          "id": "user-id-123",
+          "email": "user@example.com",
+          "username": "user123",
+          "firstName": "John",
+          "lastName": "Doe",
+          "role": "USER",
+          "isEmailVerified": true
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 1,
+        "totalPages": 1
+      }
+    }
+  }
+}

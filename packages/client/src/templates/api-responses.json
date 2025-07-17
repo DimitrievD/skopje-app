@@ -1,0 +1,43 @@
+{
+  "healthCheckResponse": {
+    "success": true,
+    "message": "YourSkopje API is running",
+    "timestamp": "2025-07-17T10:00:00",
+    "version": "1.0.0",
+    "service": "Java Spring Boot Backend"
+  },
+  "apiInfoResponse": {
+    "success": true,
+    "data": {
+      "version": "1.0.0",
+      "description": "YourSkopje Events and Venues API",
+      "endpoints": [
+        "/api/v1/events",
+        "/api/v1/venues",
+        "/api/v1/auth",
+        "/api/v1/categories"
+      ]
+    }
+  },
+  "errorResponse": {
+    "success": false,
+    "message": "Resource not found",
+    "error": "NOT_FOUND",
+    "timestamp": "2025-07-17T10:00:00"
+  },
+  "validationErrorResponse": {
+    "success": false,
+    "message": "Validation failed",
+    "errors": [
+      {
+        "field": "email",
+        "message": "Invalid email format"
+      },
+      {
+        "field": "password",
+        "message": "Password must be at least 6 characters"
+      }
+    ],
+    "timestamp": "2025-07-17T10:00:00"
+  }
+}
