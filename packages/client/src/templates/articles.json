@@ -1,0 +1,29 @@
+{
+  "createArticle": {
+    "title": "Sample Article",
+    "slug": "sample-article",
+    "content": "This is the content of the article.",
+    "mainImageUrl": "https://example.com/image.jpg",
+    "status": "PUBLISHED",
+    "publishedAt": "2025-07-17T10:00:00",
+    "authorId": "user-id-123"
+  },
+  "articleResponse": {
+    "id": "article-id-123",
+    "title": "Sample Article",
+    "slug": "sample-article",
+    "content": "This is the content of the article.",
+    "mainImageUrl": "https://example.com/image.jpg",
+    "status": "PUBLISHED",
+    "publishedAt": "2025-07-17T10:00:00",
+    "createdOn": "2025-07-17T09:00:00",
+    "author": {
+      "id": "user-id-123",
+      "username": "author123",
+      "firstName": "John",
+      "lastName": "Doe"
+    },
+    "venues": [],
+    "events": []
+  }
+}

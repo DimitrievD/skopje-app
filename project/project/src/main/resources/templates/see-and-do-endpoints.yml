@@ -78,18 +78,36 @@ components:
         data:
           type: array
           items:
-            $ref: '#/components/schemas/SeeAndDoItem'
+            type: object
+            description: Mixed content items (events or articles)
 
     # Polymorphic item schema
     SeeAndDoItem:
-      oneOf:
-        - $ref: '#/components/schemas/EventItem'
-        - $ref: '#/components/schemas/ArticleItem'
-      discriminator:
-        propertyName: type
-        mapping:
-          event: '#/components/schemas/EventItem'
-          article: '#/components/schemas/ArticleItem'
+      type: object
+      required:
+        - id
+        - type
+        - title
+        - slug
+        - summary
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          type: string
+          description: The type of content (event or article)
+        title:
+          type: string
+        slug:
+          type: string
+          description: A URL-friendly version of the title.
+        summary:
+          type: string
+          description: A short description or summary.
+        main_image_url:
+          type: string
+          format: uri
 
     # Schema for Event items
     EventItem:

@@ -1,0 +1,129 @@
+{
+  "createEvent": {
+    "title": "Summer Music Festival",
+    "description": "Join us for an amazing summer music festival featuring local and international artists.",
+    "categoryId": "category-id-123",
+    "locationId": "location-id-123",
+    "venueId": "venue-id-123",
+    "price": 25.0,
+    "currency": "EUR",
+    "websiteUrl": "https://example.com/festival",
+    "startDate": "2025-08-15T19:00:00",
+    "endDate": "2025-08-15T23:00:00",
+    "isFeatured": true,
+    "isActive": true
+  },
+  "updateEvent": {
+    "title": "Updated Summer Music Festival",
+    "description": "Updated description for the amazing summer music festival.",
+    "price": 30.0,
+    "isFeatured": false
+  },
+  "eventResponse": {
+    "id": "event-id-123",
+    "title": "Summer Music Festival",
+    "description": "Join us for an amazing summer music festival featuring local and international artists.",
+    "slug": "summer-music-festival",
+    "mainImageUrl": "https://example.com/festival-image.jpg",
+    "price": 25.0,
+    "currency": "EUR",
+    "websiteUrl": "https://example.com/festival",
+    "isFeatured": true,
+    "isActive": true,
+    "startDate": "2025-08-15T19:00:00",
+    "endDate": "2025-08-15T23:00:00",
+    "createdOn": "2025-07-17T09:00:00",
+    "creator": {
+      "id": "user-id-123",
+      "username": "organizer123",
+      "firstName": "Jane",
+      "lastName": "Smith"
+    },
+    "location": {
+      "id": "location-id-123",
+      "name": "City Park",
+      "address": "123 Park Avenue, Skopje",
+      "latitude": 41.9981,
+      "longitude": 21.4254
+    },
+    "category": {
+      "id": "category-id-123",
+      "name": "Music",
+      "description": "Music events and venues"
+    },
+    "venue": {
+      "id": "venue-id-123",
+      "name": "Open Air Stage",
+      "description": "Large outdoor stage perfect for concerts"
+    },
+    "tags": [
+      {
+        "id": "tag-id-1",
+        "name": "outdoor"
+      },
+      {
+        "id": "tag-id-2",
+        "name": "family-friendly"
+      }
+    ]
+  },
+  "eventsListResponse": {
+    "success": true,
+    "data": {
+      "events": [
+        {
+          "id": "event-id-123",
+          "title": "Summer Music Festival",
+          "description": "Join us for an amazing summer music festival.",
+          "slug": "summer-music-festival",
+          "startDate": "2025-08-15T19:00:00",
+          "endDate": "2025-08-15T23:00:00",
+          "price": 25.0,
+          "currency": "EUR",
+          "isFeatured": true,
+          "isActive": true,
+          "category": {
+            "id": "category-id-123",
+            "name": "Music"
+          },
+          "location": {
+            "id": "location-id-123",
+            "name": "City Park",
+            "latitude": 41.9981,
+            "longitude": 21.4254
+          }
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 1,
+        "totalPages": 1
+      }
+    }
+  },
+  "featuredEventsResponse": {
+    "success": true,
+    "data": [
+      {
+        "id": "event-id-123",
+        "title": "Summer Music Festival",
+        "description": "Join us for an amazing summer music festival.",
+        "slug": "summer-music-festival",
+        "startDate": "2025-08-15T19:00:00",
+        "price": 25.0,
+        "currency": "EUR",
+        "isFeatured": true,
+        "mainImageUrl": "https://example.com/festival-image.jpg",
+        "category": {
+          "id": "category-id-123",
+          "name": "Music"
+        },
+        "location": {
+          "id": "location-id-123",
+          "name": "City Park"
+        }
+      }
+    ]
+  }
+}

@@ -15,7 +15,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/Tag'
+                  $ref: '#/components/schemas/TagModel'
     post:
       summary: Create a new tag
       operationId: createTag
@@ -24,14 +24,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Tag'
+              $ref: '#/components/schemas/TagModel'
       responses:
         '201':
           description: Tag created
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Tag'
+                $ref: '#/components/schemas/TagModel'
   /tags/{id}:
     get:
       summary: Get a tag by ID
@@ -48,7 +48,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Tag'
+                $ref: '#/components/schemas/TagModel'
     patch:
       summary: Update a tag
       operationId: updateTag
@@ -63,14 +63,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Tag'
+              $ref: '#/components/schemas/TagModel'
       responses:
         '200':
           description: Tag updated
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Tag'
+                $ref: '#/components/schemas/TagModel'
     delete:
       summary: Delete a tag
       operationId: deleteTag
@@ -104,7 +104,7 @@ paths:
                   type: object # Assuming an Event schema is defined elsewhere
 components:
   schemas:
-    Tag:
+    TagModel:
       type: object
       required:
         - name

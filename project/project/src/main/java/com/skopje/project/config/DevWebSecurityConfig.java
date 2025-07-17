@@ -16,7 +16,7 @@ import org.zalando.logbook.Logbook;
 import org.zalando.logbook.core.DefaultHttpLogFormatter;
 import org.zalando.logbook.core.DefaultHttpLogWriter;
 import org.zalando.logbook.core.DefaultSink;
-import com.skopje.project.config.security.JwtAuthConverter;
+import com.skopje.project.config.JwtAuthConverter;
 
 
 @Profile({"dev", "local", "development"})

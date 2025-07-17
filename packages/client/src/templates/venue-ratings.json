@@ -1,0 +1,42 @@
+{
+  "createVenueRating": {
+    "rating": 5,
+    "comment": "Amazing venue with great atmosphere and excellent service!",
+    "venueId": "venue-id-123"
+  },
+  "venueRatingResponse": {
+    "id": "rating-id-123",
+    "rating": 5,
+    "comment": "Amazing venue with great atmosphere and excellent service!",
+    "createdOn": "2025-07-17T09:00:00",
+    "user": {
+      "id": "user-id-123",
+      "username": "reviewer123",
+      "firstName": "John",
+      "lastName": "Doe"
+    },
+    "venue": {
+      "id": "venue-id-123",
+      "name": "The Jazz Club"
+    }
+  },
+  "venueRatingsListResponse": {
+    "success": true,
+    "data": {
+      "ratings": [
+        {
+          "id": "rating-id-123",
+          "rating": 5,
+          "comment": "Amazing venue with great atmosphere!",
+          "createdOn": "2025-07-17T09:00:00",
+          "user": {
+            "id": "user-id-123",
+            "username": "reviewer123"
+          }
+        }
+      ],
+      "averageRating": 4.5,
+      "totalRatings": 25
+    }
+  }
+}

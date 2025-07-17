@@ -1,7 +1,8 @@
 import { createContext, useState, useEffect, ReactNode } from 'react';
-import { authAPI } from './services/apiService';
+import { authService } from './services/api';
 import { canCreateEvents } from './utils/environment';
 import { clearAuthData, extractErrorMessage } from './utils/sessionUtils';
+import { User } from './types';
 
 interface ApiError {
     response?: {
@@ -10,16 +11,6 @@ interface ApiError {
             error?: string;
         };
     };
-}
-
-interface User {
-    id: number;
-    email: string;
-    username?: string;
-    firstName?: string;
-    lastName?: string;
-    role: string;
-    created_at?: string;
 }
 
 interface OAuthAccount {
@@ -38,8 +29,8 @@ interface AuthContextType {
     setUser: (user: User | null) => void;
     canCreateEvents: () => boolean;
     hasRole: (roles: string[]) => boolean;
-    // OAuth methods
-    googleAuth: (token: string) => Promise<User>;
+    // OAuth methods (placeholders for now)
+    googleAuth: () => Promise<User>;
     getOAuthAccounts: () => Promise<OAuthAccount[]>;
     removeOAuthAccount: (provider: string) => Promise<void>;
 }
@@ -61,17 +52,14 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         try {
             // With cookie-based authentication, we don't need to check for tokens
             // The session cookie will be automatically sent with the request
-            const response = await authAPI.getProfile();
+            const response = await authService.getProfile();
             
             // Check if the response format matches Java backend
-            if (response.data.success && response.data.data) {
-                setUser(response.data.data);
-            } else if (response.data.data) {
-                // Handle direct user data response
-                setUser(response.data.data);
-            } else {
-                // Fallback to response.data if it contains user info directly
+            if (response.success && response.data) {
                 setUser(response.data);
+            } else {
+                // Handle potential fallback formats
+                setUser(null);
             }
         } catch {
             // User not logged in or session expired - this is expected behavior
@@ -81,21 +69,27 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         } finally {
             setLoading(false);
         }
-    };    const login = async (emailOrUsername: string, password: string): Promise<User> => {
+    };
+
+    const login = async (emailOrUsername: string, password: string): Promise<User> => {
         try {
-            const response = await authAPI.login(emailOrUsername, password);
+            const response = await authService.login({ 
+                email: emailOrUsername, 
+                password 
+            });
             
             // Handle Java backend response format
             let userData: User;
-            if (response.data.success && response.data.data) {
-                // Java backend format: { success: true, data: { user } }
-                userData = response.data.data.user || response.data.data;
-            } else if (response.data.data) {
-                // Alternative format: { data: { user } }
-                userData = response.data.data.user || response.data.data;
+            if (response.success && response.data) {
+                // Java backend format: { success: true, data: { user, token } }
+                userData = response.data.user;
+                
+                // Store the JWT token if provided
+                if (response.data.token) {
+                    localStorage.setItem('auth_token', response.data.token);
+                }
             } else {
-                // Direct user data
-                userData = response.data;
+                throw new Error('Invalid response format');
             }
             
             setUser(userData);
@@ -108,19 +102,28 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
     const register = async (email: string, password: string, firstName?: string, lastName?: string, username?: string): Promise<User> => {
         try {
-            const response = await authAPI.register(email, password, firstName, lastName, username);
+            const response = await authService.register({
+                email,
+                password,
+                firstName,
+                lastName,
+                username
+            });
             
             // Handle Java backend response format
             let userData: User;
-            if (response.data.success && response.data.data) {
-                userData = response.data.data.user || response.data.data;
-            } else if (response.data.data) {
-                userData = response.data.data.user || response.data.data;
+            if (response.success && response.data) {
+                userData = response.data.user;
+                
+                // Store the JWT token if provided
+                if (response.data.token) {
+                    localStorage.setItem('auth_token', response.data.token);
+                }
             } else {
-                userData = response.data;
+                throw new Error('Invalid response format');
             }
             
-            // Don't set user automatically since email verification is required
+            // Don't set user automatically since email verification might be required
             return userData;
         } catch (error: unknown) {
             const errorMessage = extractErrorMessage(error);
@@ -130,7 +133,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
     const logout = async (): Promise<void> => {
         try {
-            await authAPI.logout();
+            await authService.logout();
         } catch (error) {
             console.error('Logout error:', error);
         } finally {
@@ -143,15 +146,13 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
     const refreshUser = async (): Promise<void> => {
         try {
-            const response = await authAPI.getProfile();
+            const response = await authService.getProfile();
             
             // Handle Java backend response format
-            if (response.data.success && response.data.data) {
-                setUser(response.data.data);
-            } else if (response.data.data) {
-                setUser(response.data.data);
-            } else {
+            if (response.success && response.data) {
                 setUser(response.data);
+            } else {
+                setUser(null);
             }
         } catch (error) {
             console.error('Failed to refresh user:', error);
@@ -161,12 +162,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         }
     };
 
-    const googleAuth = async (token: string): Promise<User> => {
+    // Placeholder OAuth methods - to be implemented with Java backend OAuth support
+    const googleAuth = async (): Promise<User> => {
         try {
-            const response = await authAPI.googleAuth(token);
-            const userData = response.data;
-            setUser(userData);
-            return userData;
+            // TODO: Implement with Java backend OAuth endpoints
+            throw new Error('Google authentication not yet implemented with Java backend');
         } catch (error: unknown) {
             const apiError = error as ApiError;
             const errorMessage = apiError?.response?.data?.message || 'Google authentication failed';
@@ -176,8 +176,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
     const getOAuthAccounts = async (): Promise<OAuthAccount[]> => {
         try {
-            const response = await authAPI.getOAuthAccounts();
-            return response.data;
+            // TODO: Implement with Java backend OAuth endpoints
+            return [];
         } catch (error: unknown) {
             console.error('Failed to get OAuth accounts:', error);
             throw new Error('Failed to retrieve OAuth accounts');
@@ -186,7 +186,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
     const removeOAuthAccount = async (provider: string): Promise<void> => {
         try {
-            await authAPI.removeOAuthAccount(provider);
+            // TODO: Implement with Java backend OAuth endpoints
+            console.log('Remove OAuth account not yet implemented:', provider);
         } catch (error: unknown) {
             console.error('Failed to remove OAuth account:', error);
             throw new Error(`Failed to remove ${provider} account`);
@@ -199,9 +200,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         return user ? roles.includes(user.role) : false;
     };
 
-    return (        <AuthContext.Provider value={{ 
+    return (
+        <AuthContext.Provider value={{ 
             user, 
-            loading,            login, 
+            loading,
+            login, 
             register, 
             logout, 
             refreshUser,

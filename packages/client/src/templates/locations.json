@@ -1,0 +1,42 @@
+{
+  "createLocation": {
+    "name": "City Center",
+    "address": "123 Main Street, Skopje, North Macedonia",
+    "latitude": 41.9981,
+    "longitude": 21.4254
+  },
+  "locationResponse": {
+    "id": "location-id-123",
+    "name": "City Center",
+    "address": "123 Main Street, Skopje, North Macedonia",
+    "latitude": 41.9981,
+    "longitude": 21.4254,
+    "createdOn": "2025-07-17T09:00:00"
+  },
+  "locationsListResponse": {
+    "success": true,
+    "data": [
+      {
+        "id": "location-id-1",
+        "name": "City Center",
+        "address": "123 Main Street, Skopje",
+        "latitude": 41.9981,
+        "longitude": 21.4254
+      },
+      {
+        "id": "location-id-2",
+        "name": "Old Bazaar",
+        "address": "Old Bazaar, Skopje",
+        "latitude": 42.0024,
+        "longitude": 21.4361
+      },
+      {
+        "id": "location-id-3",
+        "name": "Vodno Mountain",
+        "address": "Vodno, Skopje",
+        "latitude": 41.9736,
+        "longitude": 21.4611
+      }
+    ]
+  }
+}
