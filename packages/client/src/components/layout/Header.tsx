@@ -8,14 +8,14 @@ import '../NewHomepage.css';
 const Header: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { user, loading } = useAuth();
-  
+
   const navigation = [
-    { name: 'Home', href: '/' },    { name: 'Calendar', href: '/calendar-new' },
-    { name: 'Map', href: '/map' },
+    { name: 'Home', href: '/' },
+    { name: 'Calendar', href: '/calendar-new' },
+    { name: 'City Life', href: '/city-life' },
     { name: 'See & Do', href: '/see-and-do' },
-    { name: 'Events', href: '/events' },
-    { name: 'Culture', href: '/culture' },
-    { name: 'Recreation', href: '/recreation' },  ];
+    { name: 'Living', href: '/living' },
+  ];
 
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
@@ -30,7 +30,7 @@ const Header: React.FC = () => {
             <Link to="/">
               <img
                 src="/images/YourSkopjeNewLogo.png"
-                alt="YourSkopje"                onError={(e) => {
+                alt="YourSkopje" onError={(e) => {
                   const target = e.target as HTMLImageElement;
                   target.style.display = 'none';
                   const textElement = document.createElement('span');
@@ -61,8 +61,8 @@ const Header: React.FC = () => {
               user ? (
                 <UserMenu />
               ) : (
-                <Link 
-                  to="/login" 
+                <Link
+                  to="/login"
                   className="login-btn"
                 >
                   Login
@@ -106,7 +106,7 @@ const Header: React.FC = () => {
             <div className="mobile-language-selector">
               <LanguageSwitcher />
             </div>
-            
+
             {/* Mobile Login/Logout */}
             {!loading && (
               user ? (
@@ -114,8 +114,8 @@ const Header: React.FC = () => {
                   <UserMenu />
                 </div>
               ) : (
-                <Link 
-                  to="/login" 
+                <Link
+                  to="/login"
                   className="mobile-login-btn"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >

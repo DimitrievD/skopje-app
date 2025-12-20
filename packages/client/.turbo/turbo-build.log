@@ -1,19 +1,22 @@
 
-> @yourskopje/client@1.0.0 build C:\Users\damja\OneDrive\Desktop\yourskopje-app\packages\client
+> @yourskopje/client@1.0.0 build F:\my_projects\skopje-app\packages\client
 > vite build
 
 [36mvite v5.4.19 [32mbuilding for production...[36m[39m
 transforming...
-[32m✓[39m 3310 modules transformed.
+Browserslist: browsers data (caniuse-lite) is 6 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+[32m✓[39m 3316 modules transformed.
 rendering chunks...
 computing gzip size...
 [2mdist/[22m[32mindex.html                             [39m[1m[2m    0.87 kB[22m[1m[22m[2m │ gzip:   0.47 kB[22m
 [2mdist/[22m[32massets/YourSkopjeNewLogo-BRgCo6SA.png  [39m[1m[2m2,179.15 kB[22m[1m[22m
-[2mdist/[22m[35massets/index-BKDKpKLD.css              [39m[1m[2m  247.93 kB[22m[1m[22m[2m │ gzip:  47.72 kB[22m
-[2mdist/[22m[36massets/index-B-objbxJ.js               [39m[1m[33m2,234.82 kB[39m[22m[2m │ gzip: 708.85 kB[22m
+[2mdist/[22m[35massets/index-B2OZxY43.css              [39m[1m[2m  251.29 kB[22m[1m[22m[2m │ gzip:  48.19 kB[22m
+[2mdist/[22m[36massets/index-ByGwR5oP.js               [39m[1m[33m2,250.89 kB[39m[22m[2m │ gzip: 712.66 kB[22m
 [33m
 (!) Some chunks are larger than 500 kB after minification. Consider:
 - Using dynamic import() to code-split the application
-[32m✓ built in 10.05s[39m
 - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 15.76s[39m

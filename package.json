@@ -5,11 +5,11 @@
   "scripts": {
     "dev": "turbo dev",
     "dev:frontend": "pnpm --filter @yourskopje/client dev",
-    "dev:backend": "cd project/project && mvn spring-boot:run -Dspring-boot.run.profiles=local-nokeycloack",
+    "dev:backend": "pnpm --filter @yourskopje/server dev",
     "dev:full": "concurrently \"pnpm dev:backend\" \"pnpm dev:frontend\"",
     "build": "turbo build",
     "start": "turbo start",
-    "start:backend": "cd project/project && mvn spring-boot:run -Dspring-boot.run.profiles=local-nokeycloack",
+    "start:backend": "pnpm --filter @yourskopje/server start",
     "start:frontend": "pnpm --filter @yourskopje/client start",
     "test": "turbo test",
     "lint": "turbo lint",

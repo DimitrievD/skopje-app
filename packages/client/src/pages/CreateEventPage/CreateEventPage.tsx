@@ -25,12 +25,67 @@ const CreateEventPage: React.FC = () => {
     const navigate = useNavigate();
     const { user, canCreateEvents } = useAuth();
     const { createEvent, loading, error, clearError } = useEventMutations();
-    const { searchLocations } = useLocationMutations();    // Redirect if not authorized
-    React.useEffect(() => {
-        if (!user || !canCreateEvents()) {
-            navigate('/');
-        }
-    }, [user, navigate, canCreateEvents]);
+    const { searchLocations } = useLocationMutations();    // Check for auth and subscription
+    if (!user) {
+        return (
+            <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
+                <div className="max-w-md w-full bg-white rounded-2xl shadow-xl p-8 text-center">
+                    <h2 className="text-2xl font-bold mb-4 text-gray-900">Sign in to Create Events</h2>
+                    <p className="text-gray-600 mb-8">Join the community to publish your own events.</p>
+                    <button onClick={() => navigate('/login')} className="w-full bg-blue-600 text-white py-3 rounded-xl font-bold hover:bg-blue-700 transition">
+                        Sign In / Register
+                    </button>
+                </div>
+            </div>
+        );
+    }
+
+    if (!canCreateEvents()) {
+        return (
+            <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
+                <div className="max-w-xl w-full bg-white rounded-2xl shadow-xl overflow-hidden">
+                    <div className="bg-gradient-to-r from-purple-600 to-blue-600 p-8 text-white text-center">
+                        <div className="inline-block p-3 bg-white/20 rounded-full mb-4">
+                            <span className="text-4xl">👑</span>
+                        </div>
+                        <h2 className="text-3xl font-bold mb-2">Organizer Subscription Required</h2>
+                        <p className="text-purple-100">Unlock event creation and reach thousands of people.</p>
+                    </div>
+                    <div className="p-8">
+                        <div className="space-y-4 mb-8">
+                            <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center text-green-600">✓</div>
+                                <span className="text-gray-700 font-medium">Publish unlimited events</span>
+                            </div>
+                            <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center text-green-600">✓</div>
+                                <span className="text-gray-700 font-medium">Get featured on the homepage</span>
+                            </div>
+                            <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center text-green-600">✓</div>
+                                <span className="text-gray-700 font-medium">Access detailed analytics</span>
+                            </div>
+                        </div>
+
+                        <div className="bg-gray-50 p-4 rounded-xl border border-gray-200 mb-8 flex justify-between items-center">
+                            <div>
+                                <span className="block text-sm text-gray-500">Monthly Plan</span>
+                                <span className="text-2xl font-bold text-gray-900">€9.99<span className="text-sm font-normal text-gray-500">/mo</span></span>
+                            </div>
+                            <div className="text-green-600 text-sm font-bold bg-green-50 px-3 py-1 rounded-full">
+                                Cancel anytime
+                            </div>
+                        </div>
+
+                        <button onClick={() => alert("Redirecting to Stripe payment flow...")} className="w-full bg-black text-white py-4 rounded-xl font-bold text-lg hover:bg-gray-800 transition shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                            Upgrade to Organizer
+                        </button>
+                        <p className="text-center text-xs text-gray-400 mt-4">Secure payment powered by Stripe</p>
+                    </div>
+                </div>
+            </div>
+        );
+    }
 
     const handleLocationSearch = async (searchTerm: string) => {
         if (searchTerm.length > 2) {
@@ -90,7 +145,7 @@ const CreateEventPage: React.FC = () => {
                 latitude: latitude ? parseFloat(latitude) : undefined,
                 longitude: longitude ? parseFloat(longitude) : undefined
             });
-            
+
             setSuccess(true);
             // Reset form
             setName('');
@@ -104,7 +159,7 @@ const CreateEventPage: React.FC = () => {
             setLatitude('');
             setLongitude('');
             setSelectedLocation(null);
-            
+
             // Navigate to events page after a delay
             setTimeout(() => {
                 navigate('/my-events');
@@ -180,18 +235,18 @@ const CreateEventPage: React.FC = () => {
                     </div>
 
                     <div className={styles.timeGroup}>                        <div className={styles.formGroup}>
-                            <label htmlFor="startTime">Start Time</label>
-                            <input
-                                type="time"
-                                id="startTime"
-                                value={startTime}
-                                onChange={(e) => setStartTime(e.target.value)}
-                                disabled={loading}
-                                step="300"
-                                title="Select start time (HH:mm format)"
-                            />
-                        </div>
-                        
+                        <label htmlFor="startTime">Start Time</label>
+                        <input
+                            type="time"
+                            id="startTime"
+                            value={startTime}
+                            onChange={(e) => setStartTime(e.target.value)}
+                            disabled={loading}
+                            step="300"
+                            title="Select start time (HH:mm format)"
+                        />
+                    </div>
+
                         <div className={styles.formGroup}>
                             <label htmlFor="endTime">End Time</label>
                             <input
@@ -254,7 +309,7 @@ const CreateEventPage: React.FC = () => {
                         <p className={styles.coordinatesNote}>
                             Click on the map to select the exact location of your event, or use your current location.
                         </p>
-                        
+
                         <LocationPicker
                             initialLat={latitude ? parseFloat(latitude) : 41.9981}
                             initialLng={longitude ? parseFloat(longitude) : 21.4254}
@@ -262,7 +317,7 @@ const CreateEventPage: React.FC = () => {
                             height={350}
                             className="mb-4"
                         />
-                        
+
                         <div className={styles.timeGroup}>
                             <div className={styles.formGroup}>
                                 <label htmlFor="latitude">Latitude</label>
@@ -278,7 +333,7 @@ const CreateEventPage: React.FC = () => {
                                     max="90"
                                 />
                             </div>
-                            
+
                             <div className={styles.formGroup}>
                                 <label htmlFor="longitude">Longitude</label>
                                 <input

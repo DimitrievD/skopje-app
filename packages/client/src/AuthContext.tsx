@@ -1,4 +1,4 @@
-import { createContext, useState, useEffect, ReactNode } from 'react';
+import { createContext, useState, useEffect, ReactNode, useContext } from 'react';
 import { authService } from './services/api';
 import { canCreateEvents } from './utils/environment';
 import { clearAuthData, extractErrorMessage } from './utils/sessionUtils';
@@ -39,6 +39,14 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export { AuthContext };
 
+export const useAuth = () => {
+    const context = useContext(AuthContext);
+    if (context === undefined) {
+        throw new Error('useAuth must be used within an AuthProvider');
+    }
+    return context;
+};
+
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const [user, setUser] = useState<User | null>(null);
     const [loading, setLoading] = useState(true);
@@ -53,7 +61,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
             // With cookie-based authentication, we don't need to check for tokens
             // The session cookie will be automatically sent with the request
             const response = await authService.getProfile();
-            
+
             // Check if the response format matches Java backend
             if (response.success && response.data) {
                 setUser(response.data);
@@ -73,17 +81,17 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
     const login = async (emailOrUsername: string, password: string): Promise<User> => {
         try {
-            const response = await authService.login({ 
-                email: emailOrUsername, 
-                password 
+            const response = await authService.login({
+                email: emailOrUsername,
+                password
             });
-            
+
             // Handle Java backend response format
             let userData: User;
             if (response.success && response.data) {
                 // Java backend format: { success: true, data: { user, token } }
                 userData = response.data.user;
-                
+
                 // Store the JWT token if provided
                 if (response.data.token) {
                     localStorage.setItem('auth_token', response.data.token);
@@ -91,7 +99,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
             } else {
                 throw new Error('Invalid response format');
             }
-            
+
             setUser(userData);
             return userData;
         } catch (error: unknown) {
@@ -109,12 +117,12 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
                 lastName,
                 username
             });
-            
+
             // Handle Java backend response format
             let userData: User;
             if (response.success && response.data) {
                 userData = response.data.user;
-                
+
                 // Store the JWT token if provided
                 if (response.data.token) {
                     localStorage.setItem('auth_token', response.data.token);
@@ -122,7 +130,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
             } else {
                 throw new Error('Invalid response format');
             }
-            
+
             // Don't set user automatically since email verification might be required
             return userData;
         } catch (error: unknown) {
@@ -147,7 +155,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const refreshUser = async (): Promise<void> => {
         try {
             const response = await authService.getProfile();
-            
+
             // Handle Java backend response format
             if (response.success && response.data) {
                 setUser(response.data);
@@ -201,12 +209,12 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     };
 
     return (
-        <AuthContext.Provider value={{ 
-            user, 
+        <AuthContext.Provider value={{
+            user,
             loading,
-            login, 
-            register, 
-            logout, 
+            login,
+            register,
+            logout,
             refreshUser,
             setUser,
             canCreateEvents: canCreateEventsHelper,
